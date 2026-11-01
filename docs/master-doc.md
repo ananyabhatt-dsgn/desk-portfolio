@@ -315,6 +315,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Pill label case | 1 Nov. "about me" and "back to my desk" stay lowercase, an exception to sentence case for labels |
 | Changed | Mat proportion | 1 Nov. 60 × 45 cm (4:3, \~1164 × 873px), replacing 55:40 |
 | Changed | Notice board image | 1 Nov. The framed green board is drawn in code (frame, chalk-dust texture), not a photo. The stock chalkboard is a style reference only |
+| Changed | Folder skin | 1 Nov. Code-generated paper fibre texture over each folder colour. A product photo of a kraft folder was tried first: at 500px it held only compression noise, and shop photos are not used on the live site |
 | Dropped | Mat corner label ("Ananya Bhatt, self-healing designer") | 1 Nov. Left out by Ananya; the mat carries only grid, ruler and angle lines |
 
 ## Visual design system
@@ -460,7 +461,7 @@ First-visit cue (decided 28 Oct): the lamp is excluded from the first-visit atte
 - **Content per folder (proposed):** Projects: case study sheets with cover images. Resume: the resume page. Contact: a note card. Half baked: rough sketch sheets. Side ventures: polaroids.
 - **Shadows:** the folder carries the hard offset shadow as one interactive object; sheets inside take the soft paper shadow (§4).
 - **Reduced motion:** no cover tilt; sheets appear in place with a short fade.
-- **Visual skin:** manila paper texture or a scan of a real folder. The reference's glassmorphism styling is not used.
+- **Visual skin:** manila paper texture or a scan of a real folder. The reference's glassmorphism styling is not used. Decided 1 Nov: a code-generated paper fibre texture (see-through fibres, specks and faint mottling) laid over each folder's token colour, so every folder reads as the same card stock in both themes.
 
 ### 7. Signifiers and tooltips (decided 29 Oct)
 
