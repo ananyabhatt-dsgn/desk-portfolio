@@ -316,6 +316,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Mat proportion | 1 Nov. 60 × 45 cm (4:3, \~1164 × 873px), replacing 55:40 |
 | Changed | Notice board image | 1 Nov. The framed green board is drawn in code (frame, chalk-dust texture), not a photo. The stock chalkboard is a style reference only |
 | Changed | Folder skin | 1 Nov. Code-generated paper fibre texture over each folder colour. A product photo of a kraft folder was tried first: at 500px it held only compression noise, and shop photos are not used on the live site |
+| Changed | Desk highlighters | 1 Nov. Matte instead of glossy: specular streak and cap shine removed, bodies softened to #E4D946, #EA6FA1, #EA9C50 (the old values mixed 75 / 25 with a warm grey). Replaces "glossy fluorescent plastic with a long specular streak" in item 14 |
 | Dropped | Mat corner label ("Ananya Bhatt, self-healing designer") | 1 Nov. Left out by Ananya; the mat carries only grid, ruler and angle lines |
 
 ## Visual design system

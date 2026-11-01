@@ -23,7 +23,7 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
 | Yellow highlighter (`hlY`) | 985 | 349 | 50.8 | 18 | -45° | 2 |
 | Pink highlighter (`hlP`) | 1042 | 423 | 53.7 | 21.8 | -45° | 2 |
-| Orange highlighter (`hlO`, #FF9A3C) | 970 | 434 | 50 | 22.4 | -45° | 2 |
+| Orange highlighter (`hlO`, #EA9C50, softened from #FF9A3C 1 Nov) | 970 | 434 | 50 | 22.4 | -45° | 2 |
 
 ## Desktop: notice board scene
 Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 208 × 125 px. Red thread (#C8442F) runs pin to pin in this order: pol1, note1, pol2, pol3, note2, pol4. These items are the starting arrangement: polaroids, sticky notes and plain sheets are reusable components that Ananya duplicates and regroups into clusters (see the master doc, Notice board scene). Stage titles name life stages and stay blank until she writes them.
