@@ -314,6 +314,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Resume left panel | 1 Nov. "Download PDF" only. Overrides the 29 Oct log line saying the ID card fills it |
 | Changed | Pill label case | 1 Nov. "about me" and "back to my desk" stay lowercase, an exception to sentence case for labels |
 | Changed | Mat proportion | 1 Nov. 60 × 45 cm (4:3, \~1164 × 873px), replacing 55:40 |
+| Changed | Notice board image | 1 Nov. The framed green board is drawn in code (frame, chalk-dust texture), not a photo. The stock chalkboard is a style reference only |
 
 ## Visual design system
 

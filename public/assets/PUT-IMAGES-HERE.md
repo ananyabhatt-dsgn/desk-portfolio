@@ -12,6 +12,7 @@ Done (1 Nov, cut out from the photos in `source-photos/`):
 Still to come:
 - Photos for the notice board polaroids, whenever they're ready
 - `highlighter-yellow.png`, `highlighter-pink.png`, `highlighter-orange.png`: optional; Claude Code can draw these instead
-- `board.png`: optional photo of a framed green board; Claude Code can draw it instead
+
+Not needed: `board.png`. The framed green board is drawn in code (decided 1 Nov).
 
 Use your own photos, AI images you made, or free-licensed photos (Unsplash, Pexels). No shop product photos. Visual references that aren't used on the site go in `references/style-references/`.
