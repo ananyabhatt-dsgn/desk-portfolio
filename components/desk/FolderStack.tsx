@@ -44,28 +44,16 @@ const RISE = 20;
 const FAN_STEP = 13; // each sheet behind sits this much higher, so its label shows
 const PROJECTS_RAISED = [-26, -13, 0]; // sheet tops when Projects peeks, back sheet first
 
-// Two ways to lay the stack out, to compare (TEMPORARY: press F to switch; ?stack=fan
-// opens the fanned one). Each entry: sideways shift (scene px) and turn (degrees),
-// Projects first.
-//   straight: stacked upward, slight hand-placed offsets (stacked index folders reference)
-//   fan:      each lower folder also steps out to the right (fanned folders reference)
-const NUDGES = {
-  straight: [
-    { dx: 0, rot: 0 },
-    { dx: -5, rot: -0.6 },
-    { dx: 4, rot: 0.5 },
-    { dx: -3, rot: -0.4 },
-    { dx: 6, rot: 0.7 },
-  ],
-  fan: [
-    { dx: 0, rot: 0 },
-    { dx: 16, rot: -0.4 },
-    { dx: 33, rot: 0.3 },
-    { dx: 48, rot: -0.3 },
-    { dx: 65, rot: 0.5 },
-  ],
-};
-type StackLayout = keyof typeof NUDGES;
+// Slight hand-placed offsets so the stack isn't perfectly squared: sideways shift (scene px)
+// and turn (degrees) for each folder, Projects first. (A fanned-to-the-side version was
+// compared on 1 Nov; Ananya chose this straight one.)
+const NUDGE = [
+  { dx: 0, rot: 0 },
+  { dx: -5, rot: -0.6 },
+  { dx: 4, rot: 0.5 },
+  { dx: -3, rot: -0.4 },
+  { dx: 6, rot: 0.7 },
+];
 
 const backTop = (i: number) => -BACK - i * STEP;
 const bottom = (i: number) => H - i * STEP;
@@ -146,19 +134,6 @@ function Sheet({ s, label }: { s: ReturnType<typeof sheetLayout>[number]; label:
 
 export default function FolderStack() {
   const [peek, setPeek] = useState<number | null>(null);
-  const [layout, setLayout] = useState<StackLayout>("straight");
-  const NUDGE = NUDGES[layout];
-
-  // TEMPORARY: compare the two stack layouts
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("stack") === "fan") setLayout("fan");
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== "f" || e.metaKey || e.ctrlKey || e.altKey) return;
-      setLayout((l) => (l === "fan" ? "straight" : "fan"));
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
