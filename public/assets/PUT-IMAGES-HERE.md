@@ -1,0 +1,17 @@
+# Object images
+
+Background-removed PNG cut-outs (transparent background). Missing ones get a placeholder shape until you add them.
+
+Done (1 Nov, cut out from the photos in `source-photos/`):
+- `lamp-desk.png`: desk lamp from above, base and arm only
+- `lamp-board-off.png` and `lamp-board-on.png`: the same lamp from the front, mirrored to face the board
+- `ipod.png`: silver iPod nano, screen blanked (the live screen is drawn in code)
+- `earphones.png`: earphones with cable
+- `headshot.jpg`: ID card photo, cropped (aged treatment comes later, in code)
+
+Still to come:
+- Photos for the notice board polaroids, whenever they're ready
+- `highlighter-yellow.png`, `highlighter-pink.png`, `highlighter-orange.png`: optional; Claude Code can draw these instead
+- `board.png`: optional photo of a framed green board; Claude Code can draw it instead
+
+Use your own photos, AI images you made, or free-licensed photos (Unsplash, Pexels). No shop product photos. Visual references that aren't used on the site go in `references/style-references/`.
