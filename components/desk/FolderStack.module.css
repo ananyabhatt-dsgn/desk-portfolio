@@ -1,0 +1,74 @@
+.stack {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none; /* the buttons below take the pointer */
+}
+
+/* Lower folders slide up out of the stack; back down after their sheets have sunk */
+.folder {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s;
+}
+.folder[data-lower="true"][data-peek="true"] {
+  transform: translateY(-22px);
+  transition-delay: 0s;
+}
+
+/* Sheets rise out of the folder, staggered and slightly fanned */
+.sheet {
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) var(--out);
+}
+.folder[data-peek="true"] .sheet {
+  transform: translateY(var(--rise)) rotate(var(--fan));
+  transition-delay: var(--in);
+}
+
+/* Projects' front cover tilts forward on its bottom edge: foreshortened about 14%
+   and dropped a little. It closes after the sheets have sunk. */
+.cover {
+  transform-origin: 0 456px;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+}
+.folder[data-peek="true"] .cover {
+  transform: translateY(4px) scaleY(0.84);
+  transition-delay: 0s;
+}
+
+/* Sheet labels only show while peeking (at rest just the sheet edges peek) */
+.sheetLabel {
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.folder[data-peek="true"] .sheetLabel {
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+
+/* The button moves with its folder so the pointer stays on it */
+.hit {
+  transition: translate 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s;
+}
+.hit[data-lower="true"][data-peek="true"] {
+  translate: 0 calc(-22 * var(--u));
+  transition-delay: 0s;
+}
+
+/* Reduced motion: no cover tilt or sliding; sheets appear in place with a short fade */
+@media (prefers-reduced-motion: reduce) {
+  .folder,
+  .sheet,
+  .cover,
+  .hit {
+    transition: opacity 150ms linear;
+  }
+  .folder[data-peek="true"] .cover {
+    transform: none;
+  }
+  .folder[data-lower="true"] .sheet {
+    opacity: 0;
+  }
+  .folder[data-lower="true"][data-peek="true"] .sheet {
+    opacity: 1;
+  }
+}
