@@ -32,7 +32,7 @@ const H = 456;
 const TAB_W = W / 5; // 1/5-cut tabs: five positions across the folder
 const TAB_H = 28;
 const BACK = 10; // the back panel stands this much above the front cover
-const STEP = 9; // each lower folder sits this much higher, so its edge shows
+const STEP = 24; // each lower folder sits this much higher, so a band of it shows (stacked index folders reference, 1 Nov)
 const TOP = -(BACK + STEP * (FOLDERS.length - 1) + TAB_H + 8); // room above the box for tabs
 
 const INTENT_DELAY = 120; // ms before a hover counts (item 15)
@@ -43,6 +43,16 @@ const SLIDE_UP = 22; // a lower folder slides this far out of the stack
 const RISE = 20;
 const FAN_STEP = 13; // each sheet behind sits this much higher, so its label shows
 const PROJECTS_RAISED = [-26, -13, 0]; // sheet tops when Projects peeks, back sheet first
+
+// Slight hand-placed offsets so the stack isn't perfectly squared: sideways shift (scene px)
+// and turn (degrees) for each folder, Projects first
+const NUDGE = [
+  { dx: 0, rot: 0 },
+  { dx: -5, rot: -0.6 },
+  { dx: 4, rot: 0.5 },
+  { dx: -3, rot: -0.4 },
+  { dx: 6, rot: 0.7 },
+];
 
 const backTop = (i: number) => -BACK - i * STEP;
 const bottom = (i: number) => H - i * STEP;
@@ -80,12 +90,12 @@ function hitPolygon(i: number) {
 function sheetLayout(i: number, kind: SheetKind, count: number) {
   return Array.from({ length: count }, (_, k) => {
     const fromFront = count - 1 - k; // back sheets rise highest so every label shows
-    const restTop = i === 0 ? backTop(0) + 2 + k * 3 : backTop(i) + 12 + k * 2;
+    const restTop = i === 0 ? backTop(0) + 2 + k * 3 : backTop(i) + STEP + 3 + k * 2; // lower folders: hidden behind the folder in front
     const raisedTop = i === 0 ? PROJECTS_RAISED[k] : backTop(i) - RISE - fromFront * FAN_STEP;
     const fan = [-0.8, -0.3, 0.4][k % 3] * (count > 1 ? 1 : 0.4); // right corners spread apart, labels stay clear
     if (kind === "polaroid") {
       const x = 70 + k * 160;
-      return { k, kind, x, w: 144, h: 175, restTop: backTop(i) + 12, raisedTop: backTop(i) - RISE - 30 + fromFront * 6, fan: fan * 3 };
+      return { k, kind, x, w: 144, h: 175, restTop: backTop(i) + STEP + 3, raisedTop: backTop(i) - RISE - 30 + fromFront * 6, fan: fan * 3 };
     }
     return { k, kind, x: [27, 23, 29][k % 3], w: 541, h: 419, restTop, raisedTop, fan };
   });
@@ -157,45 +167,49 @@ export default function FolderStack() {
         {order.map(({ name, colour, i, sheets, count, label }) => {
           const layout = sheetLayout(i, sheets, count);
           const n = layout.length;
+          const { dx, rot } = NUDGE[i];
+          const cy = (backTop(i) + bottom(i)) / 2;
           return (
-            <g key={name} className={styles.folder} data-peek={peek === i} data-lower={i > 0}>
-              <Panel d={backPath(i)} colour={colour} />
-              {layout.map((s) => (
-                <g
-                  key={s.k}
-                  className={styles.sheet}
-                  style={
-                    {
-                      "--rise": `${s.raisedTop - s.restTop}px`,
-                      "--fan": `${s.fan}deg`,
-                      // in: back sheet first, 40ms apart (after the slide for lower folders); out: reverse
-                      "--in": `${(i > 0 ? 180 : 60) + s.k * 40}ms`,
-                      "--out": `${(n - 1 - s.k) * 40}ms`,
-                      transformOrigin: `${s.x + s.w / 2}px ${s.restTop + s.h}px`,
-                    } as CSSProperties
-                  }
+            <g key={name} transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
+              <g className={styles.folder} data-peek={peek === i} data-lower={i > 0}>
+                <Panel d={backPath(i)} colour={colour} />
+                {layout.map((s) => (
+                  <g
+                    key={s.k}
+                    className={styles.sheet}
+                    style={
+                      {
+                        "--rise": `${s.raisedTop - s.restTop}px`,
+                        "--fan": `${s.fan}deg`,
+                        // in: back sheet first, 40ms apart (after the slide for lower folders); out: reverse
+                        "--in": `${(i > 0 ? 180 : 60) + s.k * 40}ms`,
+                        "--out": `${(n - 1 - s.k) * 40}ms`,
+                        transformOrigin: `${s.x + s.w / 2}px ${s.restTop + s.h}px`,
+                      } as CSSProperties
+                    }
+                  >
+                    <Sheet s={s} label={label} />
+                  </g>
+                ))}
+                <path d={tabPath(i, true)} style={{ fill: colour }} />
+                <path d={tabPath(i, true)} fill="url(#folder-paper)" />
+                <path d={tabPath(i, false)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
+                <text
+                  x={i * TAB_W + TAB_W / 2}
+                  y={backTop(i) - 8}
+                  textAnchor="middle"
+                  fontSize={18}
+                  fontWeight={600}
+                  style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
                 >
-                  <Sheet s={s} label={label} />
-                </g>
-              ))}
-              <path d={tabPath(i, true)} style={{ fill: colour }} />
-              <path d={tabPath(i, true)} fill="url(#folder-paper)" />
-              <path d={tabPath(i, false)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
-              <text
-                x={i * TAB_W + TAB_W / 2}
-                y={backTop(i) - 8}
-                textAnchor="middle"
-                fontSize={18}
-                fontWeight={600}
-                style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
-              >
-                {name}
-              </text>
-              {i === 0 && (
-                <g className={styles.cover}>
-                  <Panel d={`M0 0H${W}V${H}H0Z`} colour={colour} />
-                </g>
-              )}
+                  {name}
+                </text>
+                {i === 0 && (
+                  <g className={styles.cover}>
+                    <Panel d={`M0 0H${W}V${H}H0Z`} colour={colour} />
+                  </g>
+                )}
+              </g>
             </g>
           );
         })}
@@ -218,6 +232,9 @@ export default function FolderStack() {
             height: `calc(${bottom(i) - (backTop(i) - TAB_H)} * var(--u))`,
             clipPath: hitPolygon(i),
             zIndex: FOLDERS.length - i,
+            // same nudge as the drawing, turning around the folder body's centre
+            transform: `translate(calc(${NUDGE[i].dx} * var(--u)), 0) rotate(${NUDGE[i].rot}deg)`,
+            transformOrigin: `50% calc(${(backTop(i) + bottom(i)) / 2 - (backTop(i) - TAB_H)} * var(--u))`,
           }}
           onPointerEnter={(e) => e.pointerType !== "touch" && start(i, INTENT_DELAY)}
           onPointerLeave={() => stop(i)}
