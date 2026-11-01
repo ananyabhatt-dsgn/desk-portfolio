@@ -26,6 +26,10 @@
   /* Fixed colours (same in both themes) */
   --ink-fixed: #2a2622; /* text on paper, hard shadows */
   --accent-on-paper: #c8442f;
+  /* Desk highlighter bodies (master doc item 14; orange from layout-data, 1 Nov) */
+  --highlighter-yellow: #f7ec2e;
+  --highlighter-pink: #ff5fa8;
+  --highlighter-orange: #ff9a3c;
 
   /* Wood tones, used by scripts/bake-wood.mjs to make the two desk textures */
   --wood-day-from: #c9a679;

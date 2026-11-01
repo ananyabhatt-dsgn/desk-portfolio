@@ -37,6 +37,23 @@
   display: none;
 }
 
+/* Any desk object: scene px turned into screen px, rotated around its centre */
+.object {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform: rotate(var(--r));
+}
+
+.object > img,
+.object > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 @media (max-width: 767px) {
   .desk {
     --u: calc(100vw / 390);
