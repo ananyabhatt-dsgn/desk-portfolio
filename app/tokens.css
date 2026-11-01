@@ -33,6 +33,10 @@
   --highlighter-yellow: #e4d946;
   --highlighter-pink: #ea6fa1;
   --highlighter-orange: #ea9c50;
+  /* Index highlighter strokes on paper (master doc item 14), same in both themes */
+  --index-highlight-pink: #ff9cc2;
+  --index-highlight-yellow: #ffe45c;
+  --index-highlight-green: #9eeb7a;
 
   /* Wood tones, used by scripts/bake-wood.mjs to make the two desk textures */
   --wood-day-from: #c9a679;
