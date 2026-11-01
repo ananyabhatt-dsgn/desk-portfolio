@@ -315,6 +315,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Pill label case | 1 Nov. "about me" and "back to my desk" stay lowercase, an exception to sentence case for labels |
 | Changed | Mat proportion | 1 Nov. 60 × 45 cm (4:3, \~1164 × 873px), replacing 55:40 |
 | Changed | Notice board image | 1 Nov. The framed green board is drawn in code (frame, chalk-dust texture), not a photo. The stock chalkboard is a style reference only |
+| Dropped | Mat corner label ("Ananya Bhatt, self-healing designer") | 1 Nov. Left out by Ananya; the mat carries only grid, ruler and angle lines |
 
 ## Visual design system
 
@@ -326,7 +327,7 @@ Decisions made so far for the visual layer, written as a spec. Values marked *pr
 - **Ground plane:** procedural wood desktop (decided 29 Oct, replacing the earlier plain white desk). The grain is generated in code (an SVG fractal-noise filter stretched horizontally into grain, plus a fine fibre layer), not a photograph, so it has no licensing or resolution limits. Light theme: light oak (tones #C9A679 to #E2C9A0, streaks #B08A5A). Dark theme: the same grain in walnut night tones (#2B211A to #3B2E24, streaks #241B15), so the lamp-on state reads as the same desk at night. For performance the texture is baked at build time into one image per theme rather than computed live. To refine in the build: longer grain, occasional knots, very subtle plank seams so it reads less synthetic. Considered and not chosen: oat with paper grain, warm grey with linen weave, putty with terrazzo speckle.
 - **Secondary surface:** a green self-healing cutting mat lying on the desk, beneath the folder stack. Wood, felt, leather and photographic textures were considered and rejected.
 - **Construction:** the mat is drawn procedurally in CSS/SVG, not a raster image. This keeps it sharp at every resolution, light to load, and re-colourable per theme.
-- **Mat anatomy:** solid fill; orthogonal modular grid (fine lines every unit, stronger lines every 5 units); inset keyline border; ruler scale with tick marks and numerals on all four edges; optional label block in one corner reading "Ananya Bhatt, self-healing designer".
+- **Mat anatomy:** solid fill; orthogonal modular grid (fine lines every unit, stronger lines every 5 units); inset keyline border; ruler scale with tick marks and numerals on all four edges. No corner label (decided 1 Nov).
 - **Proportion:** 60 × 45 cm landscape (4:3, a standard A2 mat; changed from 55:40 on 1 Nov). Straight grid only; no warped or distorted grid. Includes protractor angle lines (10°, 20°, 30°, 45°, 60°, 80°) radiating from the grid's bottom-left corner, drawn thinner and fainter than the grid lines, with small degree labels (added 29 Oct).
 - **Role:** environment layer, never interactive. Grid lines stay low contrast so folder edges remain the strongest lines in the scene.
 - **Dark theme:** same composition with a token swap: the wood switches to walnut night tones (same grain), the mat becomes deep green, grid opacity drops.
