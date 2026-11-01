@@ -1,0 +1,63 @@
+/* --u is one scene px: the 1280px desktop frame (or 390px mobile frame)
+   stretched to the viewport width, so proportions hold on every screen (master doc §8). */
+.desk {
+  --u: calc(100vw / 1280);
+  --wood-tile-w: calc(1280 * var(--u));
+  --wood-tile-h: calc(1024 * var(--u));
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wood {
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/wood-day.webp");
+  background-size: var(--wood-tile-w) var(--wood-tile-h);
+  background-repeat: repeat;
+}
+
+/* Walnut at night, faded in with the theme cross-fade */
+.woodNight {
+  background-image: url("/textures/wood-night.webp");
+  opacity: var(--wood-night-opacity);
+}
+
+/* layout-data.md, desktop desk scene: mat at x -70, y 96, layer 1; 60 x 45 cm at 19.4 px/cm */
+.mat {
+  position: absolute;
+  z-index: 1;
+  left: calc(-70 * var(--u));
+  top: calc(96 * var(--u));
+  width: calc(1164 * var(--u));
+  height: calc(873 * var(--u));
+}
+
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .desk {
+    --u: calc(100vw / 390);
+    /* same grain size in cm at the mobile scale of 14.4 px/cm */
+    --wood-tile-w: calc(950 * var(--u));
+    --wood-tile-h: calc(760 * var(--u));
+  }
+
+  /* layout-data.md, mobile desk scene: mat at x -40, y 66; portrait 45 x 60 cm at 14.4 px/cm */
+  .mat {
+    left: calc(-40 * var(--u));
+    top: calc(66 * var(--u));
+    width: calc(648 * var(--u));
+    height: calc(864 * var(--u));
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: block;
+  }
+}

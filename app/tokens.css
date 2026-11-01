@@ -1,0 +1,101 @@
+/*
+  Design tokens: every colour, font, shadow and timing on the site.
+  Values come from docs/guardrails.md (Do 3, 4, 6, 11). Components use these
+  variables only, never raw hex values.
+
+  Light theme = lamp off. Dark theme = lamp on.
+  Colour tokens are registered with @property so they can animate: switching
+  the theme cross-fades every colour together (guardrails Do 11).
+*/
+
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #2a2622; }
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f7f0e4; }
+@property --paper-bright { syntax: "<color>"; inherits: true; initial-value: #fbf8f2; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #c8442f; }
+@property --desk { syntax: "<color>"; inherits: true; initial-value: #d6b88d; }
+@property --mat { syntax: "<color>"; inherits: true; initial-value: #1f7a52; }
+@property --mat-grid { syntax: "<color>"; inherits: true; initial-value: #b9d9c7; }
+@property --folder-projects { syntax: "<color>"; inherits: true; initial-value: #e7c78e; }
+@property --folder-resume { syntax: "<color>"; inherits: true; initial-value: #a9b9cf; }
+@property --folder-contact { syntax: "<color>"; inherits: true; initial-value: #e3a792; }
+@property --folder-half-baked { syntax: "<color>"; inherits: true; initial-value: #b9a8c9; }
+@property --folder-side-ventures { syntax: "<color>"; inherits: true; initial-value: #d9b04c; }
+@property --wood-night-opacity { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  /* Fixed colours (same in both themes) */
+  --ink-fixed: #2a2622; /* text on paper, hard shadows */
+  --accent-on-paper: #c8442f;
+
+  /* Wood tones, used by scripts/bake-wood.mjs to make the two desk textures */
+  --wood-day-from: #c9a679;
+  --wood-day-to: #e2c9a0;
+  --wood-day-streak: #b08a5a;
+  --wood-night-from: #2b211a;
+  --wood-night-to: #3b2e24;
+  --wood-night-streak: #241b15;
+
+  /* Light theme (lamp off) */
+  --ink: #2a2622;
+  --paper: #f7f0e4;
+  --paper-bright: #fbf8f2;
+  --accent: #c8442f;
+  --desk: #d6b88d; /* shows only before the wood texture loads */
+  --mat: #1f7a52;
+  --mat-grid: #b9d9c7;
+  --folder-projects: #e7c78e;
+  --folder-resume: #a9b9cf;
+  --folder-contact: #e3a792;
+  --folder-half-baked: #b9a8c9;
+  --folder-side-ventures: #d9b04c;
+  --wood-night-opacity: 0;
+
+  /* Mat print */
+  --mat-grid-fine-opacity: 0.35;
+  --mat-grid-strong-opacity: 0.6;
+  --mat-angle-opacity: 0.28;
+
+  /* Fonts */
+  --font-display: var(--font-khand), sans-serif; /* Khand SemiBold / Bold */
+  --font-body: "Supreme", sans-serif; /* Regular, Italic, Bold */
+  --font-hand: var(--font-kalam), cursive; /* stands in for Ananya's handwriting */
+
+  /* Shadows (guardrails Do 4 and 6) */
+  --shadow-rest: -4px 4px 0 var(--ink-fixed);
+  --shadow-hover: -7px 7px 0 var(--ink-fixed);
+  --shadow-pressed: 0 0 0 var(--ink-fixed);
+  --shadow-soft: -2px 3px 6px rgba(42, 38, 34, 0.25);
+
+  /* Timings */
+  --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-lift: 180ms;
+  --dur-theme: 0.9s;
+
+  transition-property: --ink, --paper, --paper-bright, --accent, --desk, --mat, --mat-grid,
+    --folder-projects, --folder-resume, --folder-contact, --folder-half-baked,
+    --folder-side-ventures, --wood-night-opacity;
+  transition-duration: var(--dur-theme);
+  transition-timing-function: ease-in-out;
+}
+
+/* Dark theme (lamp on). Paper stays light, as paper does under a lamp. */
+:root[data-theme="dark"] {
+  --paper: #e8dccb;
+  --paper-bright: #e8dccb;
+  --accent: #e0684f; /* only directly on the dark desk */
+  --desk: #33281f;
+  --mat: #123d2a;
+  --mat-grid: #3e6652;
+  --folder-projects: #b59a63;
+  --folder-resume: #8998ae;
+  --folder-contact: #bf8976;
+  --folder-half-baked: #9f8fae;
+  --folder-side-ventures: #b4913e;
+  --wood-night-opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-theme: 150ms;
+  }
+}

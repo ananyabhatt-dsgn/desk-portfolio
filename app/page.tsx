@@ -1,4 +1,11 @@
-// Placeholder until Step 1 builds the desk.
+import DeskScene from "@/components/desk/DeskScene";
+import TempThemeKey from "@/components/TempThemeKey";
+
 export default function Home() {
-  return <main className="min-h-screen" />;
+  return (
+    <>
+      <DeskScene />
+      <TempThemeKey />
+    </>
+  );
 }
