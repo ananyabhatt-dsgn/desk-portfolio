@@ -1,0 +1,23 @@
+/* Ink label (master doc §7): ink fill, paper text, Supreme Regular 13px, 6px corners,
+   6 × 10px padding, no shadow, 120ms fade. */
+.tooltip {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--ink-fixed);
+  color: var(--paper-fixed);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.tooltip[data-visible="true"] {
+  opacity: 1;
+}

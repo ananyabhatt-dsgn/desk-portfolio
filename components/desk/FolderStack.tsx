@@ -39,8 +39,25 @@ const SHEETS = [
 export default function FolderStack() {
   const order = FOLDERS.map((f, i) => ({ ...f, i })).reverse(); // bottom of the stack first
   return (
-    <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} style={{ position: "absolute", top: `calc(${TOP} * var(--u))`, height: `calc(${H - TOP} * var(--u))`, overflow: "visible" }} aria-hidden="true">
+    // data-hit: the painted folders (not the empty corners of the box) take hover.
+    // Opening and keyboard focus per folder come in Steps 4 and 5.
+    <svg
+      viewBox={`0 ${TOP} ${W} ${H - TOP}`}
+      data-hit
+      style={{
+        position: "absolute",
+        top: `calc(${TOP} * var(--u))`,
+        height: `calc(${H - TOP} * var(--u))`,
+        overflow: "visible",
+        pointerEvents: "none",
+      }}
+      aria-hidden="true"
+    >
       <defs>
+        {/* Soft paper shadow for the sheets inside (guardrails Do 6) */}
+        <filter id="sheet-shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx={-2} dy={3} stdDeviation={3} style={{ floodColor: "var(--ink-fixed)", floodOpacity: "var(--shadow-soft-opacity)" }} />
+        </filter>
         <pattern id="folder-paper" patternUnits="userSpaceOnUse" width={256} height={256}>
           <image href="/textures/paper-fibre.webp" width={256} height={256} />
         </pattern>
@@ -57,11 +74,12 @@ export default function FolderStack() {
                 height={419}
                 rx={1}
                 transform={`rotate(${s.rotate} ${s.x + 270} ${s.top + 210})`}
+                filter="url(#sheet-shadow)"
                 style={{ fill: "var(--paper)" }}
               />
             ))}
-          <path d={folderPath(i)} style={{ fill: colour }} />
-          <path d={folderPath(i)} fill="url(#folder-paper)" />
+          <path d={folderPath(i)} style={{ fill: colour, pointerEvents: "auto", cursor: "pointer" }} />
+          <path d={folderPath(i)} fill="url(#folder-paper)" style={{ pointerEvents: "none" }} />
           <path
             d={folderPath(i)}
             strokeWidth={1.5}

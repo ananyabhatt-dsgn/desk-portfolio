@@ -3,13 +3,25 @@ import type { Placement } from "@/lib/desk-layout";
 import styles from "./DeskScene.module.css";
 
 // Places one object on the desk at its layout-data position, rotation and layer.
+//
+// elevation (master doc §4):
+//   "lift" - interactive: hard offset shadow, lifts on hover or focus of its control,
+//            presses flat when pressed
+//   "soft" - decorative: soft shadow, no reaction
+// The shadow layer is never rotated, so every shadow falls to the bottom left (light from
+// the top right) whatever the object's rotation. The control (the real button) sits in
+// its own layer outside the shadow, so its focus ring doesn't cast a shadow.
 export default function DeskObject({
   at,
   children,
+  control,
+  elevation,
   className = "",
 }: {
   at: Placement;
   children: ReactNode;
+  control?: ReactNode;
+  elevation?: "lift" | "soft";
   className?: string;
 }) {
   const style = {
@@ -20,9 +32,13 @@ export default function DeskObject({
     "--r": `${at.rotation}deg`,
     zIndex: at.layer,
   } as CSSProperties;
+  const elevationClass = elevation === "lift" ? styles.lift : elevation === "soft" ? styles.soft : "";
   return (
-    <div className={`${styles.object} ${className}`} style={style}>
-      {children}
+    <div className={`${styles.object} ${elevationClass} ${className}`} style={style}>
+      <div className={styles.shadow}>
+        <div className={styles.rotor}>{children}</div>
+      </div>
+      {control && <div className={`${styles.rotor} ${styles.controlLayer}`}>{control}</div>}
     </div>
   );
 }

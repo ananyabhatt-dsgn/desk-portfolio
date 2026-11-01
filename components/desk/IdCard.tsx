@@ -34,7 +34,7 @@ function PhotoCorners({ x, y, width: w, height: h }: { x: number; y: number; wid
 export default function IdCard() {
   const photo = { x: 11, y: 31, width: 48, height: 64 };
   return (
-    <svg viewBox="0 0 208 131" role="img" aria-label="Membership ID card: Ananya Bhatt, Interaction and Digital Product Design">
+    <svg viewBox="0 0 208 131" aria-hidden="true">
       <defs>
         <clipPath id="idcard-photo">
           <rect {...photo} />

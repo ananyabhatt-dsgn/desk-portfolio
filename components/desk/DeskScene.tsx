@@ -5,11 +5,13 @@ import DeskObject from "./DeskObject";
 import FolderStack from "./FolderStack";
 import Highlighter from "./Highlighter";
 import IdCard from "./IdCard";
+import LampButton from "./LampButton";
 import styles from "./DeskScene.module.css";
 
 // The desk: procedural wood with the cutting mat on top (master doc §1), and every
 // desk object at its docs/layout-data.md position. The scene scales with the
 // viewport width (1280px desktop frame, 390px mobile frame).
+// Clickable objects lift with a hard offset shadow; decorative ones sit with a soft one.
 export default function DeskScene() {
   return (
     <main className={styles.desk}>
@@ -25,30 +27,39 @@ export default function DeskScene() {
 
       {/* Desktop objects. The mobile desk is recomposed in Step 10. */}
       <div className={styles.desktopOnly}>
-        <DeskObject at={DESK.earphones}>
+        <DeskObject at={DESK.earphones} elevation="soft">
           <img src="/assets/earphones.png" alt="" />
         </DeskObject>
-        <DeskObject at={DESK.hlY}>
+        <DeskObject at={DESK.hlY} elevation="soft">
           <Highlighter colour="var(--highlighter-yellow)" />
         </DeskObject>
-        <DeskObject at={DESK.hlP}>
+        <DeskObject at={DESK.hlP} elevation="soft">
           <Highlighter colour="var(--highlighter-pink)" />
         </DeskObject>
-        <DeskObject at={DESK.hlO}>
+        <DeskObject at={DESK.hlO} elevation="soft">
           <Highlighter colour="var(--highlighter-orange)" />
         </DeskObject>
-        <DeskObject at={DESK.folders}>
+        <DeskObject at={DESK.folders} elevation="lift">
           <FolderStack />
         </DeskObject>
-        <DeskObject at={DESK.idcard}>
+        <DeskObject
+          at={DESK.idcard}
+          elevation="lift"
+          control={<button type="button" className={styles.hit} aria-label="Open ID card" data-tooltip="Open ID card" data-hit />}
+        >
           <IdCard />
         </DeskObject>
-        <DeskObject at={DESK.ipod}>
-          <img src="/assets/ipod.png" alt="iPod" />
+        <DeskObject
+          at={DESK.ipod}
+          elevation="lift"
+          control={<button type="button" className={styles.hit} aria-label="Play music" data-tooltip="Play music" data-hit />}
+        >
+          <img src="/assets/ipod-sticker.png" alt="" />
         </DeskObject>
-        <DeskObject at={DESK.lamp}>
-          <img src="/assets/lamp-desk.png" alt="Desk lamp" />
+        <DeskObject at={DESK.lamp} elevation="lift" control={<LampButton />}>
+          <img src="/assets/lamp-desk-sticker.png" alt="" />
         </DeskObject>
+        {/* The pill carries its own shadow and lift (AboutMeButton.module.css) */}
         <DeskObject at={DESK.about}>
           <AboutMeButton />
         </DeskObject>

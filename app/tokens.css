@@ -27,7 +27,9 @@
 :root {
   /* Fixed colours (same in both themes) */
   --ink-fixed: #2a2622; /* text on paper, hard shadows */
+  --paper-fixed: #f7f0e4; /* text on ink labels (tooltips, toasts) */
   --accent-on-paper: #c8442f;
+  --sticker-edge: #f7f0e4; /* die-cut edge on photo objects, both themes (guardrails Do 5) */
   /* Desk highlighter bodies (master doc item 14), softened 1 Nov for a matte look:
      #F7EC2E, #FF5FA8, #FF9A3C mixed 75 / 25 with a warm grey */
   --highlighter-yellow: #e4d946;
@@ -77,7 +79,8 @@
   --shadow-rest: -4px 4px 0 var(--ink-fixed);
   --shadow-hover: -7px 7px 0 var(--ink-fixed);
   --shadow-pressed: 0 0 0 var(--ink-fixed);
-  --shadow-soft: -2px 3px 6px rgba(42, 38, 34, 0.25);
+  --shadow-soft: -2px 3px 6px rgba(42, 38, 34, var(--shadow-soft-opacity));
+  --shadow-soft-opacity: 0.25;
 
   /* Timings */
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -107,6 +110,7 @@
   --wall: #3a3733;
   --sticky-note: #d9cb86;
   --wood-night-opacity: 1;
+  --shadow-soft-opacity: 0.375; /* soft shadows rise by about half at night (master doc §5) */
 }
 
 @media (prefers-reduced-motion: reduce) {
