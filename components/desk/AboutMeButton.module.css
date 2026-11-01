@@ -1,6 +1,5 @@
 /* Sizes are scene px (× --u). The pill stays centred on the 48px circle, so it grows to
-   both sides equally. It carries its own hard shadow (box-shadow follows the round shape
-   and leaves the focus ring unshadowed). */
+   both sides equally. It carries its own hard shadow (box-shadow follows the round shape). */
 .pill {
   --rest-w: calc(48 * var(--u));
   --open-w: calc(var(--label-w, 0px) + 36 * var(--u) + 3px); /* label + 18px padding each side + border */
@@ -64,8 +63,7 @@
   width: var(--open-w);
   transform: translate(3px, -3px);
   box-shadow: var(--shadow-hover);
-  outline: 2px solid var(--accent-on-paper);
-  outline-offset: 2px;
+  outline: none; /* no focus ring: the pill opening shows focus */
 }
 
 @media (hover: hover) {

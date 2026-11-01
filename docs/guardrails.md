@@ -10,7 +10,7 @@ Rules for every build step of the desk portfolio. Values come from the Desk Port
 4. Give every interactive object a hard shadow: rest -4px 4px 0 #2A2622; hover and focus -7px 7px 0 #2A2622 plus translate(3px, -3px); pressed 0 0 0; transition 180ms cubic-bezier(.2,.8,.2,1); cursor pointer.
 5. Edges: interactive vector objects (folders, tabs, pills, email chip) get a 1.5px #2A2622 outline. Interactive photo objects (lamp, lamp2, iPod) get a 3px #F7F0E4 sticker edge.
 6. Give non-interactive objects (earphones, highlighters, pages under the top sheet, single items on the board) a soft shadow of -2px 3px 6px rgba(42,38,34,.25) and no outline.
-7. Use the accent #C8442F only on: the red thread (1.6px), the email chip, the active index tick, and focus rings (2px solid, 2px offset).
+7. Use the accent #C8442F only on: the red thread (1.6px), the email chip and the active index tick. No focus rings (removed 1 Nov): keyboard focus shows as the hover lift, and the tooltip appears at once.
 8. Folder tabs: Khand SemiBold 18px, sentence case, letter spacing 0, text #2A2622 in both themes. Each folder uses one fill for body, tab and open spread.
 9. Every zoom or reading view: background is the desk with 8px blur under a #2A2622 layer at 35%. × sits top right and closes; Esc goes back one step; Close folder sits top left as an expanding pill.
 10. Text 12px minimum (ID card field labels 9px are the only exception). Hit areas 44 × 44px minimum. Body text contrast 4.5:1 or higher, icons and large text 3:1 or higher.

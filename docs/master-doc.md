@@ -317,6 +317,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Notice board image | 1 Nov. The framed green board is drawn in code (frame, chalk-dust texture), not a photo. The stock chalkboard is a style reference only |
 | Changed | Folder skin | 1 Nov. Code-generated paper fibre texture over each folder colour. A product photo of a kraft folder was tried first: at 500px it held only compression noise, and shop photos are not used on the live site |
 | Changed | Desk highlighters | 1 Nov. Matte instead of glossy: specular streak and cap shine removed, bodies softened to #E4D946, #EA6FA1, #EA9C50 (the old values mixed 75 / 25 with a warm grey). Replaces "glossy fluorescent plastic with a long specular streak" in item 14 |
+| Dropped | Focus rings | 1 Nov. Not part of the final design. Keyboard focus shows the same lift as hover (and the About me pill opens); tooltips appear at once on focus |
 | Changed | ID card design | 1 Nov. Ananya designs the card herself and supplies visuals and content later; the build keeps a placeholder until then |
 | Parked | Folder texture from Ananya's own paper and folder photos | 1 Nov. Later; the code-made paper texture stays meanwhile |
 | Added | Guardrail colour list | 1 Nov. Desk highlighters, cubicle wall and sticky note colours added to guardrails Do 3 |
@@ -347,7 +348,7 @@ Light theme base is taken from the Taliahhh reference; dark theme base is a warm
 | text | #2A2622 | #F2E2CF | Primary text (ink); the dark value is for text on the dark desk |
 | text-muted | #6B635A | #B8A894 | Captions, labels, metadata |
 | line | #E4DED4 | #3A342E | Dividers, borders |
-| accent | #C8442F | #E0684F | Single accent (terracotta): red thread, email chip, active index tick (a small mark beside the highlighted title), focus rings (2px #C8442F, 2px offset). Nothing else. Board pins are black |
+| accent | #C8442F | #E0684F | Single accent (terracotta): red thread, email chip, active index tick (a small mark beside the highlighted title). Nothing else. No focus rings (removed 1 Nov). Board pins are black |
 | paper | #F7F0E4 | #E8DCCB | Pages, ID card, folder interiors, index and notes. Text on paper is always #2A2622 |
 | paper-bright | #FBF8F2 | #E8DCCB | Polaroid frames only |
 | mat | #1F7A52 | #123D2A | Cutting mat fill |

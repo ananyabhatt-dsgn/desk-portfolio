@@ -127,9 +127,10 @@
   cursor: pointer;
 }
 
+/* No focus ring (decided 1 Nov): keyboard focus shows as the same lift as hover,
+   plus the tooltip, which appears at once on focus. */
 [data-hit]:focus-visible {
-  outline: 2px solid var(--accent-on-paper);
-  outline-offset: 2px;
+  outline: none;
 }
 
 @media (max-width: 767px) {
