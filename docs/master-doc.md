@@ -317,6 +317,9 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Notice board image | 1 Nov. The framed green board is drawn in code (frame, chalk-dust texture), not a photo. The stock chalkboard is a style reference only |
 | Changed | Folder skin | 1 Nov. Code-generated paper fibre texture over each folder colour. A product photo of a kraft folder was tried first: at 500px it held only compression noise, and shop photos are not used on the live site |
 | Changed | Desk highlighters | 1 Nov. Matte instead of glossy: specular streak and cap shine removed, bodies softened to #E4D946, #EA6FA1, #EA9C50 (the old values mixed 75 / 25 with a warm grey). Replaces "glossy fluorescent plastic with a long specular streak" in item 14 |
+| Changed | ID card design | 1 Nov. Ananya designs the card herself and supplies visuals and content later; the build keeps a placeholder until then |
+| Parked | Folder texture from Ananya's own paper and folder photos | 1 Nov. Later; the code-made paper texture stays meanwhile |
+| Added | Guardrail colour list | 1 Nov. Desk highlighters, cubicle wall and sticky note colours added to guardrails Do 3 |
 | Dropped | Mat corner label ("Ananya Bhatt, self-healing designer") | 1 Nov. Left out by Ananya; the mat carries only grid, ruler and angle lines |
 
 ## Visual design system

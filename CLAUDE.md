@@ -43,3 +43,7 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 ID card content and club name, folder interior pages (including Resume and Contact), notice board stage titles (blank chalk spaces), real email address, handwriting font (Kalam stands in).
 
 Settled 1 Nov: folder names Projects, Resume, Contact, Half baked, Side ventures are final. Resume left panel is "Download PDF" only. Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
+
+ID card: Ananya designs the card herself and will hand over its visuals and content later. Keep the current placeholder; don't redesign it or raise questions about its look until then.
+
+Parked: folder texture made from Ananya's own paper and folder photos. Revisit when she brings it up; the code-made paper texture stays until then.

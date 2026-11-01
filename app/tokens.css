@@ -20,6 +20,8 @@
 @property --folder-contact { syntax: "<color>"; inherits: true; initial-value: #e3a792; }
 @property --folder-half-baked { syntax: "<color>"; inherits: true; initial-value: #b9a8c9; }
 @property --folder-side-ventures { syntax: "<color>"; inherits: true; initial-value: #d9b04c; }
+@property --wall { syntax: "<color>"; inherits: true; initial-value: #cfc6b5; }
+@property --sticky-note { syntax: "<color>"; inherits: true; initial-value: #f7e9a0; }
 @property --wood-night-opacity { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 :root {
@@ -53,6 +55,8 @@
   --folder-contact: #e3a792;
   --folder-half-baked: #b9a8c9;
   --folder-side-ventures: #d9b04c;
+  --wall: #cfc6b5; /* cubicle wall around the notice board */
+  --sticky-note: #f7e9a0;
   --wood-night-opacity: 0;
 
   /* Mat print */
@@ -78,7 +82,7 @@
 
   transition-property: --ink, --paper, --paper-bright, --accent, --desk, --mat, --mat-grid,
     --folder-projects, --folder-resume, --folder-contact, --folder-half-baked,
-    --folder-side-ventures, --wood-night-opacity;
+    --folder-side-ventures, --wall, --sticky-note, --wood-night-opacity;
   transition-duration: var(--dur-theme);
   transition-timing-function: ease-in-out;
 }
@@ -96,6 +100,8 @@
   --folder-contact: #bf8976;
   --folder-half-baked: #9f8fae;
   --folder-side-ventures: #b4913e;
+  --wall: #3a3733;
+  --sticky-note: #d9cb86;
   --wood-night-opacity: 1;
 }
 
