@@ -9,6 +9,12 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 
+// Switches light and dark. (Step 8 makes the lamp the real switch and remembers the choice.)
+export function toggleTheme() {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+}
+
 export function useTheme(): "light" | "dark" {
   return useSyncExternalStore(
     subscribe,

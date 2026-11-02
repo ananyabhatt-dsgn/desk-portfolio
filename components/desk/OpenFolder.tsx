@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type UIEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import { FOLDER_CONTENT, type FolderContent } from "./folderContent";
 import PillButton from "./PillButton";
+import ReadingView from "./ReadingView";
 import styles from "./OpenFolder.module.css";
 
 // The open folder (master doc Open decisions item 15 step 2, storyboard 04.1).
@@ -14,6 +15,7 @@ import styles from "./OpenFolder.module.css";
 //     while the book slides half a page so the open spread ends centred.
 // Closing plays both backwards (0.5s + 0.44s) and lands the folder back in the stack.
 // The timings live in tokens.css; the motion itself in OpenFolder.module.css.
+// Clicking the preview page opens it full screen (ReadingView); Esc steps back one view.
 //
 // The spread is drawn in book px: each panel is the desk folder body turned upright and
 // scaled by 1 / 0.87 (456 × 592 → 524 × 680). Fold on the left of the right panel, tab
@@ -24,6 +26,10 @@ const BW = H * K; // panel width
 const BH = W * K; // panel height
 const TAB_OUT = 28 + 4; // the tab (28) and its outline stand out past the back panel
 const VB_W = H + BACK + TAB_OUT; // back panel drawing, landscape units turned upright
+const READ_CLOSE_MS = 560; // the reading view's words fade, then the sheet shrinks (0.45s)
+const FADE_MS = 150; // reduced motion
+
+const previewRect = () => document.querySelector("[data-preview-page]")?.getBoundingClientRect() ?? null;
 
 export type Pose = { cx: number; cy: number; rot: number };
 
@@ -43,7 +49,10 @@ export default function OpenFolder({
   const [state, setState] = useState<"start" | "open" | "closing">("start");
   const [fit, setFit] = useState(1);
   const [active, setActive] = useState(0); // the chosen index item
+  const [reading, setReading] = useState<"off" | "open" | "closing">("off");
   const book = useRef<HTMLDivElement>(null);
+  const readTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(readTimer.current), []);
   const closingNow = useRef(closing);
   closingNow.current = closing;
 
@@ -75,12 +84,35 @@ export default function OpenFolder({
     if (closing) setState("closing");
   }, [closing]);
 
-  // Esc closes the folder (one step back)
+  const items = content.kind === "index" ? content.items : [];
+  const closeReading = useCallback(() => {
+    setReading("closing");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    readTimer.current = setTimeout(() => setReading("off"), reduce ? FADE_MS : READ_CLOSE_MS);
+  }, []);
+
+  // Back in the folder, keyboard focus returns to the preview page
+  const wasReading = useRef(false);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    if (reading === "off" && wasReading.current) {
+      (document.querySelector("[data-preview-page]") as HTMLElement | null)?.focus({ preventScroll: true });
+    }
+    wasReading.current = reading !== "off";
+  }, [reading]);
+
+  // Esc steps back one view: reading view to the folder, folder to the desk.
+  // ← → move between case studies while reading.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (reading === "open") {
+        if (e.key === "Escape") closeReading();
+        if (e.key === "ArrowLeft" && active > 0) setActive(active - 1);
+        if (e.key === "ArrowRight" && active < items.length - 1) setActive(active + 1);
+      } else if (reading === "off" && e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, closeReading, reading, active, items.length]);
 
   const shut = state !== "open";
   const label = tabLabelAt(index, -BACK);
@@ -107,7 +139,14 @@ export default function OpenFolder({
       >
         <div className={styles.slide}>
           <div className={styles.shadow}>
-            <div ref={book} className={styles.book} role="dialog" aria-label={`${folder.name} folder`} tabIndex={-1}>
+            <div
+              ref={book}
+              className={styles.book}
+              role="dialog"
+              aria-label={`${folder.name} folder`}
+              tabIndex={-1}
+              inert={reading !== "off"}
+            >
               {/* Back panel with the tab, drawn like the desk folder and turned upright */}
               <svg
                 className={styles.back}
@@ -153,13 +192,25 @@ export default function OpenFolder({
 
               {/* Inside the back panel: the pages (under the cover until it opens) */}
               <div className={styles.right} inert={shut}>
-                <RightPanel content={content} active={active} />
+                <RightPanel content={content} active={active} onRead={() => setReading("open")} />
               </div>
 
             </div>
           </div>
         </div>
       </div>
+
+      {reading !== "off" && content.kind === "index" && (
+        <ReadingView
+          label={`${content.pageLabel} ${String(active + 1).padStart(2, "0")}`}
+          title={items[active]}
+          closing={reading === "closing"}
+          previewRect={previewRect}
+          onClose={closeReading}
+          onPrev={active > 0 ? () => setActive(active - 1) : undefined}
+          onNext={active < items.length - 1 ? () => setActive(active + 1) : undefined}
+        />
+      )}
     </>
   );
 }
@@ -250,7 +301,7 @@ function LeftPanel({
 
 // ---------- Right panel: the page stack, or the polaroid pile ----------
 
-function RightPanel({ content, active }: { content: FolderContent; active: number }) {
+function RightPanel({ content, active, onRead }: { content: FolderContent; active: number; onRead: () => void }) {
 
   if (content.kind === "hobbies") {
     const hobby = content.items[active];
@@ -274,7 +325,12 @@ function RightPanel({ content, active }: { content: FolderContent; active: numbe
         <div key={n} className={`${styles.page} ${styles.underPage}`} data-n={n + 1} />
       ))}
       {content.kind === "index" ? (
-        <PreviewPage key={active} label={`${content.pageLabel} ${String(active + 1).padStart(2, "0")}`} title={content.items[active]} />
+        <PreviewPage
+          key={active}
+          label={`${content.pageLabel} ${String(active + 1).padStart(2, "0")}`}
+          title={content.items[active]}
+          onRead={onRead}
+        />
       ) : content.kind === "resume" ? (
         <div className={`${styles.page} ${styles.plainPage}`}>
           <h3 className={styles.pageTitle}>Resume</h3>
@@ -297,20 +353,35 @@ function RightPanel({ content, active }: { content: FolderContent; active: numbe
   );
 }
 
-// The case study intro at reading size; scrolls inside the page. Opening it full screen
-// (click) comes in Step 6.
-function PreviewPage({ label, title }: { label: string; title: string }) {
+// The case study intro at reduced size; scrolls inside the page. A click (or Enter)
+// opens it full screen.
+function PreviewPage({ label, title, onRead }: { label: string; title: string; onRead: () => void }) {
   const [scrolling, setScrolling] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   // The scroll bar shows only while the page is moving
-  const onScroll = (_: UIEvent) => {
+  const onScroll = () => {
     setScrolling(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setScrolling(false), 700);
   };
   return (
-    <article className={`${styles.page} ${styles.topPage}`} data-scrolling={scrolling} onScroll={onScroll} tabIndex={0} aria-label={title}>
+    <article
+      className={`${styles.page} ${styles.topPage}`}
+      data-preview-page
+      data-scrolling={scrolling}
+      onScroll={onScroll}
+      onClick={onRead}
+      onKeyDown={(e: ReactKeyboardEvent) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onRead();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Read the case study: ${title}`}
+    >
       <p className={styles.small}>{label}</p>
       <h3 className={styles.pageTitle}>{title}</h3>
       <div className={styles.coverImage}>

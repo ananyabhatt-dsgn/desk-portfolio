@@ -31,6 +31,11 @@
   left: 0;
   translate: none;
 }
+.pill[data-anchor="end"] {
+  left: auto;
+  right: 0;
+  translate: none;
+}
 
 /* Drawn arrow: straight stem, open V head, 2.6px stroke, round caps */
 .arrow {
@@ -95,6 +100,10 @@
 .pill[data-arrow="left"]:focus-visible .arrow,
 .pill[data-arrow="left"]:hover .arrow {
   transform: translate(-190%, -50%);
+}
+.pill[data-arrow="right"]:focus-visible .arrow,
+.pill[data-arrow="right"]:hover .arrow {
+  transform: translate(90%, -50%);
 }
 
 .pill:focus-visible .label,

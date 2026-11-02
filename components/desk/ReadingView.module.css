@@ -1,0 +1,234 @@
+/* Full-screen reading (master doc Open decisions item 15 step 3). Sizes are scene px
+   (× --u). The sheet starts clipped to the preview page (--from) and opens to its full
+   size; its words fade in once it has grown, and fade out first when it closes. */
+
+.reading {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+}
+
+/* Every blurred background: the desk under an 8px blur and a 35% ink scrim (§4) */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink-fixed) 35%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity var(--dur-read) linear 0.08s;
+}
+.reading[data-state="open"] .scrim {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* The whole screen scrolls the sheet; the thin scroll bar shows only while moving */
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s linear;
+}
+.scroller[data-scrolling="true"] {
+  scrollbar-color: color-mix(in srgb, var(--paper-fixed) 60%, transparent) transparent;
+}
+
+/* Paper sheet 840px wide, bleeding off the bottom edge */
+.sheet {
+  position: relative;
+  width: calc(840 * var(--u));
+  min-height: calc(100vh - 40 * var(--u));
+  margin: calc(40 * var(--u)) auto 0;
+  padding: calc(72 * var(--u)) calc(80 * var(--u)) calc(160 * var(--u));
+  border-radius: 1px 1px 0 0;
+  background: var(--paper);
+  color: var(--ink-fixed);
+  clip-path: var(--from);
+  transition: clip-path var(--dur-read) var(--ease-read) 0.08s;
+}
+.reading[data-state="open"] .sheet {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0s;
+}
+
+.content {
+  opacity: 0;
+  transition: opacity 0.08s linear;
+}
+.reading[data-state="open"] .content {
+  opacity: 1;
+  transition: opacity 0.18s linear 0.3s;
+}
+/* Previous / Next swaps the words in place */
+.swapped {
+  animation: fade-in 0.2s linear;
+}
+
+/* ---------- Type scale (§3): 64 / 32 / 18 / 13 ---------- */
+
+.small {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(13 * var(--u));
+  line-height: 1.4;
+}
+
+.title {
+  margin: calc(8 * var(--u)) 0 calc(20 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(64 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.heading {
+  margin: calc(48 * var(--u)) 0 calc(14 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(32 * var(--u));
+  line-height: 1.05;
+}
+
+.lede,
+.body {
+  margin: 0 0 calc(18 * var(--u));
+  font-family: var(--font-body);
+  font-size: calc(18 * var(--u));
+  line-height: 1.6;
+}
+
+/* Images break out of the 680px column to 800px */
+.figure {
+  display: grid;
+  place-items: center;
+  width: calc(800 * var(--u));
+  aspect-ratio: 16 / 9;
+  margin: calc(40 * var(--u)) 0 calc(8 * var(--u)) calc(-60 * var(--u));
+  background: color-mix(in srgb, var(--ink-fixed) 10%, transparent);
+}
+
+/* ---------- Controls: settings top left, × top right, Previous / Next at the sides ---------- */
+
+.controls {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.08s linear;
+}
+.reading[data-state="open"] .controls {
+  opacity: 1;
+  transition: opacity 0.18s linear 0.3s;
+}
+
+.settings {
+  left: calc(24 * var(--u));
+  top: calc(24 * var(--u));
+  display: flex;
+  gap: calc(12 * var(--u));
+}
+
+.close {
+  right: calc(24 * var(--u));
+  top: calc(24 * var(--u));
+}
+
+.side {
+  top: 50%;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  translate: 0 -50%;
+}
+.prev {
+  left: calc(24 * var(--u));
+}
+.next {
+  right: calc(24 * var(--u));
+}
+
+/* A round icon button: paper, ink outline, hard shadow; lifts on hover or focus (§4) */
+.round {
+  display: grid;
+  place-items: center;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  padding: 0;
+  border: 1.5px solid var(--ink-fixed);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-fixed);
+  cursor: pointer;
+  box-shadow: var(--shadow-rest);
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    box-shadow var(--dur-lift) var(--ease-lift),
+    opacity 0.18s linear;
+}
+.round svg {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.close svg {
+  stroke-width: 2.6;
+}
+.round .filled {
+  fill: currentColor;
+}
+.round:focus-visible {
+  outline: none;
+  transform: translate(3px, -3px);
+  box-shadow: var(--shadow-hover);
+}
+@media (hover: hover) {
+  .round:hover {
+    transform: translate(3px, -3px);
+    box-shadow: var(--shadow-hover);
+  }
+}
+.round:active {
+  transform: translate(-4px, 4px);
+  box-shadow: var(--shadow-pressed);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: no growing sheet, a 150ms cross-fade */
+@media (prefers-reduced-motion: reduce) {
+  .reading {
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+  .reading[data-state="open"] {
+    opacity: 1;
+  }
+  .sheet,
+  .reading[data-state="open"] .sheet {
+    clip-path: none;
+    transition: none;
+  }
+  .scrim,
+  .content,
+  .controls,
+  .reading[data-state] .scrim,
+  .reading[data-state] .content,
+  .reading[data-state] .controls {
+    opacity: 1;
+    transition: none;
+  }
+  .swapped {
+    animation: fade-in 150ms linear;
+  }
+}

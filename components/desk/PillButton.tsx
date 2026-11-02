@@ -6,10 +6,12 @@ import styles from "./PillButton.module.css";
 // Expanding pill (master doc Open decisions item 12). At rest a 48px circle with a drawn
 // arrow. On hover or keyboard focus it grows into a pill, the arrow slides out the way it
 // points, and the lowercase label slides in. It fills its parent box (48 × 48).
+// anchor: "centre" grows to both sides, "start" grows to the right, "end" to the left.
 const ARROWS = {
   up: "M12 19V5M6 11l6-6 6 6",
   down: "M12 5v14M6 13l6 6 6-6",
   left: "M19 12H5M11 6l-6 6 6 6",
+  right: "M5 12h14M13 6l6 6-6 6",
 };
 
 export default function PillButton({
@@ -22,7 +24,7 @@ export default function PillButton({
   label: string;
   name: string; // accessible name, e.g. "About me"
   arrow: keyof typeof ARROWS;
-  anchor?: "centre" | "start";
+  anchor?: "centre" | "start" | "end";
   onClick?: () => void;
 }) {
   const button = useRef<HTMLButtonElement>(null);

@@ -102,6 +102,10 @@
   --dur-close-b: 0.5s;
   --dur-close-a: 0.44s;
 
+  /* Reading view (item 15 step 3): the preview page widens to full screen */
+  --dur-read: 0.45s;
+  --ease-read: cubic-bezier(0.45, 0, 0.25, 1);
+
   transition-property: --ink, --paper, --paper-bright, --accent, --desk, --mat, --mat-grid,
     --folder-projects, --folder-resume, --folder-contact, --folder-half-baked,
     --folder-side-ventures, --wall, --sticky-note, --wood-night-opacity;
