@@ -71,7 +71,13 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
       <div className={styles.stage}>
         <div ref={world} className={styles.world}>
           <div className={styles.wall} aria-hidden="true" />
-          <div className={styles.deskStrip} style={place(0, deskStrip.y, 1280, deskStrip.h)} aria-hidden="true">
+          {/* The desk's far edge, carried down to the bottom of the screen so the lamp always
+              stands on it, however tall the window */}
+          <div
+            className={styles.deskStrip}
+            style={{ ...place(0, deskStrip.y, 1280, deskStrip.h), height: "auto", bottom: 0 }}
+            aria-hidden="true"
+          >
             <div className={styles.wood} />
             <div className={`${styles.wood} ${styles.woodNight}`} />
           </div>

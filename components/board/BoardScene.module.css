@@ -96,6 +96,7 @@
 .deskStrip {
   position: absolute;
   z-index: 1;
+  min-height: calc(26 * var(--u));
   overflow: hidden;
   border-top: 1px solid color-mix(in srgb, var(--ink-fixed) 35%, transparent);
 }
