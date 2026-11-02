@@ -318,6 +318,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Folder skin | 1 Nov. Code-generated paper fibre texture over each folder colour. A product photo of a kraft folder was tried first: at 500px it held only compression noise, and shop photos are not used on the live site |
 | Changed | Desk highlighters | 1 Nov. Matte instead of glossy: specular streak and cap shine removed, bodies softened to #E4D946, #EA6FA1, #EA9C50 (the old values mixed 75 / 25 with a warm grey). Replaces "glossy fluorescent plastic with a long specular streak" in item 14 |
 | Changed | Folder stack spacing | 1 Nov. Each lower folder now shows a 24px band of its body above the one in front (was a 9px rim), like stacked index folders, and each sits slightly shifted and turned (up to 6px, 0.7°) so the stack looks placed by hand. The stack grows upward only; the Projects body keeps its layout-data position. A version fanned to the side (each lower folder stepping out to the right) was built and compared the same day; Ananya chose the straight stack. Don't bring the fan back |
+| Added | Email address | 2 Nov. ananyabhatt2000@gmail.com, on the ID card back (click to copy) and the Contact folder |
 | Dropped | Focus rings | 1 Nov. Not part of the final design. Keyboard focus shows the same lift as hover (and the About me pill opens); tooltips appear at once on focus |
 | Changed | ID card design | 1 Nov. Ananya designs the card herself and supplies visuals and content later; the build keeps a placeholder until then |
 | Parked | Folder texture from Ananya's own paper and folder photos | 1 Nov. Later; the code-made paper texture stays meanwhile |
@@ -574,7 +575,7 @@ Status 30 Oct: all visual decisions for handoff are settled. Two items are inten
 - [x] 19\. Cubicle wall colour: decided 30 Oct. Oatmeal woven fabric #CFC6B5 in light theme, charcoal #3A3733 in dark, fine procedural weave texture; only a narrow band shows around the board
 - [x] 20\. Pins and thread colour: decided 30 Oct. Black round map pins (glossy, small specular highlight, about 1.4 cm head at 1.25×) so the red thread (accent token #C8442F) is the only red; thread 1.6px with a soft offset shadow and natural sag between pins
 
-**Also still open (not visual):** real email address; folders beyond five (later: second stack or drawer).
+**Also still open (not visual):** folders beyond five (later: second stack or drawer).
 
 ## Low fidelity wireframes
 

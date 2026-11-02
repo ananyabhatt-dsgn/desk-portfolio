@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import { FOLDER_CONTENT, type FolderContent } from "./folderContent";
+import { EMAIL } from "./IdCardBack";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
 import styles from "./OpenFolder.module.css";
@@ -343,7 +344,7 @@ function RightPanel({ content, active, onRead }: { content: FolderContent; activ
             {["Email", "LinkedIn", "Behance", "Instagram"].map((what) => (
               <div key={what}>
                 <dt>{what}</dt>
-                <dd>TBD</dd>
+                <dd>{what === "Email" ? EMAIL : "TBD"}</dd>
               </div>
             ))}
           </dl>

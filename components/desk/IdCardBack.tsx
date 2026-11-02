@@ -9,7 +9,7 @@ import styles from "./IdCardBack.module.css";
 // TBD (Ananya designs the card); this placeholder only matches the front's form layout.
 // The email sits in the accent chip; in the spread it copies on click and says "Copied!".
 
-export const EMAIL = "email TBD"; // the real address is still to come
+export const EMAIL = "ananyabhatt2000@gmail.com"; // settled 2 Nov
 
 export default function IdCardBack({ interactive = false }: { interactive?: boolean }) {
   return (

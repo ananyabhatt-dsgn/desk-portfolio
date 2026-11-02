@@ -15,7 +15,7 @@ Rules for every build step of the desk portfolio. Values come from the Desk Port
 9. Every zoom or reading view: background is the desk with 8px blur under a #2A2622 layer at 35%. × sits top right and closes; Esc goes back one step; Close folder sits top left as an expanding pill.
 10. Text 12px minimum (ID card field labels 9px are the only exception). Hit areas 44 × 44px minimum. Body text contrast 4.5:1 or higher, icons and large text 3:1 or higher.
 11. Theme: lamp off = light, lamp on = dark. Swap every token together with a 0.9s cross-fade. Paper stays light (#E8DCCB) with #2A2622 text in the dark theme.
-12. Mark open items as "TBD" placeholders: ID card content and club name, folder interior pages (including Resume and Contact), notice board stage titles (blank chalk spaces), real email. Folder names are final (1 Nov): Projects, Resume, Contact, Half baked, Side ventures.
+12. Mark open items as "TBD" placeholders: ID card content and club name, folder interior pages (including Resume and Contact), notice board stage titles (blank chalk spaces). The email is ananyabhatt2000@gmail.com (2 Nov). Folder names are final (1 Nov): Projects, Resume, Contact, Half baked, Side ventures.
 
 ## Don't
 

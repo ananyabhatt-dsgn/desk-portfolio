@@ -40,9 +40,11 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 
 ## Open items: use placeholders marked TBD
 
-ID card content and club name, folder interior pages (including Resume and Contact), notice board stage titles (blank chalk spaces), real email address, handwriting font (Kalam stands in).
+ID card content and club name, folder interior pages (including Resume and Contact), notice board stage titles (blank chalk spaces), handwriting font (Kalam stands in).
 
 Settled 1 Nov: folder names Projects, Resume, Contact, Half baked, Side ventures are final. Resume left panel is "Download PDF" only. Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
+
+Settled 2 Nov: email is ananyabhatt2000@gmail.com.
 
 ID card: Ananya designs the card herself and will hand over its visuals and content later. Keep the current placeholder; don't redesign it or raise questions about its look until then.
 
