@@ -299,11 +299,11 @@
 }
 .plainPill:focus-visible,
 .plainPill:hover {
-  transform: translate(3px, -3px);
+  transform: var(--lift-move);
   box-shadow: var(--shadow-hover);
 }
 .plainPill:active {
-  transform: translate(-4px, 4px);
+  transform: var(--press-move);
   box-shadow: var(--shadow-pressed);
 }
 
@@ -361,12 +361,12 @@
 }
 .topPage:focus-visible {
   outline: none;
-  transform: translate(3px, -3px);
+  transform: var(--lift-move);
   box-shadow: var(--shadow-hover);
 }
 @media (hover: hover) {
   .topPage:hover {
-    transform: translate(3px, -3px);
+    transform: var(--lift-move);
     box-shadow: var(--shadow-hover);
   }
 }
@@ -530,10 +530,18 @@
   .pile {
     animation: fade-in 150ms linear;
   }
-  .mark,
+  /* the highlighter stroke fades in whole instead of being drawn */
+  .mark {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
   .indexItem[data-active="true"] .mark,
+  .indexItem:focus-visible .mark,
   .indexItem:hover .mark {
-    transition: none;
+    clip-path: none;
+    opacity: 1;
+    transition: opacity 150ms linear;
   }
 }
 

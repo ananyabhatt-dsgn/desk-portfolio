@@ -69,7 +69,7 @@
   --paper: #f7f0e4;
   --paper-bright: #fbf8f2;
   --accent: #c8442f;
-  --desk: #d6b88d; /* shows only before the wood texture loads */
+  --desk: #c9a679; /* shows only before the wood texture loads (the wood's own colour) */
   --mat: #1f7a52;
   --mat-grid: #b9d9c7;
   --folder-projects: #e7c78e;
@@ -103,6 +103,9 @@
   /* Timings */
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-lift: 180ms;
+  /* Hover / focus lifts an object 3px up and right; pressing settles it onto its shadow */
+  --lift-move: translate(3px, -3px);
+  --press-move: translate(-4px, 4px);
   --dur-theme: 0.9s;
   --dur-burst-on: 0.9s; /* light expands from the lamp shade */
   --dur-burst-off: 0.7s; /* and contracts back into it */
@@ -137,7 +140,7 @@
   --paper: #e8dccb;
   --paper-bright: #e8dccb;
   --accent: #e0684f; /* only directly on the dark desk */
-  --desk: #33281f;
+  --desk: #2b211a;
   --mat: #123d2a;
   --mat-grid: #3e6652;
   --folder-projects: #b59a63;
@@ -153,8 +156,13 @@
   --shadow-soft-opacity: 0.375; /* soft shadows rise by about half at night (master doc §5) */
 }
 
+/* Reduced motion: every motion falls back to a 150ms fade (guardrails Don't 11). Objects
+   no longer move on hover or press; their shadows still change, over 150ms. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur-theme: 150ms;
+    --dur-lift: 150ms;
+    --lift-move: none;
+    --press-move: none;
   }
 }

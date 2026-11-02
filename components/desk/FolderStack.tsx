@@ -17,6 +17,7 @@ import styles from "./FolderStack.module.css";
 //   Projects' cover tilts forward on its bottom edge and its sheets rise.
 // Leaving reverses it: sheets sink, then the cover closes or the folder slides back.
 // Click (or Enter) opens the folder: it is hidden here while OpenFolder flies a copy of it.
+// cuePeek: the first-visit cue, Projects peeking briefly as the stack lands.
 
 type SheetKind = "case" | "page" | "polaroid";
 type Folder = { name: string; colour: string; sheets: SheetKind; count: number; label: string };
@@ -107,18 +108,22 @@ function tabPath(i: number, closed: boolean, step: number) {
   return `M${x0} ${top}L${x0 + 3} ${t + 5}Q${x0 + 4} ${t} ${x0 + 9} ${t}H${x1 - 9}Q${x1 - 4} ${t} ${x1 - 3} ${t + 5}L${x1} ${top}${closed ? "Z" : ""}`;
 }
 
-// The same outline as a clip-path polygon, in % of the folder's button box. On the phone
-// the tab's tap area reaches `pad` further out, so it is at least 44px across.
+// The same outline as a clip-path polygon, in % of the folder's button box.
+// On the phone (pad > 0) the tabs sit against the screen edge, so a lower folder's tap
+// area is a strip along its tab reaching TOUCH_DEPTH in from the edge (over the folder in
+// front, which it sits above), at least 44px across; Projects keeps its whole body.
 function hitPolygon(i: number, step: number, pad = 0) {
   const x0 = i * TAB_W;
   const x1 = x0 + TAB_W;
   const top = TAB_H + pad;
   const h = bottom(i, step) - (backTop(i, step) - top);
   const p = (x: number, y: number) => `${((x / W) * 100).toFixed(2)}% ${((y / h) * 100).toFixed(2)}%`;
+  if (pad && i > 0) return `polygon(${[p(x0, 0), p(x1, 0), p(x1, pad + TOUCH_DEPTH), p(x0, pad + TOUCH_DEPTH)].join(",")})`;
   const tab = pad ? [p(x0, top), p(x0, 0), p(x1, 0), p(x1, top)] : [p(x0, top), p(x0 + 3, 5), p(x0 + 9, 0), p(x1 - 9, 0), p(x1 - 3, 5), p(x1, top)];
   return `polygon(${[...tab, p(W, top), p(W, h), p(0, h), p(0, top)].join(",")})`;
 }
-const TOUCH_PAD = 20; // stack px, about 15px on the phone
+const TOUCH_PAD = 20; // stack px past the tab (off the screen edge for most tabs)
+const TOUCH_DEPTH = 64; // stack px in from the tab's outer edge: about 47px on the phone
 
 // Where each sheet sits at rest and how it rises, back sheet first
 function sheetLayout(i: number, kind: SheetKind, count: number, step: number) {
@@ -168,9 +173,11 @@ function Sheet({ s, label }: { s: ReturnType<typeof sheetLayout>[number]; label:
 export default function FolderStack({
   openIndex,
   onOpen,
+  cuePeek = false,
 }: {
   openIndex: number | null;
   onOpen: (i: number, peeking: boolean) => void;
+  cuePeek?: boolean;
 }) {
   const [peek, setPeek] = useState<number | null>(null);
   const phone = usePhone();
@@ -179,6 +186,7 @@ export default function FolderStack({
   const TOP = topOf(step);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => setPeek((p) => (cuePeek ? 0 : p === 0 ? null : p)), [cuePeek]);
 
   const start = (i: number, delay: number) => {
     clearTimeout(timer.current);
@@ -280,7 +288,7 @@ export default function FolderStack({
             width: "100%",
             height: `calc(${bottom(i, step) - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
             clipPath: hitPolygon(i, step, pad),
-            zIndex: FOLDERS.length - i,
+            zIndex: pad && i > 0 ? 10 + i : FOLDERS.length - i, // phone: tab strips above Projects
             // same nudge as the drawing, turning around the folder body's centre
             transform: `translate(calc(${NUDGE[i].dx} * var(--u)), 0) rotate(${NUDGE[i].rot}deg)`,
             transformOrigin: `50% calc(${(backTop(i, step) + bottom(i, step)) / 2 - (backTop(i, step) - TAB_H - pad)} * var(--u))`,

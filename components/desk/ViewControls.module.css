@@ -50,16 +50,16 @@
 }
 .round:focus-visible {
   outline: none;
-  transform: translate(3px, -3px);
+  transform: var(--lift-move);
   box-shadow: var(--shadow-hover);
 }
 @media (hover: hover) {
   .round:hover {
-    transform: translate(3px, -3px);
+    transform: var(--lift-move);
     box-shadow: var(--shadow-hover);
   }
 }
 .round:active {
-  transform: translate(-4px, 4px);
+  transform: var(--press-move);
   box-shadow: var(--shadow-pressed);
 }

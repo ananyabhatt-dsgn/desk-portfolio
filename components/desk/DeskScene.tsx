@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DESK, DESK_MOBILE, type Placement } from "@/lib/desk-layout";
+import { useSettle } from "@/lib/useSettle";
 import { isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
@@ -31,6 +32,7 @@ import styles from "./DeskScene.module.css";
 // Phone (master doc Build notes, Mobile): the same objects in their phone places
 // (atMobile), without the highlighters and earphones; a tap on a folder opens it as the
 // reading view (MobileFolder) instead of the open spread.
+// On the first load of the session the objects settle onto the desk (lib/useSettle.ts).
 
 const CLOSE_MS = 940;
 const PHONE_CLOSE_MS = 560; // the folder shrinks back to the stack (0.48s)
@@ -61,6 +63,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const refocus = useRef<number | null>(null);
   const [card, setCard] = useState<"closed" | "open" | "closing">("closed");
+  const settle = useSettle();
   const cardTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(
     () => () => {
@@ -151,22 +154,29 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         at={swept ? sweptAside(DESK.earphones) : DESK.earphones}
         elevation="soft"
         className={`${sweepClass} ${styles.desktopOnly}`}
+        settle={settle.phase.ipod}
       >
         <img src="/assets/earphones.png" alt="" />
       </DeskObject>
-      <DeskObject at={DESK.hlY} elevation="soft" className={styles.desktopOnly}>
+      <DeskObject at={DESK.hlY} elevation="soft" className={styles.desktopOnly} settle={settle.phase.highlighters}>
         <Highlighter colour="var(--highlighter-yellow)" />
       </DeskObject>
-      <DeskObject at={DESK.hlP} elevation="soft" className={styles.desktopOnly}>
+      <DeskObject at={DESK.hlP} elevation="soft" className={styles.desktopOnly} settle={settle.phase.highlighters}>
         <Highlighter colour="var(--highlighter-pink)" />
       </DeskObject>
-      <DeskObject at={DESK.hlO} elevation="soft" className={styles.desktopOnly}>
+      <DeskObject at={DESK.hlO} elevation="soft" className={styles.desktopOnly} settle={settle.phase.highlighters}>
         <Highlighter colour="var(--highlighter-orange)" />
       </DeskObject>
 
-      <DeskObject at={DESK.folders} atMobile={DESK_MOBILE.folders} elevation="lift" inert={isOpen || cardOpen}>
+      <DeskObject
+        at={DESK.folders}
+        atMobile={DESK_MOBILE.folders}
+        elevation="lift"
+        inert={isOpen || cardOpen}
+        settle={settle.phase.folders}
+      >
         <div className={styles.stackUnits}>
-          <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} />
+          <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} cuePeek={settle.peek} />
         </div>
       </DeskObject>
       <DeskObject
@@ -174,6 +184,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         atMobile={DESK_MOBILE.idcard}
         elevation="lift"
         inert={isOpen || cardOpen}
+        settle={settle.phase.idcard}
         control={
           <button
             type="button"
@@ -194,8 +205,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         at={{ ...(swept ? sweptAside(DESK.ipod) : DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
         atMobile={DESK_MOBILE.ipod}
         elevation="lift"
-        className={sweepClass}
+        className={`${sweepClass} ${settle.ipodCue ? styles.cue : ""}`}
         inert={cardOpen}
+        settle={settle.phase.ipod}
         control={<IpodButton />}
       >
         <img src="/assets/ipod-sticker.png" alt="" />
@@ -206,12 +218,13 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         atMobile={DESK_MOBILE.lamp}
         elevation="lift"
         inert={cardOpen}
+        settle={settle.phase.lamp}
         control={<LampButton />}
       >
         <img src="/assets/lamp-desk-sticker.png" alt="" />
       </DeskObject>
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
-      <DeskObject at={DESK.about} atMobile={DESK_MOBILE.about} inert={isOpen || cardOpen}>
+      <DeskObject at={DESK.about} atMobile={DESK_MOBILE.about} inert={isOpen || cardOpen} settle={settle.phase.about}>
         <AboutMeButton onClick={onAboutMe} />
       </DeskObject>
 

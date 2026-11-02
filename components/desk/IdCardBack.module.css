@@ -54,17 +54,17 @@
 }
 .live:focus-visible {
   outline: none;
-  transform: translate(3px, -3px);
+  transform: var(--lift-move);
   box-shadow: var(--shadow-hover);
 }
 @media (hover: hover) {
   .live:hover {
-    transform: translate(3px, -3px);
+    transform: var(--lift-move);
     box-shadow: var(--shadow-hover);
   }
 }
 .live:active {
-  transform: translate(-4px, 4px);
+  transform: var(--press-move);
   box-shadow: var(--shadow-pressed);
 }
 
@@ -89,8 +89,12 @@
   pointer-events: none;
 }
 
-/* Phone: no room beside the email, so the label sits just above it */
+/* Phone: no room beside the email, so the label sits just above it. The email is bold
+   there: at about 20px, bold counts as large text, so paper on the accent meets 3:1 */
 @media (max-width: 767px) {
+  .chip {
+    font-weight: 700;
+  }
   .toast {
     left: 0;
     top: auto;

@@ -81,7 +81,7 @@
 /* Open: hover or keyboard focus */
 .pill:focus-visible {
   width: var(--open-w);
-  transform: translate(3px, -3px);
+  transform: var(--lift-move);
   box-shadow: var(--shadow-hover);
   outline: none; /* no focus ring: the pill opening shows focus */
 }
@@ -89,7 +89,7 @@
 @media (hover: hover) {
   .pill:hover {
     width: var(--open-w);
-    transform: translate(3px, -3px);
+    transform: var(--lift-move);
     box-shadow: var(--shadow-hover);
   }
 }
@@ -122,7 +122,7 @@
 
 /* Pressed: flat on the desk */
 .pill:active {
-  transform: translate(-4px, 4px);
+  transform: var(--press-move);
   box-shadow: var(--shadow-pressed);
 }
 
@@ -136,9 +136,7 @@
   .pill .arrow,
   .pill:hover .arrow,
   .pill:focus-visible .arrow {
-    left: calc(16 * var(--u));
-    width: calc(20 * var(--u));
-    height: calc(20 * var(--u));
+    left: calc(14 * var(--u));
     transform: translate(0, -50%);
     opacity: 1;
   }
@@ -152,7 +150,7 @@
   /* A right arrow comes after its word ("next" then the arrow) */
   .pill[data-arrow="right"] .arrow {
     left: auto;
-    right: calc(16 * var(--u));
+    right: calc(14 * var(--u));
   }
   .pill[data-arrow="right"] .label {
     left: calc(18 * var(--u));

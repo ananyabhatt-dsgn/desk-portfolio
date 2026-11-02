@@ -4,6 +4,8 @@ import styles from "./DeskScene.module.css";
 
 // Places one object on the desk at its layout-data position, rotation and layer.
 // atMobile: its place on the phone desk (390 × 844 frame), if it differs.
+// settle: where it is in the loading settle (lib/useSettle.ts): waiting to arrive,
+// landing, or (undefined) at rest.
 //
 // elevation (master doc §4):
 //   "lift" - interactive: hard offset shadow, lifts on hover or focus of its control,
@@ -20,6 +22,7 @@ export default function DeskObject({
   elevation,
   className = "",
   inert,
+  settle,
 }: {
   at: Placement;
   atMobile?: Placement;
@@ -28,6 +31,7 @@ export default function DeskObject({
   elevation?: "lift" | "soft";
   className?: string;
   inert?: boolean; // out of reach (no clicks, no keyboard) while a folder is open
+  settle?: "pending" | "landing";
 }) {
   const style = (
     atMobile
@@ -49,7 +53,12 @@ export default function DeskObject({
   const elevationClass = elevation === "lift" ? styles.lift : elevation === "soft" ? styles.soft : "";
   const layouts = atMobile ? styles.twoLayouts : "";
   return (
-    <div className={`${styles.object} ${elevationClass} ${layouts} ${className}`} style={style} inert={inert}>
+    <div
+      className={`${styles.object} ${elevationClass} ${layouts} ${className}`}
+      style={style}
+      inert={inert || settle === "pending"}
+      data-settle={settle}
+    >
       <div className={styles.shadow}>
         <div className={styles.rotor}>{children}</div>
       </div>

@@ -15,8 +15,9 @@
   border-radius: calc(2 * var(--iu));
   background: var(--paper-fixed);
   color: var(--ink-fixed);
-  /* off at rest; lit on hover or focus (--hover from the desk's lift rules) or while playing */
-  opacity: var(--hover, 0);
+  /* off at rest; lit on hover or focus (--hover from the desk's lift rules), while
+     playing, or briefly as it lands on first load (--cue) */
+  opacity: max(var(--hover, 0), var(--cue, 0)); /* also lit by the first-visit cue */
   transition: opacity 0.18s linear;
   pointer-events: none;
 }

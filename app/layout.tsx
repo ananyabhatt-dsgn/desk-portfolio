@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 };
 
 // Runs before the first paint so the page never flashes the wrong theme: the visitor's
-// remembered choice (lib/useTheme.ts), else the system setting.
-const themeScript = `(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){try{t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){t="light"}}document.documentElement.setAttribute("data-theme",t)})()`;
+// remembered choice (lib/useTheme.ts), else the system setting. It also marks the first
+// load of the session, when the desk objects settle in (lib/useSettle.ts).
+const themeScript = `(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){try{t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){t="light"}}d.setAttribute("data-theme",t);try{if(!sessionStorage.getItem("desk-settled"))d.setAttribute("data-intro","play")}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

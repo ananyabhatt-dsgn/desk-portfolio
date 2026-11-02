@@ -136,7 +136,7 @@
 
 .lift:has([data-hit]:focus-visible) {
   --hover: 1; /* lets parts inside react too (the iPod screen lights up) */
-  transform: translate(3px, -3px);
+  transform: var(--lift-move);
 }
 .lift:has([data-hit]:focus-visible) .shadow {
   filter: drop-shadow(var(--shadow-hover));
@@ -145,7 +145,7 @@
 @media (hover: hover) {
   .lift:has([data-hit]:hover) {
     --hover: 1;
-    transform: translate(3px, -3px);
+    transform: var(--lift-move);
   }
   .lift:has([data-hit]:hover) .shadow {
     filter: drop-shadow(var(--shadow-hover));
@@ -154,7 +154,7 @@
 
 /* Pressed: the object settles onto its shadow, flat on the desk */
 .lift:has([data-hit]:active) {
-  transform: translate(-4px, 4px);
+  transform: var(--press-move);
 }
 .lift:has([data-hit]:active) .shadow {
   filter: drop-shadow(var(--shadow-pressed));
@@ -204,8 +204,52 @@
     transform: translate(calc(18 * var(--u)), calc(-14 * var(--u))) rotate(5deg);
   }
 }
+/* Reduced motion: the back doesn't slide; it fades in already in its peek position */
 @media (prefers-reduced-motion: reduce) {
+  .cardBack,
+  .lift:has([data-hit]:focus-visible) .cardBack,
+  .lift:has([data-hit]:hover) .cardBack {
+    transform: translate(calc(18 * var(--u)), calc(-14 * var(--u))) rotate(5deg);
+    transition: opacity 150ms linear;
+  }
   .cardBack {
+    opacity: 0;
+  }
+  .lift:has([data-hit]:focus-visible) .cardBack,
+  .lift:has([data-hit]:hover) .cardBack {
+    opacity: 1;
+  }
+}
+
+/* Loading settle (master doc Open decisions item 6), first load of the session only:
+   each object waits unseen, then drops in from 12px above, scaling from 1.03 to 1 while
+   its shadow tightens from soft to its final offset (0.35s ease-out). */
+:global(html[data-intro="play"]) .object[data-settle="pending"] {
+  opacity: 0;
+  pointer-events: none;
+}
+:global(html[data-intro="play"]) .object[data-settle="pending"] .shadow {
+  transform: translateY(-12px) scale(1.03);
+  filter: drop-shadow(var(--shadow-soft));
+}
+.object[data-settle="landing"] {
+  transition: opacity 0.2s ease-out;
+}
+.object[data-settle="landing"] .shadow {
+  transition:
+    transform 0.35s ease-out,
+    filter 0.35s ease-out;
+}
+/* The first-visit cue: the iPod screen lights as it lands */
+.cue {
+  --cue: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-intro="play"]) .object[data-settle="pending"] .shadow {
+    transform: none;
+  }
+  .object[data-settle="landing"],
+  .object[data-settle="landing"] .shadow {
     transition: opacity 150ms linear;
   }
 }

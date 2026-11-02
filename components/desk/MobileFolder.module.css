@@ -82,12 +82,12 @@
   box-shadow: var(--shadow-rest);
 }
 .pickerButton:active {
-  transform: translate(-4px, 4px);
+  transform: var(--press-move);
   box-shadow: var(--shadow-pressed);
 }
 .pickerButton:focus-visible {
   outline: none;
-  transform: translate(3px, -3px);
+  transform: var(--lift-move);
   box-shadow: var(--shadow-hover);
 }
 .num {
@@ -159,6 +159,13 @@
 }
 li:last-child .listItem {
   border-bottom: 0;
+}
+.listItem:focus-visible {
+  outline: none; /* no focus rings: the highlighter shows focus */
+}
+.listItem:focus-visible span:last-child {
+  background: var(--hl);
+  mix-blend-mode: multiply;
 }
 
 /* The page: fills the width and scrolls; the scroll bar shows only while moving */
@@ -248,8 +255,13 @@ li:last-child .listItem {
   box-shadow: var(--shadow-rest);
 }
 .plainPill:active {
-  transform: translate(-4px, 4px);
+  transform: var(--press-move);
   box-shadow: var(--shadow-pressed);
+}
+.plainPill:focus-visible {
+  outline: none;
+  transform: var(--lift-move);
+  box-shadow: var(--shadow-hover);
 }
 
 .links {
@@ -331,6 +343,9 @@ li:last-child .listItem {
   .inner,
   .layer[data-state] .inner {
     opacity: 1;
+    transition: none;
+  }
+  .chevron {
     transition: none;
   }
 }
