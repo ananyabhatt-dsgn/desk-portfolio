@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, STAGE_TITLES, pinPosition, sizeOf } from "@/lib/board-layout";
+import { useEffect, type CSSProperties } from "react";
+import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, pinPosition, sizeOf } from "@/lib/board-layout";
 import { switchTheme, useTheme } from "@/lib/useTheme";
 import DeskObject from "../desk/DeskObject";
 import PillButton from "../desk/PillButton";
@@ -11,7 +11,7 @@ import { BoardPiece } from "./BoardPieces";
 import styles from "./BoardScene.module.css";
 
 // The notice board (master doc, Notice board scene; items 18 to 20). Front view of the
-// cubicle wall: a framed green board drawn in code, the reusable pieces at their layout
+// cubicle wall: a framed green felt board, the reusable pieces at their layout
 // positions, black pins and the red thread, the board lamp standing on the desk's far
 // edge, and "back to my desk". Esc, the pill or scrolling down goes back to the desk.
 
@@ -53,35 +53,41 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
         <div className={`${styles.wood} ${styles.woodNight}`} />
       </div>
 
-      {/* The board: wooden frame (the desk's own wood), green chalk surface */}
+      {/* The board: green suede felt over cork (Ananya's photo) in a mitred frame of
+          reddish wood with a raised inner lip, colours from her reference (2 Nov) */}
       <div className={styles.frame} style={place(board.x, board.y, board.w, board.h)} aria-hidden="true">
-        <div className={styles.wood} />
-        <div className={`${styles.wood} ${styles.woodNight}`} />
-        <svg className={styles.mitres} viewBox={`0 0 ${board.w} ${board.h}`} preserveAspectRatio="none">
+        <div className={styles.felt} style={{ inset: `calc(${board.frame} * var(--u))` }} />
+        {(["top", "bottom", "left", "right"] as const).map((side) => (
+          <div key={side} className={`${styles.length} ${styles[side]}`} style={{ "--f": `calc(${board.frame} * var(--u))` } as CSSProperties} />
+        ))}
+        <svg className={styles.moulding} viewBox={`0 0 ${board.w} ${board.h}`} preserveAspectRatio="none">
+          {MOULDING.map(([d, cls], k) => (
+            <rect
+              key={k}
+              x={d}
+              y={d}
+              width={board.w - 2 * d}
+              height={board.h - 2 * d}
+              className={styles[cls]}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
           {[
             [0, 0, board.frame, board.frame],
             [board.w, 0, board.w - board.frame, board.frame],
             [0, board.h, board.frame, board.h - board.frame],
             [board.w, board.h, board.w - board.frame, board.h - board.frame],
           ].map(([x1, y1, x2, y2], k) => (
-            <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} vectorEffect="non-scaling-stroke" />
+            <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} className={styles.mitre} vectorEffect="non-scaling-stroke" />
           ))}
         </svg>
-        <div className={styles.surface} style={{ inset: `calc(${board.frame} * var(--u))` }} />
+        <div className={styles.night} />
       </div>
 
       {/* Dark theme: the lamp head casts a warm pool of light on the board */}
       <div className={styles.pool} style={place(BOARD_LAMP_SHADE.x - 620, BOARD_LAMP_SHADE.y - 300, 840, 840)} aria-hidden="true" />
 
-      {/* Stage titles: blank chalk spaces until Ananya writes them */}
-      {STAGE_TITLES.map((t) => (
-        <div
-          key={t.id}
-          className={styles.chalkSpace}
-          style={{ ...place(t.x, t.y - 30, 230, 44), transform: `rotate(${t.rotation}deg)` }}
-          aria-hidden="true"
-        />
-      ))}
+      {/* Stage titles (STAGE_TITLES) stay blank: nothing is drawn until Ananya writes them */}
 
       {BOARD_ITEMS.map((item) => {
         const { w, h } = sizeOf(item);
@@ -168,6 +174,14 @@ function BoardLamp() {
     </DeskObject>
   );
 }
+
+// The frame's moulding, as lines set in from the outer edge: [inset, style]
+const MOULDING: [number, "edgeLight" | "groove" | "lipLight" | "innerShadow"][] = [
+  [1.5, "edgeLight"],
+  [30, "groove"],
+  [31.5, "lipLight"],
+  [43.5, "innerShadow"],
+];
 
 const LAMP_OUTLINE = [
   "M5 150L45 100L110 70L175 52L215 40L230 18L262 6L285 26L264 62L252 100L244 210L212 294L160 280L90 230L18 182Z",

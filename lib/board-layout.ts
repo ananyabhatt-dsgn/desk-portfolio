@@ -40,7 +40,8 @@ export const BOARD_ITEMS: BoardItem[] = [
   { id: "pol4", kind: "polaroid", caption: "caption TBD", x: 940, y: 503, rotation: 4, layer: 3, pin: true },
 ];
 
-// Stage titles: blank chalk spaces until Ananya writes them (never thematic titles)
+// Stage titles: where Ananya's handwritten titles will go (never thematic titles). Blank,
+// so nothing is drawn yet.
 export const STAGE_TITLES = [
   { id: "t1", x: 116, y: 178, rotation: -3 },
   { id: "t2", x: 572, y: 417, rotation: -2 },

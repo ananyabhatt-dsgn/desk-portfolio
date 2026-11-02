@@ -1,8 +1,9 @@
-// Bakes two see-through textures for the notice board scene (master doc items 18 and 19):
-//   chalk-dust.webp: faint chalk haze, eraser swipes and dust specks in the paper colour,
-//                    laid over the green board in either theme
-//   wall-weave.webp: the cubicle wall's fine woven fabric, laid over the wall colour
-// Both tile seamlessly. Usage: npm run bake:board
+// Bakes the textures for the notice board scene (master doc items 18 and 19):
+//   wall-weave.webp:   the cubicle wall's fine woven fabric, laid over the wall colour
+//   frame-wood-h.webp: the board frame's reddish wood (colours from Ananya's reference,
+//   frame-wood-v.webp  2 Nov), grain running along the top and bottom (h) or the sides (v)
+// They tile seamlessly. The board's felt is Ananya's photo (public/assets/board-felt.webp).
+// Usage: npm run bake:board
 import { chromium } from "playwright";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
@@ -26,13 +27,35 @@ const texture = (size, layers, SCALE = 2) => `<svg xmlns="http://www.w3.org/2000
   ${layers.map(([id]) => `<rect width="${size}" height="${size}" filter="url(#${id})"/>`).join("")}
 </svg>`;
 
+// Frame wood: grain stretched along the length, streaks and fine fibre, in the
+// --frame-wood-* colours. 1024 × 128 scene px, laid along the top and bottom.
+const [wf, wt, ws] = ["from", "to", "streak"].map((k) => rgb(token(`frame-wood-${k}`)).map(Number));
+const ramp = (ch) => {
+  const contrast = 2.2;
+  const slope = (wt[ch] - wf[ch]) * contrast;
+  const intercept = wf[ch] + (wt[ch] - wf[ch]) * (0.5 - contrast / 2);
+  return `type="linear" slope="${slope.toFixed(4)}" intercept="${intercept.toFixed(4)}"`;
+};
+const frameWood = `<svg xmlns="http://www.w3.org/2000/svg" width="${1024 * 2}" height="${128 * 2}" viewBox="0 0 1024 128">
+  <filter id="w" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="5" seed="31" stitchTiles="stitch" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g"/>
+    <feComponentTransfer in="g" result="base">
+      <feFuncR ${ramp(0)}/><feFuncG ${ramp(1)}/><feFuncB ${ramp(2)}/><feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.3" numOctaves="2" seed="37" stitchTiles="stitch" result="sn"/>
+    <feColorMatrix in="sn" type="matrix" values="0 0 0 0 ${ws[0]}  0 0 0 0 ${ws[1]}  0 0 0 0 ${ws[2]}  5 0 0 0 -2.9" result="streaks"/>
+    <feComposite in="streaks" in2="base" operator="over" result="ws"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.9" numOctaves="2" seed="41" stitchTiles="stitch" result="fn"/>
+    <feColorMatrix in="fn" type="matrix" values="0 0 0 0 ${ws[0]}  0 0 0 0 ${ws[1]}  0 0 0 0 ${ws[2]}  0.8 0 0 0 -0.32" result="fibre"/>
+    <feComposite in="fibre" in2="ws" operator="over"/>
+  </filter>
+  <rect width="1024" height="128" filter="url(#w)"/>
+</svg>`;
+
 const outputs = {
-  "chalk-dust.webp": texture(512, [
-    ["haze", "0.006", 3, 3, tint(pr, pg, pb, 0.2, -0.05)],
-    ["swipes", "0.004 0.02", 2, 11, tint(pr, pg, pb, 0.26, -0.1)],
-    ["dust", "0.75", 2, 17, tint(pr, pg, pb, 1.5, -0.98)],
-    ["shade", "0.02", 2, 23, tint(ir, ig, ib, 0.22, -0.08)],
-  ], 1),
+  "frame-wood-h.webp": frameWood,
+  "frame-wood-v.webp": { svg: frameWood, rotate: true },
   "wall-weave.webp": texture(128, [
     ["warp", "0.03 0.9", 2, 4, tint(ir, ig, ib, 0.5, -0.18)],
     ["weft", "0.9 0.03", 2, 8, tint(pr, pg, pb, 0.55, -0.2)],
@@ -43,17 +66,26 @@ const outputs = {
 mkdirSync(new URL("../public/textures/", import.meta.url), { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage();
-for (const [file, svg] of Object.entries(outputs)) {
-  const dataUrl = await page.evaluate(async (svgText) => {
-    const img = new Image();
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
-    await img.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    canvas.getContext("2d").drawImage(img, 0, 0);
-    return canvas.toDataURL("image/webp", 0.7);
-  }, svg);
+for (const [file, out] of Object.entries(outputs)) {
+  const { svg, rotate = false } = typeof out === "string" ? { svg: out } : out;
+  const dataUrl = await page.evaluate(
+    async ([svgText, turn]) => {
+      const img = new Image();
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = turn ? img.height : img.width;
+      canvas.height = turn ? img.width : img.height;
+      const ctx = canvas.getContext("2d");
+      if (turn) {
+        ctx.translate(canvas.width, 0);
+        ctx.rotate(Math.PI / 2); // grain runs down the sides
+      }
+      ctx.drawImage(img, 0, 0);
+      return canvas.toDataURL("image/webp", 0.8);
+    },
+    [svg, rotate],
+  );
   writeFileSync(new URL(`../public/textures/${file}`, import.meta.url), Buffer.from(dataUrl.split(",")[1], "base64"));
   console.log(`public/textures/${file}`);
 }

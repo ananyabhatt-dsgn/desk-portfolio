@@ -1,5 +1,5 @@
 /* The notice board scene, front view. Sizes are scene px (× --u, set on the scene).
-   Layers: wall, desk strip, board, pool of light, chalk spaces (2), pieces (3 to 4),
+   Layers: wall, desk strip, board, pool of light (2), pieces (3 to 4),
    thread and pins (30), lamp (40), back to my desk (41), settings (42). */
 
 .scene {
@@ -37,31 +37,88 @@
   border-top: 1px solid color-mix(in srgb, var(--ink-fixed) 35%, transparent);
 }
 
-/* The frame: four mitred lengths of wood with a soft shadow on the wall */
+/* The frame: four mitred lengths of reddish wood (grain along each length), a soft
+   shadow on the wall. --f is the frame width. */
 .frame {
   position: absolute;
   z-index: 1;
-  overflow: hidden;
   border-radius: 2px;
   box-shadow: var(--shadow-soft);
 }
-.mitres {
+.length {
+  position: absolute;
+  inset: 0;
+  background-size: calc(1024 * var(--u)) calc(128 * var(--u));
+}
+.top,
+.bottom {
+  background-image: url("/textures/frame-wood-h.webp");
+}
+.left,
+.right {
+  background-image: url("/textures/frame-wood-v.webp");
+  background-size: calc(128 * var(--u)) calc(1024 * var(--u));
+}
+.top {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--f)) var(--f), var(--f) var(--f));
+}
+.bottom {
+  clip-path: polygon(var(--f) calc(100% - var(--f)), calc(100% - var(--f)) calc(100% - var(--f)), 100% 100%, 0 100%);
+  background-position: 0 calc(64 * var(--u));
+}
+.left {
+  clip-path: polygon(0 0, var(--f) var(--f), var(--f) calc(100% - var(--f)), 0 100%);
+}
+.right {
+  clip-path: polygon(100% 0, 100% 100%, calc(100% - var(--f)) calc(100% - var(--f)), calc(100% - var(--f)) var(--f));
+  background-position: calc(64 * var(--u)) 0;
+}
+
+/* Moulding: a light outer edge, a dark groove before the raised lip, the lip's highlight,
+   and the shadow where the frame meets the felt */
+.moulding {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  stroke: color-mix(in srgb, var(--ink-fixed) 40%, transparent);
+  fill: none;
+}
+.edgeLight {
+  stroke: color-mix(in srgb, var(--paper-fixed) 30%, transparent);
+  stroke-width: 1.5;
+}
+.groove {
+  stroke: color-mix(in srgb, var(--ink-fixed) 55%, transparent);
+  stroke-width: 2;
+}
+.lipLight {
+  stroke: color-mix(in srgb, var(--paper-fixed) 35%, transparent);
+  stroke-width: 1.5;
+}
+.innerShadow {
+  stroke: color-mix(in srgb, var(--ink-fixed) 70%, transparent);
+  stroke-width: 1.5;
+}
+.mitre {
+  stroke: color-mix(in srgb, var(--ink-fixed) 45%, transparent);
   stroke-width: 1;
 }
-/* Green chalk surface (the mat's green, softened by chalk dust), set into the frame */
-.surface {
+
+/* Green suede felt over cork: Ananya's photo, with a little depth where it meets the frame */
+.felt {
   position: absolute;
-  background-color: var(--mat);
-  background-image: url("/textures/chalk-dust.webp");
-  background-size: calc(512 * var(--u));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--ink-fixed) 55%, transparent),
-    inset -2px 3px 6px color-mix(in srgb, var(--ink-fixed) 45%, transparent);
+  background: var(--mat) url("/assets/board-felt.webp") center / cover;
+  box-shadow: inset -2px 3px 6px color-mix(in srgb, var(--ink-fixed) 45%, transparent);
+}
+
+/* Night: the photo felt and the frame wood are shaded with the room */
+.night {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--ink-fixed);
+  opacity: var(--board-dim);
+  pointer-events: none;
 }
 
 .pool {
@@ -71,15 +128,6 @@
   background: radial-gradient(circle closest-side, var(--lamp-glow), transparent);
   opacity: var(--lamp-glow-opacity);
   pointer-events: none;
-}
-
-/* A blank chalk space: the faint smudge of an erased title, waiting to be written */
-.chalkSpace {
-  position: absolute;
-  z-index: 2;
-  border-radius: 40%;
-  background: color-mix(in srgb, var(--paper-fixed) 15%, transparent);
-  filter: blur(calc(8 * var(--u)));
 }
 
 .thread {
