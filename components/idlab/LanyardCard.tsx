@@ -14,12 +14,12 @@ import styles from "./LanyardCard.module.css";
 
 const DISPLAY = { fontFamily: "var(--font-display)", fill: "var(--ink-fixed)", fontWeight: 600 };
 
-// Ways to reach Ananya, listed on the back. Email copies on click; a row with an href
-// opens it in a new tab, any other row copies its handle. Handles and links are TBD.
+// Ways to reach Ananya, listed on the back (2 Nov). Email copies on click; a row with an
+// href opens it in a new tab, any other row copies its value.
 const CONTACTS: { label: string; value: string; href?: string }[] = [
   { label: "Email", value: EMAIL },
-  { label: "Instagram", value: "TBD" },
-  { label: "LinkedIn", value: "TBD" },
+  { label: "Instagram", value: "@ananyabhatt90", href: "https://www.instagram.com/ananyabhatt90/" },
+  { label: "LinkedIn", value: "ananya-bhatt-dsgn", href: "https://www.linkedin.com/in/ananya-bhatt-dsgn/" },
 ];
 
 export type Look = "blue" | "ink";
@@ -179,15 +179,6 @@ function Back({ caps }: { caps: boolean }) {
       <text x={14} y={226} fontSize={9} style={LABEL}>
         {up("Contact")}
       </text>
-
-      {/* WhatsApp QR code: a dashed placeholder until Ananya supplies the code */}
-      <rect x={150} y={266} width={52} height={52} rx={3} strokeWidth={1} strokeDasharray="3 3" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)", opacity: 0.6 }} />
-      <text x={176} y={295} fontSize={9} textAnchor="middle" style={LABEL}>
-        {up("QR TBD")}
-      </text>
-      <text x={176} y={330} fontSize={9} textAnchor="middle" style={LABEL}>
-        {up("WhatsApp")}
-      </text>
     </svg>
   );
 }
@@ -199,10 +190,10 @@ function ContactRows({ caps }: { caps: boolean }) {
   return (
     <ul className={styles.contacts} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
       {CONTACTS.map((c) => (
-        <li key={c.label} className={styles.contactRow} data-wide={c.label === "Email"}>
+        <li key={c.label} className={styles.contactRow}>
           <span className={styles.contactLabel}>{up(c.label)}</span>
           {c.href ? (
-            <a className={styles.contactValue} href={c.href} target="_blank" rel="noreferrer">
+            <a className={styles.contactValue} href={c.href} target="_blank" rel="noreferrer" aria-label={`${c.label}: ${c.value} (opens in a new tab)`}>
               {c.value}
             </a>
           ) : (

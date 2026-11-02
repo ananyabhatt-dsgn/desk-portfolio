@@ -232,8 +232,7 @@
 }
 
 /* Contact rows on the back, under "Contact": label, then the value on a dotted rule.
-   Email runs the full width; the rows beside the QR code stop short of it. Each row is
-   28 card units tall, about 44px on the ideas page. */
+   Each row is 28 card units tall, about 44px on the ideas page. */
 .contacts {
   position: absolute;
   left: calc(14 * var(--cu));
@@ -248,12 +247,8 @@
   display: flex;
   align-items: flex-end;
   gap: calc(4 * var(--cu));
-  width: calc(128 * var(--cu));
   height: calc(28 * var(--cu));
   border-bottom: 1px dotted color-mix(in srgb, var(--ink-fixed) 45%, transparent);
-}
-.contactRow[data-wide="true"] {
-  width: 100%;
 }
 .contactLabel {
   flex: none;
