@@ -8,6 +8,8 @@ import DeskObject from "./DeskObject";
 import FolderStack, { folderPose } from "./FolderStack";
 import Highlighter from "./Highlighter";
 import IdCard from "./IdCard";
+import IdCardBack from "./IdCardBack";
+import IdCardSpread from "./IdCardSpread";
 import LampButton from "./LampButton";
 import OpenFolder, { type Pose } from "./OpenFolder";
 import styles from "./DeskScene.module.css";
@@ -20,9 +22,11 @@ import styles from "./DeskScene.module.css";
 // Clicking a folder opens it (OpenFolder). While it is open the iPod and earphones are
 // swept aside, the iPod and lamp stay usable, and the rest of the desk is out of reach:
 // a click on it, Esc or "close folder" closes the folder.
+// The ID card peeks its back on hover and opens into a spread on click (IdCardSpread).
 
 const CLOSE_MS = 940;
 const FADE_MS = 150; // reduced motion
+const CARD_CLOSE_MS = 220;
 
 // Sweep (master doc, Animation inventory and item 15): the iPod and earphones move as one
 // group, turning around the iPod's centre so the cable stays attached. The iPod ends
@@ -45,7 +49,30 @@ export default function DeskScene() {
   const [closing, setClosing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const refocus = useRef<number | null>(null);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const [card, setCard] = useState<"closed" | "open" | "closing">("closed");
+  const cardTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      clearTimeout(cardTimer.current);
+    },
+    [],
+  );
+
+  const closeCard = useCallback(() => {
+    clearTimeout(cardTimer.current);
+    setCard("closing");
+    cardTimer.current = setTimeout(() => setCard("closed"), reducedMotion() ? FADE_MS : CARD_CLOSE_MS);
+  }, []);
+
+  // Back on the desk, keyboard focus returns to the card
+  const cardWasOpen = useRef(false);
+  useEffect(() => {
+    if (card === "closed" && cardWasOpen.current) {
+      document.querySelector<HTMLElement>('[aria-label="Open ID card"]')?.focus({ preventScroll: true });
+    }
+    cardWasOpen.current = card !== "closed";
+  }, [card]);
 
   const openFolder = (i: number, peeking: boolean) => {
     if (open) return;
@@ -73,6 +100,7 @@ export default function DeskScene() {
   }, [open]);
 
   const isOpen = open !== null;
+  const cardOpen = card !== "closed"; // the desk behind is out of reach
   const swept = isOpen && !closing;
   const sweepClass = `${styles.sweepable} ${swept ? styles.swept : ""}`;
   return (
@@ -101,34 +129,53 @@ export default function DeskScene() {
         <DeskObject at={DESK.hlO} elevation="soft">
           <Highlighter colour="var(--highlighter-orange)" />
         </DeskObject>
-        <DeskObject at={DESK.folders} elevation="lift" inert={isOpen}>
+        <DeskObject at={DESK.folders} elevation="lift" inert={isOpen || cardOpen}>
           <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} />
         </DeskObject>
         <DeskObject
           at={DESK.idcard}
           elevation="lift"
-          inert={isOpen}
-          control={<button type="button" className={styles.hit} aria-label="Open ID card" data-tooltip="Open ID card" data-hit />}
+          inert={isOpen || cardOpen}
+          control={
+            <button
+              type="button"
+              className={styles.hit}
+              aria-label="Open ID card"
+              data-tooltip="Open ID card"
+              data-hit
+              onClick={() => setCard("open")}
+            />
+          }
         >
+          <div className={styles.cardBack} data-hit onClick={() => setCard("open")}>
+            <IdCardBack />
+          </div>
           <IdCard />
         </DeskObject>
         <DeskObject
           at={{ ...(swept ? sweptAside(DESK.ipod) : DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
           elevation="lift"
           className={sweepClass}
+          inert={cardOpen}
           control={<button type="button" className={styles.hit} aria-label="Play music" data-tooltip="Play music" data-hit />}
         >
           <img src="/assets/ipod-sticker.png" alt="" />
         </DeskObject>
-        <DeskObject at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }} elevation="lift" control={<LampButton />}>
+        <DeskObject
+          at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }}
+          elevation="lift"
+          inert={cardOpen}
+          control={<LampButton />}
+        >
           <img src="/assets/lamp-desk-sticker.png" alt="" />
         </DeskObject>
         {/* The pill carries its own shadow and lift (PillButton.module.css) */}
-        <DeskObject at={DESK.about} inert={isOpen}>
+        <DeskObject at={DESK.about} inert={isOpen || cardOpen}>
           <AboutMeButton />
         </DeskObject>
 
         {open && <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />}
+        {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
       </div>
     </main>
   );

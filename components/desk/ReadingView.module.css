@@ -114,27 +114,17 @@
 
 /* ---------- Controls: settings top left, × top right, Previous / Next at the sides ---------- */
 
+/* They fade in with the words; the round buttons keep their hover lift */
 .controls {
+  --lift: transform var(--dur-lift) var(--ease-lift), box-shadow var(--dur-lift) var(--ease-lift);
   position: absolute;
   z-index: 1;
   opacity: 0;
-  transition: opacity 0.08s linear;
+  transition: opacity 0.08s linear, var(--lift);
 }
 .reading[data-state="open"] .controls {
   opacity: 1;
-  transition: opacity 0.18s linear 0.3s;
-}
-
-.settings {
-  left: calc(24 * var(--u));
-  top: calc(24 * var(--u));
-  display: flex;
-  gap: calc(12 * var(--u));
-}
-
-.close {
-  right: calc(24 * var(--u));
-  top: calc(24 * var(--u));
+  transition: opacity 0.18s linear 0.3s, var(--lift);
 }
 
 .side {
@@ -148,55 +138,6 @@
 }
 .next {
   right: calc(24 * var(--u));
-}
-
-/* A round icon button: paper, ink outline, hard shadow; lifts on hover or focus (§4) */
-.round {
-  display: grid;
-  place-items: center;
-  width: calc(48 * var(--u));
-  height: calc(48 * var(--u));
-  padding: 0;
-  border: 1.5px solid var(--ink-fixed);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink-fixed);
-  cursor: pointer;
-  box-shadow: var(--shadow-rest);
-  transition:
-    transform var(--dur-lift) var(--ease-lift),
-    box-shadow var(--dur-lift) var(--ease-lift),
-    opacity 0.18s linear;
-}
-.round svg {
-  width: calc(24 * var(--u));
-  height: calc(24 * var(--u));
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.close svg {
-  stroke-width: 2.6;
-}
-.round .filled {
-  fill: currentColor;
-}
-.round:focus-visible {
-  outline: none;
-  transform: translate(3px, -3px);
-  box-shadow: var(--shadow-hover);
-}
-@media (hover: hover) {
-  .round:hover {
-    transform: translate(3px, -3px);
-    box-shadow: var(--shadow-hover);
-  }
-}
-.round:active {
-  transform: translate(-4px, 4px);
-  box-shadow: var(--shadow-pressed);
 }
 
 @keyframes fade-in {

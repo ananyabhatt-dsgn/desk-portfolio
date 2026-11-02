@@ -1,13 +1,15 @@
 // Membership ID card, front side (master doc Components: Intro card). 208 × 131 scene px.
 // Content and visual design are TBD (Open decisions item 9): this is a placeholder
 // with the provisional fields. Labels Supreme 9px (the one allowed exception),
-// values in the handwriting stand-in (Kalam), 12px or larger.
+// values in the handwriting stand-in (Kalam), 12px or larger. The back is IdCardBack.
 
-const LABEL = { fontFamily: "var(--font-body)", fill: "var(--ink-fixed)", opacity: 0.75 };
-const HAND = { fontFamily: "var(--font-hand)", fill: "var(--ink-fixed)" };
-const RULE = { stroke: "var(--ink-fixed)", opacity: 0.45 };
+import { useId } from "react";
 
-function Field({ x, y, w, label, lines, size = 12 }: { x: number; y: number; w: number; label: string; lines: string[]; size?: number }) {
+export const LABEL = { fontFamily: "var(--font-body)", fill: "var(--ink-fixed)", opacity: 0.75 };
+export const HAND = { fontFamily: "var(--font-hand)", fill: "var(--ink-fixed)" };
+export const RULE = { stroke: "var(--ink-fixed)", opacity: 0.45 };
+
+export function Field({ x, y, w, label, lines, size = 12 }: { x: number; y: number; w: number; label: string; lines: string[]; size?: number }) {
   const last = y + 3 + lines.length * (size + 1);
   return (
     <g>
@@ -33,10 +35,11 @@ function PhotoCorners({ x, y, width: w, height: h }: { x: number; y: number; wid
 
 export default function IdCard() {
   const photo = { x: 11, y: 31, width: 48, height: 64 };
+  const clip = `idcard-photo-${useId()}`; // the card can show twice (desk and spread)
   return (
     <svg viewBox="0 0 208 131" aria-hidden="true">
       <defs>
-        <clipPath id="idcard-photo">
+        <clipPath id={clip}>
           <rect {...photo} />
         </clipPath>
       </defs>
@@ -54,7 +57,7 @@ export default function IdCard() {
         href="/assets/headshot.jpg"
         {...photo}
         preserveAspectRatio="xMidYMid slice"
-        clipPath="url(#idcard-photo)"
+        clipPath={`url(#${clip})`}
         style={{ filter: "saturate(0.7) sepia(0.12) contrast(0.95)" }}
       />
       <PhotoCorners {...photo} />

@@ -141,6 +141,32 @@
   }
 }
 
+/* ID card peek (Animation inventory): on hover or focus the front lifts and the back
+   slides out behind it, up and right, turned about 5°. The back's peeking corner is
+   part of the card too: hovering it keeps the peek, clicking it opens the spread. */
+.cardBack {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-lift);
+}
+.cardBack ~ svg {
+  position: relative; /* the front stays on top */
+}
+.lift:has([data-hit]:focus-visible) .cardBack {
+  transform: translate(calc(18 * var(--u)), calc(-14 * var(--u))) rotate(5deg);
+}
+@media (hover: hover) {
+  .lift:has([data-hit]:hover) .cardBack {
+    transform: translate(calc(18 * var(--u)), calc(-14 * var(--u))) rotate(5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardBack {
+    transition: opacity 150ms linear;
+  }
+}
+
 /* An invisible clickable area laid over a picture; the picture does the showing. */
 .hit {
   position: absolute;
