@@ -191,9 +191,11 @@
   width: 100%;
   height: auto;
 }
-/* Blue look: everything printed or written on the card turns blue (the case stays ink) */
+/* Blue look: everything printed or written on the card turns blue, the email chip too
+   (the case stays ink) */
 .card[data-look="blue"] {
   --ink-fixed: var(--idcard-blue);
+  --accent-on-paper: var(--idcard-blue);
 }
 
 /* Clear plastic grips on the side edges, as on the reference case */
