@@ -31,12 +31,19 @@
   transition: transform var(--dur-close-b) var(--ease-close-b) 0s;
 }
 
-/* The folder's hard shadow, outside every turn so it always falls bottom left */
+/* The folder's shadow, outside every turn so it always falls bottom left: hard while it
+   travels (it is the folder you clicked), soft once it lies open, since the spread itself
+   isn't clickable (guardrails Don't 2) */
 .shadow {
   position: absolute;
   left: 0;
   top: 0;
   filter: drop-shadow(var(--shadow-rest));
+  transition: filter var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
+}
+.layer[data-state="open"] .shadow {
+  filter: drop-shadow(var(--shadow-soft));
+  transition: filter var(--dur-open-b) var(--ease-open-b) var(--dur-open-a);
 }
 
 /* Phase A: lift, turn upright, grow, travel. Closing runs it last. */
@@ -71,6 +78,17 @@
 }
 
 /* Its own layer under the cover, so nothing inside can rise above it */
+/* The tab label matches the desk (18px) as the folder lifts off, and settles to 18px on
+   screen once the folder is open and full size (the drawing grows by 1 / 0.87) */
+.tabLabel {
+  font-size: 18px;
+  transition: font-size var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
+}
+.layer[data-state="open"] .tabLabel {
+  font-size: 15.66px; /* 18 × 0.87 */
+  transition: font-size var(--dur-open-a) var(--ease-open-a);
+}
+
 .right {
   position: absolute;
   z-index: 0;
@@ -347,7 +365,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   cursor: pointer;
-  box-shadow: var(--shadow-rest);
+  box-shadow:
+    var(--shadow-rest),
+    inset 0 0 0 1.5px var(--ink-fixed); /* the ink outline of a clickable vector object */
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   animation: shuffle-in 0.3s var(--ease-lift);
@@ -362,12 +382,16 @@
 .topPage:focus-visible {
   outline: none;
   transform: var(--lift-move);
-  box-shadow: var(--shadow-hover);
+  box-shadow:
+    var(--shadow-hover),
+    inset 0 0 0 1.5px var(--ink-fixed);
 }
 @media (hover: hover) {
   .topPage:hover {
     transform: var(--lift-move);
-    box-shadow: var(--shadow-hover);
+    box-shadow:
+      var(--shadow-hover),
+      inset 0 0 0 1.5px var(--ink-fixed);
   }
 }
 
@@ -467,7 +491,7 @@
   padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u));
   background: var(--paper-bright);
   color: var(--ink-fixed);
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-soft); /* hard once the polaroid zoom makes them clickable */
 }
 .polaroid[data-n="0"] {
   left: calc(60 * var(--u));
@@ -506,7 +530,8 @@
 @media (prefers-reduced-motion: reduce) {
   .slide,
   .book,
-  .cover {
+  .cover,
+  .tabLabel {
     transition: none !important;
   }
   .layer {

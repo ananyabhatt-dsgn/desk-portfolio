@@ -139,7 +139,7 @@
   border: 1.5px solid var(--ink-fixed);
   border-radius: 2px;
   background: var(--paper);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-rest); /* it holds controls: hard shadow */
 }
 .listItem {
   display: flex;
@@ -296,7 +296,7 @@ li:last-child .listItem {
   width: calc(200 * var(--u));
   padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(8 * var(--u));
   background: var(--paper-bright);
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-soft); /* hard once the polaroid zoom makes them clickable */
 }
 .polaroid[data-n="0"] {
   left: calc(10 * var(--u));

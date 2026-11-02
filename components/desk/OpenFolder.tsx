@@ -166,8 +166,8 @@ export default function OpenFolder({
                     x={label.x}
                     y={label.y}
                     textAnchor="middle"
-                    fontSize={18}
                     fontWeight={600}
+                    className={styles.tabLabel}
                     style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
                   >
                     {folder.name}
