@@ -35,6 +35,9 @@
   --ink-fixed: #2a2622; /* text on paper, hard shadows */
   --paper-fixed: #f7f0e4; /* text on ink labels (tooltips, toasts) */
   --accent-on-paper: #c8442f;
+  /* ID card trial ink (2 Nov, ideas page only): the blue from Ananya's badge reference.
+     Not in the guardrails palette yet; the card paper stays light, so one value serves both themes. */
+  --idcard-blue: #234a8c;
   --sticker-edge: #f7f0e4; /* die-cut edge on photo objects, both themes (guardrails Do 5) */
   /* Desk highlighter bodies (master doc item 14), softened 1 Nov for a matte look:
      #F7EC2E, #FF5FA8, #FF9A3C mixed 75 / 25 with a warm grey */

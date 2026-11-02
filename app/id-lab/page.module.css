@@ -28,6 +28,26 @@
   line-height: 1.4;
 }
 
+/* Switch between the two looks: the current one is underlined */
+.looks {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+.looks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 13px;
+  text-decoration: none;
+}
+.looks a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Phone: the strap runs down the middle, so the caption moves to the bottom */
 @media (max-width: 767px) {
   .page {

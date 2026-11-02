@@ -9,10 +9,14 @@ import styles from "./LanyardCard.module.css";
 // hanging from a woven lanyard. Labels from Ananya's sketch (2 Nov), look from her badge
 // reference. The card is 216 × 342 card units (ID-1 turned portrait). Click flips it;
 // the back (Skills, Software, Contact) is shared by all three ideas.
+// Two looks: "blue" (blue ink and capital labels, as in the reference; breaks guardrails
+// Do 3 and Don't 3, trial only) and "ink" (within the guardrails).
 
 const DISPLAY = { fontFamily: "var(--font-display)", fill: "var(--ink-fixed)", fontWeight: 600 };
 
-export default function LanyardCard() {
+export type Look = "blue" | "ink";
+
+export default function LanyardCard({ look = "blue" }: { look?: Look }) {
   const [flipped, setFlipped] = useState(false);
   const [kick, setKick] = useState(0); // each flip gives the badge a little swing
 
@@ -43,15 +47,15 @@ export default function LanyardCard() {
         >
           <div className={`${styles.case} ${styles.front}`}>
             <span className={styles.slot} aria-hidden="true" />
-            <div className={styles.card}>
-              <Front />
+            <div className={styles.card} data-look={look}>
+              <Front caps={look === "blue"} />
             </div>
             <CaseDetails />
           </div>
           <div className={`${styles.case} ${styles.back}`}>
             <span className={styles.slot} aria-hidden="true" />
-            <div className={styles.card}>
-              <Back />
+            <div className={styles.card} data-look={look}>
+              <Back caps={look === "blue"} />
               <span onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                 <EmailChip className={styles.chipAt} />
               </span>
@@ -92,7 +96,11 @@ function BadgeClip() {
   );
 }
 
-function Front() {
+// Capital labels for the blue look; handwritten values keep their own case
+const caser = (caps: boolean) => (s: string) => (caps ? s.toUpperCase() : s);
+
+function Front({ caps }: { caps: boolean }) {
+  const up = caser(caps);
   const photo = { x: 120, y: 120, width: 82, height: 112 };
   const clip = `lanyard-photo-${useId()}`;
   return (
@@ -104,14 +112,15 @@ function Front() {
       </defs>
       <rect x={0} y={0} width={216} height={342} rx={6} style={{ fill: "var(--paper)" }} />
 
-      <text x={14} y={46} fontSize={36} style={DISPLAY}>
-        No idea
+      {/* Capitals run wider, so the blue look sets the club name a little smaller and tighter */}
+      <text x={14} y={46} fontSize={caps ? 33 : 36} style={DISPLAY}>
+        {up("No idea")}
       </text>
-      <text x={14} y={76} fontSize={36} style={DISPLAY}>
-        creative club
+      <text x={14} y={caps ? 74 : 76} fontSize={caps ? 33 : 36} style={DISPLAY}>
+        {up("creative club")}
       </text>
       <text x={15} y={95} fontSize={11} style={LABEL}>
-        Membership card
+        {up("Membership card")}
       </text>
       <line x1={14} x2={202} y1={104} y2={104} strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ stroke: "var(--ink-fixed)" }} />
 
@@ -131,14 +140,14 @@ function Front() {
       </g>
 
       {/* Drawn after the photo so long handwriting runs over its edge, as on a real form */}
-      <Field x={14} y={128} w={100} label="Name" lines={["Ananya Bhatt"]} size={17} />
-      <Field x={14} y={166} w={100} label="Nationality" lines={["Indian"]} size={15} />
-      <Field x={14} y={204} w={100} label="Expertise" lines={["Interaction &", "Digital Product", "Design"]} size={13} />
+      <Field x={14} y={128} w={100} label={up("Name")} lines={["Ananya Bhatt"]} size={17} />
+      <Field x={14} y={166} w={100} label={up("Nationality")} lines={["Indian"]} size={15} />
+      <Field x={14} y={204} w={100} label={up("Expertise")} lines={["Interaction &", "Digital Product", "Design"]} size={13} />
 
-      <Field x={14} y={298} w={88} label="TBD" lines={["TBD"]} size={13} />
+      <Field x={14} y={298} w={88} label={up("TBD")} lines={["TBD"]} size={13} />
 
       <text x={120} y={274} fontSize={9} style={LABEL}>
-        Sign
+        {up("Sign")}
       </text>
       <text x={130} y={308} fontSize={26} transform="rotate(-6 160 300)" style={HAND}>
         Ananya
@@ -149,19 +158,20 @@ function Front() {
 }
 
 // Shared back, from the sketch: Skills, Software, Contact, each on ruled lines
-function Back() {
+function Back({ caps }: { caps: boolean }) {
+  const up = caser(caps);
   return (
     <svg viewBox="0 0 216 342" aria-hidden="true">
       <rect x={0} y={0} width={216} height={342} rx={6} style={{ fill: "var(--paper)" }} />
-      <text x={14} y={34} fontSize={20} style={DISPLAY}>
-        No idea creative club
+      <text x={14} y={34} fontSize={caps ? 18 : 20} style={DISPLAY}>
+        {up("No idea creative club")}
       </text>
       <line x1={14} x2={202} y1={44} y2={44} strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ stroke: "var(--ink-fixed)" }} />
 
-      <Ruled y={70} label="Skills" lines={["TBD", "", ""]} />
-      <Ruled y={170} label="Software" lines={["TBD", "", ""]} />
+      <Ruled y={70} label={up("Skills")} lines={["TBD", "", ""]} />
+      <Ruled y={170} label={up("Software")} lines={["TBD", "", ""]} />
       <text x={14} y={270} fontSize={9} style={LABEL}>
-        Contact
+        {up("Contact")}
       </text>
     </svg>
   );
