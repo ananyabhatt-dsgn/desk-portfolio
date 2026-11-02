@@ -12,6 +12,10 @@
   display: flex;
   justify-content: center;
 }
+/* A landscape card in a wider case (idea 2) */
+.rig[data-wide="true"] {
+  --w: min(540px, 92vw);
+}
 
 /* The whole badge hangs from the top of the strap and sways gently */
 .swing {
@@ -177,7 +181,7 @@
   border-radius: 6px;
   overflow: hidden;
   container-type: inline-size;
-  --cu: calc(100cqw / 216);
+  --cu: calc(100cqw / var(--units)); /* --units: the card's width in card units */
 }
 .card > svg {
   display: block;

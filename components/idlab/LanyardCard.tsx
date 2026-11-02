@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Field, HAND, LABEL, RULE } from "@/components/desk/IdCard";
 import ContactRows, { caser } from "./Contacts";
 import styles from "./LanyardCard.module.css";
@@ -8,7 +8,8 @@ import styles from "./LanyardCard.module.css";
 // ID card idea 1 of 3: a vertical membership card in a clear, metal-rimmed badge case,
 // hanging from a woven lanyard. Labels from Ananya's sketch (2 Nov), look from her badge
 // reference. The card is 216 × 342 card units (ID-1 turned portrait). Click flips it;
-// the back (Skills, Software, Contact) is shared by all three ideas.
+// the back (Skills, Software, Contact) is shared by all three ideas. Badge (below) is the
+// strap, clip and case, also used by idea 2.
 // Two looks: "blue" (blue ink and capital labels, as in the reference; breaks guardrails
 // Do 3 and Don't 3, trial only) and "ink" (within the guardrails).
 
@@ -17,6 +18,36 @@ const DISPLAY = { fontFamily: "var(--font-display)", fill: "var(--ink-fixed)", f
 export type Look = "blue" | "ink";
 
 export default function LanyardCard({ look = "blue" }: { look?: Look }) {
+  return (
+    <Badge
+      look={look}
+      front={<Front caps={look === "blue"} />}
+      back={
+        <>
+          <Back caps={look === "blue"} />
+          <ContactRows format={caser(look === "blue")} className={styles.contactsAt} />
+        </>
+      }
+    />
+  );
+}
+
+// The badge itself: strap, clip and the clear case, which turns over on click. Shared with
+// idea 2, whose card goes in the case landscape. units is the card's width in card units
+// (216 portrait, 342 landscape), for anything laid over the card in --cu.
+export function Badge({
+  front,
+  back,
+  look,
+  units = 216,
+  wide = false,
+}: {
+  front: ReactNode;
+  back: ReactNode;
+  look?: string;
+  units?: number;
+  wide?: boolean;
+}) {
   const [flipped, setFlipped] = useState(false);
   const [kick, setKick] = useState(0); // each flip gives the badge a little swing
 
@@ -24,9 +55,10 @@ export default function LanyardCard({ look = "blue" }: { look?: Look }) {
     setFlipped((f) => !f);
     setKick((k) => k + 1);
   };
+  const card = { className: styles.card, "data-look": look, style: { "--units": units } as CSSProperties };
 
   return (
-    <div className={styles.rig}>
+    <div className={styles.rig} data-wide={wide}>
       {/* Two identical swing animations, alternated so every flip restarts the swing */}
       <div className={styles.swing} data-kick={kick === 0 ? "none" : kick % 2 ? "a" : "b"}>
         <div className={styles.strap} aria-hidden="true" />
@@ -47,17 +79,12 @@ export default function LanyardCard({ look = "blue" }: { look?: Look }) {
         >
           <div className={`${styles.case} ${styles.front}`}>
             <span className={styles.slot} aria-hidden="true" />
-            <div className={styles.card} data-look={look}>
-              <Front caps={look === "blue"} />
-            </div>
+            <div {...card}>{front}</div>
             <CaseDetails />
           </div>
           <div className={`${styles.case} ${styles.back}`}>
             <span className={styles.slot} aria-hidden="true" />
-            <div className={styles.card} data-look={look}>
-              <Back caps={look === "blue"} />
-              <ContactRows format={caser(look === "blue")} className={styles.contactsAt} />
-            </div>
+            <div {...card}>{back}</div>
             <CaseDetails />
           </div>
         </div>

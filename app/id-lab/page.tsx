@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "ID card ideas" };
 
 const IDEAS = {
   "1": "vertical badge on a lanyard",
-  "2": "horizontal dossier card",
+  "2": "horizontal dossier card on a lanyard",
 } as const;
 type Idea = keyof typeof IDEAS;
 
@@ -21,7 +21,7 @@ export default async function IdLab({ searchParams }: { searchParams: Promise<{ 
   const idea: Idea = params.idea === "2" ? "2" : "1";
   const look = params.look === "ink" ? "ink" : "blue";
   return (
-    <main className={styles.page} data-idea={idea}>
+    <main className={styles.page}>
       <header className={styles.caption}>
         <h1>ID card ideas</h1>
         <nav className={styles.looks} aria-label="Idea">

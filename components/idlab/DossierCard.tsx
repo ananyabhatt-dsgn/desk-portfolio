@@ -1,17 +1,19 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { HAND } from "@/components/desk/IdCard";
 import ContactRows from "./Contacts";
+import { Badge } from "./LanyardCard";
 import styles from "./DossierCard.module.css";
 
-// ID card idea 2 of 3: a horizontal "dossier" card, lying loose. Layout follows Ananya's
+// ID card idea 2 of 3: a horizontal "dossier" card in a clear badge case on a lanyard
+// (the same case and strap as idea 1, widened). Layout follows Ananya's
 // dossier reference (2 Nov): a pale frame round a panel, the passport photo over an
 // orange band on the left, a dashed divider, a bold title, "label: value" lines set
 // tight with no rules, a full-body cut-out standing on the right and one line along the
 // bottom. Labels and content come from her sketch: the club name, Name, Nationality,
 // Expertise, Signature and the card number. Orange is a trial colour, outside the
-// guardrails palette. 342 × 216 card units (ID-1). Click flips it to the shared back.
+// guardrails palette. 342 × 216 card units (ID-1). Click flips the badge to the shared back.
 
 const INK = "var(--ink-fixed)";
 const TYPED = { fontFamily: "var(--font-body)", fill: INK };
@@ -22,34 +24,18 @@ const RULE = { stroke: INK, opacity: 0.35 };
 const CARD_NUMBER = "8709 3945 6778";
 
 export default function DossierCard() {
-  const [flipped, setFlipped] = useState(false);
-  const flip = () => setFlipped((f) => !f);
-
   return (
-    <div className={styles.table}>
-      <div
-        className={styles.flipper}
-        data-flipped={flipped}
-        role="button"
-        tabIndex={0}
-        aria-label={flipped ? "ID card, back. Flip to the front" : "ID card, front. Flip to the back"}
-        onClick={flip}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            flip();
-          }
-        }}
-      >
-        <div className={`${styles.card} ${styles.front}`}>
-          <Front />
-        </div>
-        <div className={`${styles.card} ${styles.back}`}>
+    <Badge
+      wide
+      units={342}
+      front={<Front />}
+      back={
+        <>
           <Back />
           <ContactRows format={(s) => s.toLowerCase()} className={styles.contactsAt} />
-        </div>
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }
 
