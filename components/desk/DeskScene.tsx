@@ -39,18 +39,29 @@ const PHONE_CLOSE_MS = 560; // the folder shrinks back to the stack (0.48s)
 const FADE_MS = 150; // reduced motion
 const CARD_CLOSE_MS = 220;
 
-// Sweep (master doc, Animation inventory and item 15): the iPod and earphones move as one
-// group, turning around the iPod's centre so the cable stays attached. The iPod ends
-// tilted -14°, partly off-screen bottom left, its screen fully in view, clear of the folder.
-const SWEEP = { turn: -24, from: { x: 71, y: 656.5 }, to: { x: 58, y: 730 } };
+// Clearing the desk for an open folder (master doc, Animation inventory and item 15;
+// widened 2 Nov): everything the open folder would cover is pushed partly off the desk,
+// as you would clear a real desk, and comes back when the folder closes. A group moves
+// as one, turning around a point and landing somewhere new:
+//   iPod and earphones (the cable stays attached): bottom left, the iPod tilted -14° with
+//     its screen fully in view;
+//   the three highlighters: turned nearly upright against the right edge, below the lamp;
+//   the ID card: half off the left edge, below "close folder".
+// All of them stay clear of the open spread (x 116 to 1207 on the 1280 frame).
+type Sweep = { turn: number; from: { x: number; y: number }; to: { x: number; y: number } };
+const SWEEPS = {
+  ipod: { turn: -24, from: { x: 71, y: 656.5 }, to: { x: 58, y: 730 } },
+  highlighters: { turn: -40, from: { x: 1121, y: 433 }, to: { x: 1300, y: 560 } },
+  idcard: { turn: -11, from: { x: 164, y: 124.5 }, to: { x: 0, y: 250 } },
+} satisfies Record<string, Sweep>;
 
-function sweptAside(p: Placement): Placement {
-  const a = (SWEEP.turn * Math.PI) / 180;
-  const dx = p.x + p.w / 2 - SWEEP.from.x;
-  const dy = p.y + p.h / 2 - SWEEP.from.y;
-  const cx = SWEEP.to.x + dx * Math.cos(a) - dy * Math.sin(a);
-  const cy = SWEEP.to.y + dx * Math.sin(a) + dy * Math.cos(a);
-  return { ...p, x: cx - p.w / 2, y: cy - p.h / 2, rotation: p.rotation + SWEEP.turn };
+function sweptAside(p: Placement, sweep: Sweep): Placement {
+  const a = (sweep.turn * Math.PI) / 180;
+  const dx = p.x + p.w / 2 - sweep.from.x;
+  const dy = p.y + p.h / 2 - sweep.from.y;
+  const cx = sweep.to.x + dx * Math.cos(a) - dy * Math.sin(a);
+  const cy = sweep.to.y + dx * Math.sin(a) + dy * Math.cos(a);
+  return { ...p, x: cx - p.w / 2, y: cy - p.h / 2, rotation: p.rotation + sweep.turn };
 }
 
 const folderRect = (i: number) => document.querySelector(`[data-folder-button="${i}"]`)?.getBoundingClientRect() ?? null;
@@ -134,7 +145,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
     };
   }, [active, isOpen, cardOpen, onAboutMe]);
   const swept = isOpen && !closing && !open.phone;
-  const sweepClass = `${styles.sweepable} ${swept ? styles.swept : ""}`;
+  // Each group is pushed a moment after the last (highlighters, ID card, then the iPod)
+  const sweep = (group: keyof typeof SWEEPS, p: Placement) => (swept ? sweptAside(p, SWEEPS[group]) : p);
+  const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? styles.swept : ""}`;
   return (
     <main className={styles.desk}>
       <div className={styles.wood} aria-hidden="true" />
@@ -151,20 +164,35 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
 
       {/* Highlighters and earphones stay off the phone desk */}
       <DeskObject
-        at={swept ? sweptAside(DESK.earphones) : DESK.earphones}
+        at={sweep("ipod", DESK.earphones)}
         elevation="soft"
-        className={`${sweepClass} ${styles.desktopOnly}`}
+        className={`${sweepClass(3)} ${styles.desktopOnly}`}
         settle={settle.phase.ipod}
       >
         <img src="/assets/earphones.png" alt="" />
       </DeskObject>
-      <DeskObject at={DESK.hlY} elevation="soft" className={styles.desktopOnly} settle={settle.phase.highlighters}>
+      <DeskObject
+        at={sweep("highlighters", DESK.hlY)}
+        elevation="soft"
+        className={`${sweepClass(1)} ${styles.desktopOnly}`}
+        settle={settle.phase.highlighters}
+      >
         <Highlighter colour="var(--highlighter-yellow)" />
       </DeskObject>
-      <DeskObject at={DESK.hlP} elevation="soft" className={styles.desktopOnly} settle={settle.phase.highlighters}>
+      <DeskObject
+        at={sweep("highlighters", DESK.hlP)}
+        elevation="soft"
+        className={`${sweepClass(1)} ${styles.desktopOnly}`}
+        settle={settle.phase.highlighters}
+      >
         <Highlighter colour="var(--highlighter-pink)" />
       </DeskObject>
-      <DeskObject at={DESK.hlO} elevation="soft" className={styles.desktopOnly} settle={settle.phase.highlighters}>
+      <DeskObject
+        at={sweep("highlighters", DESK.hlO)}
+        elevation="soft"
+        className={`${sweepClass(1)} ${styles.desktopOnly}`}
+        settle={settle.phase.highlighters}
+      >
         <Highlighter colour="var(--highlighter-orange)" />
       </DeskObject>
 
@@ -180,9 +208,10 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         </div>
       </DeskObject>
       <DeskObject
-        at={DESK.idcard}
+        at={sweep("idcard", DESK.idcard)}
         atMobile={DESK_MOBILE.idcard}
         elevation="lift"
+        className={sweepClass(2)}
         inert={isOpen || cardOpen}
         settle={settle.phase.idcard}
         control={
@@ -202,10 +231,10 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <IdCard />
       </DeskObject>
       <DeskObject
-        at={{ ...(swept ? sweptAside(DESK.ipod) : DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
+        at={{ ...sweep("ipod", DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
         atMobile={DESK_MOBILE.ipod}
         elevation="lift"
-        className={`${sweepClass} ${settle.ipodCue ? styles.cue : ""}`}
+        className={`${sweepClass(3)} ${settle.ipodCue ? styles.cue : ""}`}
         inert={cardOpen}
         settle={settle.phase.ipod}
         control={<IpodButton />}
@@ -224,7 +253,14 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <img src="/assets/lamp-desk-sticker.png" alt="" />
       </DeskObject>
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
-      <DeskObject at={DESK.about} atMobile={DESK_MOBILE.about} inert={isOpen || cardOpen} settle={settle.phase.about}>
+      {/* About me steps away while a folder is open: a click on the desk already goes back */}
+      <DeskObject
+        at={DESK.about}
+        atMobile={DESK_MOBILE.about}
+        inert={isOpen || cardOpen}
+        settle={settle.phase.about}
+        className={swept ? styles.away : styles.here}
+      >
         <AboutMeButton onClick={onAboutMe} />
       </DeskObject>
 

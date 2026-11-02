@@ -123,6 +123,10 @@
   --dur-open-b: 0.52s;
   --dur-close-b: 0.5s;
   --dur-close-a: 0.44s;
+  /* Clearing the desk around an open folder: objects pushed aside and slid back */
+  --dur-push: 0.5s;
+  --dur-return: 0.48s;
+  --return-at: 0.42s; /* after the cover closes, as the folder flies back */
 
   /* Reading view (item 15 step 3): the preview page widens to full screen */
   --dur-read: 0.45s;

@@ -163,19 +163,45 @@
 /* The iPod and earphones, swept aside together while a folder is open (master doc,
    Animation inventory). They glide with phase A of the folder opening and come back
    with the last phase of closing. */
+/* Pushed aside like objects slid across a desk: a quick start, then a long glide that slows
+   to a stop. Across and down ease differently, so each travels on a gentle curve, and it
+   turns a little behind its slide. Groups go one after another (--push). Coming back, they
+   wait for the folder to close its cover, then slide home as it flies back (all done
+   within 1s). */
 .sweepable {
   transition:
     transform var(--dur-lift) var(--ease-lift),
-    --x var(--dur-close-a) var(--ease-close-a) var(--dur-close-b),
-    --y var(--dur-close-a) var(--ease-close-a) var(--dur-close-b),
-    --r var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
+    --x var(--dur-return) cubic-bezier(0.3, 0.05, 0.2, 1) calc(var(--return-at) + var(--push)),
+    --y var(--dur-return) cubic-bezier(0.5, 0, 0.25, 1) calc(var(--return-at) + var(--push)),
+    --r calc(var(--dur-return) + 0.06s) cubic-bezier(0.35, 0, 0.2, 1) calc(var(--return-at) + var(--push));
 }
 .sweepable.swept {
   transition:
     transform var(--dur-lift) var(--ease-lift),
-    --x var(--dur-open-a) var(--ease-open-a),
-    --y var(--dur-open-a) var(--ease-open-a),
-    --r var(--dur-open-a) var(--ease-open-a);
+    --x var(--dur-push) cubic-bezier(0.12, 0.7, 0.25, 1) var(--push),
+    --y var(--dur-push) cubic-bezier(0.35, 0.25, 0.25, 1) var(--push),
+    --r calc(var(--dur-push) + 0.08s) cubic-bezier(0.25, 0.5, 0.2, 1) calc(var(--push) + 0.03s);
+}
+.push1 {
+  --push: 0s;
+}
+.push2 {
+  --push: 0.05s;
+}
+.push3 {
+  --push: 0.1s;
+}
+
+/* About me steps away while a folder is open and comes back once it has closed */
+.away {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease-out,
+    visibility 0s linear 0.2s;
+}
+.here {
+  transition: opacity 0.25s ease-out var(--return-at);
 }
 @media (prefers-reduced-motion: reduce) {
   .sweepable,
