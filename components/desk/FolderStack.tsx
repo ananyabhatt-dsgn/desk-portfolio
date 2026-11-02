@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { DESK } from "@/lib/desk-layout";
 import deskStyles from "./DeskScene.module.css";
 import styles from "./FolderStack.module.css";
 
@@ -14,6 +15,7 @@ import styles from "./FolderStack.module.css";
 //   lower folders slide up out of the stack, then their sheets rise;
 //   Projects' cover tilts forward on its bottom edge and its sheets rise.
 // Leaving reverses it: sheets sink, then the cover closes or the folder slides back.
+// Click (or Enter) opens the folder: it is hidden here while OpenFolder flies a copy of it.
 
 type SheetKind = "case" | "page" | "polaroid";
 type Folder = { name: string; colour: string; sheets: SheetKind; count: number; label: string };
@@ -27,11 +29,11 @@ export const FOLDERS: Folder[] = [
   { name: "Side ventures", colour: "var(--folder-side-ventures)", sheets: "polaroid", count: 3, label: "" },
 ];
 
-const W = 592;
-const H = 456;
+export const W = 592;
+export const H = 456;
 const TAB_W = W / 5; // 1/5-cut tabs: five positions across the folder
 const TAB_H = 28;
-const BACK = 10; // the back panel stands this much above the front cover
+export const BACK = 10; // the back panel stands this much above the front cover
 const STEP = 24; // each lower folder sits this much higher, so a band of it shows (stacked index folders reference, 1 Nov)
 const TOP = -(BACK + STEP * (FOLDERS.length - 1) + TAB_H + 8); // room above the box for tabs
 
@@ -47,7 +49,7 @@ const PROJECTS_RAISED = [-26, -13, 0]; // sheet tops when Projects peeks, back s
 // Slight hand-placed offsets so the stack isn't perfectly squared: sideways shift (scene px)
 // and turn (degrees) for each folder, Projects first. (A fanned-to-the-side version was
 // compared on 1 Nov; Ananya chose this straight one.)
-const NUDGE = [
+export const NUDGE = [
   { dx: 0, rot: 0 },
   { dx: -5, rot: -0.6 },
   { dx: 4, rot: 0.5 },
@@ -58,14 +60,37 @@ const NUDGE = [
 const backTop = (i: number) => -BACK - i * STEP;
 const bottom = (i: number) => H - i * STEP;
 
-// Back panel: body plus a tab with slanted sides and rounded top corners
-function backPath(i: number) {
-  const top = backTop(i);
+// Back panel: body plus a tab with slanted sides and rounded top corners. Its tab sits in
+// position i; top and bottom default to its place in the stack.
+export function backPath(i: number, top = backTop(i), bottomY = bottom(i)) {
   const x0 = i * TAB_W;
   const x1 = x0 + TAB_W;
   const t = top - TAB_H;
   const tab = `L${x0 + 3} ${t + 5}Q${x0 + 4} ${t} ${x0 + 9} ${t}H${x1 - 9}Q${x1 - 4} ${t} ${x1 - 3} ${t + 5}L${x1} ${top}`;
-  return `M0 ${bottom(i)}V${top}${x0 > 0 ? `H${x0}` : ""}${tab}H${W}V${bottom(i)}Z`;
+  return `M0 ${bottomY}V${top}${x0 > 0 ? `H${x0}` : ""}${tab}H${W}V${bottomY}Z`;
+}
+
+// Tab label position for tab i on a back panel whose top edge is at `top`
+export function tabLabelAt(i: number, top = backTop(i)) {
+  return { x: i * TAB_W + TAB_W / 2, y: top - 8 };
+}
+
+// Where folder i's body (the front cover area, W × H) sits on the desk: its centre in
+// scene px and its turn in degrees. A lower folder that is peeking sits SLIDE_UP higher.
+export function folderPose(i: number, peeking: boolean) {
+  const turn = (deg: number, x: number, y: number, ox: number, oy: number) => {
+    const a = (deg * Math.PI) / 180;
+    return [ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a), oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a)];
+  };
+  const { dx, rot } = NUDGE[i];
+  const lift = peeking && i > 0 ? SLIDE_UP : 0;
+  // inside the stack drawing: the folder's own hand-placed nudge
+  let [x, y] = turn(rot, W / 2, H / 2 - i * STEP - lift, W / 2, (backTop(i) + bottom(i)) / 2);
+  x += dx;
+  // the whole stack: turned around its box centre, placed on the desk
+  const f = DESK.folders;
+  [x, y] = turn(f.rotation, x, y, W / 2, H / 2);
+  return { cx: f.x + x, cy: f.y + y, rot: f.rotation + rot };
 }
 
 // The tab alone, open along its base, drawn again over the folder's own sheets so the
@@ -132,7 +157,13 @@ function Sheet({ s, label }: { s: ReturnType<typeof sheetLayout>[number]; label:
   );
 }
 
-export default function FolderStack() {
+export default function FolderStack({
+  openIndex,
+  onOpen,
+}: {
+  openIndex: number | null;
+  onOpen: (i: number, peeking: boolean) => void;
+}) {
   const [peek, setPeek] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -172,7 +203,7 @@ export default function FolderStack() {
           const cy = (backTop(i) + bottom(i)) / 2;
           return (
             <g key={name} transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
-              <g className={styles.folder} data-peek={peek === i} data-lower={i > 0}>
+              <g className={styles.folder} data-peek={peek === i} data-lower={i > 0} data-away={openIndex === i}>
                 <Panel d={backPath(i)} colour={colour} />
                 {layout.map((s) => (
                   <g
@@ -210,6 +241,9 @@ export default function FolderStack() {
                     <Panel d={`M0 0H${W}V${H}H0Z`} colour={colour} />
                   </g>
                 )}
+                {/* A lower folder's front cover only shows while the folder in front of it
+                    is open and off the stack */}
+                {i > 0 && openIndex === i - 1 && <Panel d={`M0 ${-i * STEP}H${W}V${bottom(i)}H0Z`} colour={colour} />}
               </g>
             </g>
           );
@@ -225,7 +259,9 @@ export default function FolderStack() {
           aria-label={name}
           data-peek={peek === i}
           data-lower={i > 0}
+          data-folder-button={i}
           style={{
+            visibility: openIndex === i ? "hidden" : undefined,
             inset: "auto",
             left: 0,
             top: `calc(${backTop(i) - TAB_H} * var(--u))`,
@@ -241,6 +277,11 @@ export default function FolderStack() {
           onPointerLeave={() => stop(i)}
           onFocus={(e) => e.currentTarget.matches(":focus-visible") && start(i, 0)}
           onBlur={() => stop(i)}
+          onClick={() => {
+            onOpen(i, peek === i);
+            clearTimeout(timer.current);
+            setPeek(null);
+          }}
         />
       ))}
     </>

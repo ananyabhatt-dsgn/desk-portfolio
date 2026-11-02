@@ -1,5 +1,8 @@
-/* Sizes are scene px (× --u). The pill stays centred on the 48px circle, so it grows to
-   both sides equally. It carries its own hard shadow (box-shadow follows the round shape). */
+/* Expanding pill (master doc Open decisions item 12): "about me", "close folder" and later
+   "back to my desk". Sizes are scene px (× --u). By default the pill stays centred on the
+   48px circle and grows to both sides equally; data-anchor="start" keeps its left edge
+   pinned and grows to the right. It carries its own hard shadow (box-shadow follows the
+   round shape). */
 .pill {
   --rest-w: calc(48 * var(--u));
   --open-w: calc(var(--label-w, 0px) + 36 * var(--u) + 3px); /* label + 18px padding each side + border */
@@ -22,6 +25,11 @@
     width 0.32s cubic-bezier(0.34, 1.45, 0.64, 1),
     box-shadow var(--dur-lift) var(--ease-lift),
     transform var(--dur-lift) var(--ease-lift);
+}
+
+.pill[data-anchor="start"] {
+  left: 0;
+  translate: none;
 }
 
 /* Drawn arrow: straight stem, open V head, 2.6px stroke, round caps */
@@ -74,10 +82,19 @@
   }
 }
 
+/* The arrow slides out the way it points */
 .pill:focus-visible .arrow,
 .pill:hover .arrow {
   transform: translate(-50%, -190%);
   opacity: 0;
+}
+.pill[data-arrow="down"]:focus-visible .arrow,
+.pill[data-arrow="down"]:hover .arrow {
+  transform: translate(-50%, 90%);
+}
+.pill[data-arrow="left"]:focus-visible .arrow,
+.pill[data-arrow="left"]:hover .arrow {
+  transform: translate(-190%, -50%);
 }
 
 .pill:focus-visible .label,
@@ -115,7 +132,9 @@
     transition: opacity 150ms linear;
   }
   .pill:hover .arrow,
-  .pill:focus-visible .arrow {
+  .pill:focus-visible .arrow,
+  .pill[data-arrow]:hover .arrow,
+  .pill[data-arrow]:focus-visible .arrow {
     transform: translate(-50%, -50%);
   }
   .label,

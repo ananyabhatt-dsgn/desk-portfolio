@@ -23,6 +23,10 @@
 @property --wall { syntax: "<color>"; inherits: true; initial-value: #cfc6b5; }
 @property --sticky-note { syntax: "<color>"; inherits: true; initial-value: #f7e9a0; }
 @property --wood-night-opacity { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* Desk object position and turn, registered so objects can glide (the iPod sweep) */
+@property --x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --y { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --r { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 
 :root {
   /* Fixed colours (same in both themes) */
@@ -86,6 +90,17 @@
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-lift: 180ms;
   --dur-theme: 0.9s;
+
+  /* Folder open (master doc Open decisions item 15): phase A lifts, turns and travels,
+     phase B swings the cover open. Closing plays both backwards, B first. */
+  --ease-open-a: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --ease-open-b: cubic-bezier(0.45, 0, 0.25, 1);
+  --ease-close-a: cubic-bezier(0.75, 0, 0.55, 0.95); /* the open curves run backwards */
+  --ease-close-b: cubic-bezier(0.75, 0, 0.55, 1);
+  --dur-open-a: 0.54s;
+  --dur-open-b: 0.52s;
+  --dur-close-b: 0.5s;
+  --dur-close-a: 0.44s;
 
   transition-property: --ink, --paper, --paper-bright, --accent, --desk, --mat, --mat-grid,
     --folder-projects, --folder-resume, --folder-contact, --folder-half-baked,

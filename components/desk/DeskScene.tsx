@@ -1,18 +1,80 @@
-import { DESK } from "@/lib/desk-layout";
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { DESK, type Placement } from "@/lib/desk-layout";
 import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
-import FolderStack from "./FolderStack";
+import FolderStack, { folderPose } from "./FolderStack";
 import Highlighter from "./Highlighter";
 import IdCard from "./IdCard";
 import LampButton from "./LampButton";
+import OpenFolder, { type Pose } from "./OpenFolder";
 import styles from "./DeskScene.module.css";
 
 // The desk: procedural wood with the cutting mat on top (master doc §1), and every
 // desk object at its docs/layout-data.md position. The scene scales with the
 // viewport width (1280px desktop frame, 390px mobile frame).
 // Clickable objects lift with a hard offset shadow; decorative ones sit with a soft one.
+//
+// Clicking a folder opens it (OpenFolder). While it is open the iPod and earphones are
+// swept aside, the iPod and lamp stay usable, and the rest of the desk is out of reach:
+// a click on it, Esc or "close folder" closes the folder.
+
+const CLOSE_MS = 940;
+const FADE_MS = 150; // reduced motion
+
+// Sweep (master doc, Animation inventory and item 15): the iPod and earphones move as one
+// group, turning around the iPod's centre so the cable stays attached. The iPod ends
+// tilted -14°, partly off-screen bottom left, its screen fully in view, clear of the folder.
+const SWEEP = { turn: -24, from: { x: 71, y: 656.5 }, to: { x: 58, y: 730 } };
+
+function sweptAside(p: Placement): Placement {
+  const a = (SWEEP.turn * Math.PI) / 180;
+  const dx = p.x + p.w / 2 - SWEEP.from.x;
+  const dy = p.y + p.h / 2 - SWEEP.from.y;
+  const cx = SWEEP.to.x + dx * Math.cos(a) - dy * Math.sin(a);
+  const cy = SWEEP.to.y + dx * Math.sin(a) + dy * Math.cos(a);
+  return { ...p, x: cx - p.w / 2, y: cy - p.h / 2, rotation: p.rotation + SWEEP.turn };
+}
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export default function DeskScene() {
+  const [open, setOpen] = useState<{ i: number; pose: Pose } | null>(null);
+  const [closing, setClosing] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const refocus = useRef<number | null>(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const openFolder = (i: number, peeking: boolean) => {
+    if (open) return;
+    setClosing(false);
+    setOpen({ i, pose: folderPose(i, peeking) });
+  };
+
+  const closeFolder = useCallback(() => {
+    if (!open || closing) return;
+    setClosing(true);
+    setOpen({ i: open.i, pose: folderPose(open.i, false) }); // lands back at rest in the stack
+    timer.current = setTimeout(() => {
+      // Hand keyboard focus back to the folder's tab if it was inside the folder
+      const focus = document.activeElement;
+      if (!focus || focus === document.body || focus.closest('[role="dialog"]')) refocus.current = open.i;
+      setOpen(null);
+      setClosing(false);
+    }, reducedMotion() ? FADE_MS : CLOSE_MS);
+  }, [open, closing]);
+
+  useEffect(() => {
+    if (open || refocus.current === null) return;
+    document.querySelector<HTMLElement>(`[data-folder-button="${refocus.current}"]`)?.focus({ preventScroll: true });
+    refocus.current = null;
+  }, [open]);
+
+  const isOpen = open !== null;
+  const swept = isOpen && !closing;
+  const sweepClass = `${styles.sweepable} ${swept ? styles.swept : ""}`;
   return (
     <main className={styles.desk}>
       <div className={styles.wood} aria-hidden="true" />
@@ -27,7 +89,7 @@ export default function DeskScene() {
 
       {/* Desktop objects. The mobile desk is recomposed in Step 10. */}
       <div className={styles.desktopOnly}>
-        <DeskObject at={DESK.earphones} elevation="soft">
+        <DeskObject at={swept ? sweptAside(DESK.earphones) : DESK.earphones} elevation="soft" className={sweepClass}>
           <img src="/assets/earphones.png" alt="" />
         </DeskObject>
         <DeskObject at={DESK.hlY} elevation="soft">
@@ -39,30 +101,34 @@ export default function DeskScene() {
         <DeskObject at={DESK.hlO} elevation="soft">
           <Highlighter colour="var(--highlighter-orange)" />
         </DeskObject>
-        <DeskObject at={DESK.folders} elevation="lift">
-          <FolderStack />
+        <DeskObject at={DESK.folders} elevation="lift" inert={isOpen}>
+          <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} />
         </DeskObject>
         <DeskObject
           at={DESK.idcard}
           elevation="lift"
+          inert={isOpen}
           control={<button type="button" className={styles.hit} aria-label="Open ID card" data-tooltip="Open ID card" data-hit />}
         >
           <IdCard />
         </DeskObject>
         <DeskObject
-          at={DESK.ipod}
+          at={{ ...(swept ? sweptAside(DESK.ipod) : DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
           elevation="lift"
+          className={sweepClass}
           control={<button type="button" className={styles.hit} aria-label="Play music" data-tooltip="Play music" data-hit />}
         >
           <img src="/assets/ipod-sticker.png" alt="" />
         </DeskObject>
-        <DeskObject at={DESK.lamp} elevation="lift" control={<LampButton />}>
+        <DeskObject at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }} elevation="lift" control={<LampButton />}>
           <img src="/assets/lamp-desk-sticker.png" alt="" />
         </DeskObject>
-        {/* The pill carries its own shadow and lift (AboutMeButton.module.css) */}
-        <DeskObject at={DESK.about}>
+        {/* The pill carries its own shadow and lift (PillButton.module.css) */}
+        <DeskObject at={DESK.about} inert={isOpen}>
           <AboutMeButton />
         </DeskObject>
+
+        {open && <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />}
       </div>
     </main>
   );

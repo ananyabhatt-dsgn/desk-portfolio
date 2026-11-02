@@ -35,6 +35,11 @@
   transition-delay: 0s;
 }
 
+/* The folder that is open is off the stack (OpenFolder draws it) */
+.folder[data-away="true"] {
+  visibility: hidden;
+}
+
 /* Sheet labels only show while peeking (at rest just the sheet edges peek) */
 .sheetLabel {
   opacity: 0;

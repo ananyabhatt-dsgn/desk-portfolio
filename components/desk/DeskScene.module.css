@@ -73,7 +73,11 @@
   height: 100%;
 }
 
-/* Decorative objects: soft shadow, no outline (guardrails Do 6) */
+/* Decorative objects: soft shadow, no outline (guardrails Do 6). Clicks pass through
+   them to the desk. */
+.soft {
+  pointer-events: none;
+}
 .soft .shadow {
   filter: drop-shadow(var(--shadow-soft));
 }
@@ -111,6 +115,30 @@
 }
 .lift:has([data-hit]:active) .shadow {
   filter: drop-shadow(var(--shadow-pressed));
+}
+
+/* The iPod and earphones, swept aside together while a folder is open (master doc,
+   Animation inventory). They glide with phase A of the folder opening and come back
+   with the last phase of closing. */
+.sweepable {
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    --x var(--dur-close-a) var(--ease-close-a) var(--dur-close-b),
+    --y var(--dur-close-a) var(--ease-close-a) var(--dur-close-b),
+    --r var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
+}
+.sweepable.swept {
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    --x var(--dur-open-a) var(--ease-open-a),
+    --y var(--dur-open-a) var(--ease-open-a),
+    --r var(--dur-open-a) var(--ease-open-a);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweepable,
+  .sweepable.swept {
+    transition: transform var(--dur-lift) var(--ease-lift);
+  }
 }
 
 /* An invisible clickable area laid over a picture; the picture does the showing. */

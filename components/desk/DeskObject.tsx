@@ -17,12 +17,14 @@ export default function DeskObject({
   control,
   elevation,
   className = "",
+  inert,
 }: {
   at: Placement;
   children: ReactNode;
   control?: ReactNode;
   elevation?: "lift" | "soft";
   className?: string;
+  inert?: boolean; // out of reach (no clicks, no keyboard) while a folder is open
 }) {
   const style = {
     "--x": at.x,
@@ -34,7 +36,7 @@ export default function DeskObject({
   } as CSSProperties;
   const elevationClass = elevation === "lift" ? styles.lift : elevation === "soft" ? styles.soft : "";
   return (
-    <div className={`${styles.object} ${elevationClass} ${className}`} style={style}>
+    <div className={`${styles.object} ${elevationClass} ${className}`} style={style} inert={inert}>
       <div className={styles.shadow}>
         <div className={styles.rotor}>{children}</div>
       </div>
