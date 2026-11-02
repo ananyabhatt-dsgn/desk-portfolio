@@ -8,7 +8,8 @@
     "start": "next start",
     "shots": "node scripts/screenshots.mjs",
     "bake:wood": "node scripts/bake-wood.mjs",
-    "bake:paper": "node scripts/bake-paper.mjs"
+    "bake:paper": "node scripts/bake-paper.mjs",
+    "bake:board": "node scripts/bake-board.mjs"
   },
   "dependencies": {
     "next": "16.4.3",

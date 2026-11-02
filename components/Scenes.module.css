@@ -1,0 +1,60 @@
+/* The camera pan between the desk (below) and the notice board (above). Each scene fills
+   the screen; the one out of view hides once the pan has finished. */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  transition:
+    transform var(--dur-pan) var(--ease-pan),
+    visibility 0s linear var(--dur-pan);
+}
+
+.desk {
+  transform: translateY(0);
+}
+.board {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+.world[data-view="board"] .desk {
+  transform: translateY(100%);
+  visibility: hidden;
+}
+.world[data-view="board"] .board {
+  transform: translateY(0);
+  visibility: visible;
+  transition:
+    transform var(--dur-pan) var(--ease-pan),
+    visibility 0s;
+}
+.world[data-view="desk"] .desk {
+  transition:
+    transform var(--dur-pan) var(--ease-pan),
+    visibility 0s;
+}
+
+/* Reduced motion: no pan, a 150ms cross-fade */
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .world[data-view] .scene {
+    transform: none;
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 150ms;
+  }
+  .board {
+    opacity: 0;
+  }
+  .world[data-view="board"] .board {
+    opacity: 1;
+    transition: opacity 150ms linear;
+  }
+  .world[data-view="board"] .desk {
+    opacity: 0;
+  }
+  .world[data-view="desk"] .desk {
+    opacity: 1;
+    transition: opacity 150ms linear;
+  }
+}

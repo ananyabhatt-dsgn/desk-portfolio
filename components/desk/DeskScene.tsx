@@ -24,6 +24,7 @@ import styles from "./DeskScene.module.css";
 // swept aside, the iPod and lamp stay usable, and the rest of the desk is out of reach:
 // a click on it, Esc or "close folder" closes the folder.
 // The ID card peeks its back on hover and opens into a spread on click (IdCardSpread).
+// About me (or scrolling up) looks up at the notice board (Scenes).
 
 const CLOSE_MS = 940;
 const FADE_MS = 150; // reduced motion
@@ -45,7 +46,7 @@ function sweptAside(p: Placement): Placement {
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function DeskScene() {
+export default function DeskScene({ active, onAboutMe }: { active: boolean; onAboutMe: () => void }) {
   const [open, setOpen] = useState<{ i: number; pose: Pose } | null>(null);
   const [closing, setClosing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -102,6 +103,24 @@ export default function DeskScene() {
 
   const isOpen = open !== null;
   const cardOpen = card !== "closed"; // the desk behind is out of reach
+
+  // Scrolling up looks up at the notice board (only from the bare desk)
+  useEffect(() => {
+    if (!active || isOpen || cardOpen) return;
+    let total = 0;
+    let reset: ReturnType<typeof setTimeout> | undefined;
+    const onWheel = (e: WheelEvent) => {
+      total += e.deltaY;
+      clearTimeout(reset);
+      reset = setTimeout(() => (total = 0), 250);
+      if (total < -60) onAboutMe();
+    };
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      clearTimeout(reset);
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, [active, isOpen, cardOpen, onAboutMe]);
   const swept = isOpen && !closing;
   const sweepClass = `${styles.sweepable} ${swept ? styles.swept : ""}`;
   return (
@@ -174,7 +193,7 @@ export default function DeskScene() {
         </DeskObject>
         {/* The pill carries its own shadow and lift (PillButton.module.css) */}
         <DeskObject at={DESK.about} inert={isOpen || cardOpen}>
-          <AboutMeButton />
+          <AboutMeButton onClick={onAboutMe} />
         </DeskObject>
 
         {open && <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />}

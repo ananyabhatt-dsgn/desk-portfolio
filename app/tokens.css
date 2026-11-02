@@ -47,6 +47,8 @@
   /* Lamp light (the only gradients allowed, guardrails Don't 1) */
   --lamp-burst: rgba(255, 226, 160, 0.85); /* #FFE2A0 at 85% */
   --lamp-glow: rgba(255, 206, 130, 0.16);
+  /* The red thread on the notice board (guardrails Do 7), same in both themes */
+  --thread: #c8442f;
 
   /* Wood tones, used by scripts/bake-wood.mjs to make the two desk textures */
   --wood-day-from: #c9a679;
@@ -97,6 +99,9 @@
   --dur-theme: 0.9s;
   --dur-burst-on: 0.9s; /* light expands from the lamp shade */
   --dur-burst-off: 0.7s; /* and contracts back into it */
+  /* Desk to notice board: the camera pans up and back down (master doc item 18) */
+  --dur-pan: 0.8s;
+  --ease-pan: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Folder open (master doc Open decisions item 15): phase A lifts, turns and travels,
      phase B swings the cover open. Closing plays both backwards, B first. */

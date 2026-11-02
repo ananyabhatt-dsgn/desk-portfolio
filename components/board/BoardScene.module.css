@@ -1,0 +1,132 @@
+/* The notice board scene, front view. Sizes are scene px (× --u, set on the scene).
+   Layers: wall, desk strip, board, pool of light, chalk spaces (2), pieces (3 to 4),
+   thread and pins (30), lamp (40), back to my desk (41), settings (42). */
+
+.scene {
+  --u: calc(100vw / 1280);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+}
+
+/* Cubicle wall: oatmeal woven fabric, charcoal at night (item 19) */
+.wall {
+  position: absolute;
+  inset: 0;
+  background-color: var(--wall);
+  background-image: url("/textures/wall-weave.webp");
+  background-size: calc(128 * var(--u));
+}
+
+.wood {
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/wood-day.webp");
+  background-size: calc(1280 * var(--u)) calc(1024 * var(--u));
+}
+.woodNight {
+  background-image: url("/textures/wood-night.webp");
+  opacity: var(--wood-night-opacity);
+}
+
+.deskStrip {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-top: 1px solid color-mix(in srgb, var(--ink-fixed) 35%, transparent);
+}
+
+/* The frame: four mitred lengths of wood with a soft shadow on the wall */
+.frame {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: var(--shadow-soft);
+}
+.mitres {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: color-mix(in srgb, var(--ink-fixed) 40%, transparent);
+  stroke-width: 1;
+}
+/* Green chalk surface (the mat's green, softened by chalk dust), set into the frame */
+.surface {
+  position: absolute;
+  background-color: var(--mat);
+  background-image: url("/textures/chalk-dust.webp");
+  background-size: calc(512 * var(--u));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink-fixed) 55%, transparent),
+    inset -2px 3px 6px color-mix(in srgb, var(--ink-fixed) 45%, transparent);
+}
+
+.pool {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--lamp-glow), transparent);
+  opacity: var(--lamp-glow-opacity);
+  pointer-events: none;
+}
+
+/* A blank chalk space: the faint smudge of an erased title, waiting to be written */
+.chalkSpace {
+  position: absolute;
+  z-index: 2;
+  border-radius: 40%;
+  background: color-mix(in srgb, var(--paper-fixed) 15%, transparent);
+  filter: blur(calc(8 * var(--u)));
+}
+
+.thread {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  width: calc(1280 * var(--u));
+  height: calc(800 * var(--u));
+  overflow: visible;
+  pointer-events: none;
+}
+/* Accent thread, 1.6px, with a soft offset shadow (item 20) */
+.threadLine {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  filter: drop-shadow(var(--shadow-soft));
+}
+/* Black round map pins, glossy with a small highlight */
+.pinShadow {
+  fill: var(--ink-fixed);
+  opacity: 0.35;
+  filter: blur(1.5px);
+}
+.pinHead {
+  fill: var(--ink-fixed);
+}
+.pinShine {
+  fill: var(--paper-fixed);
+  opacity: 0.7;
+}
+
+/* The lamp's off and on photos; the on one fades in with the dark theme */
+.lampOn {
+  position: absolute;
+  inset: 0;
+  opacity: var(--lamp-glow-opacity);
+}
+.lampHit {
+  clip-path: url(#board-lamp-shape);
+}
+.defs {
+  position: absolute;
+}
+
+.settings {
+  z-index: 42;
+}

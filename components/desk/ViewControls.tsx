@@ -25,17 +25,18 @@ export function CloseButton({ className = "", onClick }: { className?: string; o
 }
 
 // Settings (master doc Components, §7): state shown by the icon's shape.
-export function Settings({ className = "" }: { className?: string }) {
+// Where the lamp is in view (the notice board), only the speaker shows.
+export function Settings({ className = "", bulb = true }: { className?: string; bulb?: boolean }) {
   return (
     <div className={`${className} ${styles.settings}`}>
       <MusicButton />
-      <BulbButton />
+      {bulb && <BulbButton />}
     </div>
   );
 }
 
 // The speaker: sound waves while music plays, a cross while it is off
-function MusicButton() {
+export function MusicButton() {
   const playing = useMusicPlaying();
   const label = playing ? "Music off" : "Music on";
   return (

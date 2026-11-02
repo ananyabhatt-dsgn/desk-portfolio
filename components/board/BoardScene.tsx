@@ -1,0 +1,176 @@
+"use client";
+
+import { useEffect } from "react";
+import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, STAGE_TITLES, pinPosition, sizeOf } from "@/lib/board-layout";
+import { switchTheme, useTheme } from "@/lib/useTheme";
+import DeskObject from "../desk/DeskObject";
+import PillButton from "../desk/PillButton";
+import { Settings } from "../desk/ViewControls";
+import deskStyles from "../desk/DeskScene.module.css";
+import { BoardPiece } from "./BoardPieces";
+import styles from "./BoardScene.module.css";
+
+// The notice board (master doc, Notice board scene; items 18 to 20). Front view of the
+// cubicle wall: a framed green board drawn in code, the reusable pieces at their layout
+// positions, black pins and the red thread, the board lamp standing on the desk's far
+// edge, and "back to my desk". Esc, the pill or scrolling down goes back to the desk.
+
+export default function BoardScene({ active, onBack }: { active: boolean; onBack: () => void }) {
+  // Esc or a scroll down goes back to the desk
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onBack();
+    let total = 0;
+    let reset: ReturnType<typeof setTimeout> | undefined;
+    const onWheel = (e: WheelEvent) => {
+      total += e.deltaY;
+      clearTimeout(reset);
+      reset = setTimeout(() => (total = 0), 250);
+      if (total > 60) onBack();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      clearTimeout(reset);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, [active, onBack]);
+
+  const { board, deskStrip } = BOARD;
+  const place = (x: number, y: number, w: number, h: number) => ({
+    left: `calc(${x} * var(--u))`,
+    top: `calc(${y} * var(--u))`,
+    width: `calc(${w} * var(--u))`,
+    height: `calc(${h} * var(--u))`,
+  });
+
+  return (
+    <section className={styles.scene} aria-label="Notice board" tabIndex={-1} data-board-scene>
+      <div className={styles.wall} aria-hidden="true" />
+      <div className={styles.deskStrip} style={place(0, deskStrip.y, 1280, deskStrip.h)} aria-hidden="true">
+        <div className={styles.wood} />
+        <div className={`${styles.wood} ${styles.woodNight}`} />
+      </div>
+
+      {/* The board: wooden frame (the desk's own wood), green chalk surface */}
+      <div className={styles.frame} style={place(board.x, board.y, board.w, board.h)} aria-hidden="true">
+        <div className={styles.wood} />
+        <div className={`${styles.wood} ${styles.woodNight}`} />
+        <svg className={styles.mitres} viewBox={`0 0 ${board.w} ${board.h}`} preserveAspectRatio="none">
+          {[
+            [0, 0, board.frame, board.frame],
+            [board.w, 0, board.w - board.frame, board.frame],
+            [0, board.h, board.frame, board.h - board.frame],
+            [board.w, board.h, board.w - board.frame, board.h - board.frame],
+          ].map(([x1, y1, x2, y2], k) => (
+            <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+        <div className={styles.surface} style={{ inset: `calc(${board.frame} * var(--u))` }} />
+      </div>
+
+      {/* Dark theme: the lamp head casts a warm pool of light on the board */}
+      <div className={styles.pool} style={place(BOARD_LAMP_SHADE.x - 620, BOARD_LAMP_SHADE.y - 300, 840, 840)} aria-hidden="true" />
+
+      {/* Stage titles: blank chalk spaces until Ananya writes them */}
+      {STAGE_TITLES.map((t) => (
+        <div
+          key={t.id}
+          className={styles.chalkSpace}
+          style={{ ...place(t.x, t.y - 30, 230, 44), transform: `rotate(${t.rotation}deg)` }}
+          aria-hidden="true"
+        />
+      ))}
+
+      {BOARD_ITEMS.map((item) => {
+        const { w, h } = sizeOf(item);
+        return (
+          <DeskObject key={item.id} at={{ x: item.x, y: item.y, w, h, rotation: item.rotation, layer: item.layer }} elevation="soft">
+            <BoardPiece item={item} />
+          </DeskObject>
+        );
+      })}
+
+      <ThreadAndPins />
+
+      <BoardLamp />
+      <svg width="0" height="0" className={styles.defs} aria-hidden="true">
+        <clipPath id="board-lamp-shape" clipPathUnits="objectBoundingBox">
+          {/* shade, arm, base: traced from the 436 × 674 photo */}
+          <path transform="scale(0.0022936 0.0014837)" d={LAMP_OUTLINE} />
+        </clipPath>
+      </svg>
+
+      <DeskObject at={BOARD.back}>
+        <PillButton label="back to my desk" name="Back to my desk" arrow="down" onClick={onBack} />
+      </DeskObject>
+
+      <Settings className={styles.settings} bulb={false} />
+    </section>
+  );
+}
+
+// The red thread runs pin to pin, left to right, with a natural sag; black map pins on top
+function ThreadAndPins() {
+  const pins = BOARD_ITEMS.filter((i) => i.pin)
+    .map(pinPosition)
+    .sort((a, b) => a.x - b.x);
+  const path = pins
+    .map((p, k) => {
+      if (k === 0) return `M${p.x} ${p.y}`;
+      const a = pins[k - 1];
+      const slack = 0.15 * Math.hypot(p.x - a.x, p.y - a.y) + 12; // dips below the lower pin
+      const low = Math.max(a.y, p.y) + slack * 1.33;
+      const dx = p.x - a.x;
+      return `C${a.x + dx * 0.2} ${low} ${p.x - dx * 0.2} ${low} ${p.x} ${p.y}`;
+    })
+    .join("");
+  return (
+    <svg className={styles.thread} viewBox="0 0 1280 800" aria-hidden="true">
+      <path d={path} className={styles.threadLine} />
+      {pins.map((p, k) => (
+        <g key={k} transform={`translate(${p.x} ${p.y})`}>
+          <ellipse cx={-2.5} cy={3.5} rx={10.5} ry={10} className={styles.pinShadow} />
+          <circle r={11.5} className={styles.pinHead} />
+          <ellipse cx={-3.6} cy={-4.2} rx={3.6} ry={2.4} transform="rotate(-30 -3.6 -4.2)" className={styles.pinShine} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// Board lamp (lamp2): front view, off and on photos cross-fading with the theme. Any
+// visible part switches light and dark; the clickable shape follows the lamp's outline.
+function BoardLamp() {
+  const label = useTheme() === "dark" ? "Turn lamp off" : "Turn lamp on";
+  return (
+    <DeskObject
+      at={BOARD.lamp}
+      elevation="lift"
+      control={
+        <button
+          type="button"
+          className={`${deskStyles.hit} ${styles.lampHit}`}
+          aria-label={label}
+          data-tooltip="Turn lamp on"
+          data-tooltip-dark="Turn lamp off"
+          data-hit
+          onClick={() => {
+            const u = window.innerWidth / 1280;
+            switchTheme({ x: BOARD_LAMP_SHADE.x * u, y: BOARD_LAMP_SHADE.y * u });
+          }}
+        />
+      }
+    >
+      <img src="/assets/lamp-board-off-sticker.png" alt="" />
+      <img src="/assets/lamp-board-on-sticker.png" alt="" className={styles.lampOn} />
+    </DeskObject>
+  );
+}
+
+const LAMP_OUTLINE = [
+  "M5 150L45 100L110 70L175 52L215 40L230 18L262 6L285 26L264 62L252 100L244 210L212 294L160 280L90 230L18 182Z",
+  "M240 92L325 120L358 148L356 190L392 270L398 310L366 334L332 440L290 548L254 546L298 430L334 320L328 212L316 172L244 142Z",
+  "M158 604L198 564L250 544L302 548L346 574L370 612L372 658L300 674L198 670L156 650Z",
+].join("");
