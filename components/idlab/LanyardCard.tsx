@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Field, HAND, LABEL, RULE } from "@/components/desk/IdCard";
-import { EmailChip } from "@/components/desk/IdCardBack";
+import { EMAIL, useCopy } from "@/components/desk/IdCardBack";
 import styles from "./LanyardCard.module.css";
 
 // ID card idea 1 of 3: a vertical membership card in a clear, metal-rimmed badge case,
@@ -13,6 +13,14 @@ import styles from "./LanyardCard.module.css";
 // Do 3 and Don't 3, trial only) and "ink" (within the guardrails).
 
 const DISPLAY = { fontFamily: "var(--font-display)", fill: "var(--ink-fixed)", fontWeight: 600 };
+
+// Ways to reach Ananya, listed on the back. Email copies on click; a row with an href
+// opens it in a new tab, any other row copies its handle. Handles and links are TBD.
+const CONTACTS: { label: string; value: string; href?: string }[] = [
+  { label: "Email", value: EMAIL },
+  { label: "Instagram", value: "TBD" },
+  { label: "LinkedIn", value: "TBD" },
+];
 
 export type Look = "blue" | "ink";
 
@@ -56,9 +64,7 @@ export default function LanyardCard({ look = "blue" }: { look?: Look }) {
             <span className={styles.slot} aria-hidden="true" />
             <div className={styles.card} data-look={look}>
               <Back caps={look === "blue"} />
-              <span onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-                <EmailChip className={styles.chipAt} />
-              </span>
+              <ContactRows caps={look === "blue"} />
             </div>
             <CaseDetails />
           </div>
@@ -168,12 +174,61 @@ function Back({ caps }: { caps: boolean }) {
       </text>
       <line x1={14} x2={202} y1={44} y2={44} strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ stroke: "var(--ink-fixed)" }} />
 
-      <Ruled y={70} label={up("Skills")} lines={["TBD", "", ""]} />
-      <Ruled y={170} label={up("Software")} lines={["TBD", "", ""]} />
-      <text x={14} y={270} fontSize={9} style={LABEL}>
+      <Ruled y={64} label={up("Skills")} lines={["TBD", "", ""]} />
+      <Ruled y={142} label={up("Software")} lines={["TBD", "", ""]} />
+      <text x={14} y={226} fontSize={9} style={LABEL}>
         {up("Contact")}
       </text>
+
+      {/* WhatsApp QR code: a dashed placeholder until Ananya supplies the code */}
+      <rect x={150} y={266} width={52} height={52} rx={3} strokeWidth={1} strokeDasharray="3 3" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)", opacity: 0.6 }} />
+      <text x={176} y={295} fontSize={9} textAnchor="middle" style={LABEL}>
+        {up("QR TBD")}
+      </text>
+      <text x={176} y={330} fontSize={9} textAnchor="middle" style={LABEL}>
+        {up("WhatsApp")}
+      </text>
     </svg>
+  );
+}
+
+// The contact rows are real buttons and links laid over the card, set as plain typed
+// text on dotted rules. Clicks here never flip the card.
+function ContactRows({ caps }: { caps: boolean }) {
+  const up = caser(caps);
+  return (
+    <ul className={styles.contacts} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+      {CONTACTS.map((c) => (
+        <li key={c.label} className={styles.contactRow} data-wide={c.label === "Email"}>
+          <span className={styles.contactLabel}>{up(c.label)}</span>
+          {c.href ? (
+            <a className={styles.contactValue} href={c.href} target="_blank" rel="noreferrer">
+              {c.value}
+            </a>
+          ) : (
+            <CopyValue label={c.label} value={c.value} />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Click to copy, then "Copied!" just above the text for 2s, read out politely
+function CopyValue({ label, value }: { label: string; value: string }) {
+  const { copied, copy } = useCopy(value);
+  return (
+    <span className={styles.copySpot}>
+      <button type="button" className={styles.contactValue} aria-label={`Copy ${label.toLowerCase()}: ${value}`} onClick={copy}>
+        {value}
+      </button>
+      <span className={styles.toast} data-show={copied} aria-hidden="true">
+        Copied!
+      </span>
+      <span className={styles.spoken} role="status" aria-live="polite">
+        {copied ? "Copied!" : ""}
+      </span>
+    </span>
   );
 }
 
@@ -184,7 +239,7 @@ function Ruled({ y, label, lines }: { y: number; label: string; lines: string[] 
         {label}
       </text>
       {lines.map((line, k) => {
-        const base = y + 24 + k * 24;
+        const base = y + 20 + k * 20;
         return (
           <g key={k}>
             <text x={15} y={base - 4} fontSize={14} style={HAND}>

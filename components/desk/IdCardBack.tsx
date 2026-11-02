@@ -50,24 +50,30 @@ export default function IdCardBack({ interactive = false }: { interactive?: bool
   );
 }
 
-// Click to copy, then a "Copied!" toast beside it for 2s, read out politely.
-// className places the chip elsewhere (the ID card ideas page).
-export function EmailChip({ className = "" }: { className?: string }) {
+// Copies text; copied is true for 2s afterwards, for the "Copied!" toast.
+// Shared with the ID card ideas page.
+export function useCopy(text: string) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
-    const done = await writeClipboard(EMAIL);
+    const done = await writeClipboard(text);
     if (!done) return;
     setCopied(false);
     requestAnimationFrame(() => setCopied(true)); // show again even if already showing
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
+  return { copied, copy };
+}
+
+// Click to copy, then a "Copied!" toast beside it for 2s, read out politely
+function EmailChip() {
+  const { copied, copy } = useCopy(EMAIL);
 
   return (
-    <span className={`${styles.chipSpot} ${className}`}>
+    <span className={styles.chipSpot}>
       <button type="button" className={`${styles.chip} ${styles.live}`} aria-label={`Copy email: ${EMAIL}`} data-tooltip="Copy email" onClick={copy}>
         {EMAIL}
       </button>
