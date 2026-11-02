@@ -73,9 +73,9 @@
 
 /* Contact on the back: email across the full width, Instagram and LinkedIn side by side */
 .contactsAt {
-  left: calc(14 * var(--cu));
+  left: calc(22 * var(--cu));
   top: calc(148 * var(--cu));
-  width: calc(314 * var(--cu));
+  width: calc(304 * var(--cu));
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: calc(14 * var(--cu));
