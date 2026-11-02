@@ -28,7 +28,7 @@
   line-height: 1.4;
 }
 
-/* Switch between the two looks: the current one is underlined */
+/* Switch between ideas, and idea 1's looks: the current one is underlined */
 .looks {
   display: flex;
   gap: 16px;
@@ -62,5 +62,13 @@
   }
   .caption h1 {
     font-size: 24px;
+  }
+  /* Idea 2 has no strap, so its caption stays on top and the card fills the rest */
+  .page[data-idea="2"] .caption {
+    order: 0;
+    padding-bottom: 0;
+  }
+  .page[data-idea="2"] > :last-child {
+    flex: 1;
   }
 }

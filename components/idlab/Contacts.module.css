@@ -1,0 +1,93 @@
+/* Contact rows on an ID card back: label, then the value on a dotted rule. Sizes are in
+   card units (--cu, set by the card); each row is 28 units tall, about 44px on the ideas
+   page. The card places the list with its own class (left, top, width). */
+.contacts {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-fixed);
+}
+.contactRow {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(4 * var(--cu));
+  height: calc(28 * var(--cu));
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink-fixed) 45%, transparent);
+}
+.contactLabel {
+  flex: none;
+  width: calc(48 * var(--cu));
+  padding-bottom: calc(4 * var(--cu));
+  font-family: var(--font-body);
+  font-size: calc(9 * var(--cu));
+  line-height: 1;
+  opacity: 0.75;
+}
+.copySpot {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+}
+.contactValue {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 calc(3 * var(--cu));
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: calc(10 * var(--cu));
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.contactValue:hover,
+.contactValue:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* "Copied!": the ink label just above the copied text; slides up 8px, fades */
+.toast {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--ink-fixed);
+  color: var(--paper-fixed);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+  pointer-events: none;
+}
+.toast[data-show="true"] {
+  opacity: 1;
+  transform: none;
+}
+/* Heard by screen readers, not seen */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transform: none;
+  }
+}

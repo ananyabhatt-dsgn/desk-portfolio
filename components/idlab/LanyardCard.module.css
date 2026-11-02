@@ -121,32 +121,25 @@
   box-shadow: var(--shadow-rest);
   transition: box-shadow var(--dur-lift) var(--ease-lift);
 }
-/* The back is mirrored by the turn, so its shadow is drawn mirrored to land bottom left */
+/* The back starts turned away; the flip turns it to face us, so its shadow needs no change */
 .back {
   position: absolute;
   inset: 0;
   transform: rotateY(180deg);
-  box-shadow: 4px 4px 0 var(--ink-fixed);
 }
 @media (hover: hover) {
   .flipper:hover {
     translate: 3px -3px;
   }
-  .flipper:hover .front {
+  .flipper:hover .case {
     box-shadow: var(--shadow-hover);
-  }
-  .flipper:hover .back {
-    box-shadow: 7px 7px 0 var(--ink-fixed);
   }
 }
 .flipper:focus-visible {
   translate: 3px -3px;
 }
-.flipper:focus-visible .front {
+.flipper:focus-visible .case {
   box-shadow: var(--shadow-hover);
-}
-.flipper:focus-visible .back {
-  box-shadow: 7px 7px 0 var(--ink-fixed);
 }
 .flipper:active {
   translate: -4px 4px;
@@ -231,94 +224,11 @@
   opacity: 0.16;
 }
 
-/* Contact rows on the back, under "Contact": label, then the value on a dotted rule.
-   Each row is 28 card units tall, about 44px on the ideas page. */
-.contacts {
-  position: absolute;
+/* Contact rows on the back, under "Contact" */
+.contactsAt {
   left: calc(14 * var(--cu));
   top: calc(232 * var(--cu));
   width: calc(188 * var(--cu));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--ink-fixed);
-}
-.contactRow {
-  display: flex;
-  align-items: flex-end;
-  gap: calc(4 * var(--cu));
-  height: calc(28 * var(--cu));
-  border-bottom: 1px dotted color-mix(in srgb, var(--ink-fixed) 45%, transparent);
-}
-.contactLabel {
-  flex: none;
-  width: calc(48 * var(--cu));
-  padding-bottom: calc(4 * var(--cu));
-  font-family: var(--font-body);
-  font-size: calc(9 * var(--cu));
-  line-height: 1;
-  opacity: 0.75;
-}
-.copySpot {
-  position: relative;
-  display: flex;
-  height: 100%;
-  min-width: 0;
-}
-.contactValue {
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
-  margin: 0;
-  padding: 0 0 calc(3 * var(--cu));
-  border: 0;
-  background: none;
-  color: inherit;
-  font-family: var(--font-body);
-  font-size: calc(10 * var(--cu));
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-}
-.contactValue:hover,
-.contactValue:focus-visible {
-  outline: none;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* "Copied!": the ink label just above the copied text; slides up 8px, fades */
-.toast {
-  position: absolute;
-  left: 0;
-  bottom: 100%;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--ink-fixed);
-  color: var(--paper-fixed);
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.4;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.2s ease-out,
-    transform 0.2s ease-out;
-  pointer-events: none;
-}
-.toast[data-show="true"] {
-  opacity: 1;
-  transform: none;
-}
-/* Heard by screen readers, not seen */
-.spoken {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 /* Reduced motion: no sway or swing, and the sides cross-fade instead of turning */
@@ -347,9 +257,6 @@
     transition:
       opacity 150ms linear,
       box-shadow 150ms linear;
-  }
-  .toast {
-    transform: none;
   }
   .back,
   .flipper[data-flipped="true"] .front {

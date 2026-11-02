@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Field, HAND, LABEL, RULE } from "@/components/desk/IdCard";
-import { EMAIL, useCopy } from "@/components/desk/IdCardBack";
+import ContactRows, { caser } from "./Contacts";
 import styles from "./LanyardCard.module.css";
 
 // ID card idea 1 of 3: a vertical membership card in a clear, metal-rimmed badge case,
@@ -13,14 +13,6 @@ import styles from "./LanyardCard.module.css";
 // Do 3 and Don't 3, trial only) and "ink" (within the guardrails).
 
 const DISPLAY = { fontFamily: "var(--font-display)", fill: "var(--ink-fixed)", fontWeight: 600 };
-
-// Ways to reach Ananya, listed on the back (2 Nov). Email copies on click; a row with an
-// href opens it in a new tab, any other row copies its value.
-const CONTACTS: { label: string; value: string; href?: string }[] = [
-  { label: "Email", value: EMAIL },
-  { label: "Instagram", value: "@ananyabhatt90", href: "https://www.instagram.com/ananyabhatt90/" },
-  { label: "LinkedIn", value: "ananya-bhatt-dsgn", href: "https://www.linkedin.com/in/ananya-bhatt-dsgn/" },
-];
 
 export type Look = "blue" | "ink";
 
@@ -64,7 +56,7 @@ export default function LanyardCard({ look = "blue" }: { look?: Look }) {
             <span className={styles.slot} aria-hidden="true" />
             <div className={styles.card} data-look={look}>
               <Back caps={look === "blue"} />
-              <ContactRows caps={look === "blue"} />
+              <ContactRows format={caser(look === "blue")} className={styles.contactsAt} />
             </div>
             <CaseDetails />
           </div>
@@ -102,8 +94,6 @@ function BadgeClip() {
   );
 }
 
-// Capital labels for the blue look; handwritten values keep their own case
-const caser = (caps: boolean) => (s: string) => (caps ? s.toUpperCase() : s);
 
 function Front({ caps }: { caps: boolean }) {
   const up = caser(caps);
@@ -180,46 +170,6 @@ function Back({ caps }: { caps: boolean }) {
         {up("Contact")}
       </text>
     </svg>
-  );
-}
-
-// The contact rows are real buttons and links laid over the card, set as plain typed
-// text on dotted rules. Clicks here never flip the card.
-function ContactRows({ caps }: { caps: boolean }) {
-  const up = caser(caps);
-  return (
-    <ul className={styles.contacts} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-      {CONTACTS.map((c) => (
-        <li key={c.label} className={styles.contactRow}>
-          <span className={styles.contactLabel}>{up(c.label)}</span>
-          {c.href ? (
-            <a className={styles.contactValue} href={c.href} target="_blank" rel="noreferrer" aria-label={`${c.label}: ${c.value} (opens in a new tab)`}>
-              {c.value}
-            </a>
-          ) : (
-            <CopyValue label={c.label} value={c.value} />
-          )}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// Click to copy, then "Copied!" just above the text for 2s, read out politely
-function CopyValue({ label, value }: { label: string; value: string }) {
-  const { copied, copy } = useCopy(value);
-  return (
-    <span className={styles.copySpot}>
-      <button type="button" className={styles.contactValue} aria-label={`Copy ${label.toLowerCase()}: ${value}`} onClick={copy}>
-        {value}
-      </button>
-      <span className={styles.toast} data-show={copied} aria-hidden="true">
-        Copied!
-      </span>
-      <span className={styles.spoken} role="status" aria-live="polite">
-        {copied ? "Copied!" : ""}
-      </span>
-    </span>
   );
 }
 
