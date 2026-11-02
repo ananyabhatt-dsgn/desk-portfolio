@@ -8,7 +8,6 @@ Done (1 Nov, cut out from the photos in `source-photos/`):
 - `ipod.png`: silver iPod nano, screen blanked (the live screen is drawn in code)
 - `earphones.png`: earphones with cable
 - `headshot.jpg`: ID card photo, cropped (aged treatment comes later, in code)
-- `body-cutout.png`: full-body cut-out for ID card idea 2 (2 Nov), lifted from Ananya's street photo (black shirt, jeans) with the Mac's built-in subject lifting
 
 Still to come:
 - Photos for the notice board polaroids, whenever they're ready

@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import DossierCard from "@/components/idlab/DossierCard";
 import LanyardCard from "@/components/idlab/LanyardCard";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "ID card ideas" };
 
 // A side page for comparing Ananya's three ID card ideas before one goes on the desk.
-// Not linked from the site. ?idea=1 or 2 picks the idea (3 joins when it is built).
+// Not linked from the site. ?idea=1 picks the idea; idea 2 was dropped (2 Nov) and
+// idea 3 joins when it is built.
 // Idea 1 has two looks: the blue trial (default) and ?look=ink, within the guardrails.
 
 const IDEAS = {
   "1": "vertical badge on a lanyard",
-  "2": "horizontal dossier card on a lanyard",
 } as const;
 type Idea = keyof typeof IDEAS;
 
 export default async function IdLab({ searchParams }: { searchParams: Promise<{ idea?: string; look?: string }> }) {
   const params = await searchParams;
-  const idea: Idea = params.idea === "2" ? "2" : "1";
+  const idea: Idea = "1";
   const look = params.look === "ink" ? "ink" : "blue";
   return (
     <main className={styles.page}>
@@ -45,7 +44,7 @@ export default async function IdLab({ searchParams }: { searchParams: Promise<{ 
           </nav>
         )}
       </header>
-      {idea === "1" ? <LanyardCard look={look} /> : <DossierCard />}
+      <LanyardCard look={look} />
     </main>
   );
 }

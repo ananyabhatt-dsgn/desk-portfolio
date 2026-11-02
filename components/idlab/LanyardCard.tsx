@@ -9,7 +9,7 @@ import styles from "./LanyardCard.module.css";
 // hanging from a woven lanyard. Labels from Ananya's sketch (2 Nov), look from her badge
 // reference. The card is 216 × 342 card units (ID-1 turned portrait). Click flips it;
 // the back (Skills, Software, Contact) is shared by all three ideas. Badge (below) is the
-// strap, clip and case, also used by idea 2.
+// strap, clip and case, ready for a landscape card too (wide, units 342).
 // Two looks: "blue" (blue ink and capital labels, as in the reference; breaks guardrails
 // Do 3 and Don't 3, trial only) and "ink" (within the guardrails).
 
@@ -32,8 +32,8 @@ export default function LanyardCard({ look = "blue" }: { look?: Look }) {
   );
 }
 
-// The badge itself: strap, clip and the clear case, which turns over on click. Shared with
-// idea 2, whose card goes in the case landscape. units is the card's width in card units
+// The badge itself: strap, clip and the clear case, which turns over on click. wide gives
+// a landscape card a wider case. units is the card's width in card units
 // (216 portrait, 342 landscape), for anything laid over the card in --cu.
 export function Badge({
   front,

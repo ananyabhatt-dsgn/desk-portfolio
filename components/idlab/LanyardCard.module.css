@@ -12,7 +12,7 @@
   display: flex;
   justify-content: center;
 }
-/* A landscape card in a wider case (idea 2) */
+/* A landscape card in a wider case */
 .rig[data-wide="true"] {
   --w: min(540px, 92vw);
 }
