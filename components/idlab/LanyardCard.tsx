@@ -1,0 +1,189 @@
+"use client";
+
+import { useId, useState } from "react";
+import { Field, HAND, LABEL, RULE } from "@/components/desk/IdCard";
+import { EmailChip } from "@/components/desk/IdCardBack";
+import styles from "./LanyardCard.module.css";
+
+// ID card idea 1 of 3: a vertical membership card in a clear, metal-rimmed badge case,
+// hanging from a woven lanyard. Labels from Ananya's sketch (2 Nov), look from her badge
+// reference. The card is 216 × 342 card units (ID-1 turned portrait). Click flips it;
+// the back (Skills, Software, Contact) is shared by all three ideas.
+
+const DISPLAY = { fontFamily: "var(--font-display)", fill: "var(--ink-fixed)", fontWeight: 600 };
+
+export default function LanyardCard() {
+  const [flipped, setFlipped] = useState(false);
+  const [kick, setKick] = useState(0); // each flip gives the badge a little swing
+
+  const flip = () => {
+    setFlipped((f) => !f);
+    setKick((k) => k + 1);
+  };
+
+  return (
+    <div className={styles.rig}>
+      {/* Two identical swing animations, alternated so every flip restarts the swing */}
+      <div className={styles.swing} data-kick={kick === 0 ? "none" : kick % 2 ? "a" : "b"}>
+        <div className={styles.strap} aria-hidden="true" />
+        <BadgeClip />
+        <div
+          className={styles.flipper}
+          data-flipped={flipped}
+          role="button"
+          tabIndex={0}
+          aria-label={flipped ? "ID card, back. Flip to the front" : "ID card, front. Flip to the back"}
+          onClick={flip}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              flip();
+            }
+          }}
+        >
+          <div className={`${styles.case} ${styles.front}`}>
+            <span className={styles.slot} aria-hidden="true" />
+            <div className={styles.card}>
+              <Front />
+            </div>
+            <CaseDetails />
+          </div>
+          <div className={`${styles.case} ${styles.back}`}>
+            <span className={styles.slot} aria-hidden="true" />
+            <div className={styles.card}>
+              <Back />
+              <span onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                <EmailChip className={styles.chipAt} />
+              </span>
+            </div>
+            <CaseDetails />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// The clear plastic: side grips that hold the card in, and one flat glare band over it
+// (a solid shape, since gradients are off limits)
+function CaseDetails() {
+  return (
+    <>
+      <span className={`${styles.grip} ${styles.gripLeft}`} aria-hidden="true" />
+      <span className={`${styles.grip} ${styles.gripRight}`} aria-hidden="true" />
+      <span className={styles.glareWindow} aria-hidden="true">
+        <span className={styles.glare} />
+      </span>
+    </>
+  );
+}
+
+// Metal badge clip: a strap loop, a hinge pin and the jaw that bites the case tab
+function BadgeClip() {
+  return (
+    <svg className={styles.clip} viewBox="0 0 40 64" aria-hidden="true">
+      <rect x={9} y={0} width={22} height={16} rx={3} className={styles.metalDark} />
+      <rect x={13} y={3} width={14} height={8} rx={1.5} className={styles.hole} />
+      <rect x={6} y={14} width={28} height={44} rx={4} className={styles.metal} />
+      <rect x={10} y={20} width={20} height={6} rx={1.5} className={styles.metalDark} />
+      <circle cx={20} cy={23} r={1.6} className={styles.metal} />
+      <rect x={9} y={50} width={22} height={10} rx={2} className={styles.metalDark} />
+    </svg>
+  );
+}
+
+function Front() {
+  const photo = { x: 120, y: 120, width: 82, height: 112 };
+  const clip = `lanyard-photo-${useId()}`;
+  return (
+    <svg viewBox="0 0 216 342" aria-hidden="true">
+      <defs>
+        <clipPath id={clip}>
+          <rect x={photo.x + 4} y={photo.y + 4} width={photo.width - 8} height={photo.height - 8} rx={3} />
+        </clipPath>
+      </defs>
+      <rect x={0} y={0} width={216} height={342} rx={6} style={{ fill: "var(--paper)" }} />
+
+      <text x={14} y={46} fontSize={36} style={DISPLAY}>
+        No idea
+      </text>
+      <text x={14} y={76} fontSize={36} style={DISPLAY}>
+        creative club
+      </text>
+      <text x={15} y={95} fontSize={11} style={LABEL}>
+        Membership card
+      </text>
+      <line x1={14} x2={202} y1={104} y2={104} strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ stroke: "var(--ink-fixed)" }} />
+
+      {/* Photo in a rounded window, sitting a touch crooked like a slipped-in print */}
+      <rect {...photo} rx={10} strokeWidth={1.2} vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
+      <g clipPath={`url(#${clip})`}>
+        <image
+          href="/assets/headshot.jpg"
+          x={photo.x}
+          y={photo.y}
+          width={photo.width}
+          height={photo.height}
+          preserveAspectRatio="xMidYMid slice"
+          transform={`rotate(-2 ${photo.x + photo.width / 2} ${photo.y + photo.height / 2})`}
+          style={{ filter: "saturate(0.7) sepia(0.12) contrast(0.95)" }}
+        />
+      </g>
+
+      {/* Drawn after the photo so long handwriting runs over its edge, as on a real form */}
+      <Field x={14} y={128} w={100} label="Name" lines={["Ananya Bhatt"]} size={17} />
+      <Field x={14} y={166} w={100} label="Nationality" lines={["Indian"]} size={15} />
+      <Field x={14} y={204} w={100} label="Expertise" lines={["Interaction &", "Digital Product", "Design"]} size={13} />
+
+      <Field x={14} y={298} w={88} label="TBD" lines={["TBD"]} size={13} />
+
+      <text x={120} y={274} fontSize={9} style={LABEL}>
+        Sign
+      </text>
+      <text x={130} y={308} fontSize={26} transform="rotate(-6 160 300)" style={HAND}>
+        Ananya
+      </text>
+      <line x1={120} x2={202} y1={318} y2={318} strokeWidth={0.8} vectorEffect="non-scaling-stroke" style={RULE} />
+    </svg>
+  );
+}
+
+// Shared back, from the sketch: Skills, Software, Contact, each on ruled lines
+function Back() {
+  return (
+    <svg viewBox="0 0 216 342" aria-hidden="true">
+      <rect x={0} y={0} width={216} height={342} rx={6} style={{ fill: "var(--paper)" }} />
+      <text x={14} y={34} fontSize={20} style={DISPLAY}>
+        No idea creative club
+      </text>
+      <line x1={14} x2={202} y1={44} y2={44} strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ stroke: "var(--ink-fixed)" }} />
+
+      <Ruled y={70} label="Skills" lines={["TBD", "", ""]} />
+      <Ruled y={170} label="Software" lines={["TBD", "", ""]} />
+      <text x={14} y={270} fontSize={9} style={LABEL}>
+        Contact
+      </text>
+    </svg>
+  );
+}
+
+function Ruled({ y, label, lines }: { y: number; label: string; lines: string[] }) {
+  return (
+    <g>
+      <text x={14} y={y} fontSize={9} style={LABEL}>
+        {label}
+      </text>
+      {lines.map((line, k) => {
+        const base = y + 24 + k * 24;
+        return (
+          <g key={k}>
+            <text x={15} y={base - 4} fontSize={14} style={HAND}>
+              {line}
+            </text>
+            <line x1={14} x2={202} y1={base} y2={base} strokeWidth={0.8} strokeDasharray="1 2" vectorEffect="non-scaling-stroke" style={RULE} />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
