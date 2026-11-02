@@ -54,9 +54,12 @@ export const BOARD = {
   // Board lamp: front view, 377px wide (436 × 674 photo), standing on the desk strip
   lamp: { x: 974, y: 289, w: 377, h: 583, rotation: 1, layer: 40 },
   back: { x: 616, y: 748, w: 48, h: 48, rotation: 0, layer: 41 },
+  // Phone: pinned bottom left of the screen (16, 782 in the 390 × 844 frame), in board
+  // units (the board's 800px height fills the phone's 844)
+  backPhone: { x: 16 / 1.055, y: 782 / 1.055, w: 48, h: 48, rotation: 0, layer: 41 },
 };
 
-// Where the board lamp's shade opens (scene px): the light burst and the warm pool start here
+// Where the board lamp's shade opens (scene px): the warm pool of light centres here
 export const BOARD_LAMP_SHADE = { x: 1070, y: 480 };
 
 // The pin sits near the top centre of its item, turned with it

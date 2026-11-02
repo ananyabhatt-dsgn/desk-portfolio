@@ -9,6 +9,68 @@
   overflow: hidden;
   outline: none;
 }
+/* The stage is what you see; the world holds the board and slides inside it on the phone */
+.stage,
+.world {
+  position: absolute;
+  inset: 0;
+}
+.spacer {
+  display: none;
+}
+
+/* The slim position bar (phone only) */
+.progress {
+  display: none;
+}
+
+/* Phone: the 1280 × 800 board scene at the phone's height, panned by scrolling */
+@media (max-width: 767px) {
+  .scene {
+    --u: calc(100dvh / 800);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .spacer {
+    display: block;
+    height: calc(1280 * var(--u) - 100vw + 100dvh); /* scrolling this far shows the whole width */
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    margin-top: calc(-1 * (1280 * var(--u) - 100vw + 100dvh));
+    overflow: hidden;
+  }
+  .world {
+    right: auto;
+    width: calc(1280 * var(--u));
+    will-change: transform;
+  }
+  .progress {
+    display: block;
+    position: absolute;
+    z-index: 43;
+    left: 50%;
+    top: 8px;
+    width: 64px;
+    height: 4px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--paper-fixed) 45%, transparent);
+  }
+  .progress span {
+    position: absolute;
+    top: 0;
+    left: calc(var(--progress, 0) * (64px - 20px));
+    width: 20px;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--ink-fixed);
+  }
+}
 
 /* Cubicle wall: oatmeal fabric, charcoal at night (item 19), smooth with a faint speckle
    like the wall in Ananya's prototype */

@@ -30,7 +30,25 @@ export const DESK = {
 // Centre and radius in scene px inside the lamp box (sticker edge included).
 export const LAMP_BASE_HIT = { cx: 273.2, cy: 245.3, r: 148 };
 
+// Mobile desk scene (docs/layout-data.md), 390 × 844 frame at 14.4 px/cm.
+// The folder stack is the desktop stack turned 90° (tabs down the right edge) and scaled
+// to 338 × 439: its box here is the landscape stack before turning, centred where the
+// layout's 338 × 439 portrait box is (5, 286). The lamp's 362px box is filled the same
+// way as on desktop: our photo scaled so the base is 362/488 of the desktop one (×0.7414).
+export const MOBILE_SCALE = 14.4 / 19.4; // 0.7423, desk objects on the phone
+export const LAMP_K = 362 / 488; // 0.7418, the lamp's photo on the phone
+
+export const DESK_MOBILE = {
+  folders: { x: 5 + 338 / 2 - 439 / 2, y: 286 + 439 / 2 - 338 / 2, w: 439, h: 338, rotation: 90, layer: 3 },
+  idcard: { x: 105, y: 166, w: 154, h: 97, rotation: -6, layer: 4 },
+  ipod: { x: 19, y: 83, w: 74, h: 157.6, rotation: 12, layer: 5 }, // 74px wide incl. sticker edge
+  // box centre (330, 58) as in the layout's 362px box; base centre at 273.2, 245.3 × k
+  lamp: { x: 330 - 273.2 * LAMP_K, y: 58 - 245.3 * LAMP_K, w: 424.7 * LAMP_K, h: 416 * LAMP_K, rotation: 0, layer: 6 },
+  about: { x: 16, y: 20, w: 48, h: 48, rotation: 0, layer: 7 },
+} satisfies Record<string, Placement>;
+
 // Where the lamp's shade would be: the arm leaves the top edge near x 1100 heading up and
 // left, so the shade sits just off screen there. Scene px. The light burst and the night
 // glow start here.
 export const LAMP_SHADE = { x: 1060, y: -40 };
+export const LAMP_SHADE_MOBILE = { x: 290, y: -30 }; // phone px

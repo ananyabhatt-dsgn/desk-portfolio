@@ -3,6 +3,7 @@ import type { Placement } from "@/lib/desk-layout";
 import styles from "./DeskScene.module.css";
 
 // Places one object on the desk at its layout-data position, rotation and layer.
+// atMobile: its place on the phone desk (390 × 844 frame), if it differs.
 //
 // elevation (master doc §4):
 //   "lift" - interactive: hard offset shadow, lifts on hover or focus of its control,
@@ -13,6 +14,7 @@ import styles from "./DeskScene.module.css";
 // its own layer outside the shadow, so its focus ring doesn't cast a shadow.
 export default function DeskObject({
   at,
+  atMobile,
   children,
   control,
   elevation,
@@ -20,23 +22,34 @@ export default function DeskObject({
   inert,
 }: {
   at: Placement;
+  atMobile?: Placement;
   children: ReactNode;
   control?: ReactNode;
   elevation?: "lift" | "soft";
   className?: string;
   inert?: boolean; // out of reach (no clicks, no keyboard) while a folder is open
 }) {
-  const style = {
-    "--x": at.x,
-    "--y": at.y,
-    "--w": at.w,
-    "--h": at.h,
-    "--r": `${at.rotation}deg`,
-    zIndex: at.layer,
-  } as CSSProperties;
+  const style = (
+    atMobile
+      ? {
+          "--xd": at.x,
+          "--yd": at.y,
+          "--wd": at.w,
+          "--hd": at.h,
+          "--rd": `${at.rotation}deg`,
+          "--xm": atMobile.x,
+          "--ym": atMobile.y,
+          "--wm": atMobile.w,
+          "--hm": atMobile.h,
+          "--rm": `${atMobile.rotation}deg`,
+          zIndex: at.layer,
+        }
+      : { "--x": at.x, "--y": at.y, "--w": at.w, "--h": at.h, "--r": `${at.rotation}deg`, zIndex: at.layer }
+  ) as unknown as CSSProperties;
   const elevationClass = elevation === "lift" ? styles.lift : elevation === "soft" ? styles.soft : "";
+  const layouts = atMobile ? styles.twoLayouts : "";
   return (
-    <div className={`${styles.object} ${elevationClass} ${className}`} style={style} inert={inert}>
+    <div className={`${styles.object} ${elevationClass} ${layouts} ${className}`} style={style} inert={inert}>
       <div className={styles.shadow}>
         <div className={styles.rotor}>{children}</div>
       </div>

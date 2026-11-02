@@ -1,5 +1,5 @@
 /* ID card spread. Sizes are scene px (× --u): each card 480 × 302 (the 208 × 131 card
-   at about 2.3×), 56px apart, centred. */
+   at about 2.3×), 56px apart, centred; on the phone 340 × 214, stacked. */
 
 .layer {
   position: absolute;
@@ -78,6 +78,18 @@
 }
 .layer[data-state="open"] .controls {
   opacity: 1;
+}
+
+/* Phone: front and back stacked (master doc Build notes, Mobile 4) */
+@media (max-width: 767px) {
+  .cards {
+    flex-direction: column;
+    gap: calc(28 * var(--u));
+  }
+  .card {
+    width: calc(340 * var(--u));
+    height: calc(214 * var(--u));
+  }
 }
 
 /* Reduced motion: no pop, a 150ms fade */

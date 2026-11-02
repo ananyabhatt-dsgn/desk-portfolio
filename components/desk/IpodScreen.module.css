@@ -1,6 +1,8 @@
 /* Over the photo's screen: x 11 to 89, y 12 to 124 of the 100 × 213 iPod box.
-   Sizes are scene px (× --u); text 12px minimum. */
+   Sizes are iPod px (× --iu); text 12px minimum, so on the phone, where the iPod is
+   smaller, the screen shows only the glyph, cover art and progress bar. */
 .screen {
+  --iu: calc(var(--ipod-k) * var(--u)); /* the iPod is smaller on the phone */
   position: absolute;
   left: 11.2%;
   top: 5.6%;
@@ -8,9 +10,9 @@
   height: 52.6%;
   display: flex;
   flex-direction: column;
-  gap: calc(4 * var(--u));
-  padding: calc(5 * var(--u)) calc(3 * var(--u)) calc(6 * var(--u));
-  border-radius: calc(2 * var(--u));
+  gap: calc(4 * var(--iu));
+  padding: calc(5 * var(--iu)) calc(3 * var(--iu)) calc(6 * var(--iu));
+  border-radius: calc(2 * var(--iu));
   background: var(--paper-fixed);
   color: var(--ink-fixed);
   /* off at rest; lit on hover or focus (--hover from the desk's lift rules) or while playing */
@@ -25,17 +27,17 @@
 .top {
   display: flex;
   align-items: center;
-  gap: calc(1.5 * var(--u));
+  gap: calc(1.5 * var(--iu));
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: calc(12 * var(--u));
+  font-size: calc(12 * var(--iu));
   line-height: 1;
   white-space: nowrap;
 }
 .glyph {
   flex: none;
-  width: calc(7 * var(--u));
-  height: calc(7 * var(--u));
+  width: calc(7 * var(--iu));
+  height: calc(7 * var(--iu));
   fill: currentColor;
 }
 
@@ -48,14 +50,14 @@
 .track {
   overflow: hidden;
   font-family: var(--font-body);
-  font-size: calc(12 * var(--u));
+  font-size: calc(12 * var(--iu));
   line-height: 1.1;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .bar {
-  height: calc(3 * var(--u));
+  height: calc(3 * var(--iu));
   margin-top: auto;
   background: color-mix(in srgb, var(--ink-fixed) 20%, transparent);
 }
@@ -64,6 +66,13 @@
   height: 100%;
   background: var(--ink-fixed);
   transition: width 0.25s linear;
+}
+
+@media (max-width: 767px) {
+  .top span,
+  .track {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

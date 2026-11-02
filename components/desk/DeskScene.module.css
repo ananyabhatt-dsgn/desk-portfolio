@@ -2,6 +2,9 @@
    stretched to the viewport width, so proportions hold on every screen (master doc §8). */
 .desk {
   --u: calc(100vw / 1280);
+  --u-stack: var(--u); /* the folder stack's own unit (smaller on the phone) */
+  --lamp-k: 1; /* the lamp photo's scale (smaller on the phone) */
+  --ipod-k: 1;
   --wood-tile-w: calc(1280 * var(--u));
   --wood-tile-h: calc(1024 * var(--u));
   position: fixed;
@@ -37,6 +40,20 @@
   display: none;
 }
 
+/* Phone: the glow sits by the smaller lamp in the top right (shade at 290, -30) */
+.glowMobile {
+  position: absolute;
+  z-index: 1;
+  left: calc(-10 * var(--u));
+  top: calc(-330 * var(--u));
+  width: calc(600 * var(--u));
+  height: calc(600 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--lamp-glow), transparent);
+  opacity: var(--lamp-glow-opacity);
+  pointer-events: none;
+}
+
 /* Night glow (master doc §5, lighting accent 2): a faint warm light on the desk in front
    of the lamp shade, dark theme only, fading with the theme. Never takes a click. */
 .glow {
@@ -50,6 +67,15 @@
   background: radial-gradient(circle closest-side, var(--lamp-glow), transparent);
   opacity: var(--lamp-glow-opacity);
   pointer-events: none;
+}
+
+/* Objects with a phone layout too: desktop values, swapped for the phone ones below */
+.twoLayouts {
+  --x: var(--xd);
+  --y: var(--yd);
+  --w: var(--wd);
+  --h: var(--hd);
+  --r: var(--rd);
 }
 
 /* Any desk object: scene px turned into screen px. The outer box carries position and
@@ -227,4 +253,25 @@
   .mobileOnly {
     display: block;
   }
+
+  .desk {
+    --u-stack: calc(var(--u) * 0.7416); /* 592 × 456 drawn as 439 × 338 */
+    --lamp-k: 0.7418;
+    --ipod-k: 0.74;
+  }
+
+  .twoLayouts {
+    --x: var(--xm);
+    --y: var(--ym);
+    --w: var(--wm);
+    --h: var(--hm);
+    --r: var(--rm);
+  }
+}
+
+/* The folder stack draws in its own unit, so the phone can show it smaller */
+.stackUnits {
+  --u: var(--u-stack);
+  position: absolute;
+  inset: 0;
 }

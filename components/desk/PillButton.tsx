@@ -6,7 +6,8 @@ import styles from "./PillButton.module.css";
 // Expanding pill (master doc Open decisions item 12). At rest a 48px circle with a drawn
 // arrow. On hover or keyboard focus it grows into a pill, the arrow slides out the way it
 // points, and the lowercase label slides in. It fills its parent box (48 × 48).
-// anchor: "centre" grows to both sides, "start" grows to the right, "end" to the left.
+// anchor: "centre" grows to both sides, "start" grows to the right, "end" to the left;
+// anchorPhone overrides it on the phone.
 const ARROWS = {
   up: "M12 19V5M6 11l6-6 6 6",
   down: "M12 5v14M6 13l6 6 6-6",
@@ -19,12 +20,14 @@ export default function PillButton({
   name,
   arrow,
   anchor = "centre",
+  anchorPhone,
   onClick,
 }: {
   label: string;
   name: string; // accessible name, e.g. "About me"
   arrow: keyof typeof ARROWS;
   anchor?: "centre" | "start" | "end";
+  anchorPhone?: "centre" | "start" | "end";
   onClick?: () => void;
 }) {
   const button = useRef<HTMLButtonElement>(null);
@@ -49,6 +52,7 @@ export default function PillButton({
       aria-label={name}
       data-arrow={arrow}
       data-anchor={anchor}
+      data-anchor-phone={anchorPhone}
       data-hit
       onClick={onClick}
     >

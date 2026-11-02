@@ -14,15 +14,13 @@ type View = "desk" | "board";
 
 export default function Scenes() {
   const [view, setView] = useState<View>("desk");
-  const first = useRef(true);
+  const shown = useRef<View>("desk"); // the scene focus was last moved to
   const toBoard = useCallback(() => setView("board"), []);
   const toDesk = useCallback(() => setView("desk"), []);
 
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    if (shown.current === view) return;
+    shown.current = view;
     const target =
       view === "board"
         ? document.querySelector<HTMLElement>("[data-board-scene]")

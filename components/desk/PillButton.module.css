@@ -36,6 +36,13 @@
   right: 0;
   translate: none;
 }
+@media (max-width: 767px) {
+  .pill[data-anchor-phone="start"] {
+    left: 0;
+    right: auto;
+    translate: none;
+  }
+}
 
 /* Drawn arrow: straight stem, open V head, 2.6px stroke, round caps */
 .arrow {
@@ -119,17 +126,36 @@
   box-shadow: var(--shadow-pressed);
 }
 
-/* Touch screens have no hover: show the label at rest */
+/* Touch screens have no hover: the label shows at rest, with the arrow beside it
+   (as on the approved mobile layout) */
 @media (hover: none) {
-  .pill {
-    width: var(--open-w);
+  .pill,
+  .pill:focus-visible {
+    width: calc(var(--open-w) + 26 * var(--u));
   }
-  .pill .arrow {
-    opacity: 0;
-  }
-  .pill .label {
+  .pill .arrow,
+  .pill:hover .arrow,
+  .pill:focus-visible .arrow {
+    left: calc(16 * var(--u));
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    transform: translate(0, -50%);
     opacity: 1;
-    transform: translate(-50%, -42%);
+  }
+  .pill .label,
+  .pill:hover .label,
+  .pill:focus-visible .label {
+    left: calc(44 * var(--u));
+    opacity: 1;
+    transform: translate(0, -42%);
+  }
+  /* A right arrow comes after its word ("next" then the arrow) */
+  .pill[data-arrow="right"] .arrow {
+    left: auto;
+    right: calc(16 * var(--u));
+  }
+  .pill[data-arrow="right"] .label {
+    left: calc(18 * var(--u));
   }
 }
 

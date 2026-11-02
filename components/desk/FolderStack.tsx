@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DESK } from "@/lib/desk-layout";
+import { usePhone } from "@/lib/viewport";
 import deskStyles from "./DeskScene.module.css";
 import styles from "./FolderStack.module.css";
 
@@ -35,7 +36,10 @@ const TAB_W = W / 5; // 1/5-cut tabs: five positions across the folder
 const TAB_H = 28;
 export const BACK = 10; // the back panel stands this much above the front cover
 const STEP = 24; // each lower folder sits this much higher, so a band of it shows (stacked index folders reference, 1 Nov)
-const TOP = -(BACK + STEP * (FOLDERS.length - 1) + TAB_H + 8); // room above the box for tabs
+// On the phone the stack must fit beside the screen edge, so the lower folders step out
+// only a little, as on the approved mobile layout
+const STEP_PHONE = 6;
+const topOf = (step: number) => -(BACK + step * (FOLDERS.length - 1) + TAB_H + 8); // room above the box for tabs
 
 const INTENT_DELAY = 120; // ms before a hover counts (item 15)
 const SLIDE_UP = 22; // a lower folder slides this far out of the stack
@@ -57,8 +61,8 @@ export const NUDGE = [
   { dx: 6, rot: 0.7 },
 ];
 
-const backTop = (i: number) => -BACK - i * STEP;
-const bottom = (i: number) => H - i * STEP;
+const backTop = (i: number, step = STEP) => -BACK - i * step;
+const bottom = (i: number, step = STEP) => H - i * step;
 
 // Back panel: body plus a tab with slanted sides and rounded top corners. Its tab sits in
 // position i; top and bottom default to its place in the stack.
@@ -95,33 +99,37 @@ export function folderPose(i: number, peeking: boolean) {
 
 // The tab alone, open along its base, drawn again over the folder's own sheets so the
 // label always stays in sight
-function tabPath(i: number, closed: boolean) {
-  const top = backTop(i);
+function tabPath(i: number, closed: boolean, step: number) {
+  const top = backTop(i, step);
   const x0 = i * TAB_W;
   const x1 = x0 + TAB_W;
   const t = top - TAB_H;
   return `M${x0} ${top}L${x0 + 3} ${t + 5}Q${x0 + 4} ${t} ${x0 + 9} ${t}H${x1 - 9}Q${x1 - 4} ${t} ${x1 - 3} ${t + 5}L${x1} ${top}${closed ? "Z" : ""}`;
 }
 
-// The same outline as a clip-path polygon, in % of the folder's button box
-function hitPolygon(i: number) {
+// The same outline as a clip-path polygon, in % of the folder's button box. On the phone
+// the tab's tap area reaches `pad` further out, so it is at least 44px across.
+function hitPolygon(i: number, step: number, pad = 0) {
   const x0 = i * TAB_W;
   const x1 = x0 + TAB_W;
-  const h = bottom(i) - (backTop(i) - TAB_H);
+  const top = TAB_H + pad;
+  const h = bottom(i, step) - (backTop(i, step) - top);
   const p = (x: number, y: number) => `${((x / W) * 100).toFixed(2)}% ${((y / h) * 100).toFixed(2)}%`;
-  return `polygon(${[p(x0, TAB_H), p(x0 + 3, 5), p(x0 + 9, 0), p(x1 - 9, 0), p(x1 - 3, 5), p(x1, TAB_H), p(W, TAB_H), p(W, h), p(0, h), p(0, TAB_H)].join(",")})`;
+  const tab = pad ? [p(x0, top), p(x0, 0), p(x1, 0), p(x1, top)] : [p(x0, top), p(x0 + 3, 5), p(x0 + 9, 0), p(x1 - 9, 0), p(x1 - 3, 5), p(x1, top)];
+  return `polygon(${[...tab, p(W, top), p(W, h), p(0, h), p(0, top)].join(",")})`;
 }
+const TOUCH_PAD = 20; // stack px, about 15px on the phone
 
 // Where each sheet sits at rest and how it rises, back sheet first
-function sheetLayout(i: number, kind: SheetKind, count: number) {
+function sheetLayout(i: number, kind: SheetKind, count: number, step: number) {
   return Array.from({ length: count }, (_, k) => {
     const fromFront = count - 1 - k; // back sheets rise highest so every label shows
-    const restTop = i === 0 ? backTop(0) + 2 + k * 3 : backTop(i) + STEP + 3 + k * 2; // lower folders: hidden behind the folder in front
-    const raisedTop = i === 0 ? PROJECTS_RAISED[k] : backTop(i) - RISE - fromFront * FAN_STEP;
+    const restTop = i === 0 ? backTop(0, step) + 2 + k * 3 : backTop(i, step) + step + 3 + k * 2; // lower folders: hidden behind the folder in front
+    const raisedTop = i === 0 ? PROJECTS_RAISED[k] : backTop(i, step) - RISE - fromFront * FAN_STEP;
     const fan = [-0.8, -0.3, 0.4][k % 3] * (count > 1 ? 1 : 0.4); // right corners spread apart, labels stay clear
     if (kind === "polaroid") {
       const x = 70 + k * 160;
-      return { k, kind, x, w: 144, h: 175, restTop: backTop(i) + STEP + 3, raisedTop: backTop(i) - RISE - 30 + fromFront * 6, fan: fan * 3 };
+      return { k, kind, x, w: 144, h: 175, restTop: backTop(i, step) + step + 3, raisedTop: backTop(i, step) - RISE - 30 + fromFront * 6, fan: fan * 3 };
     }
     return { k, kind, x: [27, 23, 29][k % 3], w: 541, h: 419, restTop, raisedTop, fan };
   });
@@ -165,6 +173,10 @@ export default function FolderStack({
   onOpen: (i: number, peeking: boolean) => void;
 }) {
   const [peek, setPeek] = useState<number | null>(null);
+  const phone = usePhone();
+  const pad = phone ? TOUCH_PAD : 0;
+  const step = phone ? STEP_PHONE : STEP;
+  const TOP = topOf(step);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -197,14 +209,14 @@ export default function FolderStack({
           </pattern>
         </defs>
         {order.map(({ name, colour, i, sheets, count, label }) => {
-          const layout = sheetLayout(i, sheets, count);
+          const layout = sheetLayout(i, sheets, count, step);
           const n = layout.length;
           const { dx, rot } = NUDGE[i];
-          const cy = (backTop(i) + bottom(i)) / 2;
+          const cy = (backTop(i, step) + bottom(i, step)) / 2;
           return (
             <g key={name} transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
               <g className={styles.folder} data-peek={peek === i} data-lower={i > 0} data-away={openIndex === i}>
-                <Panel d={backPath(i)} colour={colour} />
+                <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} />
                 {layout.map((s) => (
                   <g
                     key={s.k}
@@ -223,12 +235,12 @@ export default function FolderStack({
                     <Sheet s={s} label={label} />
                   </g>
                 ))}
-                <path d={tabPath(i, true)} style={{ fill: colour }} />
-                <path d={tabPath(i, true)} fill="url(#folder-paper)" />
-                <path d={tabPath(i, false)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
+                <path d={tabPath(i, true, step)} style={{ fill: colour }} />
+                <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
+                <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
                 <text
                   x={i * TAB_W + TAB_W / 2}
-                  y={backTop(i) - 8}
+                  y={backTop(i, step) - 8}
                   textAnchor="middle"
                   fontSize={18}
                   fontWeight={600}
@@ -243,7 +255,7 @@ export default function FolderStack({
                 )}
                 {/* A lower folder's front cover only shows while the folder in front of it
                     is open and off the stack */}
-                {i > 0 && openIndex === i - 1 && <Panel d={`M0 ${-i * STEP}H${W}V${bottom(i)}H0Z`} colour={colour} />}
+                {i > 0 && openIndex === i - 1 && <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} />}
               </g>
             </g>
           );
@@ -264,14 +276,14 @@ export default function FolderStack({
             visibility: openIndex === i ? "hidden" : undefined,
             inset: "auto",
             left: 0,
-            top: `calc(${backTop(i) - TAB_H} * var(--u))`,
+            top: `calc(${backTop(i, step) - TAB_H - pad} * var(--u))`,
             width: "100%",
-            height: `calc(${bottom(i) - (backTop(i) - TAB_H)} * var(--u))`,
-            clipPath: hitPolygon(i),
+            height: `calc(${bottom(i, step) - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
+            clipPath: hitPolygon(i, step, pad),
             zIndex: FOLDERS.length - i,
             // same nudge as the drawing, turning around the folder body's centre
             transform: `translate(calc(${NUDGE[i].dx} * var(--u)), 0) rotate(${NUDGE[i].rot}deg)`,
-            transformOrigin: `50% calc(${(backTop(i) + bottom(i)) / 2 - (backTop(i) - TAB_H)} * var(--u))`,
+            transformOrigin: `50% calc(${(backTop(i, step) + bottom(i, step)) / 2 - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
           }}
           onPointerEnter={(e) => e.pointerType !== "touch" && start(i, INTENT_DELAY)}
           onPointerLeave={() => stop(i)}

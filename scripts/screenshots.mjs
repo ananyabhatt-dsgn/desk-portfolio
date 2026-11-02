@@ -7,7 +7,7 @@ const name = process.argv[2] ?? "latest";
 const url = process.env.SHOTS_URL ?? "http://localhost:3000";
 const sizes = [
   { label: "desktop", width: 1280, height: 800 },
-  { label: "mobile", width: 390, height: 844 },
+  { label: "mobile", width: 390, height: 844, phone: true }, // a touch phone: no hover
 ];
 const themes = ["light", "dark"];
 
@@ -19,6 +19,8 @@ for (const size of sizes) {
       viewport: { width: size.width, height: size.height },
       colorScheme: theme,
       deviceScaleFactor: 2,
+      isMobile: !!size.phone,
+      hasTouch: !!size.phone,
     });
     await page.goto(url, { waitUntil: "networkidle" });
     await page.waitForTimeout(1500); // let first-load motion finish

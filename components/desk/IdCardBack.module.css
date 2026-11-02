@@ -89,6 +89,19 @@
   pointer-events: none;
 }
 
+/* Phone: no room beside the email, so the label sits just above it */
+@media (max-width: 767px) {
+  .toast {
+    left: 0;
+    top: auto;
+    bottom: calc(100% + 8px);
+    transform: translateY(8px);
+  }
+  .toast[data-show="true"] {
+    transform: none;
+  }
+}
+
 /* Heard by screen readers, not seen */
 .spoken {
   position: absolute;

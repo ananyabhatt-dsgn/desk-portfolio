@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, pinPosition, sizeOf } from "@/lib/board-layout";
 import { switchTheme, useTheme } from "@/lib/useTheme";
+import { isPhone } from "@/lib/viewport";
 import DeskObject from "../desk/DeskObject";
 import PillButton from "../desk/PillButton";
 import { Settings } from "../desk/ViewControls";
@@ -14,15 +15,34 @@ import styles from "./BoardScene.module.css";
 // cubicle wall: a framed green felt board, the reusable pieces at their layout
 // positions, black pins and the red thread, the board lamp standing on the desk's far
 // edge, and "back to my desk". Esc, the pill or scrolling down goes back to the desk.
+//
+// Phone (master doc Build notes, Mobile 5): the same landscape board at the phone's
+// height (the 800px-tall scene fills it). Scrolling pans it sideways from the first stage
+// to the last and the lamp, a slim bar at the top shows how far, and "back to my desk"
+// stays pinned bottom left.
 
 export default function BoardScene({ active, onBack }: { active: boolean; onBack: () => void }) {
-  // Esc or a scroll down goes back to the desk
+  const scene = useRef<HTMLElement>(null);
+  const world = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+
+  // Phone: the vertical scroll moves the board sideways, one px for one px
+  const onScroll = () => {
+    const el = scene.current;
+    if (!el || !world.current) return;
+    world.current.style.transform = `translateX(${-el.scrollTop}px)`;
+    const range = el.scrollHeight - el.clientHeight;
+    bar.current?.style.setProperty("--progress", String(range > 0 ? el.scrollTop / range : 0));
+  };
+
+  // Esc or (on desktop) a scroll down goes back to the desk
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onBack();
     let total = 0;
     let reset: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (e: WheelEvent) => {
+      if (isPhone()) return; // there, scrolling pans the board
       total += e.deltaY;
       clearTimeout(reset);
       reset = setTimeout(() => (total = 0), 250);
@@ -46,73 +66,93 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   });
 
   return (
-    <section className={styles.scene} aria-label="Notice board" tabIndex={-1} data-board-scene>
-      <div className={styles.wall} aria-hidden="true" />
-      <div className={styles.deskStrip} style={place(0, deskStrip.y, 1280, deskStrip.h)} aria-hidden="true">
-        <div className={styles.wood} />
-        <div className={`${styles.wood} ${styles.woodNight}`} />
+    <section ref={scene} className={styles.scene} aria-label="Notice board" tabIndex={-1} data-board-scene onScroll={onScroll}>
+      <div className={styles.spacer} aria-hidden="true" />
+      <div className={styles.stage}>
+        <div ref={world} className={styles.world}>
+          <div className={styles.wall} aria-hidden="true" />
+          <div className={styles.deskStrip} style={place(0, deskStrip.y, 1280, deskStrip.h)} aria-hidden="true">
+            <div className={styles.wood} />
+            <div className={`${styles.wood} ${styles.woodNight}`} />
+          </div>
+
+          {/* The board: green suede felt over cork (Ananya's photo) in a mitred wooden frame
+              matched to the chalkboard reference photo (2 Nov) */}
+          <div className={styles.frame} style={place(board.x, board.y, board.w, board.h)} aria-hidden="true">
+            <div className={styles.felt} style={{ inset: `calc(${board.frame} * var(--u))` }} />
+            {(["top", "bottom", "left", "right"] as const).map((side) => (
+              <div
+                key={side}
+                className={`${styles.length} ${styles[side]}`}
+                style={{ "--f": `calc(${board.frame} * var(--u))` } as CSSProperties}
+              />
+            ))}
+            <svg className={styles.moulding} viewBox={`0 0 ${board.w} ${board.h}`} preserveAspectRatio="none">
+              {MOULDING.map(([d, cls], k) => (
+                <rect
+                  key={k}
+                  x={d}
+                  y={d}
+                  width={board.w - 2 * d}
+                  height={board.h - 2 * d}
+                  className={styles[cls]}
+                  vectorEffect={cls === "lip" ? undefined : "non-scaling-stroke"}
+                />
+              ))}
+              {[
+                [0, 0, board.frame, board.frame],
+                [board.w, 0, board.w - board.frame, board.frame],
+                [0, board.h, board.frame, board.h - board.frame],
+                [board.w, board.h, board.w - board.frame, board.h - board.frame],
+              ].map(([x1, y1, x2, y2], k) => (
+                <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} className={styles.mitre} vectorEffect="non-scaling-stroke" />
+              ))}
+            </svg>
+            <div className={styles.night} />
+          </div>
+
+          {/* Dark theme: the lamp head casts a warm pool of light on the board */}
+          <div
+            className={styles.pool}
+            style={place(BOARD_LAMP_SHADE.x - 620, BOARD_LAMP_SHADE.y - 300, 840, 840)}
+            aria-hidden="true"
+          />
+
+          {/* Stage titles (STAGE_TITLES) stay blank: nothing is drawn until Ananya writes them */}
+
+          {BOARD_ITEMS.map((item) => {
+            const { w, h } = sizeOf(item);
+            return (
+              <DeskObject
+                key={item.id}
+                at={{ x: item.x, y: item.y, w, h, rotation: item.rotation, layer: item.layer }}
+                elevation="soft"
+              >
+                <BoardPiece item={item} />
+              </DeskObject>
+            );
+          })}
+
+          <ThreadAndPins />
+
+          <BoardLamp />
+          <svg width="0" height="0" className={styles.defs} aria-hidden="true">
+            <clipPath id="board-lamp-shape" clipPathUnits="objectBoundingBox">
+              {/* shade, arm, base: traced from the 436 × 674 photo */}
+              <path transform="scale(0.0022936 0.0014837)" d={LAMP_OUTLINE} />
+            </clipPath>
+          </svg>
+        </div>
+
+        <div ref={bar} className={styles.progress} aria-hidden="true">
+          <span />
+        </div>
+        <DeskObject at={BOARD.back} atMobile={BOARD.backPhone}>
+          <PillButton label="back to my desk" name="Back to my desk" arrow="down" anchorPhone="start" onClick={onBack} />
+        </DeskObject>
+
+        <Settings className={styles.settings} bulb={false} />
       </div>
-
-      {/* The board: green suede felt over cork (Ananya's photo) in a mitred frame of
-          reddish wood with a raised inner lip, colours from her reference (2 Nov) */}
-      <div className={styles.frame} style={place(board.x, board.y, board.w, board.h)} aria-hidden="true">
-        <div className={styles.felt} style={{ inset: `calc(${board.frame} * var(--u))` }} />
-        {(["top", "bottom", "left", "right"] as const).map((side) => (
-          <div key={side} className={`${styles.length} ${styles[side]}`} style={{ "--f": `calc(${board.frame} * var(--u))` } as CSSProperties} />
-        ))}
-        <svg className={styles.moulding} viewBox={`0 0 ${board.w} ${board.h}`} preserveAspectRatio="none">
-          {MOULDING.map(([d, cls], k) => (
-            <rect
-              key={k}
-              x={d}
-              y={d}
-              width={board.w - 2 * d}
-              height={board.h - 2 * d}
-              className={styles[cls]}
-              vectorEffect={cls === "lip" ? undefined : "non-scaling-stroke"}
-            />
-          ))}
-          {[
-            [0, 0, board.frame, board.frame],
-            [board.w, 0, board.w - board.frame, board.frame],
-            [0, board.h, board.frame, board.h - board.frame],
-            [board.w, board.h, board.w - board.frame, board.h - board.frame],
-          ].map(([x1, y1, x2, y2], k) => (
-            <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} className={styles.mitre} vectorEffect="non-scaling-stroke" />
-          ))}
-        </svg>
-        <div className={styles.night} />
-      </div>
-
-      {/* Dark theme: the lamp head casts a warm pool of light on the board */}
-      <div className={styles.pool} style={place(BOARD_LAMP_SHADE.x - 620, BOARD_LAMP_SHADE.y - 300, 840, 840)} aria-hidden="true" />
-
-      {/* Stage titles (STAGE_TITLES) stay blank: nothing is drawn until Ananya writes them */}
-
-      {BOARD_ITEMS.map((item) => {
-        const { w, h } = sizeOf(item);
-        return (
-          <DeskObject key={item.id} at={{ x: item.x, y: item.y, w, h, rotation: item.rotation, layer: item.layer }} elevation="soft">
-            <BoardPiece item={item} />
-          </DeskObject>
-        );
-      })}
-
-      <ThreadAndPins />
-
-      <BoardLamp />
-      <svg width="0" height="0" className={styles.defs} aria-hidden="true">
-        <clipPath id="board-lamp-shape" clipPathUnits="objectBoundingBox">
-          {/* shade, arm, base: traced from the 436 × 674 photo */}
-          <path transform="scale(0.0022936 0.0014837)" d={LAMP_OUTLINE} />
-        </clipPath>
-      </svg>
-
-      <DeskObject at={BOARD.back}>
-        <PillButton label="back to my desk" name="Back to my desk" arrow="down" onClick={onBack} />
-      </DeskObject>
-
-      <Settings className={styles.settings} bulb={false} />
     </section>
   );
 }
@@ -163,9 +203,10 @@ function BoardLamp() {
           data-tooltip="Turn lamp on"
           data-tooltip-dark="Turn lamp off"
           data-hit
-          onClick={() => {
-            const u = window.innerWidth / 1280;
-            switchTheme({ x: BOARD_LAMP_SHADE.x * u, y: BOARD_LAMP_SHADE.y * u });
+          onClick={(e) => {
+            // the shade opens at about 25%, 34% of the lamp photo
+            const r = e.currentTarget.getBoundingClientRect();
+            switchTheme({ x: r.left + r.width * 0.25, y: r.top + r.height * 0.34 });
           }}
         />
       }

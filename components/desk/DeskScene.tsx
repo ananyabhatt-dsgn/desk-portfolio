@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DESK, type Placement } from "@/lib/desk-layout";
+import { DESK, DESK_MOBILE, type Placement } from "@/lib/desk-layout";
+import { isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
@@ -12,6 +13,7 @@ import IdCardBack from "./IdCardBack";
 import IdCardSpread from "./IdCardSpread";
 import { IpodButton, IpodScreen } from "./IpodScreen";
 import LampButton from "./LampButton";
+import MobileFolder from "./MobileFolder";
 import OpenFolder, { type Pose } from "./OpenFolder";
 import styles from "./DeskScene.module.css";
 
@@ -25,8 +27,13 @@ import styles from "./DeskScene.module.css";
 // a click on it, Esc or "close folder" closes the folder.
 // The ID card peeks its back on hover and opens into a spread on click (IdCardSpread).
 // About me (or scrolling up) looks up at the notice board (Scenes).
+//
+// Phone (master doc Build notes, Mobile): the same objects in their phone places
+// (atMobile), without the highlighters and earphones; a tap on a folder opens it as the
+// reading view (MobileFolder) instead of the open spread.
 
 const CLOSE_MS = 940;
+const PHONE_CLOSE_MS = 560; // the folder shrinks back to the stack (0.48s)
 const FADE_MS = 150; // reduced motion
 const CARD_CLOSE_MS = 220;
 
@@ -44,10 +51,12 @@ function sweptAside(p: Placement): Placement {
   return { ...p, x: cx - p.w / 2, y: cy - p.h / 2, rotation: p.rotation + SWEEP.turn };
 }
 
+const folderRect = (i: number) => document.querySelector(`[data-folder-button="${i}"]`)?.getBoundingClientRect() ?? null;
+
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function DeskScene({ active, onAboutMe }: { active: boolean; onAboutMe: () => void }) {
-  const [open, setOpen] = useState<{ i: number; pose: Pose } | null>(null);
+  const [open, setOpen] = useState<{ i: number; pose: Pose; phone: boolean } | null>(null);
   const [closing, setClosing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const refocus = useRef<number | null>(null);
@@ -79,20 +88,20 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const openFolder = (i: number, peeking: boolean) => {
     if (open) return;
     setClosing(false);
-    setOpen({ i, pose: folderPose(i, peeking) });
+    setOpen({ i, pose: folderPose(i, peeking), phone: isPhone() });
   };
 
   const closeFolder = useCallback(() => {
     if (!open || closing) return;
     setClosing(true);
-    setOpen({ i: open.i, pose: folderPose(open.i, false) }); // lands back at rest in the stack
+    setOpen({ ...open, pose: folderPose(open.i, false) }); // lands back at rest in the stack
     timer.current = setTimeout(() => {
       // Hand keyboard focus back to the folder's tab if it was inside the folder
       const focus = document.activeElement;
       if (!focus || focus === document.body || focus.closest('[role="dialog"]')) refocus.current = open.i;
       setOpen(null);
       setClosing(false);
-    }, reducedMotion() ? FADE_MS : CLOSE_MS);
+    }, reducedMotion() ? FADE_MS : open.phone ? PHONE_CLOSE_MS : CLOSE_MS);
   }, [open, closing]);
 
   useEffect(() => {
@@ -121,7 +130,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       window.removeEventListener("wheel", onWheel);
     };
   }, [active, isOpen, cardOpen, onAboutMe]);
-  const swept = isOpen && !closing;
+  const swept = isOpen && !closing && !open.phone;
   const sweepClass = `${styles.sweepable} ${swept ? styles.swept : ""}`;
   return (
     <main className={styles.desk}>
@@ -135,70 +144,84 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <CuttingMat widthCm={45} heightCm={60} pxPerCm={14.4} labelEvery={2} />
       </div>
       <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
+      <div className={`${styles.glowMobile} ${styles.mobileOnly}`} aria-hidden="true" />
 
-      {/* Desktop objects. The mobile desk is recomposed in Step 10. */}
-      <div className={styles.desktopOnly}>
-        <DeskObject at={swept ? sweptAside(DESK.earphones) : DESK.earphones} elevation="soft" className={sweepClass}>
-          <img src="/assets/earphones.png" alt="" />
-        </DeskObject>
-        <DeskObject at={DESK.hlY} elevation="soft">
-          <Highlighter colour="var(--highlighter-yellow)" />
-        </DeskObject>
-        <DeskObject at={DESK.hlP} elevation="soft">
-          <Highlighter colour="var(--highlighter-pink)" />
-        </DeskObject>
-        <DeskObject at={DESK.hlO} elevation="soft">
-          <Highlighter colour="var(--highlighter-orange)" />
-        </DeskObject>
-        <DeskObject at={DESK.folders} elevation="lift" inert={isOpen || cardOpen}>
+      {/* Highlighters and earphones stay off the phone desk */}
+      <DeskObject
+        at={swept ? sweptAside(DESK.earphones) : DESK.earphones}
+        elevation="soft"
+        className={`${sweepClass} ${styles.desktopOnly}`}
+      >
+        <img src="/assets/earphones.png" alt="" />
+      </DeskObject>
+      <DeskObject at={DESK.hlY} elevation="soft" className={styles.desktopOnly}>
+        <Highlighter colour="var(--highlighter-yellow)" />
+      </DeskObject>
+      <DeskObject at={DESK.hlP} elevation="soft" className={styles.desktopOnly}>
+        <Highlighter colour="var(--highlighter-pink)" />
+      </DeskObject>
+      <DeskObject at={DESK.hlO} elevation="soft" className={styles.desktopOnly}>
+        <Highlighter colour="var(--highlighter-orange)" />
+      </DeskObject>
+
+      <DeskObject at={DESK.folders} atMobile={DESK_MOBILE.folders} elevation="lift" inert={isOpen || cardOpen}>
+        <div className={styles.stackUnits}>
           <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} />
-        </DeskObject>
-        <DeskObject
-          at={DESK.idcard}
-          elevation="lift"
-          inert={isOpen || cardOpen}
-          control={
-            <button
-              type="button"
-              className={styles.hit}
-              aria-label="Open ID card"
-              data-tooltip="Open ID card"
-              data-hit
-              onClick={() => setCard("open")}
-            />
-          }
-        >
-          <div className={styles.cardBack} data-hit onClick={() => setCard("open")}>
-            <IdCardBack />
-          </div>
-          <IdCard />
-        </DeskObject>
-        <DeskObject
-          at={{ ...(swept ? sweptAside(DESK.ipod) : DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
-          elevation="lift"
-          className={sweepClass}
-          inert={cardOpen}
-          control={<IpodButton />}
-        >
-          <img src="/assets/ipod-sticker.png" alt="" />
-          <IpodScreen />
-        </DeskObject>
-        <DeskObject
-          at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }}
-          elevation="lift"
-          inert={cardOpen}
-          control={<LampButton />}
-        >
-          <img src="/assets/lamp-desk-sticker.png" alt="" />
-        </DeskObject>
-        {/* The pill carries its own shadow and lift (PillButton.module.css) */}
-        <DeskObject at={DESK.about} inert={isOpen || cardOpen}>
-          <AboutMeButton onClick={onAboutMe} />
-        </DeskObject>
+        </div>
+      </DeskObject>
+      <DeskObject
+        at={DESK.idcard}
+        atMobile={DESK_MOBILE.idcard}
+        elevation="lift"
+        inert={isOpen || cardOpen}
+        control={
+          <button
+            type="button"
+            className={styles.hit}
+            aria-label="Open ID card"
+            data-tooltip="Open ID card"
+            data-hit
+            onClick={() => setCard("open")}
+          />
+        }
+      >
+        <div className={styles.cardBack} data-hit onClick={() => setCard("open")}>
+          <IdCardBack />
+        </div>
+        <IdCard />
+      </DeskObject>
+      <DeskObject
+        at={{ ...(swept ? sweptAside(DESK.ipod) : DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
+        atMobile={DESK_MOBILE.ipod}
+        elevation="lift"
+        className={sweepClass}
+        inert={cardOpen}
+        control={<IpodButton />}
+      >
+        <img src="/assets/ipod-sticker.png" alt="" />
+        <IpodScreen />
+      </DeskObject>
+      <DeskObject
+        at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }}
+        atMobile={DESK_MOBILE.lamp}
+        elevation="lift"
+        inert={cardOpen}
+        control={<LampButton />}
+      >
+        <img src="/assets/lamp-desk-sticker.png" alt="" />
+      </DeskObject>
+      {/* The pill carries its own shadow and lift (PillButton.module.css) */}
+      <DeskObject at={DESK.about} atMobile={DESK_MOBILE.about} inert={isOpen || cardOpen}>
+        <AboutMeButton onClick={onAboutMe} />
+      </DeskObject>
 
-        {open && <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />}
-        {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
-      </div>
+      {open &&
+        (open.phone ? (
+          <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} />
+        ) : (
+          <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />
+        ))}
+      {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
     </main>
   );
 }
