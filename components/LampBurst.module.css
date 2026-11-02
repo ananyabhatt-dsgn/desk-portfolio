@@ -1,0 +1,46 @@
+.burst {
+  position: fixed;
+  z-index: 900; /* over every view, under tooltips */
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--lamp-burst), transparent);
+  pointer-events: none;
+}
+
+/* On: grows out of the shade and fades as the night colours settle */
+.burst[data-on="true"] {
+  animation: burst-on var(--dur-burst-on) ease-out forwards;
+}
+@keyframes burst-on {
+  from {
+    transform: scale(0.04);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Off: the light gathers back into the shade */
+.burst[data-on="false"] {
+  animation: burst-off var(--dur-burst-off) ease-in forwards;
+}
+@keyframes burst-off {
+  from {
+    transform: scale(1);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(0.04);
+    opacity: 0;
+  }
+}

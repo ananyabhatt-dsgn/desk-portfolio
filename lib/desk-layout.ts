@@ -29,3 +29,8 @@ export const DESK = {
 // The lamp's clickable area: the round base only, not the empty corners of its image box.
 // Centre and radius in scene px inside the lamp box (sticker edge included).
 export const LAMP_BASE_HIT = { cx: 273.2, cy: 245.3, r: 148 };
+
+// Where the lamp's shade would be: the arm leaves the top edge near x 1100 heading up and
+// left, so the shade sits just off screen there. Scene px. The light burst and the night
+// glow start here.
+export const LAMP_SHADE = { x: 1060, y: -40 };

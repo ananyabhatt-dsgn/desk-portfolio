@@ -1,6 +1,7 @@
 "use client";
 
-import { toggleTheme, useTheme } from "@/lib/useTheme";
+import { toggleMusic, useMusicPlaying } from "@/lib/music";
+import { switchTheme, useTheme } from "@/lib/useTheme";
 import styles from "./ViewControls.module.css";
 
 // Controls shared by every full-screen and zoom view (master doc Global rules):
@@ -33,19 +34,22 @@ export function Settings({ className = "" }: { className?: string }) {
   );
 }
 
-// Music comes in Step 8, so the speaker stays in its "off" state for now.
+// The speaker: sound waves while music plays, a cross while it is off
 function MusicButton() {
+  const playing = useMusicPlaying();
+  const label = playing ? "Music off" : "Music on";
   return (
-    <button type="button" className={styles.round} aria-label="Music on" data-tooltip="Music on">
+    <button type="button" className={styles.round} aria-label={label} data-tooltip={label} onClick={toggleMusic}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" />
-        <path d="M16 9.5l5 5M21 9.5l-5 5" />
+        {playing ? <path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
       </svg>
     </button>
   );
 }
 
-// The bulb: outline in the light theme (lamp off), filled in the dark theme (lamp on)
+// The bulb: outline in the light theme (lamp off), filled in the dark theme (lamp on).
+// Where the lamp isn't in view, it is the switch, and the light burst starts from it.
 function BulbButton() {
   const dark = useTheme() === "dark";
   return (
@@ -55,7 +59,10 @@ function BulbButton() {
       aria-label={dark ? "Light mode" : "Dark mode"}
       data-tooltip="Dark mode"
       data-tooltip-dark="Light mode"
-      onClick={toggleTheme}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        switchTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path

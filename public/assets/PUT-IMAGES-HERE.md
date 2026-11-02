@@ -16,3 +16,7 @@ Still to come:
 Not needed: `board.png`. The framed green board is drawn in code (decided 1 Nov).
 
 Use your own photos, AI images you made, or free-licensed photos (Unsplash, Pexels). No shop product photos. Visual references that aren't used on the site go in `references/style-references/`.
+
+## Music
+
+`public/audio/placeholder-track.m4a` is a placeholder loop made in code (scripts/make-placeholder-track.py). To use your own track, replace that file (an .m4a or .mp3 both work; tell Claude if the name changes) and set its title in `lib/music.ts` (now "Track TBD").

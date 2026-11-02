@@ -37,6 +37,21 @@
   display: none;
 }
 
+/* Night glow (master doc §5, lighting accent 2): a faint warm light on the desk in front
+   of the lamp shade, dark theme only, fading with the theme. Never takes a click. */
+.glow {
+  position: absolute;
+  z-index: 1;
+  left: calc(500 * var(--u)); /* centred on the shade, 1060, -40 */
+  top: calc(-600 * var(--u));
+  width: calc(1120 * var(--u));
+  height: calc(1120 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--lamp-glow), transparent);
+  opacity: var(--lamp-glow-opacity);
+  pointer-events: none;
+}
+
 /* Any desk object: scene px turned into screen px. The outer box carries position and
    the hover lift; .shadow carries the shadow; .rotor carries the rotation (see DeskObject). */
 .object {
@@ -94,6 +109,7 @@
 }
 
 .lift:has([data-hit]:focus-visible) {
+  --hover: 1; /* lets parts inside react too (the iPod screen lights up) */
   transform: translate(3px, -3px);
 }
 .lift:has([data-hit]:focus-visible) .shadow {
@@ -102,6 +118,7 @@
 
 @media (hover: hover) {
   .lift:has([data-hit]:hover) {
+    --hover: 1;
     transform: translate(3px, -3px);
   }
   .lift:has([data-hit]:hover) .shadow {

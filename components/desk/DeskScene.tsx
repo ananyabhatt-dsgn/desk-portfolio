@@ -10,6 +10,7 @@ import Highlighter from "./Highlighter";
 import IdCard from "./IdCard";
 import IdCardBack from "./IdCardBack";
 import IdCardSpread from "./IdCardSpread";
+import { IpodButton, IpodScreen } from "./IpodScreen";
 import LampButton from "./LampButton";
 import OpenFolder, { type Pose } from "./OpenFolder";
 import styles from "./DeskScene.module.css";
@@ -114,6 +115,7 @@ export default function DeskScene() {
       <div className={`${styles.mat} ${styles.mobileOnly}`}>
         <CuttingMat widthCm={45} heightCm={60} pxPerCm={14.4} labelEvery={2} />
       </div>
+      <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
 
       {/* Desktop objects. The mobile desk is recomposed in Step 10. */}
       <div className={styles.desktopOnly}>
@@ -157,9 +159,10 @@ export default function DeskScene() {
           elevation="lift"
           className={sweepClass}
           inert={cardOpen}
-          control={<button type="button" className={styles.hit} aria-label="Play music" data-tooltip="Play music" data-hit />}
+          control={<IpodButton />}
         >
           <img src="/assets/ipod-sticker.png" alt="" />
+          <IpodScreen />
         </DeskObject>
         <DeskObject
           at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }}

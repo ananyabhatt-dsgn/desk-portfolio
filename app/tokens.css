@@ -23,6 +23,7 @@
 @property --wall { syntax: "<color>"; inherits: true; initial-value: #cfc6b5; }
 @property --sticky-note { syntax: "<color>"; inherits: true; initial-value: #f7e9a0; }
 @property --wood-night-opacity { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lamp-glow-opacity { syntax: "<number>"; inherits: true; initial-value: 0; }
 /* Desk object position and turn, registered so objects can glide (the iPod sweep) */
 @property --x { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --y { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -43,6 +44,9 @@
   --index-highlight-pink: #ff9cc2;
   --index-highlight-yellow: #ffe45c;
   --index-highlight-green: #9eeb7a;
+  /* Lamp light (the only gradients allowed, guardrails Don't 1) */
+  --lamp-burst: rgba(255, 226, 160, 0.85); /* #FFE2A0 at 85% */
+  --lamp-glow: rgba(255, 206, 130, 0.16);
 
   /* Wood tones, used by scripts/bake-wood.mjs to make the two desk textures */
   --wood-day-from: #c9a679;
@@ -68,6 +72,7 @@
   --wall: #cfc6b5; /* cubicle wall around the notice board */
   --sticky-note: #f7e9a0;
   --wood-night-opacity: 0;
+  --lamp-glow-opacity: 0; /* the warm glow by the lamp shows only at night */
 
   /* Mat print */
   --mat-grid-fine-opacity: 0.35;
@@ -90,6 +95,8 @@
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-lift: 180ms;
   --dur-theme: 0.9s;
+  --dur-burst-on: 0.9s; /* light expands from the lamp shade */
+  --dur-burst-off: 0.7s; /* and contracts back into it */
 
   /* Folder open (master doc Open decisions item 15): phase A lifts, turns and travels,
      phase B swings the cover open. Closing plays both backwards, B first. */
@@ -108,7 +115,7 @@
 
   transition-property: --ink, --paper, --paper-bright, --accent, --desk, --mat, --mat-grid,
     --folder-projects, --folder-resume, --folder-contact, --folder-half-baked,
-    --folder-side-ventures, --wall, --sticky-note, --wood-night-opacity;
+    --folder-side-ventures, --wall, --sticky-note, --wood-night-opacity, --lamp-glow-opacity;
   transition-duration: var(--dur-theme);
   transition-timing-function: ease-in-out;
 }
@@ -129,6 +136,7 @@
   --wall: #3a3733;
   --sticky-note: #d9cb86;
   --wood-night-opacity: 1;
+  --lamp-glow-opacity: 1;
   --shadow-soft-opacity: 0.375; /* soft shadows rise by about half at night (master doc §5) */
 }
 

@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   description: "A portfolio that feels like sitting at my desk.",
 };
 
-// Runs before the first paint so the page never flashes the wrong theme.
-// First visit follows the system setting (remembering the choice comes with the lamp, Step 8).
-const themeScript = `(function(){try{var d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()`;
+// Runs before the first paint so the page never flashes the wrong theme: the visitor's
+// remembered choice (lib/useTheme.ts), else the system setting.
+const themeScript = `(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){try{t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){t="light"}}document.documentElement.setAttribute("data-theme",t)})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
