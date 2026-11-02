@@ -10,13 +10,14 @@
   outline: none;
 }
 
-/* Cubicle wall: oatmeal woven fabric, charcoal at night (item 19) */
+/* Cubicle wall: oatmeal fabric, charcoal at night (item 19), smooth with a faint speckle
+   like the wall in Ananya's prototype */
 .wall {
   position: absolute;
   inset: 0;
   background-color: var(--wall);
   background-image: url("/textures/wall-weave.webp");
-  background-size: calc(128 * var(--u));
+  background-size: calc(256 * var(--u));
 }
 
 .wood {
@@ -74,8 +75,8 @@
   background-position: calc(64 * var(--u)) 0;
 }
 
-/* Moulding: a light outer edge, a dark groove before the raised lip, the lip's highlight,
-   and the shadow where the frame meets the felt */
+/* Moulding: a light outer edge, a dark groove before the raised lip, the lip itself a
+   touch lighter with a bright top edge, and the shadow where the frame meets the felt */
 .moulding {
   position: absolute;
   inset: 0;
@@ -91,13 +92,17 @@
   stroke: color-mix(in srgb, var(--ink-fixed) 55%, transparent);
   stroke-width: 2;
 }
+.lip {
+  stroke: color-mix(in srgb, var(--paper-fixed) 12%, transparent);
+  stroke-width: 13; /* scales with the board, like the wood */
+}
 .lipLight {
   stroke: color-mix(in srgb, var(--paper-fixed) 35%, transparent);
   stroke-width: 1.5;
 }
 .innerShadow {
-  stroke: color-mix(in srgb, var(--ink-fixed) 70%, transparent);
-  stroke-width: 1.5;
+  stroke: color-mix(in srgb, var(--ink-fixed) 85%, transparent);
+  stroke-width: 2;
 }
 .mitre {
   stroke: color-mix(in srgb, var(--ink-fixed) 45%, transparent);
@@ -162,11 +167,15 @@
   opacity: 0.7;
 }
 
-/* The lamp's off and on photos; the on one fades in with the dark theme */
+/* The lamp's off and on photos: the on one fades in with the dark theme; the off one
+   stays under it until it is mostly in, then goes, so the two never show together */
 .lampOn {
   position: absolute;
   inset: 0;
   opacity: var(--lamp-glow-opacity);
+}
+.lampOff {
+  opacity: calc((1 - var(--lamp-glow-opacity)) * 3);
 }
 .lampHit {
   clip-path: url(#board-lamp-shape);

@@ -69,7 +69,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
               width={board.w - 2 * d}
               height={board.h - 2 * d}
               className={styles[cls]}
-              vectorEffect="non-scaling-stroke"
+              vectorEffect={cls === "lip" ? undefined : "non-scaling-stroke"}
             />
           ))}
           {[
@@ -146,7 +146,8 @@ function ThreadAndPins() {
   );
 }
 
-// Board lamp (lamp2): front view, off and on photos cross-fading with the theme. Any
+// Board lamp (lamp2): front view. The on photo (lined up with the off one, 2 Nov) fades in
+// with the theme and the off one fades out, so only one lamp ever shows. Any
 // visible part switches light and dark; the clickable shape follows the lamp's outline.
 function BoardLamp() {
   const label = useTheme() === "dark" ? "Turn lamp off" : "Turn lamp on";
@@ -169,18 +170,21 @@ function BoardLamp() {
         />
       }
     >
-      <img src="/assets/lamp-board-off-sticker.png" alt="" />
+      <img src="/assets/lamp-board-off-sticker.png" alt="" className={styles.lampOff} />
       <img src="/assets/lamp-board-on-sticker.png" alt="" className={styles.lampOn} />
     </DeskObject>
   );
 }
 
-// The frame's moulding, as lines set in from the outer edge: [inset, style]
-const MOULDING: [number, "edgeLight" | "groove" | "lipLight" | "innerShadow"][] = [
-  [1.5, "edgeLight"],
+// The frame's moulding, as lines set in from the outer edge, in the proportions of the
+// chalkboard reference photo: a broad outer band, a dark groove, a narrower raised lip
+// catching the light, and a dark line where the frame meets the board. [inset, style]
+const MOULDING: [number, "edgeLight" | "groove" | "lip" | "lipLight" | "innerShadow"][] = [
+  [1, "edgeLight"],
   [30, "groove"],
-  [31.5, "lipLight"],
-  [43.5, "innerShadow"],
+  [38.5, "lip"],
+  [32, "lipLight"],
+  [47, "innerShadow"],
 ];
 
 const LAMP_OUTLINE = [

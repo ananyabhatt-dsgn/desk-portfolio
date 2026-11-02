@@ -1,6 +1,7 @@
 // Bakes the textures for the notice board scene (master doc items 18 and 19):
-//   wall-weave.webp:   the cubicle wall's fine woven fabric, laid over the wall colour
-//   frame-wood-h.webp: the board frame's reddish wood (colours from Ananya's reference,
+//   wall-weave.webp:   the cubicle wall's fabric: a fine, soft speckle laid over the wall
+//                      colour, smooth like the wall in Ananya's prototype (2 Nov)
+//   frame-wood-h.webp: the board frame's wood (colours from the chalkboard reference photo,
 //   frame-wood-v.webp  2 Nov), grain running along the top and bottom (h) or the sides (v)
 // They tile seamlessly. The board's felt is Ananya's photo (public/assets/board-felt.webp).
 // Usage: npm run bake:board
@@ -38,16 +39,16 @@ const ramp = (ch) => {
 };
 const frameWood = `<svg xmlns="http://www.w3.org/2000/svg" width="${1024 * 2}" height="${128 * 2}" viewBox="0 0 1024 128">
   <filter id="w" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="5" seed="31" stitchTiles="stitch" result="n"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.05" numOctaves="4" seed="31" stitchTiles="stitch" result="n"/>
     <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g"/>
     <feComponentTransfer in="g" result="base">
       <feFuncR ${ramp(0)}/><feFuncG ${ramp(1)}/><feFuncB ${ramp(2)}/><feFuncA type="linear" slope="0" intercept="1"/>
     </feComponentTransfer>
-    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.3" numOctaves="2" seed="37" stitchTiles="stitch" result="sn"/>
-    <feColorMatrix in="sn" type="matrix" values="0 0 0 0 ${ws[0]}  0 0 0 0 ${ws[1]}  0 0 0 0 ${ws[2]}  5 0 0 0 -2.9" result="streaks"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.16" numOctaves="2" seed="37" stitchTiles="stitch" result="sn"/>
+    <feColorMatrix in="sn" type="matrix" values="0 0 0 0 ${ws[0]}  0 0 0 0 ${ws[1]}  0 0 0 0 ${ws[2]}  3.2 0 0 0 -1.9" result="streaks"/>
     <feComposite in="streaks" in2="base" operator="over" result="ws"/>
     <feTurbulence type="fractalNoise" baseFrequency="0.03 0.9" numOctaves="2" seed="41" stitchTiles="stitch" result="fn"/>
-    <feColorMatrix in="fn" type="matrix" values="0 0 0 0 ${ws[0]}  0 0 0 0 ${ws[1]}  0 0 0 0 ${ws[2]}  0.8 0 0 0 -0.32" result="fibre"/>
+    <feColorMatrix in="fn" type="matrix" values="0 0 0 0 ${ws[0]}  0 0 0 0 ${ws[1]}  0 0 0 0 ${ws[2]}  0.45 0 0 0 -0.2" result="fibre"/>
     <feComposite in="fibre" in2="ws" operator="over"/>
   </filter>
   <rect width="1024" height="128" filter="url(#w)"/>
@@ -56,10 +57,10 @@ const frameWood = `<svg xmlns="http://www.w3.org/2000/svg" width="${1024 * 2}" h
 const outputs = {
   "frame-wood-h.webp": frameWood,
   "frame-wood-v.webp": { svg: frameWood, rotate: true },
-  "wall-weave.webp": texture(128, [
-    ["warp", "0.03 0.9", 2, 4, tint(ir, ig, ib, 0.5, -0.18)],
-    ["weft", "0.9 0.03", 2, 8, tint(pr, pg, pb, 0.55, -0.2)],
-    ["slub", "0.08", 2, 12, tint(ir, ig, ib, 0.3, -0.1)],
+  "wall-weave.webp": texture(256, [
+    ["speckDark", "0.55", 2, 4, tint(ir, ig, ib, 0.16, -0.06)],
+    ["speckLight", "0.6", 2, 8, tint(pr, pg, pb, 0.2, -0.08)],
+    ["cloud", "0.012", 2, 12, tint(ir, ig, ib, 0.08, -0.03)],
   ]),
 };
 

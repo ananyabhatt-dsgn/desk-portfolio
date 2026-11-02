@@ -49,7 +49,7 @@ export const STAGE_TITLES = [
 ];
 
 export const BOARD = {
-  board: { x: 50, y: 20, w: 1180, h: 747, frame: 44 }, // 90 × 57 cm, wooden frame
+  board: { x: 50, y: 20, w: 1180, h: 747, frame: 48 }, // 90 × 57 cm, wooden frame
   deskStrip: { y: 774, h: 26 }, // the desk's far edge along the bottom
   // Board lamp: front view, 377px wide (436 × 674 photo), standing on the desk strip
   lamp: { x: 974, y: 289, w: 377, h: 583, rotation: 1, layer: 40 },

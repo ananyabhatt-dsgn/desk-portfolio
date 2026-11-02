@@ -50,11 +50,11 @@
   --lamp-glow: rgba(255, 206, 130, 0.16);
   /* The red thread on the notice board (guardrails Do 7), same in both themes */
   --thread: #c8442f;
-  /* Notice board frame: warm reddish wood from Ananya's reference (2 Nov), board only.
-     Used by scripts/bake-board.mjs; dimmed at night with --board-dim. */
-  --frame-wood-from: #8c5638;
-  --frame-wood-to: #c28a68;
-  --frame-wood-streak: #613017;
+  /* Notice board frame: warm orange-brown wood sampled from the chalkboard reference photo
+     (2 Nov), board only. Used by scripts/bake-board.mjs; dimmed at night with --board-dim. */
+  --frame-wood-from: #8d4c2f;
+  --frame-wood-to: #cb8662;
+  --frame-wood-streak: #61290d;
 
   /* Wood tones, used by scripts/bake-wood.mjs to make the two desk textures */
   --wood-day-from: #c9a679;
