@@ -350,6 +350,12 @@
   }
 }
 
+/* While a folder peeks (opens up on hover) the stack lies over the ID card's lanyard, as
+   if picked up; the iPod and lamp stay above it */
+.stack:has([data-peek="true"]) {
+  z-index: 5 !important; /* over the inline layer 3 */
+}
+
 /* The folder stack draws in its own unit, so the phone can show it smaller */
 .stackUnits {
   --u: var(--u-stack);

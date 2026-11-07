@@ -201,6 +201,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         at={DESK.folders}
         atMobile={DESK_MOBILE.folders}
         elevation="lift"
+        className={styles.stack}
         inert={isOpen || cardOpen}
         settle={settle.phase.folders}
       >

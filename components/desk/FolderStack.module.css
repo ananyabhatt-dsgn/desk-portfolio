@@ -43,27 +43,36 @@
   inset: 0;
 }
 
-/* The front flap tilts back on its bottom edge in perspective, so it gets shorter and its
-   top edge narrower, showing the sheets inside (Ananya's open-folder reference, 8 Nov).
-   It closes after the sheets have sunk. */
+/* Opening the folder (Ananya's references, 8 Nov): the back panel and tab slide up to open
+   a gap above the front flap... */
+.back {
+  transition: transform 0.4s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
+}
+.folder[data-peek="true"] .back {
+  transform: translateY(-52px); /* OPEN in FolderStack.tsx */
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ...and the front flap leans toward you on its bottom hinge, in perspective, so its top
+   edge grows a little wider. A soft spring settles it. */
 .cover {
   position: absolute;
   inset: 0;
-  transform: perspective(calc(1400 * var(--u))) rotateX(0deg);
-  transition: transform 0.26s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
+  transform: perspective(calc(1730 * var(--u))) rotateX(0deg);
+  transition: transform 0.4s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
 }
 .folder[data-peek="true"] .cover {
-  transform: perspective(calc(1400 * var(--u))) rotateX(24deg);
-  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s;
+  transform: perspective(calc(1730 * var(--u))) rotateX(-12deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.36, 0.5, 1);
 }
 
-/* Sheets rise out of the folder, staggered, and fan apart */
+/* Sheets lift into the gap, back sheet first, with a slight fan and the same spring */
 .sheet {
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) var(--out);
+  transition: transform 0.32s cubic-bezier(0.3, 0, 0.2, 1) var(--out);
 }
 .folder[data-peek="true"] .sheet {
   transform: translate(var(--shift), var(--rise)) rotate(var(--fan));
-  transition-delay: var(--in);
+  transition: transform 0.6s cubic-bezier(0.34, 1.36, 0.5, 1) var(--in);
 }
 
 /* The folder that is open is off the stack (OpenFolder draws it) */
@@ -93,8 +102,8 @@
   pointer-events: none; /* hidden folders take no hover */
 }
 
-/* Reduced motion: nothing slides or tilts; the sheets step up in place and their labels
-   fade in over 150ms */
+/* Reduced motion: nothing slides or leans; the folder steps open in place and the sheet
+   labels fade in over 150ms */
 @media (prefers-reduced-motion: reduce) {
   .folder,
   .hit {
@@ -106,6 +115,8 @@
     transform: none;
     transition: none;
   }
+  .back,
+  .folder[data-peek="true"] .back,
   .sheet,
   .folder[data-peek="true"] .sheet {
     transition: none;

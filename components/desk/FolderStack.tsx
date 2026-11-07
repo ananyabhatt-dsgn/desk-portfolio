@@ -13,12 +13,13 @@ import styles from "./FolderStack.module.css";
 // see-through paper fibre texture on top (scripts/bake-paper.mjs).
 //
 // Peek, on tab hover after a short intent delay or at once on keyboard focus (8 Nov,
-// Ananya, after her open-folder reference): the stack makes room for that one folder.
-// The folders in front of it slide down, partly off the desk, so it is in full view; it
-// rises, and the folders behind it rise with it and fade out, so no other tab shows; its
-// front flap tilts back on its bottom edge in perspective, getting shorter, and its
-// sheets rise and fan out.
-// Leaving reverses it. Each folder is its own layer, so the flap can tilt in true 3D.
+// Ananya, after her open-folder references and a 21st.dev glass folder): the stack makes
+// room for that one folder. The folders in front of it slide down, partly off the desk,
+// and the ones behind it fade out, so no other tab shows. The folder opens: its back
+// panel and tab slide up a little, its front flap leans toward you on its bottom hinge
+// (in perspective, so its top edge widens), and its sheets lift into the gap between,
+// neatly stacked with a slight fan, never reaching the tab.
+// Leaving reverses it. Each folder is its own layer, so the flap can lean in true 3D.
 // On the phone (and for the first-visit cue) the peek stays small: no rise or slide.
 // Click (or Enter) opens the folder: it is hidden here while OpenFolder flies a copy of it.
 // cuePeek: the first-visit cue, Projects peeking briefly as the stack lands.
@@ -48,12 +49,14 @@ const topOf = (step: number) => -(BACK + step * (FOLDERS.length - 1) + TAB_H + 8
 
 const INTENT_DELAY = 120; // ms before a hover counts (item 15)
 // A peeking folder rises until its back panel sits where Projects' would after rising
-// LIFT, so every folder peeks at the same height and covers the tabs behind it
-const LIFT = 60; // low enough that the raised folder stays clear of the ID card's lanyard
+// LIFT (higher folders stay put: moving down would pull the tab from under the pointer).
+// While a folder peeks the stack sits above the ID card's lanyard (DeskScene.module.css).
+const LIFT = 16;
+const OPEN = 52; // the back panel and tab slide up this far as the folder opens
 const SLIDE_UP_PHONE = 22; // phone: a lower folder only slides this far out of the stack
 const SHOW_HINGE = 40; // the folders in front stop this far above the peeking folder's bottom edge
-const RISE = 40; // the back sheet's top rises this far above the back panel
-const FAN_STEP = 16; // each sheet in front sits this much lower, so every label shows
+const SHEET_GAP = 6; // the back sheet stops this far below the opened back panel's top edge
+const FAN_STEP = 11; // each sheet in front sits this much lower, so every label shows
 
 // Slight hand-placed offsets so the stack isn't perfectly squared: sideways shift (scene px)
 // and turn (degrees) for each folder, Projects first. (A fanned-to-the-side version was
@@ -138,14 +141,14 @@ function sheetLayout(i: number, kind: SheetKind, count: number, step: number) {
   return Array.from({ length: count }, (_, k) => {
     const fromFront = count - 1 - k; // back sheets rise highest so every label shows
     const restTop = backTop(i, step) + 2 + k * 3; // inside the folder, edges just showing above the flap
-    const raisedTop = backTop(i, step) - RISE + k * FAN_STEP;
-    // Fanned like papers pulled half out: back sheet leaning left, front one right
-    const many = count > 1;
-    const fan = many ? [-4, -1.2, 3][k % 3] : -1.5;
-    const shift = many ? [-14, 0, 12][k % 3] : 0;
+    const raisedTop = backTop(i, step) - OPEN + SHEET_GAP + k * FAN_STEP;
+    // A slight fan: across the stack from -1 (back) to 1 (front), plus a small fixed jitter
+    const slot = count > 1 ? (k / (count - 1)) * 2 - 1 : 0;
+    const fan = slot * 1.4 + [0.6, -0.5, 0.3][k % 3];
+    const shift = slot * 8 + [2, -2, 1][k % 3];
     if (kind === "polaroid") {
       const x = 70 + k * 160;
-      return { k, kind, x, w: 144, h: 175, restTop: backTop(i, step) + 4, raisedTop: backTop(i, step) - RISE + 10 + fromFront * 8, fan: fan * 1.5, shift: 0 };
+      return { k, kind, x, w: 144, h: 175, restTop: backTop(i, step) + 4, raisedTop: backTop(i, step) - OPEN + SHEET_GAP + fromFront * 6, fan: fan * 1.5, shift: 0 };
     }
     return { k, kind, x: [27, 23, 29][k % 3], w: 541, h: 419, restTop, raisedTop, fan, shift };
   });
@@ -245,7 +248,7 @@ export default function FolderStack({
             key={name}
             className={styles.folder}
             data-peek={peeking}
-            data-moved={lift(i) > 0 || drop(i) > 0}
+            data-moved={lift(i) !== 0 || drop(i) > 0}
             data-behind={behind(i)}
             data-away={openIndex === i}
             style={{ ...box, "--move": lift(i) ? -lift(i) : drop(i) } as CSSProperties}
@@ -253,7 +256,9 @@ export default function FolderStack({
           >
             <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
               <g transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
-                <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} />
+                <g className={styles.back}>
+                  <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} />
+                </g>
                 {layout.map((s) => (
                   <g
                     key={s.k}
@@ -263,8 +268,8 @@ export default function FolderStack({
                         "--rise": `${s.raisedTop - s.restTop}px`,
                         "--shift": `${s.shift}px`,
                         "--fan": `${s.fan}deg`,
-                        // in: back sheet first, 40ms apart, once the flap has started to tilt; out: reverse
-                        "--in": `${(full ? 160 : 60) + s.k * 40}ms`,
+                        // in: back sheet first, 40ms apart, as the folder opens; out: reverse
+                        "--in": `${60 + s.k * 40}ms`,
                         "--out": `${(n - 1 - s.k) * 40}ms`,
                         transformOrigin: `${s.x + s.w / 2}px ${s.restTop + s.h}px`,
                       } as CSSProperties
@@ -273,23 +278,25 @@ export default function FolderStack({
                     <Sheet s={s} label={label} />
                   </g>
                 ))}
-                <path d={tabPath(i, true, step)} style={{ fill: colour }} />
-                <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
-                <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
-                <text
-                  x={i * TAB_W + TAB_W / 2}
-                  y={backTop(i, step) - 8}
-                  textAnchor="middle"
-                  fontSize={18}
-                  fontWeight={600}
-                  style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
-                >
-                  {name}
-                </text>
+                <g className={styles.back}>
+                  <path d={tabPath(i, true, step)} style={{ fill: colour }} />
+                  <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
+                  <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
+                  <text
+                    x={i * TAB_W + TAB_W / 2}
+                    y={backTop(i, step) - 8}
+                    textAnchor="middle"
+                    fontSize={18}
+                    fontWeight={600}
+                    style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
+                  >
+                    {name}
+                  </text>
+                </g>
               </g>
             </svg>
-            {/* The front flap, in its own layer so it can tilt back in perspective on its
-                bottom edge. Lower folders' flaps sit under the folders in front at rest. */}
+            {/* The front flap, in its own layer so it can lean toward you in perspective on
+                its bottom edge. Lower folders' flaps sit under the folders in front at rest. */}
             <div className={styles.nudge} style={{ translate: `calc(${dx} * var(--u)) 0`, rotate: `${rot}deg`, transformOrigin: `50% ${pct(cy)}` }}>
               <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
                 <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
@@ -308,7 +315,7 @@ export default function FolderStack({
           type="button"
           className={`${deskStyles.hit} ${styles.hit}`}
           aria-label={name}
-          data-moved={lift(i) > 0 || drop(i) > 0}
+          data-moved={lift(i) !== 0 || drop(i) > 0}
           data-behind={behind(i)}
           data-folder-button={i}
           style={
