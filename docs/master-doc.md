@@ -132,7 +132,7 @@ Every motion mimics a real object. All of them fall back to a simple fade or cut
 ### Folder opening (storyboard 04.1), about 1.06s, same for every folder (exact timings in Open decisions item 15)
 
 1. **Rest:** folders lie in the stack, slightly angled on the desk.
-2. **Hover a tab:** after a 100 to 150ms delay, that folder slides up a little and pages peek out. Mouse leaves, it slides back. Keyboard focus does the same.
+2. **Hover a tab:** after a 100 to 150ms delay, the stack makes room for that one folder (8 Nov): the folders in front of it slide down, partly off the desk; it rises, and the folders behind it rise with it and fade out, so no other tab shows; its front flap tilts back on its bottom edge in perspective, getting shorter, and its pages rise and fan out. Mouse leaves, it all goes back. Keyboard focus does the same. On the phone the peek stays small.
 3. **Click, 0 to 0.54s:** the folder lifts off the stack, rotates from its desk angle to straight and grows to full size (by 0.54s). The music player is swept aside at the same moment.
 4. **Cover flips, 0.54 to 1.06s:** the front cover swings open on the spine like a book and lands as the left (index) panel.
 5. **Open:** index on the left, pages on the right.
@@ -152,7 +152,7 @@ Every motion mimics a real object. All of them fall back to a simple fade or cut
 | --- | --- | --- |
 | Loading state | Page load, only if slow | Objects settle onto the bare desk (decided 30 Oct; see Open decisions item 6). A short intro of 1.2s or less on fast connections, which also serves as the first-visit cue, a progressive fill-in on slow ones; never a blank screen |
 | First visit cue | First visit only | Merged into the loading settle (Open decisions item 6) on 30 Oct; no separate cue. The lamp never takes part, since switching it changes the theme |
-| Folder peek | Hover or focus a tab | Folder slides out a bit, 100 to 150ms delay; front cover tilts forward and up to 3 content sheets rise, staggered. See Visual design system §6 |
+| Folder peek | Hover or focus a tab | 120ms delay; folders in front slide down (0.34s), the folder rises and those behind it fade, its front flap tilts back in perspective (about 24°) and up to 3 sheets rise and fan out, staggered. See storyboard step 2 |
 | Folder open / close | Click folder / Close folder, Esc, empty desk | See storyboard above |
 | Music player sweep | Folder opens | Same size, pushed bottom-left, tilted about −14°, partly off-screen. Any visible part (at least 72px, plus the whole screen) toggles play/pause |
 | Page shuffle | Click index title or hobby | Chosen pages or polaroid cluster shuffle to the top |
@@ -330,6 +330,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Clearing the desk for an open folder | 2 Nov (Ananya). Besides the iPod and earphones, the highlighters (turned nearly upright against the right edge, below the lamp) and the ID card (half off the left edge, below "close folder") are pushed partly off the desk so nothing overlaps the open folder, and slide back when it closes. The pushes are staggered (highlighters, ID card, iPod) and glide on a gentle curve, slowing to a stop; they return as the folder flies back, all within 1s. "About me" hides while a folder is open, since a click on the desk already goes back |
 | Dropped | Focus rings | 1 Nov. Not part of the final design. Keyboard focus shows the same lift as hover (and the About me pill opens); tooltips appear at once on focus |
 | Changed | ID card final design | 8 Nov. Ananya's idea 1: a portrait membership card in a clear badge case on a lanyard, lying on the desk with the lanyard coiled; blue ink and capital labels, after her badge reference. The hover peek stays; the spread (front and back side by side) becomes the big view, where the badge hangs and turns over. Her other two ideas (a horizontal dossier card with a full-body cut-out, and a third) were dropped |
+| Changed | Folder peek | 8 Nov (Ananya, from her open-folder reference). Pages used to rise between the tabs of the folders in front, which looked wedged in. Now the hovered folder gets the stage: the folders in front slide down, the ones behind fade out, its front flap tilts back in perspective and its pages fan out above it. Guardrails Don't 12 clarified: the camera stays top-down, but objects may show they are 3D when they move |
 | Changed | Resume and Contact content | 8 Nov. The Resume page carries Ananya's resume, typed from her PDF, without the phone number. "Download PDF" waits for a copy of the PDF without the phone number (no phone number on a public site). Contact lists email (copies), LinkedIn (ananya-bhatt-dsgn) and Instagram (@ananyabhatt90); Behance is dropped. The Contact note is still TBD |
 | Changed | ID card design | 1 Nov. Ananya designs the card herself and supplies visuals and content later; the build keeps a placeholder until then |
 | Parked | Folder texture from Ananya's own paper and folder photos | 1 Nov. Later; the code-made paper texture stays meanwhile |

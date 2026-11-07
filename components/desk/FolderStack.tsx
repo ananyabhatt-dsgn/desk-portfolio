@@ -12,10 +12,14 @@ import styles from "./FolderStack.module.css";
 // are hidden under it) the front cover. Colour comes from the folder's token with a
 // see-through paper fibre texture on top (scripts/bake-paper.mjs).
 //
-// Peek, on tab hover after a short intent delay or at once on keyboard focus:
-//   lower folders slide up out of the stack, then their sheets rise;
-//   Projects' cover tilts forward on its bottom edge and its sheets rise.
-// Leaving reverses it: sheets sink, then the cover closes or the folder slides back.
+// Peek, on tab hover after a short intent delay or at once on keyboard focus (8 Nov,
+// Ananya, after her open-folder reference): the stack makes room for that one folder.
+// The folders in front of it slide down, partly off the desk, so it is in full view; it
+// rises, and the folders behind it rise with it and fade out, so no other tab shows; its
+// front flap tilts back on its bottom edge in perspective, getting shorter, and its
+// sheets rise and fan out.
+// Leaving reverses it. Each folder is its own layer, so the flap can tilt in true 3D.
+// On the phone (and for the first-visit cue) the peek stays small: no rise or slide.
 // Click (or Enter) opens the folder: it is hidden here while OpenFolder flies a copy of it.
 // cuePeek: the first-visit cue, Projects peeking briefly as the stack lands.
 
@@ -43,13 +47,13 @@ const STEP_PHONE = 6;
 const topOf = (step: number) => -(BACK + step * (FOLDERS.length - 1) + TAB_H + 8); // room above the box for tabs
 
 const INTENT_DELAY = 120; // ms before a hover counts (item 15)
-const SLIDE_UP = 22; // a lower folder slides this far out of the stack
-// Lower folders' sheets rise until their tops sit this far above the back panel, to clear
-// the folder in front. Projects' sheets barely rise: its cover tilting down does the
-// revealing, so the tabs behind stay in sight.
-const RISE = 20;
-const FAN_STEP = 13; // each sheet behind sits this much higher, so its label shows
-const PROJECTS_RAISED = [-26, -13, 0]; // sheet tops when Projects peeks, back sheet first
+// A peeking folder rises until its back panel sits where Projects' would after rising
+// LIFT, so every folder peeks at the same height and covers the tabs behind it
+const LIFT = 60; // low enough that the raised folder stays clear of the ID card's lanyard
+const SLIDE_UP_PHONE = 22; // phone: a lower folder only slides this far out of the stack
+const SHOW_HINGE = 40; // the folders in front stop this far above the peeking folder's bottom edge
+const RISE = 40; // the back sheet's top rises this far above the back panel
+const FAN_STEP = 16; // each sheet in front sits this much lower, so every label shows
 
 // Slight hand-placed offsets so the stack isn't perfectly squared: sideways shift (scene px)
 // and turn (degrees) for each folder, Projects first. (A fanned-to-the-side version was
@@ -80,15 +84,19 @@ export function tabLabelAt(i: number, top = backTop(i)) {
   return { x: i * TAB_W + TAB_W / 2, y: top - 8 };
 }
 
+// How far folder i rises when it peeks, and how far the folders in front of it slide down
+const liftOf = (i: number, step = STEP) => Math.max(0, LIFT - i * step);
+const dropFor = (i: number, step = STEP) => (i === 0 ? 0 : H - LIFT - SHOW_HINGE - (backTop(i - 1, step) - TAB_H));
+
 // Where folder i's body (the front cover area, W × H) sits on the desk: its centre in
-// scene px and its turn in degrees. A lower folder that is peeking sits SLIDE_UP higher.
+// scene px and its turn in degrees. A folder that is peeking sits higher (liftOf).
 export function folderPose(i: number, peeking: boolean) {
   const turn = (deg: number, x: number, y: number, ox: number, oy: number) => {
     const a = (deg * Math.PI) / 180;
     return [ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a), oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a)];
   };
   const { dx, rot } = NUDGE[i];
-  const lift = peeking && i > 0 ? SLIDE_UP : 0;
+  const lift = peeking ? liftOf(i) : 0;
   // inside the stack drawing: the folder's own hand-placed nudge
   let [x, y] = turn(rot, W / 2, H / 2 - i * STEP - lift, W / 2, (backTop(i) + bottom(i)) / 2);
   x += dx;
@@ -129,14 +137,17 @@ const TOUCH_DEPTH = 64; // stack px in from the tab's outer edge: about 47px on 
 function sheetLayout(i: number, kind: SheetKind, count: number, step: number) {
   return Array.from({ length: count }, (_, k) => {
     const fromFront = count - 1 - k; // back sheets rise highest so every label shows
-    const restTop = i === 0 ? backTop(0, step) + 2 + k * 3 : backTop(i, step) + step + 3 + k * 2; // lower folders: hidden behind the folder in front
-    const raisedTop = i === 0 ? PROJECTS_RAISED[k] : backTop(i, step) - RISE - fromFront * FAN_STEP;
-    const fan = [-0.8, -0.3, 0.4][k % 3] * (count > 1 ? 1 : 0.4); // right corners spread apart, labels stay clear
+    const restTop = backTop(i, step) + 2 + k * 3; // inside the folder, edges just showing above the flap
+    const raisedTop = backTop(i, step) - RISE + k * FAN_STEP;
+    // Fanned like papers pulled half out: back sheet leaning left, front one right
+    const many = count > 1;
+    const fan = many ? [-4, -1.2, 3][k % 3] : -1.5;
+    const shift = many ? [-14, 0, 12][k % 3] : 0;
     if (kind === "polaroid") {
       const x = 70 + k * 160;
-      return { k, kind, x, w: 144, h: 175, restTop: backTop(i, step) + step + 3, raisedTop: backTop(i, step) - RISE - 30 + fromFront * 6, fan: fan * 3 };
+      return { k, kind, x, w: 144, h: 175, restTop: backTop(i, step) + 4, raisedTop: backTop(i, step) - RISE + 10 + fromFront * 8, fan: fan * 1.5, shift: 0 };
     }
-    return { k, kind, x: [27, 23, 29][k % 3], w: 541, h: 419, restTop, raisedTop, fan };
+    return { k, kind, x: [27, 23, 29][k % 3], w: 541, h: 419, restTop, raisedTop, fan, shift };
   });
 }
 
@@ -179,34 +190,39 @@ export default function FolderStack({
   onOpen: (i: number, peeking: boolean) => void;
   cuePeek?: boolean;
 }) {
-  const [peek, setPeek] = useState<number | null>(null);
+  // cue: the first-visit cue, which only tilts the cover (no rise)
+  const [peek, setPeek] = useState<{ i: number; cue?: boolean } | null>(null);
   const phone = usePhone();
   const pad = phone ? TOUCH_PAD : 0;
   const step = phone ? STEP_PHONE : STEP;
   const TOP = topOf(step);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  useEffect(() => setPeek((p) => (cuePeek ? 0 : p === 0 ? null : p)), [cuePeek]);
+  useEffect(() => setPeek((p) => (cuePeek ? { i: 0, cue: true } : p?.cue ? null : p)), [cuePeek]);
 
   const start = (i: number, delay: number) => {
     clearTimeout(timer.current);
-    if (delay === 0) setPeek(i);
-    else timer.current = setTimeout(() => setPeek(i), delay);
+    if (delay === 0) setPeek({ i });
+    else timer.current = setTimeout(() => setPeek({ i }), delay);
   };
   const stop = (i: number) => {
     clearTimeout(timer.current);
-    setPeek((p) => (p === i ? null : p));
+    setPeek((p) => (p?.i === i ? null : p));
   };
 
+  // The full peek (rise, slide, room made) is for a pointer or keyboard on a big screen
+  const full = peek !== null && !peek.cue && !phone;
+  const lift = (i: number) => (full ? (i >= peek.i ? liftOf(i, step) : 0) : peek?.i === i && i > 0 ? SLIDE_UP_PHONE : 0);
+  const drop = (i: number) => (full && i < peek.i ? dropFor(peek.i, step) : 0);
+  const behind = (i: number) => full && i > peek.i;
+
+  const box = { top: `calc(${TOP} * var(--u))`, height: `calc(${H - TOP} * var(--u))` };
+  const pct = (y: number) => `${(((y - TOP) / (H - TOP)) * 100).toFixed(3)}%`; // a y in the drawing, as % of the box
   const order = FOLDERS.map((f, i) => ({ ...f, i })).reverse(); // bottom of the stack first
   return (
     <>
-      <svg
-        viewBox={`0 ${TOP} ${W} ${H - TOP}`}
-        className={styles.stack}
-        style={{ top: `calc(${TOP} * var(--u))`, height: `calc(${H - TOP} * var(--u))` }}
-        aria-hidden="true"
-      >
+      {/* Shared drawing parts, used by every folder layer */}
+      <svg width="0" height="0" className={styles.defs} aria-hidden="true">
         <defs>
           {/* Soft paper shadow for the sheets inside (guardrails Do 6) */}
           <filter id="sheet-shadow" x="-5%" y="-5%" width="110%" height="110%">
@@ -216,14 +232,27 @@ export default function FolderStack({
             <image href="/textures/paper-fibre.webp" width={256} height={256} />
           </pattern>
         </defs>
-        {order.map(({ name, colour, i, sheets, count, label }) => {
-          const layout = sheetLayout(i, sheets, count, step);
-          const n = layout.length;
-          const { dx, rot } = NUDGE[i];
-          const cy = (backTop(i, step) + bottom(i, step)) / 2;
-          return (
-            <g key={name} transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
-              <g className={styles.folder} data-peek={peek === i} data-lower={i > 0} data-away={openIndex === i}>
+      </svg>
+
+      {order.map(({ name, colour, i, sheets, count, label }) => {
+        const layout = sheetLayout(i, sheets, count, step);
+        const n = layout.length;
+        const { dx, rot } = NUDGE[i];
+        const cy = (backTop(i, step) + bottom(i, step)) / 2;
+        const peeking = peek?.i === i;
+        return (
+          <div
+            key={name}
+            className={styles.folder}
+            data-peek={peeking}
+            data-moved={lift(i) > 0 || drop(i) > 0}
+            data-behind={behind(i)}
+            data-away={openIndex === i}
+            style={{ ...box, "--move": lift(i) ? -lift(i) : drop(i) } as CSSProperties}
+            aria-hidden="true"
+          >
+            <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
+              <g transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
                 <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} />
                 {layout.map((s) => (
                   <g
@@ -232,9 +261,10 @@ export default function FolderStack({
                     style={
                       {
                         "--rise": `${s.raisedTop - s.restTop}px`,
+                        "--shift": `${s.shift}px`,
                         "--fan": `${s.fan}deg`,
-                        // in: back sheet first, 40ms apart (after the slide for lower folders); out: reverse
-                        "--in": `${(i > 0 ? 180 : 60) + s.k * 40}ms`,
+                        // in: back sheet first, 40ms apart, once the flap has started to tilt; out: reverse
+                        "--in": `${(full ? 160 : 60) + s.k * 40}ms`,
                         "--out": `${(n - 1 - s.k) * 40}ms`,
                         transformOrigin: `${s.x + s.w / 2}px ${s.restTop + s.h}px`,
                       } as CSSProperties
@@ -256,19 +286,20 @@ export default function FolderStack({
                 >
                   {name}
                 </text>
-                {i === 0 && (
-                  <g className={styles.cover}>
-                    <Panel d={`M0 0H${W}V${H}H0Z`} colour={colour} />
-                  </g>
-                )}
-                {/* A lower folder's front cover only shows while the folder in front of it
-                    is open and off the stack */}
-                {i > 0 && openIndex === i - 1 && <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} />}
               </g>
-            </g>
-          );
-        })}
-      </svg>
+            </svg>
+            {/* The front flap, in its own layer so it can tilt back in perspective on its
+                bottom edge. Lower folders' flaps sit under the folders in front at rest. */}
+            <div className={styles.nudge} style={{ translate: `calc(${dx} * var(--u)) 0`, rotate: `${rot}deg`, transformOrigin: `50% ${pct(cy)}` }}>
+              <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
+                <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
+                  <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} />
+                </svg>
+              </div>
+            </div>
+          </div>
+        );
+      })}
 
       {/* One real button per folder, shaped like its back panel; Projects on top */}
       {FOLDERS.map(({ name }, i) => (
@@ -277,28 +308,31 @@ export default function FolderStack({
           type="button"
           className={`${deskStyles.hit} ${styles.hit}`}
           aria-label={name}
-          data-peek={peek === i}
-          data-lower={i > 0}
+          data-moved={lift(i) > 0 || drop(i) > 0}
+          data-behind={behind(i)}
           data-folder-button={i}
-          style={{
-            visibility: openIndex === i ? "hidden" : undefined,
-            inset: "auto",
-            left: 0,
-            top: `calc(${backTop(i, step) - TAB_H - pad} * var(--u))`,
-            width: "100%",
-            height: `calc(${bottom(i, step) - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
-            clipPath: hitPolygon(i, step, pad),
-            zIndex: pad && i > 0 ? 10 + i : FOLDERS.length - i, // phone: tab strips above Projects
-            // same nudge as the drawing, turning around the folder body's centre
-            transform: `translate(calc(${NUDGE[i].dx} * var(--u)), 0) rotate(${NUDGE[i].rot}deg)`,
-            transformOrigin: `50% calc(${(backTop(i, step) + bottom(i, step)) / 2 - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
-          }}
+          style={
+            {
+              "--move": lift(i) ? -lift(i) : drop(i),
+              visibility: openIndex === i ? "hidden" : undefined,
+              inset: "auto",
+              left: 0,
+              top: `calc(${backTop(i, step) - TAB_H - pad} * var(--u))`,
+              width: "100%",
+              height: `calc(${bottom(i, step) - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
+              clipPath: hitPolygon(i, step, pad),
+              zIndex: pad && i > 0 ? 10 + i : FOLDERS.length - i, // phone: tab strips above Projects
+              // same nudge as the drawing, turning around the folder body's centre
+              transform: `translate(calc(${NUDGE[i].dx} * var(--u)), 0) rotate(${NUDGE[i].rot}deg)`,
+              transformOrigin: `50% calc(${(backTop(i, step) + bottom(i, step)) / 2 - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
+            } as CSSProperties
+          }
           onPointerEnter={(e) => e.pointerType !== "touch" && start(i, INTENT_DELAY)}
           onPointerLeave={() => stop(i)}
           onFocus={(e) => e.currentTarget.matches(":focus-visible") && start(i, 0)}
           onBlur={() => stop(i)}
           onClick={() => {
-            onOpen(i, peek === i);
+            onOpen(i, peek?.i === i && full);
             clearTimeout(timer.current);
             setPeek(null);
           }}

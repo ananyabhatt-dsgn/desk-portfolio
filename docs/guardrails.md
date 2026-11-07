@@ -30,4 +30,4 @@ Rules for every build step of the desk portfolio. Values come from the Desk Port
 9. No written instructions on the desk ("click", "hover", "scroll", instruction sticky notes), no top navigation bar, no hamburger menu.
 10. No glass panels, no backdrop-blur cards, no grids of identical rounded cards. Corner radius: 6px tooltips, fully round pills, 0 to 2px paper.
 11. No autoplay audio and no sound effects. No motion longer than 1.06s. Motion the visitor didn't trigger only on first load, 1.2s or less in total; every motion falls back to a 150ms fade under reduced motion.
-12. No perspective or 3D desk: top-down orthographic view, no vanishing point, no vignette or radial darkening in the dark theme.
+12. No perspective or 3D desk: the camera looks straight down at the desk (no vanishing point across the scene), and no vignette or radial darkening in the dark theme. Objects are still 3D things and may show it when they move, such as a folder's front flap tilting back in perspective as it opens (8 Nov).

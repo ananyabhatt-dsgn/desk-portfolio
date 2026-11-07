@@ -1,38 +1,69 @@
-.stack {
+/* The folder stack: one layer per folder, bottom of the stack first, all over the same box.
+   Sizes are scene px (× --u, the stack's own unit). */
+
+.defs {
+  position: absolute;
+}
+
+/* A folder layer. --move: how far it moves while one folder peeks (negative = up): the
+   peeking folder rises, the folders in front of it slide down out of the way. They move
+   at once; coming back they wait for the sheets to sink and the flap to close. */
+.folder {
   position: absolute;
   left: 0;
   width: 100%;
-  overflow: visible;
   pointer-events: none; /* the buttons below take the pointer */
+  translate: 0 calc(var(--move, 0) * var(--u));
+  transition:
+    translate 0.32s cubic-bezier(0.3, 0, 0.2, 1) 0.14s,
+    opacity 0.2s linear 0.2s;
+}
+.folder[data-moved="true"] {
+  transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Lower folders slide up out of the stack; back down after their sheets have sunk */
-.folder {
-  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s;
-}
-.folder[data-lower="true"][data-peek="true"] {
-  transform: translateY(-22px);
-  transition-delay: 0s;
-}
-
-/* Sheets rise out of the folder, staggered and slightly fanned */
-.sheet {
-  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) var(--out);
-}
-.folder[data-peek="true"] .sheet {
-  transform: translateY(var(--rise)) rotate(var(--fan));
-  transition-delay: var(--in);
+/* Folders behind the peeking one fade out as they rise with it, and come back after */
+.folder[data-behind="true"] {
+  opacity: 0;
+  transition:
+    translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s linear;
 }
 
-/* Projects' front cover tilts forward on its bottom edge: foreshortened about 14%
-   and dropped a little. It closes after the sheets have sunk. */
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.nudge {
+  position: absolute;
+  inset: 0;
+}
+
+/* The front flap tilts back on its bottom edge in perspective, so it gets shorter and its
+   top edge narrower, showing the sheets inside (Ananya's open-folder reference, 8 Nov).
+   It closes after the sheets have sunk. */
 .cover {
-  transform-origin: 0 456px;
-  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+  position: absolute;
+  inset: 0;
+  transform: perspective(calc(1400 * var(--u))) rotateX(0deg);
+  transition: transform 0.26s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
 }
 .folder[data-peek="true"] .cover {
-  transform: translateY(4px) scaleY(0.84);
-  transition-delay: 0s;
+  transform: perspective(calc(1400 * var(--u))) rotateX(24deg);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s;
+}
+
+/* Sheets rise out of the folder, staggered, and fan apart */
+.sheet {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) var(--out);
+}
+.folder[data-peek="true"] .sheet {
+  transform: translate(var(--shift), var(--rise)) rotate(var(--fan));
+  transition-delay: var(--in);
 }
 
 /* The folder that is open is off the stack (OpenFolder draws it) */
@@ -47,33 +78,40 @@
 }
 .folder[data-peek="true"] .sheetLabel {
   opacity: 1;
-  transition-delay: 0.12s;
+  transition-delay: 0.16s;
 }
 
 /* The button moves with its folder so the pointer stays on it */
 .hit {
-  transition: translate 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s;
+  translate: 0 calc(var(--move, 0) * var(--u));
+  transition: translate 0.32s cubic-bezier(0.3, 0, 0.2, 1) 0.14s;
 }
-.hit[data-lower="true"][data-peek="true"] {
-  translate: 0 calc(-22 * var(--u));
-  transition-delay: 0s;
+.hit[data-moved="true"] {
+  transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hit[data-behind="true"] {
+  pointer-events: none; /* hidden folders take no hover */
 }
 
-/* Reduced motion: no cover tilt or sliding; sheets appear in place with a short fade */
+/* Reduced motion: nothing slides or tilts; the sheets step up in place and their labels
+   fade in over 150ms */
 @media (prefers-reduced-motion: reduce) {
   .folder,
-  .sheet,
-  .cover,
   .hit {
-    transition: opacity 150ms linear;
+    translate: none;
+    transition: none;
   }
+  .cover,
   .folder[data-peek="true"] .cover {
     transform: none;
+    transition: none;
   }
-  .folder[data-lower="true"] .sheet {
-    opacity: 0;
+  .sheet,
+  .folder[data-peek="true"] .sheet {
+    transition: none;
   }
-  .folder[data-lower="true"][data-peek="true"] .sheet {
-    opacity: 1;
+  .sheetLabel,
+  .folder[data-peek="true"] .sheetLabel {
+    transition: opacity 150ms linear;
   }
 }
