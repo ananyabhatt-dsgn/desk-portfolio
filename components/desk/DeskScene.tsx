@@ -9,8 +9,8 @@ import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
 import FolderStack, { folderPose } from "./FolderStack";
 import Highlighter from "./Highlighter";
-import IdCard from "./IdCard";
-import IdCardBack from "./IdCardBack";
+import IdBadgeDesk from "./IdBadgeDesk";
+import { ContactRows, IdCardBack } from "./IdCardFaces";
 import IdCardSpread from "./IdCardSpread";
 import { IpodButton, IpodScreen } from "./IpodScreen";
 import LampButton from "./LampButton";
@@ -26,7 +26,7 @@ import styles from "./DeskScene.module.css";
 // Clicking a folder opens it (OpenFolder). While it is open the iPod and earphones are
 // swept aside, the iPod and lamp stay usable, and the rest of the desk is out of reach:
 // a click on it, Esc or "close folder" closes the folder.
-// The ID card peeks its back on hover and opens into a spread on click (IdCardSpread).
+// The ID card badge peeks its back on hover and opens the big view on click (IdCardSpread).
 // About me (or scrolling up) looks up at the notice board (Scenes).
 //
 // Phone (master doc Build notes, Mobile): the same objects in their phone places
@@ -46,13 +46,14 @@ const CARD_CLOSE_MS = 220;
 //   iPod and earphones (the cable stays attached): bottom left, the iPod tilted -14° with
 //     its screen fully in view;
 //   the three highlighters: turned nearly upright against the right edge, below the lamp;
-//   the ID card: half off the left edge, below "close folder".
+//   the ID card badge: turned on its side, half off the left edge below "close folder",
+//     its lanyard trailing off the top left.
 // All of them stay clear of the open spread (x 116 to 1207 on the 1280 frame).
 type Sweep = { turn: number; from: { x: number; y: number }; to: { x: number; y: number } };
 const SWEEPS = {
   ipod: { turn: -24, from: { x: 71, y: 656.5 }, to: { x: 58, y: 730 } },
   highlighters: { turn: -40, from: { x: 1121, y: 433 }, to: { x: 1300, y: 560 } },
-  idcard: { turn: -11, from: { x: 164, y: 124.5 }, to: { x: 0, y: 250 } },
+  idcard: { turn: -90, from: { x: 133.5, y: 174 }, to: { x: 0, y: 300 } },
 } satisfies Record<string, Sweep>;
 
 function sweptAside(p: Placement, sweep: Sweep): Placement {
@@ -225,10 +226,14 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           />
         }
       >
-        <div className={styles.cardBack} data-hit onClick={() => setCard("open")}>
-          <IdCardBack />
-        </div>
-        <IdCard />
+        <IdBadgeDesk
+          back={
+            <div className={styles.cardBack} data-hit onClick={() => setCard("open")}>
+              <IdCardBack />
+              <ContactRows still />
+            </div>
+          }
+        />
       </DeskObject>
       <DeskObject
         at={{ ...sweep("ipod", DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}

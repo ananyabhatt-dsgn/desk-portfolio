@@ -1,0 +1,63 @@
+/* The ID card badge on the desk (IdBadgeDesk). The drawings overflow the case box: the
+   clip and the coiled strap lie outside it. */
+
+.badge {
+  position: absolute;
+  inset: 0;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The strap is drawn as stacked strokes along one path: ink edge, fabric, a dashed seam
+   line, then fabric again down the middle, which leaves a seam showing along each side */
+.strapEdge,
+.strap,
+.stitches,
+.strapMiddle {
+  fill: none;
+  stroke-linejoin: round;
+}
+.strapEdge {
+  stroke: var(--ink-fixed);
+  stroke-width: 17;
+}
+.strap {
+  stroke: var(--fabric);
+  stroke-width: 14;
+}
+.stitches {
+  stroke: var(--metal-dark);
+  stroke-width: 9;
+  stroke-dasharray: 2 2;
+}
+.strapMiddle {
+  stroke: var(--fabric);
+  stroke-width: 7;
+}
+
+.metal {
+  fill: var(--metal);
+  stroke: var(--ink-fixed);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.metalDark {
+  fill: var(--metal-dark);
+}
+
+.grip {
+  fill: color-mix(in srgb, var(--paper-bright) 45%, transparent);
+  stroke: color-mix(in srgb, var(--ink-fixed) 35%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.glare {
+  fill: var(--paper-bright);
+  opacity: 0.16;
+}

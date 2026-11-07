@@ -1,8 +1,11 @@
-/* Contact rows on an ID card back: label, then the value on a dotted rule. Sizes are in
-   card units (--cu, set by the card); each row is 28 units tall, about 44px on the ideas
-   page. The card places the list with its own class (left, top, width). */
+/* Contact rows on the ID card back, under "Contact": label, then the value on a dotted
+   rule. Sizes are in card units (--cu, 1/216 of the card's width, set by whatever holds
+   the card); each row is 28 units tall, about 44px in the big view. */
 .contacts {
   position: absolute;
+  left: calc(14 * var(--cu));
+  top: calc(232 * var(--cu));
+  width: calc(188 * var(--cu));
   margin: 0;
   padding: 0;
   list-style: none;

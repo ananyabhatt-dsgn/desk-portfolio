@@ -14,7 +14,8 @@ export type Placement = {
 export const DESK = {
   earphones: { x: -30, y: 357, w: 199, h: 477, rotation: 8, layer: 2 }, // 199px wide, height from the cut-out
   folders: { x: 289, y: 286, w: 592, h: 456, rotation: -3, layer: 3 },
-  idcard: { x: 60, y: 59, w: 208, h: 131, rotation: 7, layer: 4 },
+  // The ID card badge case (8 Nov); its clip and coiled lanyard lie outside the box, up and right
+  idcard: { x: 62, y: 64, w: 143, h: 220, rotation: 6, layer: 4 },
   ipod: { x: 21, y: 550, w: 100, h: 213, rotation: 10, layer: 5 }, // 100px wide incl. sticker edge
   // The layout box is 962, -144, 488 wide, with a ~290px visible base. Our photo is framed
   // differently, so it is scaled to a 290px base and placed with the base centred where the
@@ -40,7 +41,7 @@ export const LAMP_K = 362 / 488; // 0.7418, the lamp's photo on the phone
 
 export const DESK_MOBILE = {
   folders: { x: 5 + 338 / 2 - 439 / 2, y: 286 + 439 / 2 - 338 / 2, w: 439, h: 338, rotation: 90, layer: 3 },
-  idcard: { x: 105, y: 166, w: 154, h: 97, rotation: -6, layer: 4 },
+  idcard: { x: 118, y: 112, w: 143 * MOBILE_SCALE, h: 220 * MOBILE_SCALE, rotation: -5, layer: 4 },
   ipod: { x: 19, y: 83, w: 74, h: 157.6, rotation: 12, layer: 5 }, // 74px wide incl. sticker edge
   // box centre (330, 58) as in the layout's 362px box; base centre at 273.2, 245.3 × k
   lamp: { x: 330 - 273.2 * LAMP_K, y: 58 - 245.3 * LAMP_K, w: 424.7 * LAMP_K, h: 416 * LAMP_K, rotation: 0, layer: 6 },

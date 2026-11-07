@@ -40,12 +40,12 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 
 ## Open items: use placeholders marked TBD
 
-ID card content and club name, folder interior pages (including Resume and Contact), notice board stage titles (blank chalk spaces), handwriting font (Kalam stands in).
+The ID card's blank fields (a fourth front field, Skills, Software), folder interior pages (including Resume and Contact), notice board stage titles (blank chalk spaces), handwriting font (Kalam stands in).
 
 Settled 1 Nov: folder names Projects, Resume, Contact, Half baked, Side ventures are final. Resume left panel is "Download PDF" only. Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
 
 Settled 2 Nov: email is ananyabhatt2000@gmail.com.
 
-ID card: Ananya designs the card herself and will hand over its visuals and content later. Keep the current placeholder; don't redesign it or raise questions about its look until then.
+Settled 8 Nov: the ID card is Ananya's own design: a portrait membership card for the No Idea Creative Club in a clear badge case on a lanyard (coiled beside it on the desk), blue ink #234A8C with capital labels, hover peek, click opens the big view where it hangs and turns over. See the master doc, Components: Intro card.
 
 Parked: folder texture made from Ananya's own paper and folder photos. Revisit when she brings it up; the code-made paper texture stays until then.

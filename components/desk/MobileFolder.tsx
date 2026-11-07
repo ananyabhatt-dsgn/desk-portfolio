@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FOLDERS } from "./FolderStack";
 import { CASE_STUDY, CASE_STUDY_LEDE, FOLDER_CONTENT, type FolderContent } from "./folderContent";
-import { EMAIL } from "./IdCardBack";
+import { EMAIL } from "./email";
 import PillButton from "./PillButton";
 import styles from "./MobileFolder.module.css";
 

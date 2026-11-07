@@ -10,14 +10,14 @@ Ananya's approved object positions, exported from the Desk Layout Board and Mobi
 Sources: [Desk Layout Board](https://claude.ai/artifact/SqvgFU4qu2m5BZ9G4PNQt4), [Mobile Layout Board](https://claude.ai/artifact/Mxdk5aKTXqVr3EPLYPf5tP), full specs in the [Desk Portfolio Master Doc](https://claude.ai/artifact/RdaC9c4Qhf1Dwau6JGeTmd)
 
 ## Desktop: desk scene
-Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card 208 × 131 px, highlighters 244 × 62 px.
+Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov), highlighters 244 × 62 px.
 
 | Object (id) | x px | y px | x cm | y cm | Rotation | Layer |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -70 | 96 | -3.6 | 4.9 | 0° | 1 |
 | Earphones (`earphones`), 199px wide | -30 | 357 | -1.5 | 18.4 | 8° | 2 |
 | Folder stack (`folders`) | 289 | 286 | 14.9 | 14.7 | -3° | 3 |
-| ID card (`idcard`) | 60 | 59 | 3.1 | 3 | 7° | 4 |
+| ID card badge (`idcard`) | 62 | 64 | 3.2 | 3.3 | 6° | 4 |
 | iPod (`ipod`), 100px wide | 21 | 550 | 1.1 | 28.4 | 10° | 5 |
 | Lamp base (`lamp`), 488px image box, ~290px visible base | 962 | -144 | 49.6 | -7.4 | 0° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
@@ -44,13 +44,13 @@ Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 20
 | Back to my desk (`back2`) | 616 | 748 | 0° | 41 |
 
 ## Mobile: desk scene
-Viewport 390 × 844. Scale 14.4 px/cm, folder stack turned portrait (338 × 439 px, tabs down the right edge). ID card 154 × 97 px. Highlighters and earphones left out.
+Viewport 390 × 844. Scale 14.4 px/cm, folder stack turned portrait (338 × 439 px, tabs down the right edge). ID card badge case 106 × 163 px; its lanyard runs under the lamp. Highlighters and earphones left out.
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -40 | 66 | 0° | 1 |
 | Folder stack (`folders`) | 5 | 286 | 0° | 3 |
-| ID card (`idcard`) | 105 | 166 | -6° | 4 |
+| ID card badge (`idcard`) | 118 | 112 | -5° | 4 |
 | iPod (`ipod`), 74px wide | 19 | 83 | 12° | 5 |
 | Lamp (`lamp`), 362px wide | 149 | -123 | 0° | 6 |
 | About me (`about`) | 16 | 20 | 0° | 7 |

@@ -1,20 +1,14 @@
-/* ID card idea 1: badge case on a lanyard. --w is the case width; the card inside keeps
-   the 216 × 342 card-unit proportion. Metal and fabric greys are paper mixed with ink,
-   so no new colours enter the palette. */
+/* The ID card hanging on its lanyard (IdBadge). --w is the case width; the card inside
+   keeps the 216 × 342 card-unit proportion. The metal and fabric greys (--metal,
+   --metal-dark, --fabric in tokens.css) are paper mixed with ink. */
 
 .rig {
   --w: min(340px, 78vw);
   --rim: 9px;
-  --strap: clamp(70px, 16vh, 150px);
-  --metal: color-mix(in srgb, var(--paper-fixed) 72%, var(--ink-fixed));
-  --metal-dark: color-mix(in srgb, var(--paper-fixed) 45%, var(--ink-fixed));
-  --fabric: color-mix(in srgb, var(--paper-fixed) 86%, var(--ink-fixed));
+  /* --strap-above: extra strap hidden above the top edge, so a bounce never shows its end */
+  --strap: calc(clamp(70px, 16vh, 150px) + var(--strap-above, 0px));
   display: flex;
   justify-content: center;
-}
-/* A landscape card in a wider case */
-.rig[data-wide="true"] {
-  --w: min(540px, 92vw);
 }
 
 /* The whole badge hangs from the top of the strap and sways gently */
@@ -181,16 +175,12 @@
   border-radius: 6px;
   overflow: hidden;
   container-type: inline-size;
-  --cu: calc(100cqw / var(--units)); /* --units: the card's width in card units */
+  --cu: calc(100cqw / 216);
 }
 .card > svg {
   display: block;
   width: 100%;
   height: auto;
-}
-/* Blue look: everything printed or written on the card turns blue (the case stays ink) */
-.card[data-look="blue"] {
-  --ink-fixed: var(--idcard-blue);
 }
 
 /* Clear plastic grips on the side edges, as on the reference case */
@@ -226,13 +216,6 @@
   rotate: 18deg;
   background: var(--paper-bright);
   opacity: 0.16;
-}
-
-/* Contact rows on the back, under "Contact" */
-.contactsAt {
-  left: calc(14 * var(--cu));
-  top: calc(232 * var(--cu));
-  width: calc(188 * var(--cu));
 }
 
 /* Reduced motion: no sway or swing, and the sides cross-fade instead of turning */

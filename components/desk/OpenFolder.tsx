@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import { FOLDER_CONTENT, type FolderContent } from "./folderContent";
-import { EMAIL } from "./IdCardBack";
+import { EMAIL } from "./email";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
 import styles from "./OpenFolder.module.css";

@@ -210,24 +210,35 @@
   }
 }
 
-/* ID card peek (Animation inventory): on hover or focus the front lifts and the back
-   slides out behind it, up and right, turned about 5°. The back's peeking corner is
-   part of the card too: hovering it keeps the peek, clicking it opens the spread. */
+/* ID card peek (Animation inventory): on hover or focus the badge lifts and the back of
+   the card slides out from behind the case, to the right, turned about 6°. It lies under
+   the case, over the strap, at the card's place inside the rim (IdBadgeDesk: card 131 ×
+   208 in a 143 × 220 case, 6px rim). Its peeking side is part of the badge too: hovering
+   it keeps the peek, clicking it opens the big view. */
 .cardBack {
   position: absolute;
-  inset: 0;
+  left: calc(100% * 6 / 143);
+  top: calc(100% * 6 / 220);
+  width: calc(100% * 131 / 143);
+  height: calc(100% * 208 / 220);
+  border-radius: 4%/2.5%;
+  outline: 1.5px solid var(--ink-fixed);
+  container-type: inline-size;
+  --cu: calc(100cqw / 216);
   cursor: pointer;
   transition: transform 0.28s var(--ease-lift);
 }
-.cardBack ~ svg {
-  position: relative; /* the front stays on top */
+.cardBack > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .lift:has([data-hit]:focus-visible) .cardBack {
-  transform: translate(calc(18 * var(--u)), calc(-14 * var(--u))) rotate(5deg);
+  transform: translate(46%, 3%) rotate(6deg);
 }
 @media (hover: hover) {
   .lift:has([data-hit]:hover) .cardBack {
-    transform: translate(calc(18 * var(--u)), calc(-14 * var(--u))) rotate(5deg);
+    transform: translate(46%, 3%) rotate(6deg);
   }
 }
 /* Reduced motion: the back doesn't slide; it fades in already in its peek position */
@@ -235,7 +246,7 @@
   .cardBack,
   .lift:has([data-hit]:focus-visible) .cardBack,
   .lift:has([data-hit]:hover) .cardBack {
-    transform: translate(calc(18 * var(--u)), calc(-14 * var(--u))) rotate(5deg);
+    transform: translate(46%, 3%) rotate(6deg);
     transition: opacity 150ms linear;
   }
   .cardBack {
