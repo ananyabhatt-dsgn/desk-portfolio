@@ -1,0 +1,184 @@
+/* Resume and Contact pages. Sizes are scene px (× --u, set by the desk); the phone
+   versions (data-phone) use the phone type scale. */
+
+.resume {
+  color: var(--ink-fixed);
+}
+
+.name {
+  margin: 0 0 calc(4 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(32 * var(--u));
+  line-height: 1.05;
+}
+
+.heading {
+  margin: calc(22 * var(--u)) 0 calc(6 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(18 * var(--u));
+  line-height: 1.1;
+}
+
+.small,
+.body,
+.points,
+.list {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(13 * var(--u));
+  line-height: 1.5;
+}
+
+.entry + .entry {
+  margin-top: calc(12 * var(--u));
+}
+.where {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(13 * var(--u));
+  line-height: 1.4;
+}
+
+.points {
+  margin-top: calc(6 * var(--u));
+  padding-left: calc(18 * var(--u));
+  list-style: disc;
+}
+.points li + li {
+  margin-top: calc(4 * var(--u));
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.twoLists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(16 * var(--u));
+}
+
+/* Phone type scale: 40 / 24 / 17 / 13 */
+.resume[data-phone="true"] .name {
+  font-size: calc(40 * var(--u));
+  line-height: 0.95;
+}
+.resume[data-phone="true"] .heading {
+  margin-top: calc(32 * var(--u));
+  margin-bottom: calc(10 * var(--u));
+  font-size: calc(24 * var(--u));
+}
+.resume[data-phone="true"] :is(.body, .points, .list, .where) {
+  font-size: calc(17 * var(--u));
+  line-height: 1.6;
+}
+.resume[data-phone="true"] .entry + .entry {
+  margin-top: calc(18 * var(--u));
+}
+
+/* ---------- Contact ---------- */
+
+.links {
+  margin: 0;
+  color: var(--ink-fixed);
+}
+.links div {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: calc(4 * var(--u)) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-fixed) 15%, transparent);
+  font-size: calc(18 * var(--u));
+}
+.links dt {
+  flex: none;
+  width: calc(120 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.links dd {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-body);
+}
+.links[data-phone="true"] {
+  margin-top: calc(24 * var(--u)); /* room for "Copied!" above the email */
+}
+.links[data-phone="true"] div {
+  font-size: calc(17 * var(--u));
+}
+.links[data-phone="true"] dt {
+  width: calc(90 * var(--u));
+}
+
+/* Each value is a real link or copy button, the full row tall (44px or more) */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link:hover,
+.link:focus-visible {
+  outline: none;
+  text-decoration-thickness: 2px;
+}
+
+.copySpot {
+  position: relative;
+}
+
+/* "Copied!": the ink label (as tooltips, §7) just above the email; slides up 8px, fades */
+.toast {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 4px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--ink-fixed);
+  color: var(--paper-fixed);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+  pointer-events: none;
+}
+.toast[data-show="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Heard by screen readers, not seen */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transform: none;
+  }
+}

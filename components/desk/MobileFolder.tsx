@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FOLDERS } from "./FolderStack";
 import { CASE_STUDY, CASE_STUDY_LEDE, FOLDER_CONTENT, type FolderContent } from "./folderContent";
-import { EMAIL } from "./email";
+import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import styles from "./MobileFolder.module.css";
 
@@ -211,8 +211,7 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
           </button>
           <span className={styles.small}>PDF file TBD</span>
         </div>
-        <h1 className={styles.title}>Resume</h1>
-        <p className={styles.body}>Resume page TBD.</p>
+        <ResumePage phone />
       </>
     );
   }
@@ -220,14 +219,7 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
     return (
       <>
         <p className={styles.body}>Short note TBD: what I&rsquo;m open to, my city and time zone.</p>
-        <dl className={styles.links}>
-          {["Email", "LinkedIn", "Behance", "Instagram"].map((what) => (
-            <div key={what}>
-              <dt>{what}</dt>
-              <dd>{what === "Email" ? EMAIL : "TBD"}</dd>
-            </div>
-          ))}
-        </dl>
+        <ContactLinks phone />
       </>
     );
   }

@@ -105,7 +105,7 @@ Each component exists because it has a job. Behaviour below is decided; visual s
 | Side ventures panels | Left: "Side ventures:" list (Skateboarding, Drawing, Refurbishing stuff, Misc). Right: polaroid clusters |
 | Polaroid | Photo plus handwritten caption. Pile of 1, 2 to 3 overlapping, or top 3 of more |
 | Resume panels | Left: "Download PDF" button only. The ID card stays on the desk as a digital business card and is not repeated here (decided 29 Oct). Right: resume page. No separate formal photo |
-| Contact panels | Left: short note (what I'm open to, city, time zone). Right: email (click to copy), LinkedIn, Behance, Instagram. No phone number |
+| Contact panels | Left: short note (what I'm open to, city, time zone). Right: email (click to copy), LinkedIn, Instagram (Behance dropped 8 Nov). No phone number |
 
 ### Notice board scene
 
@@ -330,6 +330,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Clearing the desk for an open folder | 2 Nov (Ananya). Besides the iPod and earphones, the highlighters (turned nearly upright against the right edge, below the lamp) and the ID card (half off the left edge, below "close folder") are pushed partly off the desk so nothing overlaps the open folder, and slide back when it closes. The pushes are staggered (highlighters, ID card, iPod) and glide on a gentle curve, slowing to a stop; they return as the folder flies back, all within 1s. "About me" hides while a folder is open, since a click on the desk already goes back |
 | Dropped | Focus rings | 1 Nov. Not part of the final design. Keyboard focus shows the same lift as hover (and the About me pill opens); tooltips appear at once on focus |
 | Changed | ID card final design | 8 Nov. Ananya's idea 1: a portrait membership card in a clear badge case on a lanyard, lying on the desk with the lanyard coiled; blue ink and capital labels, after her badge reference. The hover peek stays; the spread (front and back side by side) becomes the big view, where the badge hangs and turns over. Her other two ideas (a horizontal dossier card with a full-body cut-out, and a third) were dropped |
+| Changed | Resume and Contact content | 8 Nov. The Resume page carries Ananya's resume, typed from her PDF, without the phone number. "Download PDF" waits for a copy of the PDF without the phone number (no phone number on a public site). Contact lists email (copies), LinkedIn (ananya-bhatt-dsgn) and Instagram (@ananyabhatt90); Behance is dropped. The Contact note is still TBD |
 | Changed | ID card design | 1 Nov. Ananya designs the card herself and supplies visuals and content later; the build keeps a placeholder until then |
 | Parked | Folder texture from Ananya's own paper and folder photos | 1 Nov. Later; the code-made paper texture stays meanwhile |
 | Added | Guardrail colour list | 1 Nov. Desk highlighters, cubicle wall and sticky note colours added to guardrails Do 3 |
@@ -603,7 +604,7 @@ All 13 desktop screens plus the 04.1 storyboard live in the [Desk Portfolio Wire
 | 07 Side ventures | Left: "Side ventures:" list. Right: polaroid piles |
 | 08 Polaroid zoom | Zoomed polaroid, "Skateboarding, 2 of 3", looping arrows |
 | 09 Resume | Left: "Download PDF" only (formal photo dropped; ID card not repeated here). Right: resume page |
-| 10 Contact | Left: short note. Right: email (copy), LinkedIn, Behance, Instagram |
+| 10 Contact | Left: short note. Right: email (copy), LinkedIn, Instagram |
 | 11 Notice board | Board fills the cubicle wall. Clusters built from reusable polaroids, sticky notes and plain sheets, linked by the red thread. Lamp arm and head at the right edge, clickable. Music icon top left. "Go back to my desk ↓" bottom centre |
 | 12 Cluster zoom | Zoomed cluster, blurred board, arrows along the thread |
 | 13 Last cluster | No next arrow; "That's me so far. Back to my desk" |

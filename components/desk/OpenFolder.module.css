@@ -340,6 +340,13 @@
   inset: 0;
   padding: calc(30 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u));
 }
+/* A page longer than itself (the resume) scrolls inside, without moving the desk */
+.scrollPage {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  outline: none;
+}
 
 /* Pages underneath: soft shadow and a thin contact line, not clickable */
 .underPage,
@@ -447,35 +454,6 @@
   font-size: calc(13 * var(--u));
 }
 
-.lines {
-  margin-top: calc(24 * var(--u));
-}
-.lines span {
-  display: block;
-  height: calc(6 * var(--u));
-  margin-bottom: calc(16 * var(--u));
-  border-radius: calc(3 * var(--u));
-  background: color-mix(in srgb, var(--ink-fixed) 10%, transparent);
-}
-
-.links {
-  margin: 0;
-}
-.links div {
-  display: flex;
-  padding: calc(10 * var(--u)) 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink-fixed) 15%, transparent);
-  font-size: calc(18 * var(--u));
-}
-.links dt {
-  width: calc(120 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-.links dd {
-  margin: 0;
-  font-family: var(--font-body);
-}
 
 /* ---------- Side ventures: a pile of polaroids for the chosen hobby ---------- */
 

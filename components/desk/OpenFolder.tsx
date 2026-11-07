@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import { FOLDER_CONTENT, type FolderContent } from "./folderContent";
-import { EMAIL } from "./email";
+import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
 import styles from "./OpenFolder.module.css";
@@ -333,21 +333,13 @@ function RightPanel({ content, active, onRead }: { content: FolderContent; activ
           onRead={onRead}
         />
       ) : content.kind === "resume" ? (
-        <div className={`${styles.page} ${styles.plainPage}`}>
-          <h3 className={styles.pageTitle}>Resume</h3>
-          <p className={styles.body}>Resume page TBD.</p>
-          <Lines />
+        // The resume is longer than the page, so it scrolls inside it
+        <div className={`${styles.page} ${styles.plainPage} ${styles.scrollPage}`} tabIndex={0} role="region" aria-label="Resume page">
+          <ResumePage />
         </div>
       ) : (
         <div className={`${styles.page} ${styles.plainPage}`}>
-          <dl className={styles.links}>
-            {["Email", "LinkedIn", "Behance", "Instagram"].map((what) => (
-              <div key={what}>
-                <dt>{what}</dt>
-                <dd>{what === "Email" ? EMAIL : "TBD"}</dd>
-              </div>
-            ))}
-          </dl>
+          <ContactLinks />
         </div>
       )}
     </div>
@@ -396,16 +388,5 @@ function PreviewPage({ label, title, onRead }: { label: string; title: string; o
       <p className={styles.body}>TBD, in one line.</p>
       <p className={styles.readOn}>Read the case study</p>
     </article>
-  );
-}
-
-// Grey placeholder lines of text
-function Lines() {
-  return (
-    <div className={styles.lines} aria-hidden="true">
-      {Array.from({ length: 14 }, (_, n) => (
-        <span key={n} style={{ width: `${[92, 100, 84, 96, 60][n % 5]}%` }} />
-      ))}
-    </div>
   );
 }

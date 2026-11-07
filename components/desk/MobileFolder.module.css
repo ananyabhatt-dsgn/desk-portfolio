@@ -264,28 +264,6 @@ li:last-child .listItem {
   box-shadow: var(--shadow-hover);
 }
 
-.links {
-  margin: calc(16 * var(--u)) 0 0;
-}
-.links div {
-  display: flex;
-  gap: calc(12 * var(--u));
-  padding: calc(12 * var(--u)) 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink-fixed) 15%, transparent);
-  font-size: calc(17 * var(--u));
-}
-.links dt {
-  flex: none;
-  width: calc(90 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-.links dd {
-  margin: 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-family: var(--font-body);
-}
 
 .pile {
   position: relative;
