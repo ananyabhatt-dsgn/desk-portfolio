@@ -100,16 +100,16 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
     cardWasOpen.current = card !== "closed";
   }, [card]);
 
-  const openFolder = (i: number, peeking: boolean) => {
+  const openFolder = (i: number) => {
     if (open) return;
     setClosing(false);
-    setOpen({ i, pose: folderPose(i, peeking), phone: isPhone() });
+    setOpen({ i, pose: folderPose(i), phone: isPhone() });
   };
 
   const closeFolder = useCallback(() => {
     if (!open || closing) return;
     setClosing(true);
-    setOpen({ ...open, pose: folderPose(open.i, false) }); // lands back at rest in the stack
+    setOpen({ ...open, pose: folderPose(open.i) }); // lands back at rest in the stack
     timer.current = setTimeout(() => {
       // Hand keyboard focus back to the folder's tab if it was inside the folder
       const focus = document.activeElement;

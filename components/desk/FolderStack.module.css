@@ -6,28 +6,19 @@
 }
 
 /* A folder layer. --move: how far it moves while one folder peeks (negative = up): the
-   peeking folder rises, the folders in front of it slide down out of the way. They move
-   at once; coming back they wait for the sheets to sink and the flap to close. */
+   folders in front of a peeking folder nudge down a few px to give it room (on the phone
+   a peeking lower folder slides up). They move at once; coming back they wait for the
+   sheets to sink. */
 .folder {
   position: absolute;
   left: 0;
   width: 100%;
   pointer-events: none; /* the buttons below take the pointer */
   translate: 0 calc(var(--move, 0) * var(--u));
-  transition:
-    translate 0.32s cubic-bezier(0.3, 0, 0.2, 1) 0.14s,
-    opacity 0.2s linear 0.2s;
+  transition: translate 0.32s cubic-bezier(0.3, 0, 0.2, 1) 0.14s;
 }
 .folder[data-moved="true"] {
   transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* Folders behind the peeking one fade out as they rise with it, and come back after */
-.folder[data-behind="true"] {
-  opacity: 0;
-  transition:
-    translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.2s linear;
 }
 
 .drawing {
@@ -49,7 +40,7 @@
   transition: transform 0.4s cubic-bezier(0.3, 0, 0.2, 1) 0.1s;
 }
 .folder[data-peek="true"] .back {
-  transform: translateY(-52px); /* OPEN in FolderStack.tsx */
+  transform: translateY(-30px); /* OPEN in FolderStack.tsx */
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -97,9 +88,6 @@
 }
 .hit[data-moved="true"] {
   transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.hit[data-behind="true"] {
-  pointer-events: none; /* hidden folders take no hover */
 }
 
 /* Reduced motion: nothing slides or leans; the folder steps open in place and the sheet

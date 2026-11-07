@@ -13,14 +13,14 @@ import styles from "./FolderStack.module.css";
 // see-through paper fibre texture on top (scripts/bake-paper.mjs).
 //
 // Peek, on tab hover after a short intent delay or at once on keyboard focus (8 Nov,
-// Ananya, after her open-folder references and a 21st.dev glass folder): the stack makes
-// room for that one folder. The folders in front of it slide down, partly off the desk,
-// and the ones behind it fade out, so no other tab shows. The folder opens: its back
-// panel and tab slide up a little, its front flap leans toward you on its bottom hinge
-// (in perspective, so its top edge widens), and its sheets lift into the gap between,
-// neatly stacked with a slight fan, never reaching the tab.
+// Ananya, after her open-folder references and a 21st.dev glass folder): the folder opens
+// an inch or so. Its back panel and tab slide up a little, its front flap leans toward
+// you on its bottom hinge (in perspective, so its top edge widens), and its sheets lift
+// into the gap between, neatly stacked with a slight fan, never reaching the tab. The
+// folders in front of it only nudge down a few px to give it room; nothing else moves,
+// so every tab stays where the pointer expects it.
 // Leaving reverses it. Each folder is its own layer, so the flap can lean in true 3D.
-// On the phone (and for the first-visit cue) the peek stays small: no rise or slide.
+// On the phone (and for the first-visit cue) a lower folder slides up a little instead.
 // Click (or Enter) opens the folder: it is hidden here while OpenFolder flies a copy of it.
 // cuePeek: the first-visit cue, Projects peeking briefly as the stack lands.
 
@@ -48,13 +48,10 @@ const STEP_PHONE = 6;
 const topOf = (step: number) => -(BACK + step * (FOLDERS.length - 1) + TAB_H + 8); // room above the box for tabs
 
 const INTENT_DELAY = 120; // ms before a hover counts (item 15)
-// A peeking folder rises until its back panel sits where Projects' would after rising
-// LIFT (higher folders stay put: moving down would pull the tab from under the pointer).
-// While a folder peeks the stack sits above the ID card's lanyard (DeskScene.module.css).
-const LIFT = 16;
-const OPEN = 52; // the back panel and tab slide up this far as the folder opens
+// While a folder peeks the stack sits above the ID card's lanyard (DeskScene.module.css)
+const OPEN = 30; // the back panel and tab slide up this far as the folder opens (OPEN in the CSS too)
+const NUDGE_DOWN = 6; // the folders in front of a peeking folder nudge down this far
 const SLIDE_UP_PHONE = 22; // phone: a lower folder only slides this far out of the stack
-const SHOW_HINGE = 40; // the folders in front stop this far above the peeking folder's bottom edge
 const SHEET_GAP = 6; // the back sheet stops this far below the opened back panel's top edge
 const FAN_STEP = 11; // each sheet in front sits this much lower, so every label shows
 
@@ -87,21 +84,16 @@ export function tabLabelAt(i: number, top = backTop(i)) {
   return { x: i * TAB_W + TAB_W / 2, y: top - 8 };
 }
 
-// How far folder i rises when it peeks, and how far the folders in front of it slide down
-const liftOf = (i: number, step = STEP) => Math.max(0, LIFT - i * step);
-const dropFor = (i: number, step = STEP) => (i === 0 ? 0 : H - LIFT - SHOW_HINGE - (backTop(i - 1, step) - TAB_H));
-
 // Where folder i's body (the front cover area, W × H) sits on the desk: its centre in
-// scene px and its turn in degrees. A folder that is peeking sits higher (liftOf).
-export function folderPose(i: number, peeking: boolean) {
+// scene px and its turn in degrees. (A peek on the desk doesn't move the folder itself.)
+export function folderPose(i: number) {
   const turn = (deg: number, x: number, y: number, ox: number, oy: number) => {
     const a = (deg * Math.PI) / 180;
     return [ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a), oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a)];
   };
   const { dx, rot } = NUDGE[i];
-  const lift = peeking ? liftOf(i) : 0;
   // inside the stack drawing: the folder's own hand-placed nudge
-  let [x, y] = turn(rot, W / 2, H / 2 - i * STEP - lift, W / 2, (backTop(i) + bottom(i)) / 2);
+  let [x, y] = turn(rot, W / 2, H / 2 - i * STEP, W / 2, (backTop(i) + bottom(i)) / 2);
   x += dx;
   // the whole stack: turned around its box centre, placed on the desk
   const f = DESK.folders;
@@ -190,7 +182,7 @@ export default function FolderStack({
   cuePeek = false,
 }: {
   openIndex: number | null;
-  onOpen: (i: number, peeking: boolean) => void;
+  onOpen: (i: number) => void;
   cuePeek?: boolean;
 }) {
   // cue: the first-visit cue, which only tilts the cover (no rise)
@@ -213,11 +205,11 @@ export default function FolderStack({
     setPeek((p) => (p?.i === i ? null : p));
   };
 
-  // The full peek (rise, slide, room made) is for a pointer or keyboard on a big screen
+  // On a big screen the folders in front make a little room; on the phone (and for the
+  // first-visit cue) a peeking lower folder slides up out of the stack instead
   const full = peek !== null && !peek.cue && !phone;
-  const lift = (i: number) => (full ? (i >= peek.i ? liftOf(i, step) : 0) : peek?.i === i && i > 0 ? SLIDE_UP_PHONE : 0);
-  const drop = (i: number) => (full && i < peek.i ? dropFor(peek.i, step) : 0);
-  const behind = (i: number) => full && i > peek.i;
+  const lift = (i: number) => (!full && peek?.i === i && i > 0 ? SLIDE_UP_PHONE : 0);
+  const drop = (i: number) => (full && i < peek.i ? NUDGE_DOWN : 0);
 
   const box = { top: `calc(${TOP} * var(--u))`, height: `calc(${H - TOP} * var(--u))` };
   const pct = (y: number) => `${(((y - TOP) / (H - TOP)) * 100).toFixed(3)}%`; // a y in the drawing, as % of the box
@@ -249,7 +241,6 @@ export default function FolderStack({
             className={styles.folder}
             data-peek={peeking}
             data-moved={lift(i) !== 0 || drop(i) > 0}
-            data-behind={behind(i)}
             data-away={openIndex === i}
             style={{ ...box, "--move": lift(i) ? -lift(i) : drop(i) } as CSSProperties}
             aria-hidden="true"
@@ -316,7 +307,6 @@ export default function FolderStack({
           className={`${deskStyles.hit} ${styles.hit}`}
           aria-label={name}
           data-moved={lift(i) !== 0 || drop(i) > 0}
-          data-behind={behind(i)}
           data-folder-button={i}
           style={
             {
@@ -339,7 +329,7 @@ export default function FolderStack({
           onFocus={(e) => e.currentTarget.matches(":focus-visible") && start(i, 0)}
           onBlur={() => stop(i)}
           onClick={() => {
-            onOpen(i, peek?.i === i && full);
+            onOpen(i);
             clearTimeout(timer.current);
             setPeek(null);
           }}
