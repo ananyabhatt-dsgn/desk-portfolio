@@ -254,7 +254,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | --- | --- | --- |
 | Dropped | Framer as the build tool | Paid, low skill (2/10); building with AI in Claude Code instead |
 | Dropped | Top navigation bar | Replaced by the 2-scene spatial model (desk ↔ notice board) |
-| Open | Name on the Projects folder | 15 Nov. A name label printed on the folder cover was tried after the design audit and taken back the same day (Ananya). She will give the exact way her name is stamped or printed, in a printed table on the manila folder. Until then the folder has no name on it |
+| Changed | Name on the Projects folder | 15 Nov (Ananya). A plain printed name label was tried after the design audit and taken back the same day. Replaced by a rubber-stamp table on the front cover (her reference: an old address stamp on kraft paper) with three rows: name, occupation, city (Dehradun). Typewriter letters in Special Elite chosen over Khand; ink darkened to #0B0806 because #2A2622 with worn patches looked faded. The stamp also shows on the open folder's cover |
 | Changed | About me labelled at rest | 15 Nov, design audit. The circle with only an arrow at rest is replaced by the labelled pill on every screen |
 | Changed | Hard shadows at night | 15 Nov, design audit. #2A2622 becomes #0B0806 in the dark theme so clickable objects keep their shadow on the walnut desk |
 | Changed | Tall tablets use the phone desk | 15 Nov, design audit. Portrait screens up to 1199px wide showed the landscape desk with the lower half of the screen empty; they now get the phone composition, scaled to fit the screen height and centred |
@@ -392,6 +392,7 @@ Rules:
 | Body | Supreme Regular, Italic, Bold (Indian Type Foundry) | Page text inside folders, reading view, contact details, captions. Lining numerals suit case study metrics |
 | Handwritten | Ananya's own handwriting as a custom font (in progress, Calligraphr) | Short annotations only: notice board sticky notes, polaroid captions, board name tag. Never paragraphs |
 | Mono (skipped 30 Oct; small typed labels use Supreme Regular, sentence case, no tracking) | Not chosen | Labels, if added |
+| Stamp (added 15 Nov) | Special Elite (Google Fonts, free, Apache License 2.0) | The name stamp on the Projects folder only: Ananya Bhatt / Interaction & Digital Product Designer / Dehradun, in a double-ruled three-row table like an old rubber address stamp, labels in Supreme Bold capitals, ink #0B0806 in both themes, slightly worn. Nowhere else |
 
 - **Maximum four typefaces** across the site, two weights per family where possible. Khand loads SemiBold (headings, tabs) and Bold (the About me and Go back to my desk pill labels).
 - **Body setting:** Supreme Regular 18px with 1.6 line height in the reading view; measure 60 to 75 characters. Type scale (decided 30 Oct), four sizes only: case study title Khand SemiBold 64px / 0.95, -0.01em; section heading Khand SemiBold 32px / 1.05; body Supreme Regular 18px / 1.6; small Supreme Regular 13px / 1.4. Mobile: 40 / 24 / 17 / 13. Object labels keep their own specified sizes (tabs 18px, pill labels 24px, ID card).

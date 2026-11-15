@@ -4,7 +4,7 @@ import "./globals.css";
 
 const khand = Khand({ weight: ["600", "700"], subsets: ["latin"], variable: "--font-khand" });
 const kalam = Kalam({ weight: ["400"], subsets: ["latin"], variable: "--font-kalam" });
-// Typewriter letters for the name stamp on the Projects folder only (trial, 15 Nov)
+// Typewriter letters for the name stamp on the Projects folder only (15 Nov)
 const specialElite = Special_Elite({ weight: ["400"], subsets: ["latin"], variable: "--font-special-elite" });
 
 export const metadata: Metadata = {

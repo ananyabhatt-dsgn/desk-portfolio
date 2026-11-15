@@ -34,6 +34,7 @@
 :root {
   /* Fixed colours (same in both themes) */
   --ink-fixed: #2a2622; /* text on paper, hard shadows */
+  --stamp-ink: #0b0806; /* the name stamp on the Projects folder, both themes (15 Nov) */
   --paper-fixed: #f7f0e4; /* text on ink labels (tooltips, toasts) */
   --accent-on-paper: #c8442f;
   /* ID card ink (settled 8 Nov): the blue from Ananya's badge reference, for everything
