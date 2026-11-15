@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
+import FolderStamp from "./FolderStamp";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
@@ -181,6 +182,7 @@ export default function OpenFolder({
                 <svg className={`${styles.face} ${styles.outside}`} viewBox={`0 0 ${H} ${W}`} aria-hidden="true">
                   <g transform={`translate(${H} 0) rotate(90)`}>
                     <PanelShape d={`M0 0H${W}V${H}H0Z`} />
+                    {index === 0 && <FolderStamp />}
                   </g>
                 </svg>
                 <div className={`${styles.face} ${styles.inside}`} inert={shut}>

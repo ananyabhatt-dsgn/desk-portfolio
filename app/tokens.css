@@ -100,6 +100,7 @@
   --font-display: var(--font-khand), sans-serif; /* Khand SemiBold / Bold */
   --font-body: "Supreme", sans-serif; /* Regular, Italic, Bold */
   --font-hand: var(--font-kalam), cursive; /* stands in for Ananya's handwriting */
+  --font-stamp: var(--font-special-elite), var(--font-display), serif; /* name stamp on the Projects folder only */
 
   /* Shadows (guardrails Do 4 and 6). Hard shadows are ink by day; at night they deepen
      to a warm near-black (design audit, 15 Nov), because ink on the walnut desk is 1.05:1

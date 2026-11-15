@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DESK } from "@/lib/desk-layout";
 import { usePhone } from "@/lib/viewport";
 import deskStyles from "./DeskScene.module.css";
+import FolderStamp from "./FolderStamp";
 import styles from "./FolderStack.module.css";
 
 // The folder stack (master doc §6 and §8, Open decisions item 15 step 1). Drawn in scene
@@ -295,6 +296,7 @@ export default function FolderStack({
               <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
                 <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
                   <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} />
+                  {i === 0 && <FolderStamp />}
                 </svg>
               </div>
             </div>
