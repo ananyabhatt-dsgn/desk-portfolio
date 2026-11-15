@@ -246,9 +246,9 @@ export default function FolderStack({
             data-moved={lift(i) !== 0 || drop(i) > 0}
             data-away={openIndex === i}
             style={{ ...box, "--move": lift(i) ? -lift(i) : drop(i) } as CSSProperties}
-            aria-hidden="true"
+            aria-hidden={i === 0 ? undefined : true} // Projects carries the page title
           >
-            <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
+            <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing} aria-hidden="true">
               <g transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
                 <g className={styles.back}>
                   <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} />
@@ -293,9 +293,19 @@ export default function FolderStack({
                 its bottom edge. Lower folders' flaps sit under the folders in front at rest. */}
             <div className={styles.nudge} style={{ translate: `calc(${dx} * var(--u)) 0`, rotate: `${rot}deg`, transformOrigin: `50% ${pct(cy)}` }}>
               <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
-                <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
+                <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing} aria-hidden="true">
                   <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} />
                 </svg>
+                {/* The front folder is labelled with who this is (design audit, 15 Nov): the
+                    page's title, printed on the cover so it leans with it when it peeks */}
+                {i === 0 && (
+                  <div className={styles.label} style={{ top: `calc(${-TOP} * var(--u))`, height: `calc(${H} * var(--u))` }}>
+                    <div className={styles.labelPage}>
+                      <h1 className={styles.name}>Ananya Bhatt</h1>
+                      <p className={styles.role}>Interaction & digital product designer</p>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

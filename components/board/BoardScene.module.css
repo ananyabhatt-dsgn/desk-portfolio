@@ -25,7 +25,7 @@
 }
 
 /* Phone: the 1280 × 800 board scene at the phone's height, panned by scrolling */
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .scene {
     --u: calc(100dvh / 800);
     overflow-x: hidden;

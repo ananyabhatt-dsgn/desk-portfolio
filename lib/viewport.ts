@@ -1,10 +1,24 @@
 import { useSyncExternalStore } from "react";
 
-// Phone or desktop layout, matching the CSS breakpoint (max-width 767px)
-export const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
+// Phone or desktop layout. The phone layout also serves tall tablets and narrow portrait
+// windows (up to 1199px wide), where the landscape desk would leave the lower half of the
+// screen empty (design audit, 15 Nov). Matches the CSS media queries that use it.
+export const PHONE = "(max-width: 767px), (orientation: portrait) and (max-width: 1199px)";
+// A tall tablet: the phone desk scaled to fit the screen height and centred
+const TABLET = "(min-width: 768px) and (max-width: 1199px) and (orientation: portrait)";
 
-// One scene px in screen px: the 1280 frame on desktop, the 390 frame on the phone
-export const sceneUnit = () => window.innerWidth / (isPhone() ? 390 : 1280);
+export const isPhone = () => window.matchMedia(PHONE).matches;
+
+// One scene px in screen px: the 1280 frame on desktop, the 390 × 844 frame on the phone
+// (fitted inside the screen on a tall tablet). Mirrors --u in DeskScene.module.css.
+export const sceneUnit = () => {
+  if (!isPhone()) return window.innerWidth / 1280;
+  if (window.matchMedia(TABLET).matches) return Math.min(window.innerWidth / 390, window.innerHeight / 844);
+  return window.innerWidth / 390;
+};
+
+// How far the scene is shifted right to sit centred (tall tablets only). Mirrors --ox.
+export const sceneOffsetX = () => (isPhone() ? (window.innerWidth - 390 * sceneUnit()) / 2 : 0);
 
 // The first element that is actually shown (some controls exist in both layouts)
 export function visible<T extends HTMLElement>(selector: string) {
@@ -12,7 +26,6 @@ export function visible<T extends HTMLElement>(selector: string) {
 }
 
 // Live phone / desktop flag for components (desktop until the page has loaded)
-const PHONE = "(max-width: 767px)";
 export function usePhone() {
   return useSyncExternalStore(
     (fn) => {

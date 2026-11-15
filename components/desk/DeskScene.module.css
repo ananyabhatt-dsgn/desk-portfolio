@@ -2,6 +2,7 @@
    stretched to the viewport width, so proportions hold on every screen (master doc §8). */
 .desk {
   --u: calc(100vw / 1280);
+  --ox: 0px; /* the scene's shift to the right, so it sits centred (tall tablets only) */
   --u-stack: var(--u); /* the folder stack's own unit (smaller on the phone) */
   --lamp-k: 1; /* the lamp photo's scale (smaller on the phone) */
   --ipod-k: 1;
@@ -44,7 +45,7 @@
 .glowMobile {
   position: absolute;
   z-index: 1;
-  left: calc(-10 * var(--u));
+  left: calc(var(--ox) - 10 * var(--u));
   top: calc(-330 * var(--u));
   width: calc(600 * var(--u));
   height: calc(600 * var(--u));
@@ -82,7 +83,7 @@
    the hover lift; .shadow carries the shadow; .rotor carries the rotation (see DeskObject). */
 .object {
   position: absolute;
-  left: calc(var(--x) * var(--u));
+  left: calc(var(--ox) + var(--x) * var(--u));
   top: calc(var(--y) * var(--u));
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
@@ -311,7 +312,7 @@
   outline: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .desk {
     --u: calc(100vw / 390);
     /* same grain size in cm at the mobile scale of 14.4 px/cm */
@@ -321,7 +322,7 @@
 
   /* layout-data.md, mobile desk scene: mat at x -40, y 66; portrait 45 x 60 cm at 14.4 px/cm */
   .mat {
-    left: calc(-40 * var(--u));
+    left: calc(var(--ox) - 40 * var(--u));
     top: calc(66 * var(--u));
     width: calc(648 * var(--u));
     height: calc(864 * var(--u));
@@ -347,6 +348,16 @@
     --w: var(--wm);
     --h: var(--hm);
     --r: var(--rm);
+  }
+}
+
+/* A tall tablet (design audit, 15 Nov): the phone desk, scaled to fit the screen height
+   and centred, so the desk fills the screen instead of leaving its lower half empty.
+   Mirrored in lib/viewport.ts (sceneUnit, sceneOffsetX). */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .desk {
+    --u: min(100vw / 390, 100dvh / 844);
+    --ox: calc((100vw - 390 * var(--u)) / 2);
   }
 }
 

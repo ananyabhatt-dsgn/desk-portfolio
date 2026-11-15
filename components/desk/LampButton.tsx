@@ -1,7 +1,7 @@
 "use client";
 
 import { LAMP_BASE_HIT, LAMP_SHADE, LAMP_SHADE_MOBILE } from "@/lib/desk-layout";
-import { isPhone, sceneUnit } from "@/lib/viewport";
+import { isPhone, sceneOffsetX, sceneUnit } from "@/lib/viewport";
 import { switchTheme, useTheme } from "@/lib/useTheme";
 import styles from "./DeskScene.module.css";
 
@@ -23,7 +23,7 @@ export default function LampButton() {
       onClick={() => {
         const u = sceneUnit();
         const shade = isPhone() ? LAMP_SHADE_MOBILE : LAMP_SHADE;
-        switchTheme({ x: shade.x * u, y: shade.y * u });
+        switchTheme({ x: sceneOffsetX() + shade.x * u, y: shade.y * u });
       }}
       style={{
         inset: "auto",

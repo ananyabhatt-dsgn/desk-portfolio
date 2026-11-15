@@ -69,7 +69,7 @@
   transition: width 0.25s linear;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .top span,
   .track {
     display: none;

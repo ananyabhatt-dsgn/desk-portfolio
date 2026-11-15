@@ -21,6 +21,7 @@ export default function PillButton({
   arrow,
   anchor = "centre",
   anchorPhone,
+  labelled,
   onClick,
 }: {
   label: string;
@@ -28,6 +29,7 @@ export default function PillButton({
   arrow: keyof typeof ARROWS;
   anchor?: "centre" | "start" | "end";
   anchorPhone?: "centre" | "start" | "end";
+  labelled?: boolean; // show the label at rest on every screen, not only on touch screens
   onClick?: () => void;
 }) {
   const button = useRef<HTMLButtonElement>(null);
@@ -53,6 +55,7 @@ export default function PillButton({
       data-arrow={arrow}
       data-anchor={anchor}
       data-anchor-phone={anchorPhone}
+      data-labelled={labelled || undefined}
       data-hit
       onClick={onClick}
     >
