@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FOLDERS } from "./FolderStack";
-import { CASE_STUDY, CASE_STUDY_LEDE, FOLDER_CONTENT, type FolderContent } from "./folderContent";
+import { CASE_STUDY, CASE_STUDY_LEDE, CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import styles from "./MobileFolder.module.css";
@@ -206,10 +206,9 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
     return (
       <>
         <div className={styles.download}>
-          <button type="button" className={styles.plainPill} aria-label="Download PDF (file TBD)">
+          <a className={styles.plainPill} href={RESUME_PDF} download="Ananya Bhatt resume.pdf">
             download pdf
-          </button>
-          <span className={styles.small}>PDF file TBD</span>
+          </a>
         </div>
         <ResumePage phone />
       </>
@@ -218,7 +217,7 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
   if (content.kind === "contact") {
     return (
       <>
-        <p className={styles.body}>Short note TBD: what I&rsquo;m open to, my city and time zone.</p>
+        <p className={styles.body}>{CONTACT_NOTE}</p>
         <ContactLinks phone />
       </>
     );

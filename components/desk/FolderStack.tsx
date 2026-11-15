@@ -52,6 +52,9 @@ const INTENT_DELAY = 120; // ms before a hover counts (item 15)
 const OPEN = 30; // the back panel and tab slide up this far as the folder opens (OPEN in the CSS too)
 const NUDGE_DOWN = 6; // the folders in front of a peeking folder nudge down this far
 const SLIDE_UP_PHONE = 22; // phone: a lower folder only slides this far out of the stack
+// The stack is drawn smaller on the phone (--u-stack, 0.7416 of the phone unit), so tab
+// labels are set larger in its units to read 17px, the phone's step for 18px (15 Nov)
+const TAB_LABEL_PHONE = 17 / 0.7416;
 const SHEET_GAP = 6; // the back sheet stops this far below the opened back panel's top edge
 const FAN_STEP = 11; // each sheet in front sits this much lower, so every label shows
 
@@ -275,9 +278,9 @@ export default function FolderStack({
                   <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
                   <text
                     x={i * TAB_W + TAB_W / 2}
-                    y={backTop(i, step) - 8}
+                    y={backTop(i, step) - (phone ? 6 : 8)}
                     textAnchor="middle"
-                    fontSize={18}
+                    fontSize={phone ? TAB_LABEL_PHONE : 18}
                     fontWeight={600}
                     style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
                   >

@@ -8,7 +8,8 @@ import styles from "./IdCardFaces.module.css";
 // sketches). A portrait card, 216 × 342 card units (ID-1 turned upright), printed and
 // written in the ID card blue with capital labels (the card's own exception to the
 // palette and the no-uppercase rule). Front: club name, Name, Nationality, Expertise, a
-// field still TBD, photo and signature. Back: Skills, Software (both TBD) and Contact.
+// field still TBD, photo and signature. Back: Skills and Software (from her resume, 15 Nov)
+// and Contact.
 // Both are drawn to fill their box; pass x, y, width, height to place one inside another
 // SVG. The contact rows are HTML laid over the back (ContactRows), in card units --cu.
 
@@ -105,8 +106,15 @@ export function IdCardBack(box: Box) {
       </text>
       <line x1={14} x2={202} y1={44} y2={44} strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ stroke: INK }} />
 
-      <Ruled y={64} label="SKILLS" lines={["TBD", "", ""]} />
-      <Ruled y={142} label="SOFTWARE" lines={["TBD", "", ""]} />
+      {/* From her resume (15 Nov); smaller handwriting on closer rules, so all eight skills fit */}
+      <Ruled
+        y={64}
+        label="SKILLS"
+        lines={["UX Research, Wireframing,", "Data Interpretation,", "Heuristic Evaluation, UX/UI,", "Usability Testing, Game design,", "Branding & Identity"]}
+        size={12}
+        gap={16}
+      />
+      <Ruled y={164} label="SOFTWARE" lines={["Framer, FigJam, Figma,", "Claude Design, Unity, Canva"]} size={12} gap={16} />
       <text x={14} y={226} fontSize={9} style={LABEL}>
         CONTACT
       </text>
@@ -114,17 +122,17 @@ export function IdCardBack(box: Box) {
   );
 }
 
-function Ruled({ y, label, lines }: { y: number; label: string; lines: string[] }) {
+function Ruled({ y, label, lines, size = 14, gap = 20 }: { y: number; label: string; lines: string[]; size?: number; gap?: number }) {
   return (
     <g>
       <text x={14} y={y} fontSize={9} style={LABEL}>
         {label}
       </text>
       {lines.map((line, k) => {
-        const base = y + 20 + k * 20;
+        const base = y + gap + k * gap;
         return (
           <g key={k}>
-            <text x={15} y={base - 4} fontSize={14} style={HAND}>
+            <text x={15} y={base - 4} fontSize={size} style={HAND}>
               {line}
             </text>
             <line x1={14} x2={202} y1={base} y2={base} strokeWidth={0.8} strokeDasharray="1 2" vectorEffect="non-scaling-stroke" style={RULE} />

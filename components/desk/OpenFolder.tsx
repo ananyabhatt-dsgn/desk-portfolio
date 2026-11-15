@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
-import { FOLDER_CONTENT, type FolderContent } from "./folderContent";
+import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
@@ -258,16 +258,15 @@ function LeftPanel({
       {content.kind === "resume" ? (
         // Resume: "Download PDF" only (settled 1 Nov)
         <div className={styles.download}>
-          <button type="button" className={styles.plainPill} aria-label="Download PDF (file TBD)">
+          <a className={styles.plainPill} href={RESUME_PDF} download="Ananya Bhatt resume.pdf">
             download pdf
-          </button>
-          <p className={styles.small}>PDF file TBD</p>
+          </a>
         </div>
       ) : (
         <>
           <h2 className={styles.indexTitle}>{content.kind === "hobbies" ? `${name}:` : name}</h2>
           {content.kind === "contact" ? (
-            <p className={styles.note}>Short note TBD: what I&rsquo;m open to, my city and time zone.</p>
+            <p className={styles.note}>{CONTACT_NOTE}</p>
           ) : (
             <ol className={styles.index}>
               {content.items.map((title, k) => (

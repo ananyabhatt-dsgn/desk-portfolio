@@ -121,6 +121,13 @@ export const RESUME = {
   tools: ["Framer", "FigJam", "Figma", "Claude Design", "Unity", "Canva"],
 };
 
+// The Contact folder's short note, in Ananya's words (15 Nov; no time zone needed)
+export const CONTACT_NOTE = "I'm open to interaction design, UI/UX and digital product design roles, anywhere in India.";
+
+// Her resume as a PDF, for "download pdf" (15 Nov: the current one, phone number and all;
+// she will swap in a copy without it later)
+export const RESUME_PDF = "/files/ananya-bhatt-resume.pdf";
+
 // Ways to reach Ananya, for the Contact folder (Behance dropped 8 Nov). The email copies
 // on click; the others open in a new tab.
 export const CONTACT_LINKS = [

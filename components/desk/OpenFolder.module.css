@@ -296,6 +296,10 @@
   padding-top: calc(12 * var(--u));
 }
 .plainPill {
+  display: inline-flex; /* a link to the PDF */
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
   height: calc(48 * var(--u));
   padding: 0 calc(22 * var(--u));
   border: 1.5px solid var(--ink-fixed);
@@ -439,11 +443,11 @@
   font-size: calc(18 * var(--u));
 }
 
-/* The preview is the case study intro at reduced size: 13px text, the smallest step */
+/* The preview's text at the body size, 18px (guardrails Do 2; raised from 13px 15 Nov) */
 .body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: calc(13 * var(--u));
+  font-size: calc(18 * var(--u));
   line-height: 1.6;
 }
 
@@ -451,7 +455,7 @@
   margin: calc(24 * var(--u)) 0 0;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(13 * var(--u));
+  font-size: calc(18 * var(--u));
 }
 
 

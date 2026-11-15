@@ -241,6 +241,10 @@ li:last-child .listItem {
   margin-bottom: calc(24 * var(--u));
 }
 .plainPill {
+  display: inline-flex; /* a link to the PDF */
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
   height: calc(48 * var(--u));
   padding: 0 calc(22 * var(--u));
   border: 1.5px solid var(--ink-fixed);

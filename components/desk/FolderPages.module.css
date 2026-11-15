@@ -21,14 +21,21 @@
   line-height: 1.1;
 }
 
-.small,
+.small {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(13 * var(--u));
+  line-height: 1.5;
+}
+
+/* Body text at the body size, 18px (guardrails Do 2; raised from 13px 15 Nov) */
 .body,
 .points,
 .list {
   margin: 0;
   font-family: var(--font-body);
-  font-size: calc(13 * var(--u));
-  line-height: 1.5;
+  font-size: calc(18 * var(--u));
+  line-height: 1.6;
 }
 
 .entry + .entry {
@@ -38,7 +45,7 @@
   margin: 0;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(13 * var(--u));
+  font-size: calc(18 * var(--u));
   line-height: 1.4;
 }
 
