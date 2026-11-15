@@ -88,7 +88,6 @@ Each component exists because it has a job. Behaviour below is decided; visual s
 | Lamp base + switch | Top right, base only (top-down view). Toggles light/dark | Real-world metaphor for a theme toggle |
 | Music player (iPod / retro) | Bottom left. Play/pause "my current favourites". Screen shows state | Personality plus a real control |
 | About me ↑ | Top centre, arrow plus label, the label shown at rest on every screen (15 Nov) | Entry to the notice board |
-| Name label | Printed on the Projects folder's cover: "Ananya Bhatt" (Khand SemiBold 64px, the page title) over "Interaction & digital product designer" (Khand SemiBold 32px); 40 / 24px on the phone, turned upright. Leans with the cover when Projects peeks. Added 15 Nov | The landing said who this is only in 6 to 9px type on the ID card; the biggest thing on screen was a blank folder face |
 | Empty desk space | Click returns to home state; space left for future objects | Shortcut plus room to grow |
 
 ### Folder views
@@ -255,7 +254,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | --- | --- | --- |
 | Dropped | Framer as the build tool | Paid, low skill (2/10); building with AI in Claude Code instead |
 | Dropped | Top navigation bar | Replaced by the 2-scene spatial model (desk ↔ notice board) |
-| Added | Name label on the Projects folder | 15 Nov, design audit (Ananya approved). The page had no readable title. Not the dropped mat corner label: no pun, on the folder rather than the mat, and it is the page title |
+| Open | Name on the Projects folder | 15 Nov. A name label printed on the folder cover was tried after the design audit and taken back the same day (Ananya). She will give the exact way her name is stamped or printed, in a printed table on the manila folder. Until then the folder has no name on it |
 | Changed | About me labelled at rest | 15 Nov, design audit. The circle with only an arrow at rest is replaced by the labelled pill on every screen |
 | Changed | Hard shadows at night | 15 Nov, design audit. #2A2622 becomes #0B0806 in the dark theme so clickable objects keep their shadow on the walnut desk |
 | Changed | Tall tablets use the phone desk | 15 Nov, design audit. Portrait screens up to 1199px wide showed the landscape desk with the lower half of the screen empty; they now get the phone composition, scaled to fit the screen height and centred |

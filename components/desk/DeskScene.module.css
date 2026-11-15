@@ -45,7 +45,7 @@
 .glowMobile {
   position: absolute;
   z-index: 1;
-  left: calc(var(--ox) - 10 * var(--u));
+  left: calc(var(--ox, 0px) - 10 * var(--u));
   top: calc(-330 * var(--u));
   width: calc(600 * var(--u));
   height: calc(600 * var(--u));
@@ -83,7 +83,7 @@
    the hover lift; .shadow carries the shadow; .rotor carries the rotation (see DeskObject). */
 .object {
   position: absolute;
-  left: calc(var(--ox) + var(--x) * var(--u));
+  left: calc(var(--ox, 0px) + var(--x) * var(--u));
   top: calc(var(--y) * var(--u));
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
@@ -322,7 +322,7 @@
 
   /* layout-data.md, mobile desk scene: mat at x -40, y 66; portrait 45 x 60 cm at 14.4 px/cm */
   .mat {
-    left: calc(var(--ox) - 40 * var(--u));
+    left: calc(var(--ox, 0px) - 40 * var(--u));
     top: calc(66 * var(--u));
     width: calc(648 * var(--u));
     height: calc(864 * var(--u));

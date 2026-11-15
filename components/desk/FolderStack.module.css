@@ -34,58 +34,6 @@
   inset: 0;
 }
 
-/* The front folder's label (design audit, 15 Nov): her name and role printed on the
-   Projects cover, the page title. Type scale 64 / 32 on desktop, 40 / 24 on the phone,
-   where the stack is turned on its side, so the label turns back to read upright. */
-.label {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  pointer-events: none;
-}
-.labelPage {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  box-sizing: border-box;
-  width: calc(592 * var(--u));
-  height: calc(456 * var(--u));
-  padding: calc(52 * var(--u)) calc(48 * var(--u));
-  translate: -50% -50%;
-  color: var(--ink-fixed);
-}
-.name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(64 * var(--u));
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-}
-.role {
-  margin: calc(10 * var(--u)) 0 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(32 * var(--u));
-  line-height: 1.05;
-}
-/* The phone stack is drawn at 0.7416 of the phone unit: sizes are divided by it */
-@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
-  .labelPage {
-    width: calc(456 * var(--u));
-    height: calc(592 * var(--u));
-    padding: calc(40 * var(--u)) calc(30 * var(--u));
-    rotate: -90deg;
-  }
-  .name {
-    font-size: calc(53.94 * var(--u)); /* 40px */
-  }
-  .role {
-    margin-top: calc(8 * var(--u));
-    font-size: calc(32.36 * var(--u)); /* 24px */
-  }
-}
-
 /* Opening the folder (Ananya's references, 8 Nov): the back panel and tab slide up to open
    a gap above the front flap... */
 .back {
