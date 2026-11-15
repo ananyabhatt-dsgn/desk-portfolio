@@ -250,3 +250,39 @@
 .settings {
   z-index: 42;
 }
+
+/* A group of pieces (cluster) is the clickable unit (master doc, Cluster): at rest each
+   piece keeps its soft paper shadow; on hover or focus the whole group lifts with the
+   hard offset (§4) and presses flat when clicked. While zoomed it is off the board. */
+.cluster {
+  display: contents;
+}
+.clusterItem {
+  transition: transform var(--dur-lift) var(--ease-lift);
+}
+.clusterItem > :first-child {
+  transition: filter var(--dur-lift) var(--ease-lift);
+}
+@media (hover: hover) {
+  .cluster:has([data-hit]:hover) .clusterItem {
+    transform: var(--lift-move);
+  }
+  .cluster:has([data-hit]:hover) .clusterItem > :first-child {
+    filter: drop-shadow(var(--shadow-hover));
+  }
+}
+.cluster:has([data-hit]:focus-visible) .clusterItem {
+  transform: var(--lift-move);
+}
+.cluster:has([data-hit]:focus-visible) .clusterItem > :first-child {
+  filter: drop-shadow(var(--shadow-hover));
+}
+.cluster:has([data-hit]:active) .clusterItem {
+  transform: var(--press-move);
+}
+.cluster:has([data-hit]:active) .clusterItem > :first-child {
+  filter: drop-shadow(var(--shadow-pressed));
+}
+.cluster[data-zoomed="true"] .clusterItem {
+  visibility: hidden;
+}

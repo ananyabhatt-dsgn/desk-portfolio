@@ -1,0 +1,147 @@
+/* Cluster zoom. Sizes are scene px (× --u, the board's unit). It sits over the lamp (40)
+   and under "back to my desk" (41) and the settings (42). */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+}
+
+/* Every blurred background: 8px blur under a 35% ink scrim (guardrails Do 9) */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink-fixed) 35%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s linear;
+}
+.layer[data-state="open"] .scrim {
+  opacity: 1;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  pointer-events: none; /* a click beside the group reaches the scrim */
+}
+
+/* The group, drawn at the zoomed size: everything inside measures in --zu */
+.cluster {
+  position: absolute;
+  pointer-events: auto;
+  transform-origin: 0 0;
+  transform: var(--from);
+  transition: transform var(--dur-read) var(--ease-read);
+}
+.cluster > * {
+  --u: var(--zu);
+}
+.layer[data-state="open"] .cluster {
+  transform: none;
+}
+.layer[data-state="closing"] .cluster {
+  transform: var(--from);
+  transition-duration: 0.34s;
+}
+
+/* Stepping along the thread: the next group slides in from the side it lies on */
+.layer[data-state="open"] .cluster[data-came="next"] {
+  animation: from-right 0.36s var(--ease-read);
+}
+.layer[data-state="open"] .cluster[data-came="previous"] {
+  animation: from-left 0.36s var(--ease-read);
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    translate: calc(80 * var(--u)) 0;
+  }
+}
+@keyframes from-left {
+  from {
+    opacity: 0;
+    translate: calc(-80 * var(--u)) 0;
+  }
+}
+
+/* Single pieces keep the soft paper shadow (master doc, Cluster) */
+.item {
+  position: absolute;
+  filter: drop-shadow(var(--shadow-soft));
+}
+
+.pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 30;
+  pointer-events: none;
+}
+.pinShadow {
+  fill: var(--ink-fixed);
+  opacity: 0.35;
+  filter: blur(1.5px);
+}
+.pinHead {
+  fill: var(--ink-fixed);
+}
+.pinShine {
+  fill: var(--paper-fixed);
+  opacity: 0.7;
+}
+
+/* × top right and the arrows, faded in once the group has landed */
+.controls {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  transition:
+    opacity 0.08s linear,
+    transform var(--dur-lift) var(--ease-lift),
+    box-shadow var(--dur-lift) var(--ease-lift);
+}
+.layer[data-state="open"] .controls {
+  opacity: 1;
+  transition:
+    opacity 0.18s linear 0.3s,
+    transform var(--dur-lift) var(--ease-lift),
+    box-shadow var(--dur-lift) var(--ease-lift);
+}
+.side {
+  top: 50%;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  translate: 0 -50%;
+}
+.prev {
+  left: calc(24 * var(--u));
+}
+.next {
+  right: calc(24 * var(--u));
+}
+
+/* Reduced motion: no flying or sliding, a 150ms fade */
+@media (prefers-reduced-motion: reduce) {
+  .cluster,
+  .layer[data-state="closing"] .cluster {
+    transform: none;
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+  .layer[data-state="open"] .cluster {
+    opacity: 1;
+  }
+  .layer[data-state="open"] .cluster[data-came] {
+    animation: none;
+  }
+  .scrim,
+  .controls,
+  .layer[data-state="open"] .controls {
+    transition-duration: 150ms;
+    transition-delay: 0s;
+  }
+}

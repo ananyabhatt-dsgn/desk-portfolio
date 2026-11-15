@@ -5,6 +5,8 @@
 // The items are reusable pieces (master doc, Notice board scene). To add one, copy a line
 // and change its place, turn and words. Any item can carry a pin; the red thread runs
 // through every pinned item from left to right, recalculated from the pins.
+// Clusters: items that share a `cluster` name are one group, which lifts and zooms as one
+// (one item of it carries the pin). An item without a cluster name is a group of its own.
 
 export type BoardItem = {
   id: string;
@@ -13,6 +15,7 @@ export type BoardItem = {
   rotation: number; // keep within ±5°
   layer: number;
   pin?: boolean;
+  cluster?: string; // items with the same name form one group
 } & (
   | { kind: "polaroid"; caption: string; photo?: string } // photo: a file in public/, e.g. "/board/me.jpg"
   | { kind: "sticky"; text: string }
@@ -69,4 +72,35 @@ export function pinPosition(item: BoardItem) {
   const a = (item.rotation * Math.PI) / 180;
   const dy = -h / 2 + PIN_INSET;
   return { x: item.x + w / 2 - dy * Math.sin(a), y: item.y + h / 2 + dy * Math.cos(a) };
+}
+
+// The clusters in thread order (left to right by pin), each with its items and the box
+// around them on the board (rotation included)
+export type Cluster = { id: string; items: BoardItem[]; box: { x: number; y: number; w: number; h: number } };
+
+export function boardClusters(items = BOARD_ITEMS): Cluster[] {
+  const groups = new Map<string, BoardItem[]>();
+  for (const item of items) {
+    const id = item.cluster ?? item.id;
+    groups.set(id, [...(groups.get(id) ?? []), item]);
+  }
+  const clusters = [...groups].map(([id, members]) => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const item of members) {
+      const { w, h } = sizeOf(item);
+      const a = (item.rotation * Math.PI) / 180;
+      const hw = (Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a))) / 2;
+      const hh = (Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a))) / 2;
+      const cx = item.x + w / 2;
+      const cy = item.y + h / 2;
+      x0 = Math.min(x0, cx - hw);
+      y0 = Math.min(y0, cy - hh);
+      x1 = Math.max(x1, cx + hw);
+      y1 = Math.max(y1, cy + hh);
+    }
+    const pinned = members.find((m) => m.pin);
+    const order = pinned ? pinPosition(pinned).x : (x0 + x1) / 2;
+    return { id, items: members, box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, order };
+  });
+  return clusters.sort((a, b) => a.order - b.order).map(({ id, items, box }) => ({ id, items, box }));
 }

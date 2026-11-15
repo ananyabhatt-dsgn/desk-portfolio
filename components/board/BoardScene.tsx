@@ -1,20 +1,23 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
-import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, pinPosition, sizeOf } from "@/lib/board-layout";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, boardClusters, pinPosition, sizeOf } from "@/lib/board-layout";
 import { switchTheme, useTheme } from "@/lib/useTheme";
-import { isPhone } from "@/lib/viewport";
+import { isPhone, usePhone } from "@/lib/viewport";
 import DeskObject from "../desk/DeskObject";
 import PillButton from "../desk/PillButton";
 import { Settings } from "../desk/ViewControls";
 import deskStyles from "../desk/DeskScene.module.css";
 import { BoardPiece } from "./BoardPieces";
+import ClusterZoom, { CLUSTER_CLOSE_MS } from "./ClusterZoom";
 import styles from "./BoardScene.module.css";
 
 // The notice board (master doc, Notice board scene; items 18 to 20). Front view of the
 // cubicle wall: a framed green felt board, the reusable pieces at their layout
 // positions, black pins and the red thread, the board lamp standing on the desk's far
 // edge, and "back to my desk". Esc, the pill or scrolling down goes back to the desk.
+// Each group of pieces (a cluster) lifts on hover and a click zooms in on it
+// (ClusterZoom); Esc then closes the zoom first.
 //
 // Phone (master doc Build notes, Mobile 5): the same landscape board at the phone's
 // height (the 800px-tall scene fills it). Scrolling pans it sideways from the first stage
@@ -25,6 +28,30 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   const scene = useRef<HTMLElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  const phone = usePhone();
+  const clusters = useMemo(() => boardClusters(), []);
+  const [zoom, setZoom] = useState<{ i: number; closing: boolean } | null>(null);
+  const zoomTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(zoomTimer.current), []);
+
+  const closeZoom = useCallback(() => {
+    setZoom((z) => (z && !z.closing ? { ...z, closing: true } : z));
+    clearTimeout(zoomTimer.current);
+    zoomTimer.current = setTimeout(() => {
+      setZoom((z) => {
+        // keyboard focus goes back to the group on the board
+        if (z) requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-cluster-hit="${z.i}"]`)?.focus({ preventScroll: true }));
+        return null;
+      });
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : CLUSTER_CLOSE_MS);
+  }, []);
+  // "back to my desk" from the zoom: straight back, no fly home first
+  const back = useCallback(() => {
+    clearTimeout(zoomTimer.current);
+    setZoom(null);
+    onBack();
+  }, [onBack]);
+  const zooming = zoom !== null;
 
   // Phone: the vertical scroll moves the board sideways, one px for one px
   const onScroll = () => {
@@ -38,11 +65,11 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   // Esc or (on desktop) a scroll down goes back to the desk
   useEffect(() => {
     if (!active) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onBack();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && (zooming ? closeZoom() : onBack());
     let total = 0;
     let reset: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (e: WheelEvent) => {
-      if (isPhone()) return; // there, scrolling pans the board
+      if (isPhone() || zooming) return; // on the phone scrolling pans the board
       total += e.deltaY;
       clearTimeout(reset);
       reset = setTimeout(() => (total = 0), 250);
@@ -55,7 +82,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("wheel", onWheel);
     };
-  }, [active, onBack]);
+  }, [active, onBack, zooming, closeZoom]);
 
   const { board, deskStrip } = BOARD;
   const place = (x: number, y: number, w: number, h: number) => ({
@@ -126,18 +153,40 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
 
           {/* Stage titles (STAGE_TITLES) stay blank: nothing is drawn until Ananya writes them */}
 
-          {BOARD_ITEMS.map((item) => {
-            const { w, h } = sizeOf(item);
-            return (
-              <DeskObject
-                key={item.id}
-                at={{ x: item.x, y: item.y, w, h, rotation: item.rotation, layer: item.layer }}
-                elevation="soft"
-              >
-                <BoardPiece item={item} />
-              </DeskObject>
-            );
-          })}
+          {/* Groups in thread order; each lifts as one on hover and zooms on click. Only
+              the first piece's button is in the tab order, so a group is one stop. */}
+          {clusters.map((cluster, c) => (
+            <div key={cluster.id} className={styles.cluster} data-zoomed={zoom?.i === c}>
+              {cluster.items.map((item, k) => {
+                const { w, h } = sizeOf(item);
+                return (
+                  <DeskObject
+                    key={item.id}
+                    at={{ x: item.x, y: item.y, w, h, rotation: item.rotation, layer: item.layer }}
+                    elevation="soft"
+                    className={styles.clusterItem}
+                    control={
+                      !phone && (
+                        <button
+                          type="button"
+                          className={deskStyles.hit}
+                          aria-label={k === 0 ? `Zoom in on group ${c + 1} of ${clusters.length}` : undefined}
+                          aria-hidden={k > 0 || undefined}
+                          tabIndex={k === 0 ? 0 : -1}
+                          data-tooltip="Zoom in"
+                          data-hit
+                          data-cluster-hit={k === 0 ? c : undefined}
+                          onClick={() => setZoom({ i: c, closing: false })}
+                        />
+                      )
+                    }
+                  >
+                    <BoardPiece item={item} />
+                  </DeskObject>
+                );
+              })}
+            </div>
+          ))}
 
           <ThreadAndPins />
 
@@ -150,11 +199,15 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
           </svg>
         </div>
 
+        {zoom && !phone && (
+          <ClusterZoom clusters={clusters} index={zoom.i} onIndex={(i) => setZoom({ i, closing: false })} closing={zoom.closing} onClose={closeZoom} />
+        )}
+
         <div ref={bar} className={styles.progress} aria-hidden="true">
           <span />
         </div>
         <DeskObject at={BOARD.back} atMobile={BOARD.backPhone}>
-          <PillButton label="back to my desk" name="Back to my desk" arrow="down" anchorPhone="start" onClick={onBack} />
+          <PillButton label="back to my desk" name="Back to my desk" arrow="down" anchorPhone="start" onClick={back} />
         </DeskObject>
 
         <Settings className={styles.settings} bulb={false} />

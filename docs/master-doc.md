@@ -71,7 +71,7 @@ Desktop is fully wireframed in 13 screens plus one animation storyboard. Mobile 
 | 10 | Contact folder, open | Short note, links, click-to-copy email |
 | 11 | Notice board (About me) | Red thread through clusters, artsy photo, lamp arm |
 | 12 | Cluster zoom | Arrows along the thread, no label or counter |
-| 13 | Last cluster | No next arrow, "That's me so far. Back to my desk" |
+| 13 | Last cluster | No next arrow; "back to my desk" bottom centre is the way on (15 Nov: no closing line) |
 
 ## Components
 
@@ -160,7 +160,7 @@ Every motion mimics a real object. All of them fall back to a simple fade or cut
 | Page hover lift | Hover preview page | Slight lift or shadow, cursor changes |
 | Full screen open | Click preview page | Page widens, background blurs |
 | Polaroid zoom | Click a photo | Polaroid zooms on a blurred background. Label like "Skateboarding, 2 of 3". Arrows loop through every photo across all hobbies. Clips play muted, looping, a few seconds |
-| Cluster zoom | Click a board cluster or pin | Zooms on a blurred background, no label or counter. Arrows follow the thread, no loop |
+| Cluster zoom | Click a board cluster | Built 15 Nov (desktop only). The group lifts on hover; a click flies it from its place to the centre, up to 2.4× (0.45s), over the blurred board, pins included. No label or counter. Previous / next arrows follow the thread, no loop (the new group slides in from its side); ← → work too. × top right, Esc or a click outside closes; "back to my desk" stays bottom centre. Reduced motion: a 150ms fade |
 | Desk to board | About me ↑ or scroll/swipe up | Parallax shift from top-down desk to front-view board, like looking up |
 | Board to desk | Go back to my desk ↓, scroll/swipe down, or end anchor | Reverse parallax |
 | Copied toast | Click email | "Copied!" toast notification: non-blocking, anchored beside the email (per wireframe 03), auto-dismisses after 2s with a fade. Announced to screen readers (aria-live polite). Visual style: ink label, as tooltips (§7) |
@@ -332,6 +332,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | ID card final design | 8 Nov. Ananya's idea 1: a portrait membership card in a clear badge case on a lanyard, lying on the desk with the lanyard coiled; blue ink and capital labels, after her badge reference. The hover peek stays; the spread (front and back side by side) becomes the big view, where the badge hangs and turns over. Her other two ideas (a horizontal dossier card with a full-body cut-out, and a third) were dropped |
 | Changed | Folder peek | 8 Nov (Ananya, from her open-folder reference). Pages used to rise between the tabs of the folders in front, which looked wedged in. Now the hovered folder gets the stage: the folders in front slide down and the ones behind fade out. A first try tilted the flap away (it shrank into a trapezoid) and fanned the pages over the tab; Ananya rejected it. Rebuilt after a 21st.dev glass folder she liked, as reference only: the back panel slides up to open a gap, the flap leans toward you, and the pages lift into the gap, neatly, below the tab. While a folder peeks the stack lies over the ID card's lanyard. Then calmed down (Ananya): sliding the front folders far down and fading the ones behind made moving between tabs chaotic, so the folders in front only nudge down 6px, nothing fades, and the folder opens only an inch or so. Guardrails Don't 12 clarified: the camera stays top-down, but objects may show they are 3D when they move |
 | Changed | Content and sizes, 15 Nov | Ananya: the Contact note reads "I'm open to interaction design, UI/UX and digital product design roles, anywhere in India." (no time zone). "Download PDF" serves her current resume PDF, phone number included, until she swaps in a copy without it (an exception to "no phone number"). The ID card's Skills and Software come from her resume. Preview page and desk resume text raised from 13px to the 18px body size; folder tab labels on the phone set at 17px (the phone step for 18px). Index titles keep no hard shadow (they are text links on paper) |
+| Changed | End anchor and clusters | 15 Nov (Ananya). The last cluster needs no closing line ("That's me so far" dropped): it simply has no next arrow, and "back to my desk" is the way on. Clusters are set in the board data: items sharing a cluster name are one group; an item without one is a group of its own (so each pinned item is a group until she arranges them) |
 | Changed | Resume and Contact content | 8 Nov. The Resume page carries Ananya's resume, typed from her PDF, without the phone number. "Download PDF" waits for a copy of the PDF without the phone number (no phone number on a public site). Contact lists email (copies), LinkedIn (ananya-bhatt-dsgn) and Instagram (@ananyabhatt90); Behance is dropped. The Contact note is still TBD |
 | Changed | ID card design | 1 Nov. Ananya designs the card herself and supplies visuals and content later; the build keeps a placeholder until then |
 | Parked | Folder texture from Ananya's own paper and folder photos | 1 Nov. Later; the code-made paper texture stays meanwhile |
@@ -609,7 +610,7 @@ All 13 desktop screens plus the 04.1 storyboard live in the [Desk Portfolio Wire
 | 10 Contact | Left: short note. Right: email (copy), LinkedIn, Instagram |
 | 11 Notice board | Board fills the cubicle wall. Clusters built from reusable polaroids, sticky notes and plain sheets, linked by the red thread. Lamp arm and head at the right edge, clickable. Music icon top left. "Go back to my desk ↓" bottom centre |
 | 12 Cluster zoom | Zoomed cluster, blurred board, arrows along the thread |
-| 13 Last cluster | No next arrow; "That's me so far. Back to my desk" |
+| 13 Last cluster | No next arrow; "back to my desk" bottom centre is the way on |
 
 The original hand-drawn paper sketches are not in this doc. Attach photos of them here if a tool should see them.
 
