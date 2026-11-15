@@ -3,7 +3,7 @@ import { useId } from "react";
 // The name stamp on the Projects folder's front cover (15 Nov, Ananya's reference: an old
 // rubber address stamp on a kraft envelope). A double-ruled table with three rows, small
 // capital labels and the entries in --font-stamp, inked a little unevenly so it reads as
-// stamped, in the night shadow's near-black so it reads dark on the manila. Drawn in the folder's own scene px, so it sits inside the folder SVGs (the stack
+// stamped, in the same ink as the folder tab labels so it sits quietly with them. Drawn in the folder's own scene px, so it sits inside the folder SVGs (the stack
 // on the desk and the cover of the open folder) and moves with the cover.
 const X = 36; // top left corner on the cover
 const Y = 40;
@@ -21,7 +21,7 @@ const ROWS = [
 
 export default function FolderStamp() {
   const rough = `stamp-${useId().replace(/[^\w-]/g, "")}`;
-  const ink = "var(--stamp-ink)";
+  const ink = "var(--ink-fixed)";
   return (
     <g transform={`translate(${X} ${Y}) rotate(${TURN} ${SW / 2} ${SH / 2})`}>
       <defs>
