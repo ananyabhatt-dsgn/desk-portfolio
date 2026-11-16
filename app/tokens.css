@@ -99,7 +99,7 @@
   /* Fonts */
   --font-display: var(--font-khand), sans-serif; /* Khand SemiBold / Bold */
   --font-body: "Supreme", sans-serif; /* Regular, Italic, Bold */
-  --font-hand: var(--font-kalam), cursive; /* stands in for Ananya's handwriting */
+  --font-hand: var(--font-la-belle-aurore), cursive; /* handwriting: La Belle Aurore (16 Nov) */
   --font-stamp: var(--font-special-elite), var(--font-display), serif; /* name stamp on the Projects folder only */
 
   /* Shadows (guardrails Do 4 and 6). Hard shadows are ink by day; at night they deepen

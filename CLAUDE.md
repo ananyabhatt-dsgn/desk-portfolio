@@ -23,7 +23,7 @@ Ananya is an interaction designer, not a developer. She steers by describing wha
 
 - Next.js (App Router) + TypeScript + Tailwind CSS, as in the master doc's Build notes. Use only MIT-licensed components.
 - All colours, fonts, shadows and timings live in one tokens file as CSS variables (light and dark). Components use tokens only, never raw hex values.
-- Fonts: Khand SemiBold and Bold, Kalam, Special Elite (Google Fonts; Special Elite only for the name stamp on the Projects folder, 15 Nov); Supreme Regular, Italic, Bold (Fontshare).
+- Fonts: Khand SemiBold and Bold, La Belle Aurore (handwriting, 16 Nov), Special Elite (Google Fonts; Special Elite only for the name stamp on the Projects folder, 15 Nov); Supreme Regular, Italic, Bold (Fontshare).
 - Hosting later: Vercel, replacing the holding page at ananyabhatt.vercel.app.
 
 ## How every step works
@@ -40,7 +40,7 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 
 ## Open items: use placeholders marked TBD
 
-The ID card's fourth front field, case study and Half baked pages, Side ventures photos, notice board photos, notes and stage titles (blank chalk spaces), handwriting font (Kalam stands in). Content comes last: the basic site gets published first (15 Nov).
+The ID card's fourth front field, case study and Half baked pages, Side ventures photos, notice board photos, notes and stage titles (blank chalk spaces). Content comes last: the basic site gets published first (15 Nov).
 
 Settled 1 Nov: folder names Projects, Resume, Contact, Half baked, Side ventures are final. Resume left panel is "Download PDF" only. Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
 

@@ -2,7 +2,7 @@ import type { BoardItem } from "@/lib/board-layout";
 import styles from "./BoardPieces.module.css";
 
 // The reusable notice board pieces (master doc, Notice board scene components). Each fills
-// the box its DeskObject gives it. Words are in the handwriting stand-in (Kalam).
+// the box its DeskObject gives it. Words are in the handwriting font (La Belle Aurore).
 
 export function BoardPiece({ item }: { item: BoardItem }) {
   if (item.kind === "polaroid") return <Polaroid caption={item.caption} photo={item.photo} />;
