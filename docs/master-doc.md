@@ -553,7 +553,7 @@ No tooltip where a visible label already names the action: folder tabs, "About m
 
 - **Legibility scale:** small objects that carry text (ID card, iPod screen) are drawn at 1.25× real size. This illustration convention keeps their text legible and is barely noticeable. All other objects stay at true scale.
 - **Text minimums still apply:** at 1.25× the ID card's secondary fields render around 9 to 10px. Hi-fi must keep the email at 12px or larger and limit the card to the fields that read at that size.
-- **Tab capacity:** real 1/5-cut tabs give exactly five positions across the folder width. A sixth folder would hide its tab behind Projects, so more than five folders needs a second stack or a drawer. Decided 30 Oct: the first release ships exactly five folders; the sixth (reserve) colour stays in the palette and a drawer or second stack is a later extension. Stack order, top to bottom: Projects, Resume, Contact, Half baked, Side ventures. 16 Nov: the stack is four folders (Side ventures dropped), so one tab position is free.
+- **Tab capacity:** real 1/5-cut tabs give exactly five positions across the folder width. A sixth folder would hide its tab behind Projects, so more than five folders needs a second stack or a drawer. Decided 30 Oct: the first release ships exactly five folders; the sixth (reserve) colour stays in the palette and a drawer or second stack is a later extension. Stack order, top to bottom: Projects, Resume, Contact, Half baked, Side ventures. 16 Nov (Ananya): the stack is four folders (Side ventures dropped), so the tabs are now 1/4-cut, each a quarter of the folder width, reaching edge to edge (a 1/5 cut with the last position empty looked like a folder was missing). A fifth folder later would need the tabs recut to fifths again.
 - **Composition:** the folder stack is the dominant object. Open: whether to shift the stack left so empty mat sits on the right, kept free for future objects.
 
 ## Open decisions
@@ -633,7 +633,7 @@ The original hand-drawn paper sketches are not in this doc. Attach photos of the
 
 **Scalability**
 
-- Folders: real 1/5-cut tabs give exactly 5 positions at true scale; the first release ships exactly five; a sixth folder would need a second stack or a drawer (later, see §8)
+- Folders: 1/4-cut tabs since 16 Nov, one position per folder; the first release ships four (Side ventures dropped); a sixth folder would need a second stack or a drawer (later, see §8)
 - Every folder uses the same open pattern; only panel contents change
 - Index works for 3 or 15 items (scrolls after 8); page stack always shows at most 3 edges
 - One fixed case study template: intro + full read. Each case study gets its own URL and is a real page, not a pop-up

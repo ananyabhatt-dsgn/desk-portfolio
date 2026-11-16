@@ -40,7 +40,7 @@ export const FOLDERS: Folder[] = [
 
 export const W = 592;
 export const H = 456;
-const TAB_W = W / 5; // 1/5-cut tabs: five positions across the folder
+const TAB_W = W / 4; // 1/4-cut tabs: four positions, one per folder (16 Nov, after Side ventures was dropped)
 const TAB_H = 28;
 export const BACK = 10; // the back panel stands this much above the front cover
 const STEP = 24; // each lower folder sits this much higher, so a band of it shows (stacked index folders reference, 1 Nov)
