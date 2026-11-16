@@ -1,22 +1,15 @@
 "use client";
 
-import { useState, type SVGProps } from "react";
+import type { SVGProps } from "react";
 import { ContactRows, IdCardBack, IdCardFront } from "./IdCardFaces";
 import styles from "./IdBadge.module.css";
 
 // The ID card hanging on its lanyard (the big view, IdCardSpread): a woven strap from the
 // top of the screen, a metal clip and a clear, metal-rimmed badge case holding the card.
-// It sways gently; a click (or Enter or Space) turns it over with a little swing.
+// It sways gently; a click (or Enter or Space) turns it over with a little swing. The
+// big view holds the flip state, since a click anywhere around the badge flips it too.
 
-export default function IdBadge() {
-  const [flipped, setFlipped] = useState(false);
-  const [kick, setKick] = useState(0); // each flip gives the badge a little swing
-
-  const flip = () => {
-    setFlipped((f) => !f);
-    setKick((k) => k + 1);
-  };
-
+export default function IdBadge({ flipped, kick, onFlip: flip }: { flipped: boolean; kick: number; onFlip: () => void }) {
   return (
     <div className={styles.rig}>
       {/* Two identical swing animations, alternated so every flip restarts the swing */}

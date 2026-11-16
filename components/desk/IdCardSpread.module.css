@@ -14,6 +14,7 @@
   backdrop-filter: blur(8px);
   opacity: 0;
   transition: opacity 0.2s linear;
+  cursor: pointer; /* a click here turns the badge over */
 }
 .layer[data-state="open"] .scrim {
   opacity: 1;
@@ -21,7 +22,7 @@
 }
 
 /* The badge hangs from the top edge. Only the badge takes clicks: a click on the strap
-   or around it reaches the scrim and closes. */
+   or around it reaches the scrim, which turns the badge over too (16 Nov). */
 .hang {
   position: absolute;
   inset: -48px 0 0;

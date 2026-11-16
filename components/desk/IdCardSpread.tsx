@@ -8,11 +8,18 @@ import styles from "./IdCardSpread.module.css";
 // ID card big view (master doc, Animation inventory; settled 8 Nov): over the blurred desk
 // the badge drops in on its lanyard from the top of the screen and hangs there swaying.
 // A click turns it over to the back, where the email copies and the links open.
-// × top right, Esc or a click outside the badge closes.
+// A click anywhere around the badge turns it over too (16 Nov, Ananya: nothing signals
+// that the card has a back, so any stray click should reveal it). Only × or Esc closes.
 
 export default function IdCardSpread({ closing, onClose }: { closing: boolean; onClose: () => void }) {
   const [state, setState] = useState<"start" | "open" | "closing">("start");
   const dialog = useRef<HTMLDivElement>(null);
+  const [flipped, setFlipped] = useState(false);
+  const [kick, setKick] = useState(0); // each flip gives the badge a little swing
+  const flip = () => {
+    setFlipped((f) => !f);
+    setKick((k) => k + 1);
+  };
 
   useEffect(() => {
     dialog.current?.focus({ preventScroll: true });
@@ -38,7 +45,7 @@ export default function IdCardSpread({ closing, onClose }: { closing: boolean; o
 
   return (
     <div className={styles.layer} data-state={state}>
-      <div className={styles.scrim} onClick={onClose} aria-hidden="true" />
+      <div className={styles.scrim} onClick={flip} aria-hidden="true" />
       <div
         ref={dialog}
         className={styles.hang}
@@ -47,7 +54,7 @@ export default function IdCardSpread({ closing, onClose }: { closing: boolean; o
         aria-label="ID card: Ananya Bhatt, No Idea Creative Club. Nationality Indian; expertise Interaction and Digital Product Design"
         tabIndex={-1}
       >
-        <IdBadge />
+        <IdBadge flipped={flipped} kick={kick} onFlip={flip} />
       </div>
       <Settings className={styles.controls} />
       <CloseButton className={styles.controls} onClick={onClose} />
