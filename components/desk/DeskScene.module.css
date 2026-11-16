@@ -96,6 +96,13 @@
   position: absolute;
   inset: 0;
 }
+/* Each shadowed object is drawn once into its own layer and reused. Without this, Safari
+   redrew every object's drop shadow whenever anything nearby moved (hovering "about me"
+   froze it for about 75ms, 16 Nov). */
+.soft .shadow,
+.lift .shadow {
+  will-change: transform;
+}
 
 .rotor {
   position: absolute;
