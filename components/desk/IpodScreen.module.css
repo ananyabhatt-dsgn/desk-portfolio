@@ -1,68 +1,139 @@
-/* Over the photo's screen: x 11 to 89, y 12 to 124 of the 100 × 213 iPod box.
-   Sizes are iPod px (× --iu); text 12px minimum, so on the phone, where the iPod is
-   smaller, the screen shows only the glyph, cover art and progress bar. */
+/* The iPod's lit screen, set inside the photo's black glass (glass: x 26 to 206, y 26 to
+   284 of the 232 × 495 photo; the screen sits 10px in, leaving a black border like the
+   real thing). Sizes are iPod px (× --iu, the iPod box is 100 × 213); text 12px minimum,
+   so on the phone, where the iPod is smaller, the screen shows only the status bar,
+   artwork tile and progress bar.
+   Colours stay inside the guardrail list: paper-bright for the lit screen, greys mixed
+   from paper and ink (as on the ID card's badge case). Same in both themes: it is lit. */
 .screen {
   --iu: calc(var(--ipod-k) * var(--u)); /* the iPod is smaller on the phone */
+  --lcd: #fbf8f2;
+  --lcd-ink: #2a2622;
+  --lcd-grey: color-mix(in srgb, #2a2622 55%, #fbf8f2);
+  --lcd-line: color-mix(in srgb, #2a2622 22%, #fbf8f2);
   position: absolute;
-  left: 11.2%;
-  top: 5.6%;
-  width: 77.6%;
-  height: 52.6%;
+  left: 17.2%;
+  top: 6.9%;
+  width: 69%;
+  height: 48.5%;
   display: flex;
   flex-direction: column;
-  gap: calc(4 * var(--iu));
-  padding: calc(5 * var(--iu)) calc(3 * var(--iu)) calc(6 * var(--iu));
-  border-radius: calc(2 * var(--iu));
-  background: var(--paper-fixed);
-  color: var(--ink-fixed);
+  overflow: hidden;
+  border-radius: calc(1 * var(--iu));
+  background: linear-gradient(180deg, var(--lcd) 55%, color-mix(in srgb, #2a2622 7%, var(--lcd)));
+  color: var(--lcd-ink);
+  box-shadow: inset 0 0 calc(2 * var(--iu)) color-mix(in srgb, #2a2622 30%, transparent);
   /* off at rest; lit on hover or focus (--hover from the desk's lift rules), while
      playing, or briefly as it lands on first load (--cue) */
-  opacity: max(var(--hover, 0), var(--cue, 0)); /* also lit by the first-visit cue */
+  opacity: max(var(--hover, 0), var(--cue, 0));
   transition: opacity 0.18s linear;
   pointer-events: none;
 }
 .screen[data-playing="true"] {
   opacity: 1;
 }
+/* Glass glare across the top left, so it reads as a screen behind glass */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, #fbf8f2 45%, transparent) 0%,
+    transparent 38%
+  );
+  pointer-events: none;
+}
 
-.top {
+/* Status bar: a soft grey band with the play / pause glyph and a battery */
+.status {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: calc(1.5 * var(--iu));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(12 * var(--iu));
-  line-height: 1;
-  white-space: nowrap;
+  justify-content: space-between;
+  height: calc(11 * var(--iu));
+  padding: 0 calc(4 * var(--iu));
+  background: linear-gradient(180deg, var(--lcd), var(--lcd-line));
+  border-bottom: max(1px, calc(0.6 * var(--iu))) solid color-mix(in srgb, #2a2622 35%, #fbf8f2);
 }
 .glyph {
-  flex: none;
-  width: calc(7 * var(--iu));
-  height: calc(7 * var(--iu));
+  width: calc(6.5 * var(--iu));
+  height: calc(6.5 * var(--iu));
   fill: currentColor;
 }
-
-.art {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
+.battery {
+  width: calc(11 * var(--iu));
+  height: calc(5.5 * var(--iu));
+  fill: currentColor;
+}
+.batteryCase {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
 }
 
-.track {
-  overflow: hidden;
+/* The default "no artwork" tile: a grey square with a music note */
+.art {
+  flex: none;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: calc(32 * var(--iu));
+  aspect-ratio: 1;
+  margin-top: calc(5 * var(--iu));
+  border-radius: calc(1.5 * var(--iu));
+  background: linear-gradient(160deg, var(--lcd-line), color-mix(in srgb, #2a2622 40%, #fbf8f2));
+  box-shadow: 0 calc(0.8 * var(--iu)) calc(1.5 * var(--iu)) color-mix(in srgb, #2a2622 25%, transparent);
+}
+.art svg {
+  width: 62%;
+  height: 62%;
+  fill: var(--lcd);
+}
+.noteStem {
+  fill: none;
+  stroke: var(--lcd);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(4 * var(--iu));
+  padding: 0 calc(4 * var(--iu));
   font-family: var(--font-body);
   font-size: calc(12 * var(--iu));
-  line-height: 1.1;
+  line-height: 1.05;
+  text-align: center;
+}
+.fav {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--lcd-grey);
+  white-space: nowrap;
+}
+.line {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+.title {
+  font-weight: 700;
+}
+.artist {
+  color: var(--lcd-grey);
 }
 
 /* While playing, a name too long for the screen scrolls sideways and back, as on a real
    iPod (16 Nov); one that fits stays still. At rest it ends in "...". */
-.track {
-  container-type: inline-size;
+.screen[data-playing="true"] .line {
+  text-overflow: clip;
 }
-.screen[data-playing="true"] .track span {
+.screen[data-playing="true"] .line span {
   display: inline-block;
   animation: ipod-scroll 7s ease-in-out infinite alternate;
 }
@@ -77,27 +148,30 @@
   }
 }
 
-.artist {
-  margin-top: calc(-3 * var(--iu)); /* sits close under the title, as on an iPod */
-  opacity: 0.7;
-}
-
+/* Progress: a thin rounded track with a dark fill */
 .bar {
+  flex: none;
   height: calc(3 * var(--iu));
-  margin-top: auto;
-  background: color-mix(in srgb, var(--ink-fixed) 20%, transparent);
+  margin: auto calc(5 * var(--iu)) calc(5 * var(--iu));
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--lcd-line);
+  box-shadow: inset 0 0 0 max(0.5px, calc(0.4 * var(--iu))) color-mix(in srgb, #2a2622 30%, transparent);
 }
 .bar span {
   display: block;
   height: 100%;
-  background: var(--ink-fixed);
+  background: linear-gradient(180deg, color-mix(in srgb, #2a2622 70%, #fbf8f2), var(--lcd-ink));
   transition: width 0.25s linear;
 }
 
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
-  .top span,
-  .track {
+  .text {
     display: none;
+  }
+  .art {
+    width: calc(40 * var(--iu));
+    margin-top: auto;
   }
 }
 
@@ -108,7 +182,10 @@
   .bar span {
     transition: none;
   }
-  .screen[data-playing="true"] .track span {
+  .screen[data-playing="true"] .line {
+    text-overflow: ellipsis;
+  }
+  .screen[data-playing="true"] .line span {
     display: inline;
     animation: none;
   }

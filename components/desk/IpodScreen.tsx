@@ -4,32 +4,43 @@ import { TRACK, toggleMusic, useMusicPlaying, useMusicProgress } from "@/lib/mus
 import styles from "./IpodScreen.module.css";
 import deskStyles from "./DeskScene.module.css";
 
-// The iPod screen as a live layer (master doc item 11). Dark at rest; it lights up on
-// hover or focus, showing the play glyph and "my current fav" (feedforward, §7), and
-// stays lit while music plays, with the track name and a progress bar. Abstract cover
-// art, never a real album cover. Sits over the photo's blank screen.
+// The iPod screen as a live layer (master doc item 11). Off at rest (the photo's black
+// glass shows); it lights up on hover or focus (feedforward, §7) and stays lit while music
+// plays. Laid out like a real iPod's now-playing screen (16 Nov, Ananya: the earlier
+// paper card looked pasted on): set inside the glass with a black border, a status bar
+// (play / pause glyph, battery), the default "no artwork" music-note tile (no album art
+// exists for the track), "my current fav", title, artist and a progress bar.
 export function IpodScreen() {
   const playing = useMusicPlaying();
   const progress = useMusicProgress();
   return (
     <div className={styles.screen} data-playing={playing} aria-hidden="true">
-      <div className={styles.top}>
+      <div className={styles.status}>
         <svg viewBox="0 0 10 10" className={styles.glyph}>
           {playing ? <path d="M2 1.5h2v7H2zM6 1.5h2v7H6z" /> : <path d="M2.5 1.2v7.6L9 5z" />}
         </svg>
-        <span>my current fav</span>
+        <svg viewBox="0 0 16 8" className={styles.battery}>
+          <rect x="0.6" y="0.6" width="13" height="6.8" rx="1.2" className={styles.batteryCase} />
+          <rect x="14" y="2.6" width="1.6" height="2.8" rx="0.5" />
+          <rect x="2" y="2" width="8.4" height="4" rx="0.5" />
+        </svg>
       </div>
-      <svg viewBox="0 0 40 40" className={styles.art}>
-        <rect width="40" height="40" style={{ fill: "var(--ink-fixed)" }} />
-        <circle cx="25" cy="15" r="10" style={{ fill: "var(--highlighter-orange)" }} />
-        <rect x="0" y="26" width="40" height="5" style={{ fill: "var(--highlighter-pink)" }} />
-        <rect x="0" y="33" width="40" height="3" style={{ fill: "var(--highlighter-yellow)" }} />
-      </svg>
-      <div className={styles.track}>
-        <span>{TRACK.title}</span>
+      <div className={styles.art}>
+        <svg viewBox="0 0 24 24">
+          <path d="M9 17.5V6.2l10-2.2v11.3" className={styles.noteStem} />
+          <path d="M9 8.6l10-2.2" className={styles.noteStem} />
+          <ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1" transform="rotate(-20 6.6 17.6)" />
+          <ellipse cx="16.6" cy="15.4" rx="2.6" ry="2.1" transform="rotate(-20 16.6 15.4)" />
+        </svg>
       </div>
-      <div className={`${styles.track} ${styles.artist}`}>
-        <span>{TRACK.artist}</span>
+      <div className={styles.text}>
+        <div className={styles.fav}>my current fav</div>
+        <div className={`${styles.line} ${styles.title}`}>
+          <span>{TRACK.title}</span>
+        </div>
+        <div className={`${styles.line} ${styles.artist}`}>
+          <span>{TRACK.artist}</span>
+        </div>
       </div>
       <div className={styles.bar}>
         <span style={{ width: `${progress * 100}%` }} />
