@@ -543,7 +543,7 @@ No tooltip where a visible label already names the action: folder tabs, "About m
 | Object | Real size | On a 1280px viewport |
 | --- | --- | --- |
 | Manila folder (letter size) | 30.5 × 23.5 cm | \~592 × 456px |
-| Folder tab (1/5-cut) | 6.1 × 1.45 cm | \~118 × 28px |
+| Folder tab (1/4-cut since 16 Nov; was 1/5) | 7.6 × 1.45 cm | \~148 × 28px |
 | Cutting mat (A2) | 60 × 45 cm | \~1164 × 873px, cropped |
 | Lamp base | \~15 cm diameter | \~290px visible base inside a 488px-wide cut-out image (the layout value is the image box) |
 | Paper clip | \~3.3 cm long | \~64px |
@@ -633,7 +633,7 @@ The original hand-drawn paper sketches are not in this doc. Attach photos of the
 
 **Scalability**
 
-- Folders: 1/4-cut tabs since 16 Nov, one position per folder; the first release ships four (Side ventures dropped); a sixth folder would need a second stack or a drawer (later, see §8)
+- Folders: 1/4-cut tabs since 16 Nov, one position per folder; the first release ships four (Side ventures dropped); a fifth folder would need a second stack or a drawer (later, see §8)
 - Every folder uses the same open pattern; only panel contents change
 - Index works for 3 or 15 items (scrolls after 8); page stack always shows at most 3 edges
 - One fixed case study template: intro + full read. Each case study gets its own URL and is a real page, not a pop-up
