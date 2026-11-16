@@ -267,7 +267,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.about}
         className={swept ? styles.away : styles.here}
       >
-        <AboutMeButton onClick={onAboutMe} />
+        <AboutMeButton onClick={onAboutMe} cue={settle.aboutCue} />
       </DeskObject>
 
       {open &&

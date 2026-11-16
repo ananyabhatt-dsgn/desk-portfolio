@@ -177,24 +177,34 @@
   }
 }
 
-/* Labelled at rest (about me, design audit 15 Nov): the touch-screen look on every screen,
-   label with the arrow beside it. Hover and focus still lift it; the width stays put. */
-.pill[data-labelled],
-.pill[data-labelled]:hover,
-.pill[data-labelled]:focus-visible {
-  width: calc(var(--open-w) + 26 * var(--u));
+/* First-visit cue (about me, 16 Nov): open on its own for a moment, as on hover but
+   resting on the desk (no lift). Touch screens already show the label. */
+.pill[data-cue] {
+  width: var(--open-w);
 }
-.pill[data-labelled] .arrow,
-.pill[data-labelled]:hover .arrow,
-.pill[data-labelled]:focus-visible .arrow {
-  left: calc(14 * var(--u));
-  transform: translate(0, -50%);
-  opacity: 1;
+.pill[data-cue] .arrow {
+  transform: translate(-50%, -190%);
+  opacity: 0;
 }
-.pill[data-labelled] .label,
-.pill[data-labelled]:hover .label,
-.pill[data-labelled]:focus-visible .label {
-  left: calc(44 * var(--u));
+.pill[data-cue] .label {
   opacity: 1;
-  transform: translate(0, -42%);
+  transform: translate(-50%, -42%);
+  transition-delay: 0.1s;
+}
+@media (hover: none) {
+  .pill[data-cue] {
+    width: calc(var(--open-w) + 26 * var(--u));
+  }
+  .pill[data-cue] .arrow {
+    transform: translate(0, -50%);
+    opacity: 1;
+  }
+  .pill[data-cue] .label {
+    transform: translate(0, -42%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill[data-cue] .arrow {
+    transform: translate(-50%, -50%);
+  }
 }

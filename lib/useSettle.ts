@@ -9,7 +9,8 @@ import { isPhone } from "./viewport";
 // connection this plays as one short intro, on a slow one the desk fills in as things
 // arrive, never blank. The wood and mat are there from the start. It doubles as the
 // first-visit cue: the iPod screen lights as it lands, and the folder stack lands last
-// and Projects holds its peek for 0.4s. Interaction starts per object once it has landed.
+// and Projects holds its peek for 0.4s; then "about me" opens into its pill once and
+// closes back to the arrow (16 Nov). Interaction starts per object once it has landed.
 
 export type SettleGroup = "idcard" | "ipod" | "highlighters" | "about" | "lamp" | "folders";
 const ORDER: SettleGroup[] = ["idcard", "ipod", "highlighters", "about", "lamp", "folders"];
@@ -18,6 +19,8 @@ const LAND = 350; // ms, the drop itself
 const IPOD_CUE = 600; // ms the iPod screen stays lit after landing
 const PEEK_AT = LAND - 200; // ms after the stack starts arriving that Projects peeks (as it lands)
 const PEEK_HOLD = 400; // ms Projects holds its peek
+const ABOUT_CUE_GAP = 150; // ms after the Projects peek ends that "about me" opens
+const ABOUT_CUE_HOLD = 1400; // ms it stays open, long enough to read
 const SESSION_KEY = "desk-settled";
 
 // What each group waits for before it can arrive
@@ -35,7 +38,7 @@ const loaded = (src: string) => {
   return img.decode().catch(() => undefined); // a broken picture still lets its object in
 };
 
-type State = { phase: Partial<Record<SettleGroup, "pending" | "landing">>; ipodCue: boolean; peek: boolean };
+type State = { phase: Partial<Record<SettleGroup, "pending" | "landing">>; ipodCue: boolean; peek: boolean; aboutCue: boolean };
 
 export function useSettle() {
   // On the server and before the intro starts, everything waits (hidden only while
@@ -44,12 +47,13 @@ export function useSettle() {
     phase: Object.fromEntries(ORDER.map((g) => [g, "pending"])),
     ipodCue: false,
     peek: false,
+    aboutCue: false,
   });
 
   useEffect(() => {
     const root = document.documentElement;
     if (root.dataset.intro !== "play") {
-      setState({ phase: {}, ipodCue: false, peek: false });
+      setState({ phase: {}, ipodCue: false, peek: false, aboutCue: false });
       return;
     }
     try {
@@ -77,6 +81,9 @@ export function useSettle() {
         if (group === "folders") {
           later(PEEK_AT, () => set((s) => ({ ...s, peek: true })));
           later(PEEK_AT + PEEK_HOLD, () => set((s) => ({ ...s, peek: false })));
+          const open = PEEK_AT + PEEK_HOLD + ABOUT_CUE_GAP;
+          later(open, () => set((s) => ({ ...s, aboutCue: true })));
+          later(open + ABOUT_CUE_HOLD, () => set((s) => ({ ...s, aboutCue: false })));
         }
       });
     });

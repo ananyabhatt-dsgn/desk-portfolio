@@ -3,8 +3,10 @@ import PillButton from "./PillButton";
 // "About me" control (master doc Open decisions item 12): a circle with an up arrow that
 // grows from its centre into the "about me" pill (on the phone, pinned top left, it grows
 // to the right). A click looks up at the notice board.
-// Labelled at rest on every screen (design audit, 15 Nov): it is the only way to the notice
-// board, and a bare arrow in a circle didn't say where it goes.
-export default function AboutMeButton({ onClick }: { onClick: () => void }) {
-  return <PillButton label="about me" name="About me" arrow="up" anchorPhone="start" labelled onClick={onClick} />;
+// First-visit cue (16 Nov, Ananya): as the desk finishes settling it opens into the pill
+// once on its own, then closes back to the arrow, so the arrow's meaning is learnt without
+// a label at rest. (Labelled at rest was tried on 15 Nov and reverted: the hover reveal is
+// part of the fun, and the board is about her as a person, not essential viewing.)
+export default function AboutMeButton({ onClick, cue = false }: { onClick: () => void; cue?: boolean }) {
+  return <PillButton label="about me" name="About me" arrow="up" anchorPhone="start" cue={cue} onClick={onClick} />;
 }
