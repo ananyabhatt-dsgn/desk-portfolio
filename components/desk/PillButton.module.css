@@ -19,6 +19,7 @@
   background: var(--paper);
   color: var(--ink-fixed);
   font: inherit;
+  text-decoration: none; /* as a link */
   cursor: pointer;
   box-shadow: var(--shadow-rest);
   transition:

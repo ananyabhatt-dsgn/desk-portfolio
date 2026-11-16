@@ -1,0 +1,37 @@
+/* The index card on the page-not-found desk: paper, faint ruled lines, the note in the
+   handwriting font. Sizes are scene px (× --u). */
+.card {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: calc(34 * var(--u)) calc(30 * var(--u));
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(39 * var(--u)),
+    color-mix(in srgb, var(--ink-fixed) 18%, transparent) calc(39 * var(--u)) calc(40 * var(--u))
+  );
+  background-position: 0 calc(28 * var(--u));
+}
+
+.note {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: calc(34 * var(--u));
+  line-height: 1.15;
+  color: var(--ink-fixed);
+}
+
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .card {
+    padding: calc(24 * var(--u)) calc(22 * var(--u));
+    background-image: repeating-linear-gradient(
+      transparent 0 calc(29 * var(--u)),
+      color-mix(in srgb, var(--ink-fixed) 18%, transparent) calc(29 * var(--u)) calc(30 * var(--u))
+    );
+    background-position: 0 calc(20 * var(--u));
+  }
+  .note {
+    font-size: calc(26 * var(--u));
+  }
+}

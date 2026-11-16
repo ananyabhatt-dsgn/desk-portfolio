@@ -22,6 +22,7 @@ export default function PillButton({
   anchor = "centre",
   anchorPhone,
   cue,
+  href,
   onClick,
 }: {
   label: string;
@@ -30,9 +31,10 @@ export default function PillButton({
   anchor?: "centre" | "start" | "end";
   anchorPhone?: "centre" | "start" | "end";
   cue?: boolean; // open on its own for a moment (the first-visit cue), as on hover but without the lift
+  href?: string; // a link instead of a button (the page-not-found page's way home)
   onClick?: () => void;
 }) {
-  const button = useRef<HTMLButtonElement>(null);
+  const button = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
   const text = useRef<HTMLSpanElement>(null);
 
   // The pill's open width is the label's real width, measured once the font has loaded
@@ -46,10 +48,12 @@ export default function PillButton({
     return () => observer.disconnect();
   }, []);
 
+  const Tag = href ? "a" : "button";
   return (
-    <button
+    <Tag
       ref={button}
-      type="button"
+      href={href}
+      type={href ? undefined : "button"}
       className={styles.pill}
       aria-label={name}
       data-arrow={arrow}
@@ -65,6 +69,6 @@ export default function PillButton({
       <span ref={text} className={styles.label} aria-hidden="true">
         {label}
       </span>
-    </button>
+    </Tag>
   );
 }
