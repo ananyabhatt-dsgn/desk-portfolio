@@ -113,8 +113,8 @@
 }
 .side {
   top: 50%;
-  width: calc(48 * var(--u));
-  height: calc(48 * var(--u));
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
   translate: 0 -50%;
 }
 .prev {

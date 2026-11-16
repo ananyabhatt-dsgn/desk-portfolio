@@ -142,8 +142,8 @@
   position: absolute;
   left: calc(-24 * var(--u));
   top: calc(-72 * var(--u));
-  width: calc(48 * var(--u));
-  height: calc(48 * var(--u));
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
   z-index: 2;
 }
 
@@ -300,7 +300,7 @@
   align-items: center;
   box-sizing: border-box;
   text-decoration: none;
-  height: calc(48 * var(--u));
+  height: max(48 * var(--u), 44px);
   padding: 0 calc(22 * var(--u));
   border: 1.5px solid var(--ink-fixed);
   border-radius: 999px;

@@ -95,7 +95,7 @@
 }
 
 .heading {
-  margin: calc(48 * var(--u)) 0 calc(14 * var(--u));
+  margin: max(48 * var(--u), 44px) 0 calc(14 * var(--u));
   font-family: var(--font-display);
   font-weight: 600;
   font-size: calc(32 * var(--u));
@@ -137,8 +137,8 @@
 
 .side {
   top: 50%;
-  width: calc(48 * var(--u));
-  height: calc(48 * var(--u));
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
   translate: 0 -50%;
 }
 .prev {

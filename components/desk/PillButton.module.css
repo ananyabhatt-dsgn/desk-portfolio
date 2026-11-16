@@ -4,13 +4,13 @@
    pinned and grows to the right. It carries its own hard shadow (box-shadow follows the
    round shape). */
 .pill {
-  --rest-w: calc(48 * var(--u));
+  --rest-w: max(48 * var(--u), 44px); /* never under the 44px tap minimum (guardrails Do 10) */
   --open-w: calc(var(--label-w, 0px) + 36 * var(--u) + 3px); /* label + 18px padding each side + border */
   position: absolute;
   left: 50%;
   top: 0;
   width: var(--rest-w);
-  height: 100%;
+  height: max(100%, 44px);
   translate: -50% 0;
   padding: 0;
   overflow: hidden;

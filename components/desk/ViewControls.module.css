@@ -15,12 +15,13 @@
   top: calc(24 * var(--u));
 }
 
-/* A round icon button: paper, ink outline, hard shadow; lifts on hover or focus (§4) */
+/* A round icon button: paper, ink outline, hard shadow; lifts on hover or focus (§4).
+   48 scene px, but never under 44px on screen (guardrails Do 10), even on a short laptop */
 .round {
   display: grid;
   place-items: center;
-  width: calc(48 * var(--u));
-  height: calc(48 * var(--u));
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
   padding: 0;
   border: 1.5px solid var(--ink-fixed);
   border-radius: 50%;
