@@ -21,4 +21,4 @@ Use your own photos, AI images you made, or free-licensed photos (Unsplash, Pexe
 
 ## Music
 
-`public/audio/placeholder-track.m4a` is a placeholder loop made in code (scripts/make-placeholder-track.py). To use your own track, replace that file (an .m4a or .mp3 both work; tell Claude if the name changes) and set its title in `lib/music.ts` (now "Track TBD").
+`public/audio/thousand-miles.m4a` is the iPod's track: "Thousand Miles" by Music Unlimited, from Pixabay (free under the Pixabay Content License; don't offer it as a download). The original mp3 is in `source-photos`. To change it, put the new track in `source-photos` and tell Claude its title and artist.

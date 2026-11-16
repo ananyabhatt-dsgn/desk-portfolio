@@ -57,6 +57,31 @@
   text-overflow: ellipsis;
 }
 
+/* While playing, a name too long for the screen scrolls sideways and back, as on a real
+   iPod (16 Nov); one that fits stays still. At rest it ends in "...". */
+.track {
+  container-type: inline-size;
+}
+.screen[data-playing="true"] .track span {
+  display: inline-block;
+  animation: ipod-scroll 7s ease-in-out infinite alternate;
+}
+@keyframes ipod-scroll {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  80%,
+  100% {
+    transform: translateX(min(0px, calc(100cqw - 100%)));
+  }
+}
+
+.artist {
+  margin-top: calc(-3 * var(--iu)); /* sits close under the title, as on an iPod */
+  opacity: 0.7;
+}
+
 .bar {
   height: calc(3 * var(--iu));
   margin-top: auto;
@@ -82,5 +107,9 @@
   }
   .bar span {
     transition: none;
+  }
+  .screen[data-playing="true"] .track span {
+    display: inline;
+    animation: none;
   }
 }

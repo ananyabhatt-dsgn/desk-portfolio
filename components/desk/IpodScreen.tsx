@@ -25,7 +25,12 @@ export function IpodScreen() {
         <rect x="0" y="26" width="40" height="5" style={{ fill: "var(--highlighter-pink)" }} />
         <rect x="0" y="33" width="40" height="3" style={{ fill: "var(--highlighter-yellow)" }} />
       </svg>
-      <div className={styles.track}>{TRACK.title}</div>
+      <div className={styles.track}>
+        <span>{TRACK.title}</span>
+      </div>
+      <div className={`${styles.track} ${styles.artist}`}>
+        <span>{TRACK.artist}</span>
+      </div>
       <div className={styles.bar}>
         <span style={{ width: `${progress * 100}%` }} />
       </div>

@@ -4,9 +4,11 @@ import { useSyncExternalStore } from "react";
 
 // Music (master doc Global rules): off on arrival, never autoplays, plays only on a
 // click (the iPod or the settings speaker), and carries across every view. One player
-// for the whole site. The track is a placeholder until Ananya's own is in.
+// for the whole site, one track on a loop (16 Nov): "Thousand Miles" by Music Unlimited,
+// from Pixabay (Pixabay Content License: free, credit optional, not offered as a download).
+// Original mp3 in source-photos; this is a 128 kbps AAC copy made with afconvert.
 
-export const TRACK = { src: "/audio/placeholder-track.m4a", title: "Track TBD" };
+export const TRACK = { src: "/audio/thousand-miles.m4a", title: "Thousand Miles", artist: "Music Unlimited" };
 
 let audio: HTMLAudioElement | null = null;
 // The state the iPod shows, read from the player only when it reports a change. Reading
