@@ -375,6 +375,17 @@
   z-index: 5 !important; /* over the inline layer 3 */
 }
 
+/* Safari: a drop shadow over the front flap's 3D lean is cut to the shadow layer's box,
+   which hid every tab and back panel above the Projects folder's front (browser check,
+   16 Nov). The stack's shadow layer is made larger than the stack all round, and the
+   drawing set back in by the same amount, so nothing moves and nothing is cut. */
+.stack > .shadow {
+  inset: calc(-200 * var(--u));
+}
+.stack > .shadow > .rotor {
+  inset: calc(200 * var(--u));
+}
+
 /* The folder stack draws in its own unit, so the phone can show it smaller */
 .stackUnits {
   --u: var(--u-stack);
