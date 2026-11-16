@@ -172,14 +172,16 @@
   stroke-width: 1;
 }
 
-/* Green suede felt over cork: Ananya's photo, with a little depth where it meets the frame */
+/* The board surface: Ananya's dark green cloth photo, chalk marks and all (16 Nov, replacing
+   the green felt), turned on its side to fit the board in one piece, with a little depth
+   where it meets the frame */
 .felt {
   position: absolute;
-  background: var(--mat) url("/assets/board-felt.webp") center / cover;
+  background: var(--mat) url("/assets/board-cloth.webp") center / cover;
   box-shadow: inset -2px 3px 6px color-mix(in srgb, var(--ink-fixed) 45%, transparent);
 }
 
-/* Night: the photo felt and the frame wood are shaded with the room */
+/* Night: the photo surface and the frame wood are shaded with the room */
 .night {
   position: absolute;
   inset: 0;
