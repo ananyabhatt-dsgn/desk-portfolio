@@ -1,54 +1,58 @@
-// Bakes a see-through paper fibre texture for the folders (master doc §6, visual skin).
-// It holds only fibres, specks and faint mottling in ink and paper tones, so it sits
-// over any folder colour in either theme. Tiles seamlessly.
+// Bakes the folders' paper texture from a photo (16 Nov, Ananya chose option A, the
+// speckled card photo by kiwihug on Unsplash). The photo's own colour and lighting are
+// removed (high-pass): darker-than-average detail is drawn in ink, lighter detail in paper,
+// both see-through, so the one tile sits over every folder colour in either theme. Made
+// seamless by mixing with a half-offset copy toward the edges. 256 scene px, baked at 2x.
 // Usage: npm run bake:paper  ->  public/textures/paper-fibre.webp
-import { chromium } from "playwright";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-
-const SIZE = 256; // tile in scene px
-const SCALE = 2; // baked at 2x for sharp screens
-
-const tokens = readFileSync(new URL("../app/tokens.css", import.meta.url), "utf8");
-const token = (name) => tokens.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))[1];
-const rgb = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(4));
-const [ir, ig, ib] = rgb(token("ink-fixed"));
-const [pr, pg, pb] = rgb(token("paper-bright"));
-
-// colour + alpha taken from the noise's red channel: alpha = k * R + c
-const tint = (r, g, b, k, c) => `0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  ${k} 0 0 0 ${c}`;
-
-const layer = (id, freq, octaves, seed, matrix) => `
-  <filter id="${id}" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="${octaves}" seed="${seed}" stitchTiles="stitch"/>
-    <feColorMatrix type="matrix" values="${matrix}"/>
-  </filter>`;
-
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE * SCALE}" height="${SIZE * SCALE}" viewBox="0 0 ${SIZE} ${SIZE}">
-  <defs>
-    ${layer("mottle", "0.012", 3, 2, tint(ir, ig, ib, 0.32, -0.12))}
-    ${layer("grain", "0.65", 2, 7, tint(ir, ig, ib, 0.5, -0.22))}
-    ${layer("fibreH", "0.06 0.7", 2, 5, tint(ir, ig, ib, 1.1, -0.69))}
-    ${layer("fibreV", "0.7 0.06", 2, 9, tint(pr, pg, pb, 1.4, -0.88))}
-    ${layer("specks", "0.9", 1, 21, tint(ir, ig, ib, 1.6, -1.08))}
-  </defs>
-  ${["mottle", "grain", "fibreH", "fibreV", "specks"]
-    .map((id) => `<rect width="${SIZE}" height="${SIZE}" filter="url(#${id})"/>`)
-    .join("")}
-</svg>`;
-
-mkdirSync(new URL("../public/textures/", import.meta.url), { recursive: true });
-const browser = await chromium.launch();
-const page = await browser.newPage();
-const dataUrl = await page.evaluate(async (svgText) => {
-  const img = new Image();
-  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
-  await img.decode();
-  const canvas = document.createElement("canvas");
-  canvas.width = img.width;
-  canvas.height = img.height;
-  canvas.getContext("2d").drawImage(img, 0, 0);
-  return canvas.toDataURL("image/webp", 0.8);
-}, svg);
-writeFileSync(new URL("../public/textures/paper-fibre.webp", import.meta.url), Buffer.from(dataUrl.split(",")[1], "base64"));
-console.log("public/textures/paper-fibre.webp");
-await browser.close();
+// (Replaces the code-made fibre texture of 1 Nov, which is in git history.)
+import { createRequire } from "node:module";
+import { readFileSync, writeFileSync } from "node:fs";
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const src = "source-photos/kiwihug-qv05FvdE26k-unsplash.jpg";
+const out = "public/textures/paper-fibre.webp";
+const [crop, dark, light, blurR] = [1100, 0.09, 0.06, 6]; // source px per tile, ink and paper strength, blur radius
+const b = await chromium.launch();
+const p = await b.newPage();
+const data = "data:image/jpeg;base64," + readFileSync(src).toString("base64");
+const url = await p.evaluate(async ({ data, crop, dark, light, blurR }) => {
+  const img = new Image(); img.src = data; await img.decode();
+  const N = 512, C = +crop;
+  const c = document.createElement("canvas"); c.width = c.height = N;
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  g.drawImage(img, (img.width - C) / 2, (img.height - C) / 2, C, C, 0, 0, N, N);
+  const px = g.getImageData(0, 0, N, N).data;
+  let L = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) L[i] = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+  // seamless: mix with a half-offset copy, weighted toward the copy near the edges
+  const T = new Float32Array(N * N), h = N / 2;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const wx = Math.sin((Math.PI * x) / N), wy = Math.sin((Math.PI * y) / N), w = (wx * wy) ** 0.6;
+    const o = L[((y + h) % N) * N + ((x + h) % N)];
+    T[y * N + x] = w * L[y * N + x] + (1 - w) * o;
+  }
+  // high-pass with a wrap-around box blur (two passes)
+  const R = +blurR;
+  const blur = (A) => {
+    const H = new Float32Array(N * N), V = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let k = -R; k <= R; k++) s += A[y * N + ((x + k + N) % N)]; H[y * N + x] = s / (2 * R + 1); }
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let k = -R; k <= R; k++) s += H[((y + k + N) % N) * N + x]; V[y * N + x] = s / (2 * R + 1); }
+    return V;
+  };
+  const B = blur(blur(T));
+  let sd = 0; const D = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) { D[i] = T[i] - B[i]; sd += D[i] * D[i]; }
+  sd = Math.sqrt(sd / (N * N)) || 1;
+  const o = g.createImageData(N, N);
+  for (let i = 0; i < N * N; i++) {
+    const d = D[i] / sd;
+    if (d < 0) { o.data.set([0x2a, 0x26, 0x22, Math.min(255, -d * +dark * 255)], i * 4); }
+    else { o.data.set([0xfb, 0xf8, 0xf2, Math.min(255, d * +light * 255)], i * 4); }
+  }
+  g.putImageData(o, 0, 0);
+  return c.toDataURL("image/webp", 0.85);
+}, { data, crop, dark, light, blurR });
+writeFileSync(out, Buffer.from(url.split(",")[1], "base64"));
+await b.close();
+console.log(out);

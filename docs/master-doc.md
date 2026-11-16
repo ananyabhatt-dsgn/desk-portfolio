@@ -339,7 +339,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | End anchor and clusters | 15 Nov (Ananya). The last cluster needs no closing line ("That's me so far" dropped): it simply has no next arrow, and "back to my desk" is the way on. Clusters are set in the board data: items sharing a cluster name are one group; an item without one is a group of its own (so each pinned item is a group until she arranges them) |
 | Changed | Resume and Contact content | 8 Nov. The Resume page carries Ananya's resume, typed from her PDF, without the phone number. "Download PDF" waits for a copy of the PDF without the phone number (no phone number on a public site). Contact lists email (copies), LinkedIn (ananya-bhatt-dsgn) and Instagram (@ananyabhatt90); Behance is dropped. The Contact note is still TBD |
 | Changed | ID card design | 1 Nov. Ananya designs the card herself and supplies visuals and content later; the build keeps a placeholder until then |
-| Parked | Folder texture from Ananya's own paper and folder photos | 1 Nov. Later; the code-made paper texture stays meanwhile |
+| Changed | Folder texture from Ananya's own paper photos | 16 Nov (Ananya). Three of her paper photos were tried on the Projects folder, day and night: A speckled card (kiwihug, Unsplash), B fine recycled paper (pixelbuddha), C linen weave (smithsonian). A chosen: it reads most like real manila board and holds up at night (B nearly vanished at night; C read as book cloth). The photo is turned into grain only (its colour and lighting removed, see-through ink and paper specks), one seamless 256px tile over every folder colour in both themes. Replaces the code-made fibre texture of 1 Nov. Baked by scripts/bake-paper.mjs |
 | Added | Guardrail colour list | 1 Nov. Desk highlighters, cubicle wall and sticky note colours added to guardrails Do 3 |
 | Dropped | Mat corner label ("Ananya Bhatt, self-healing designer") | 1 Nov. Left out by Ananya; the mat carries only grid, ruler and angle lines |
 
@@ -487,7 +487,7 @@ First-visit cue (decided 28 Oct): the lamp is excluded from the first-visit atte
 - **Content per folder (proposed):** Projects: case study sheets with cover images. Resume: the resume page. Contact: a note card. Half baked: rough sketch sheets. Side ventures: polaroids.
 - **Shadows:** the folder carries the hard offset shadow as one interactive object; sheets inside take the soft paper shadow (§4).
 - **Reduced motion:** no cover tilt; sheets appear in place with a short fade.
-- **Visual skin:** manila paper texture or a scan of a real folder. The reference's glassmorphism styling is not used. Decided 1 Nov: a code-generated paper fibre texture (see-through fibres, specks and faint mottling) laid over each folder's token colour, so every folder reads as the same card stock in both themes.
+- **Visual skin:** manila paper texture or a scan of a real folder. The reference's glassmorphism styling is not used. Changed 16 Nov: grain baked from Ananya's speckled card photo (see the decision log), replacing the 1 Nov code-generated paper fibre texture (see-through fibres, specks and faint mottling) laid over each folder's token colour, so every folder reads as the same card stock in both themes.
 
 ### 7. Signifiers and tooltips (decided 29 Oct)
 
