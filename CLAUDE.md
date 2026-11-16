@@ -46,7 +46,7 @@ Settled 1 Nov: folder names Projects, Resume, Contact, Half baked, Side ventures
 
 Settled 2 Nov: email is ananyabhatt2000@gmail.com.
 
-Settled 15 Nov: the Contact note, the resume PDF (phone number included for now; she will swap it later) and the ID card's Skills and Software (from her resume).
+Settled 15 Nov: the Contact note, the resume PDF (phone number included; final as it is, 16 Nov) and the ID card's Skills and Software (from her resume).
 
 Settled 8 Nov: the ID card is Ananya's own design: a portrait membership card for the No Idea Creative Club in a clear badge case on a lanyard (coiled beside it on the desk), blue ink #234A8C with capital labels, hover peek, click opens the big view where it hangs and turns over. See the master doc, Components: Intro card.
 
