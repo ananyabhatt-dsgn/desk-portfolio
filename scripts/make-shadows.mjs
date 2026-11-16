@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 export const PAD = 12;
 const tokens = readFileSync(new URL("../app/tokens.css", import.meta.url), "utf8");
 const INK = tokens.match(/--ink-fixed:\s*(#[0-9a-fA-F]{6})/)[1];
-const SHEETS = { "sheet-shadow.webp": [541, 419], "polaroid-shadow.webp": [144, 175] };
+const SHEETS = { "sheet-shadow.webp": [541, 419] };
 const SCALE = 2;
 
 const browser = await chromium.launch();

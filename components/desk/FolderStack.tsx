@@ -25,16 +25,17 @@ import styles from "./FolderStack.module.css";
 // Click (or Enter) opens the folder: it is hidden here while OpenFolder flies a copy of it.
 // cuePeek: the first-visit cue, Projects peeking briefly as the stack lands.
 
-type SheetKind = "case" | "page" | "polaroid";
+type SheetKind = "case" | "page";
 type Folder = { name: string; colour: string; sheets: SheetKind; count: number; label: string };
 
-// Sheet contents are placeholders until folder interiors are designed (Open decisions 17)
+// Sheet contents are placeholders until folder interiors are designed (Open decisions 17).
+// Four folders since 16 Nov: Side ventures was dropped and its hobbies moved onto the
+// notice board, each in the life stage where it began.
 export const FOLDERS: Folder[] = [
   { name: "Projects", colour: "var(--folder-projects)", sheets: "case", count: 3, label: "2026 case study" },
   { name: "Resume", colour: "var(--folder-resume)", sheets: "page", count: 1, label: "Resume" },
   { name: "Contact", colour: "var(--folder-contact)", sheets: "page", count: 1, label: "Note" },
   { name: "Half baked", colour: "var(--folder-half-baked)", sheets: "case", count: 3, label: "Rough idea" },
-  { name: "Side ventures", colour: "var(--folder-side-ventures)", sheets: "polaroid", count: 3, label: "" },
 ];
 
 export const W = 592;
@@ -135,17 +136,12 @@ const TOUCH_DEPTH = 64; // stack px in from the tab's outer edge: about 47px on 
 // Where each sheet sits at rest and how it rises, back sheet first
 function sheetLayout(i: number, kind: SheetKind, count: number, step: number) {
   return Array.from({ length: count }, (_, k) => {
-    const fromFront = count - 1 - k; // back sheets rise highest so every label shows
     const restTop = backTop(i, step) + 2 + k * 3; // inside the folder, edges just showing above the flap
     const raisedTop = backTop(i, step) - OPEN + SHEET_GAP + k * FAN_STEP;
     // A slight fan: across the stack from -1 (back) to 1 (front), plus a small fixed jitter
     const slot = count > 1 ? (k / (count - 1)) * 2 - 1 : 0;
     const fan = slot * 1.4 + [0.6, -0.5, 0.3][k % 3];
     const shift = slot * 8 + [2, -2, 1][k % 3];
-    if (kind === "polaroid") {
-      const x = 70 + k * 160;
-      return { k, kind, x, w: 144, h: 175, restTop: backTop(i, step) + 4, raisedTop: backTop(i, step) - OPEN + SHEET_GAP + fromFront * 6, fan: fan * 1.5, shift: 0 };
-    }
     return { k, kind, x: [27, 23, 29][k % 3], w: 541, h: 419, restTop, raisedTop, fan, shift };
   });
 }
@@ -155,10 +151,10 @@ function sheetLayout(i: number, kind: SheetKind, count: number, step: number) {
 // all 15 sheets on every frame of a folder peek (speed check, 16 Nov). Offset -2, 3; its
 // strength follows --shadow-soft-opacity, so it deepens at night.
 const SHADOW_PAD = 12; // PAD in scripts/make-shadows.mjs
-function SheetShadow({ x, y, w, h, polaroid }: { x: number; y: number; w: number; h: number; polaroid?: boolean }) {
+function SheetShadow({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return (
     <image
-      href={polaroid ? "/textures/polaroid-shadow.webp" : "/textures/sheet-shadow.webp"}
+      href="/textures/sheet-shadow.webp"
       x={x - 2 - SHADOW_PAD}
       y={y + 3 - SHADOW_PAD}
       width={w + SHADOW_PAD * 2}
@@ -171,15 +167,6 @@ function SheetShadow({ x, y, w, h, polaroid }: { x: number; y: number; w: number
 
 function Sheet({ s, label }: { s: ReturnType<typeof sheetLayout>[number]; label: string }) {
   const ink = { fill: "var(--ink-fixed)" };
-  if (s.kind === "polaroid") {
-    return (
-      <g>
-        <SheetShadow x={s.x} y={s.restTop} w={s.w} h={s.h} polaroid />
-        <rect x={s.x} y={s.restTop} width={s.w} height={s.h} rx={1} style={{ fill: "var(--paper-bright)" }} />
-        <rect x={s.x + 8} y={s.restTop + 8} width={128} height={128} style={{ ...ink, opacity: 0.12 }} />
-      </g>
-    );
-  }
   const top = s.restTop;
   return (
     <g>

@@ -1,14 +1,13 @@
 // What each open folder holds (master doc Components, Folder views). Interior pages are
-// an open item, so most of it is placeholder copy marked TBD; the structure and the Side
-// ventures hobby names come from the docs, the resume and contact links from Ananya.
+// an open item, so most of it is placeholder copy marked TBD; the structure comes from the
+// docs, the resume and contact links from Ananya.
 //
 // highlight: the index highlighter stroke for that folder (Open decisions item 14).
 
 export type FolderContent =
   | { kind: "index"; highlight: string; items: string[]; pageLabel: string }
   | { kind: "resume"; highlight: string }
-  | { kind: "contact"; highlight: string }
-  | { kind: "hobbies"; highlight: string; items: string[] };
+  | { kind: "contact"; highlight: string };
 
 const ORDINALS = ["one", "two", "three"];
 
@@ -26,11 +25,6 @@ export const FOLDER_CONTENT: Record<string, FolderContent> = {
     highlight: "var(--index-highlight-yellow)",
     items: ORDINALS.map((n) => `Rough idea ${n}, title TBD`),
     pageLabel: "Rough idea",
-  },
-  "Side ventures": {
-    kind: "hobbies",
-    highlight: "var(--index-highlight-pink)",
-    items: ["Skateboarding", "Drawing", "Refurbishing stuff", "Misc"],
   },
 };
 

@@ -267,7 +267,7 @@ function LeftPanel({
         </div>
       ) : (
         <>
-          <h2 className={styles.indexTitle}>{content.kind === "hobbies" ? `${name}:` : name}</h2>
+          <h2 className={styles.indexTitle}>{name}</h2>
           {content.kind === "contact" ? (
             <p className={styles.note}>{CONTACT_NOTE}</p>
           ) : (
@@ -302,23 +302,9 @@ function LeftPanel({
   );
 }
 
-// ---------- Right panel: the page stack, or the polaroid pile ----------
+// ---------- Right panel: the page stack ----------
 
 function RightPanel({ content, active, onRead }: { content: FolderContent; active: number; onRead: () => void }) {
-
-  if (content.kind === "hobbies") {
-    const hobby = content.items[active];
-    return (
-      <div className={styles.pile} key={hobby}>
-        {[0, 1, 2].map((n) => (
-          <div key={n} className={styles.polaroid} data-n={n}>
-            <div className={styles.photo}>Photo TBD</div>
-            <p className={styles.caption}>{hobby}, TBD</p>
-          </div>
-        ))}
-      </div>
-    );
-  }
 
   const count = content.kind === "index" ? content.items.length : 1;
   return (

@@ -40,9 +40,9 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 
 ## Open items: use placeholders marked TBD
 
-The ID card's fourth front field, case study and Half baked pages, Side ventures photos, notice board photos, notes and stage titles (blank chalk spaces). Content comes last: the basic site gets published first (15 Nov).
+The ID card's fourth front field, case study and Half baked pages, notice board photos (including hobbies, since Side ventures was dropped 16 Nov), notes and stage titles (blank chalk spaces). Content comes last: the basic site gets published first (15 Nov).
 
-Settled 1 Nov: folder names Projects, Resume, Contact, Half baked, Side ventures are final. Resume left panel is "Download PDF" only. Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
+Settled 1 Nov: folder names Projects, Resume, Contact, Half baked are final (Side ventures dropped 16 Nov; hobbies go on the notice board). Resume left panel is "Download PDF" only. Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
 
 Settled 2 Nov: email is ananyabhatt2000@gmail.com.
 

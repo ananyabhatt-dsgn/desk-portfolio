@@ -269,45 +269,6 @@ li:last-child .listItem {
 }
 
 
-.pile {
-  position: relative;
-  height: calc(600 * var(--u));
-}
-.polaroid {
-  position: absolute;
-  width: calc(200 * var(--u));
-  padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(8 * var(--u));
-  background: var(--paper-bright);
-  box-shadow: var(--shadow-soft); /* hard once the polaroid zoom makes them clickable */
-}
-.polaroid[data-n="0"] {
-  left: calc(10 * var(--u));
-  top: calc(10 * var(--u));
-  rotate: -5deg;
-}
-.polaroid[data-n="1"] {
-  right: calc(10 * var(--u));
-  top: calc(170 * var(--u));
-  rotate: 4deg;
-}
-.polaroid[data-n="2"] {
-  left: calc(40 * var(--u));
-  top: calc(340 * var(--u));
-  rotate: -2deg;
-}
-.photo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  background: color-mix(in srgb, var(--ink-fixed) 12%, transparent);
-}
-.caption {
-  margin: calc(8 * var(--u)) 0 0;
-  font-family: var(--font-hand);
-  font-size: calc(18 * var(--u));
-  text-align: center;
-}
-
 /* Reduced motion: no growing, a 150ms fade */
 @media (prefers-reduced-motion: reduce) {
   .panel,

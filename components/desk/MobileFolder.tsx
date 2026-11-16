@@ -70,7 +70,7 @@ export default function MobileFolder({
     setActive(k);
     scroller.current?.scrollTo({ top: 0 });
   };
-  const items = content.kind === "index" || content.kind === "hobbies" ? content.items : null;
+  const items = content.kind === "index" ? content.items : null;
 
   return (
     <div className={styles.layer} data-state={state}>
@@ -222,17 +222,5 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
       </>
     );
   }
-  const hobby = content.items[active];
-  return (
-    <div className={styles.pile}>
-      {[0, 1, 2].map((n) => (
-        <div key={n} className={styles.polaroid} data-n={n}>
-          <div className={styles.photo}>
-            <span className={styles.small}>Photo TBD</span>
-          </div>
-          <p className={styles.caption}>{hobby}, TBD</p>
-        </div>
-      ))}
-    </div>
-  );
+  return null;
 }

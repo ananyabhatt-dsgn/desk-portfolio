@@ -45,7 +45,6 @@ Desktop is fully wireframed in 13 screens plus one animation storyboard. Mobile 
   - Resume folder
   - Contact folder
   - Half baked folder
-  - Side ventures folder (hobbies)
   - Lamp base switch: light/dark
   - Music player: play/pause
   - About me ↑ to the notice board
@@ -65,8 +64,8 @@ Desktop is fully wireframed in 13 screens plus one animation storyboard. Mobile 
 | 04.1 | Folder opening animation | 5-frame storyboard with timing |
 | 05 | Full screen reading | Blurred background, settings, ×, Next / Previous case study |
 | 06 | Half baked folder, open | Same as Projects, no status stamps |
-| 07 | Side ventures folder, open | Hobby list, polaroid clusters |
-| 08 | Polaroid zoom | Hobby + count label, arrows looping through all photos |
+| 07 | ~~Side ventures folder, open~~ | Dropped 16 Nov: hobbies moved onto the notice board |
+| 08 | ~~Polaroid zoom~~ | Dropped 16 Nov with Side ventures; the board's cluster zoom shows photos |
 | 09 | Resume folder, open | Formal photo, Download PDF, resume page |
 | 10 | Contact folder, open | Short note, links, click-to-copy email |
 | 11 | Notice board (About me) | Red thread through clusters, artsy photo, lamp arm |
@@ -81,7 +80,7 @@ Each component exists because it has a job. Behaviour below is decided; visual s
 
 | Component | What it does | Why |
 | --- | --- | --- |
-| Folder stack | Cleanly stacked, slightly angled. Order top to bottom: Projects, Resume, Contact, Half baked, Side ventures, future folders below. Only staggered tabs of lower folders show | Work first; clean stack beat a grid or fan-out (rejected) |
+| Folder stack | Cleanly stacked, slightly angled. Order top to bottom: Projects, Resume, Contact, Half baked (four since 16 Nov), future folders below. Only staggered tabs of lower folders show | Work first; clean stack beat a grid or fan-out (rejected) |
 | Folder tab | Live text label, max 13 characters. Each tab at a different x position so none hide another | Scales to 6 to 7 folders; colour never the only cue |
 | Projects folder | On top, slightly open, pages peeking | The peek replaces a "look here" note |
 | Intro card | **Settled 8 Nov (Ananya's design, idea 1 of her three sketches; the other two were dropped).** A membership ID card for the No Idea Creative Club, portrait (ID-1 turned upright), in a clear, metal-rimmed badge case on a woven lanyard. On the desk the badge lies top left with its lanyard coiled loosely beside it. Everything on the card is printed or written in blue #234A8C, with the club name and labels in capitals (the card's own exception to the palette and the no-uppercase rule). Front: NO IDEA / CREATIVE CLUB, MEMBERSHIP CARD, Name (Ananya Bhatt), Nationality (Indian), Expertise (Interaction & Digital Product Design), one more field still TBD, the headshot in a rounded window, and Sign with her signature. Values in the handwriting font. Back: Skills and Software (TBD, on ruled lines) and Contact: Email (plain text, click to copy), Instagram @ananyabhatt90 and LinkedIn ananya-bhatt-dsgn (open in a new tab). Hover or focus: the back of the card slides out from behind the case (peek). Click: the big view, where the badge hangs on its lanyard and turns over on click | One quick contact path on landing; other channels live in Contact |
@@ -102,7 +101,6 @@ Each component exists because it has a job. Behaviour below is decided; visual s
 | Full screen reading | Plain doc view, blurred background. Text column 60 to 75 characters; images go wider |
 | Settings (top left) | Speaker (music on/off) and bulb (light/dark). State by icon shape, tooltips on hover |
 | × (top right) | Returns one level back |
-| Side ventures panels | Left: "Side ventures:" list (Skateboarding, Drawing, Refurbishing stuff, Misc). Right: polaroid clusters |
 | Polaroid | Photo plus handwritten caption. Pile of 1, 2 to 3 overlapping, or top 3 of more |
 | Resume panels | Left: "Download PDF" button only. The ID card stays on the desk as a digital business card and is not repeated here (decided 29 Oct). Right: resume page. No separate formal photo |
 | Contact panels | Left: short note (what I'm open to and where; settled 15 Nov). Right: email (click to copy), LinkedIn, Instagram (Behance dropped 8 Nov). No phone number |
@@ -340,6 +338,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Changed | Resume PDF is final | 16 Nov (Ananya). The current resume PDF, phone number included, is the one "Download PDF" serves at launch; no swap planned |
 | Added | Browser tab icon | 16 Nov (Ananya, from four options: manila folder, about me arrow, five tabs, stamped initials). AB in the name stamp's typewriter letters inside a double-ruled box, ink on manila. app/icon.png (tab) and app/apple-icon.png (phone home screen), made by scripts/make-icons.mjs |
 | Added | Page not found | 16 Nov (Ananya, over a stamped "Lost" folder). The empty desk (wood and mat, no objects) with one ruled index card reading "Hmm, this page isn't on my desk." in the handwriting font, and "back to my desk" as a link home, open at rest. The link stays: a visitor who lands here from a broken or mistyped link has never seen the desk, so it is their only way in |
+| Dropped | Side ventures folder | 16 Nov (Ananya). Hobbies and personal photos move onto the About me notice board, so the desk is all work (Projects, Resume, Contact, Half baked) and the board is all her. Each hobby goes into the life stage where it began or mattered most, never a cluster of its own, so the board stays one journey in time order with place-or-time titles. Curate 2 or 3 photos per hobby on the board; the cluster zoom can hold more. Short clips (such as skateboarding) need the cluster zoom to play video, to add when the clips exist. Any real side venture (selling refurbished pieces) can be a Half baked page instead. Don't bring the folder back |
 | Added | iPod track | 16 Nov (Ananya). "Thousand Miles" by Music Unlimited, from Pixabay, one track on a loop (replaces the code-made placeholder). Famous songs were ruled out: buying a song only covers personal listening, not playing it on a website. Pixabay Content License: free, credit optional, never offered as a separate download; skip tracks that note samples or a copyright-service registration. The screen shows the title and artist; a name too long for the screen scrolls sideways and back while it plays, as on a real iPod. 128 kbps AAC (about 2MB), loaded only on the first click; original mp3 in source-photos |
 | Changed | End anchor and clusters | 15 Nov (Ananya). The last cluster needs no closing line ("That's me so far" dropped): it simply has no next arrow, and "back to my desk" is the way on. Clusters are set in the board data: items sharing a cluster name are one group; an item without one is a group of its own (so each pinned item is a group until she arranges them) |
 | Changed | Resume and Contact content | 8 Nov. The Resume page carries Ananya's resume, typed from her PDF, without the phone number. "Download PDF" waits for a copy of the PDF without the phone number (no phone number on a public site). Contact lists email (copies), LinkedIn (ananya-bhatt-dsgn) and Instagram (@ananyabhatt90); Behance is dropped. The Contact note is still TBD |
@@ -472,7 +471,7 @@ First-visit cue (decided 28 Oct): the lamp is excluded from the first-visit atte
 | 2 | Resume | #A9B9CF dusty blue | #8998AE | 7.5:1 / 5.1:1 |
 | 3 | Contact | #E3A792 blush clay | #BF8976 | 7.3:1 / 5.0:1 |
 | 4 | Half baked | #B9A8C9 lilac grey | #9F8FAE | 6.8:1 / 5.0:1 |
-| 5 | Side ventures | #D9B04C mustard | #B4913E | 7.3:1 / 5.0:1 |
+| 5 | Spare (was Side ventures, dropped 16 Nov) | #D9B04C mustard | #B4913E | 7.3:1 / 5.0:1 |
 | Reserve | Next folder added | #D8CBB4 sand | #A99D88 | 9.4:1 / 5.6:1 |
 
 - **Tab text** is always #2A2622 (Khand SemiBold 18px, sentence case, 0 tracking) in both themes, since tabs are paper objects.
@@ -489,7 +488,7 @@ First-visit cue (decided 28 Oct): the lamp is excluded from the first-visit atte
 5. **Count:** at most 3 sheets render, whatever the number of items inside.
 6. **Click:** opens the folder (storyboard 04.1).
 
-- **Content per folder (proposed):** Projects: case study sheets with cover images. Resume: the resume page. Contact: a note card. Half baked: rough sketch sheets. Side ventures: polaroids.
+- **Content per folder (proposed):** Projects: case study sheets with cover images. Resume: the resume page. Contact: a note card. Half baked: rough sketch sheets (class assignments and half-done things).
 - **Shadows:** the folder carries the hard offset shadow as one interactive object; sheets inside take the soft paper shadow (§4).
 - **Reduced motion:** no cover tilt; sheets appear in place with a short fade.
 - **Visual skin:** manila paper texture or a scan of a real folder. The reference's glassmorphism styling is not used. Changed 16 Nov: grain baked from Ananya's speckled card photo (see the decision log), replacing the 1 Nov code-generated paper fibre texture (see-through fibres, specks and faint mottling) laid over each folder's token colour, so every folder reads as the same card stock in both themes.
@@ -554,7 +553,7 @@ No tooltip where a visible label already names the action: folder tabs, "About m
 
 - **Legibility scale:** small objects that carry text (ID card, iPod screen) are drawn at 1.25× real size. This illustration convention keeps their text legible and is barely noticeable. All other objects stay at true scale.
 - **Text minimums still apply:** at 1.25× the ID card's secondary fields render around 9 to 10px. Hi-fi must keep the email at 12px or larger and limit the card to the fields that read at that size.
-- **Tab capacity:** real 1/5-cut tabs give exactly five positions across the folder width. A sixth folder would hide its tab behind Projects, so more than five folders needs a second stack or a drawer. Decided 30 Oct: the first release ships exactly five folders; the sixth (reserve) colour stays in the palette and a drawer or second stack is a later extension. Stack order, top to bottom: Projects, Resume, Contact, Half baked, Side ventures.
+- **Tab capacity:** real 1/5-cut tabs give exactly five positions across the folder width. A sixth folder would hide its tab behind Projects, so more than five folders needs a second stack or a drawer. Decided 30 Oct: the first release ships exactly five folders; the sixth (reserve) colour stays in the palette and a drawer or second stack is a later extension. Stack order, top to bottom: Projects, Resume, Contact, Half baked, Side ventures. 16 Nov: the stack is four folders (Side ventures dropped), so one tab position is free.
 - **Composition:** the folder stack is the dominant object. Open: whether to shift the stack left so empty mat sits on the right, kept free for future objects.
 
 ## Open decisions
@@ -608,13 +607,13 @@ All 13 desktop screens plus the 04.1 storyboard live in the [Desk Portfolio Wire
 | Screen | Layout notes from the wireframe |
 | --- | --- |
 | 01 Loading | Wireframe shows a stamp reveal, now dropped; replaced 30 Oct by objects settling onto the desk; plays as a short intro on fast loads |
-| 02 Desk, first visit | Folder stack centre, tabs staggered (Resume, Contact, Half baked, Side ventures), Projects on top with membership ID card lying loose on the desk as a separate object. Lamp base top right (partly off-screen) with switch. Music player bottom left. Desk instruction notes shown in the wireframe are dropped. "About me ↑" top centre. Empty space right |
+| 02 Desk, first visit | Folder stack centre, tabs staggered (Resume, Contact, Half baked), Projects on top with membership ID card lying loose on the desk as a separate object. Lamp base top right (partly off-screen) with switch. Music player bottom left. Desk instruction notes shown in the wireframe are dropped. "About me ↑" top centre. Empty space right |
 | 03 Desk, returning | Resume folder peeking on hover with a preview. "Copied!" toast notification beside the email |
 | 04 Projects open | Open folder fills the screen. Left: "Close folder" pill pinned top left, Index with highlighted active item. Right: stacked pages, top page = preview with "Read the case study". Music player swept bottom-left, tilted, partly off-screen. Lamp base top right |
 | 04.1 Opening storyboard | 5 frames: rest, hover, lift + rotate, cover flip, open |
 | 05 Full screen | Centred reading column, blurred background, settings top left, × top right, labelled side arrows |
 | 06 Half baked | Same as 04 |
-| 07 Side ventures | Left: "Side ventures:" list. Right: polaroid piles |
+| 07 Side ventures | Dropped 16 Nov (hobbies moved onto the notice board) |
 | 08 Polaroid zoom | Zoomed polaroid, "Skateboarding, 2 of 3", looping arrows |
 | 09 Resume | Left: "Download PDF" only (formal photo dropped; ID card not repeated here). Right: resume page |
 | 10 Contact | Left: short note. Right: email (copy), LinkedIn, Instagram |
@@ -638,7 +637,7 @@ The original hand-drawn paper sketches are not in this doc. Attach photos of the
 - Every folder uses the same open pattern; only panel contents change
 - Index works for 3 or 15 items (scrolls after 8); page stack always shows at most 3 edges
 - One fixed case study template: intro + full read. Each case study gets its own URL and is a real page, not a pop-up
-- Side ventures: about 8 hobbies before scrolling, about 8 photos per hobby, photos load when opened, empty hobbies hidden
+- Hobbies (since 16 Nov on the notice board, not a folder): 2 or 3 photos each on the board, more in the cluster zoom
 - Notice board: thread extends per cluster; after about 8, pan horizontally or merge older years
 
 **Accessibility**
