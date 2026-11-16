@@ -2,7 +2,11 @@
    "back to my desk". Sizes are scene px (× --u). By default the pill stays centred on the
    48px circle and grows to both sides equally; data-anchor="start" keeps its left edge
    pinned and grows to the right. It carries its own hard shadow (box-shadow follows the
-   round shape). */
+   round shape).
+   Centred by a left margin of minus half its width, which grows in step with the width
+   (same timing), not by translate(-50%): Safari works a percentage translate out once,
+   from the circle's width, so the pill grew to the right and then jumped back to the
+   centre at the end (16 Nov). */
 .pill {
   --rest-w: max(48 * var(--u), 44px); /* never under the 44px tap minimum (guardrails Do 10) */
   --open-w: calc(var(--label-w, 0px) + 36 * var(--u) + 3px); /* label + 18px padding each side + border */
@@ -11,7 +15,7 @@
   top: 0;
   width: var(--rest-w);
   height: max(100%, 44px);
-  translate: -50% 0;
+  margin-left: calc(var(--rest-w) / -2);
   padding: 0;
   overflow: hidden;
   border: 1.5px solid var(--ink-fixed);
@@ -24,24 +28,25 @@
   box-shadow: var(--shadow-rest);
   transition:
     width 0.32s cubic-bezier(0.34, 1.45, 0.64, 1),
+    margin-left 0.32s cubic-bezier(0.34, 1.45, 0.64, 1),
     box-shadow var(--dur-lift) var(--ease-lift),
     transform var(--dur-lift) var(--ease-lift);
 }
 
 .pill[data-anchor="start"] {
   left: 0;
-  translate: none;
+  margin-left: 0 !important; /* pinned at its left edge in every state */
 }
 .pill[data-anchor="end"] {
   left: auto;
   right: 0;
-  translate: none;
+  margin-left: 0 !important;
 }
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .pill[data-anchor-phone="start"] {
     left: 0;
     right: auto;
-    translate: none;
+    margin-left: 0 !important;
   }
 }
 
@@ -82,6 +87,7 @@
 /* Open: hover or keyboard focus */
 .pill:focus-visible {
   width: var(--open-w);
+  margin-left: calc(var(--open-w) / -2);
   transform: var(--lift-move);
   box-shadow: var(--shadow-hover);
   outline: none; /* no focus ring: the pill opening shows focus */
@@ -90,6 +96,7 @@
 @media (hover: hover) {
   .pill:hover {
     width: var(--open-w);
+    margin-left: calc(var(--open-w) / -2);
     transform: var(--lift-move);
     box-shadow: var(--shadow-hover);
   }
@@ -133,6 +140,7 @@
   .pill,
   .pill:focus-visible {
     width: calc(var(--open-w) + 26 * var(--u));
+    margin-left: calc((var(--open-w) + 26 * var(--u)) / -2);
   }
   .pill .arrow,
   .pill:hover .arrow,
@@ -182,6 +190,7 @@
    resting on the desk (no lift). Touch screens already show the label. */
 .pill[data-cue] {
   width: var(--open-w);
+  margin-left: calc(var(--open-w) / -2);
 }
 .pill[data-cue] .arrow {
   transform: translate(-50%, -190%);
@@ -195,6 +204,7 @@
 @media (hover: none) {
   .pill[data-cue] {
     width: calc(var(--open-w) + 26 * var(--u));
+    margin-left: calc((var(--open-w) + 26 * var(--u)) / -2);
   }
   .pill[data-cue] .arrow {
     transform: translate(0, -50%);
