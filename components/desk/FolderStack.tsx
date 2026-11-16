@@ -150,11 +150,31 @@ function sheetLayout(i: number, kind: SheetKind, count: number, step: number) {
   });
 }
 
+// A sheet's soft shadow (guardrails Do 6), drawn once as a picture by
+// scripts/make-shadows.mjs rather than as a live SVG filter: Safari redrew the filter on
+// all 15 sheets on every frame of a folder peek (speed check, 16 Nov). Offset -2, 3; its
+// strength follows --shadow-soft-opacity, so it deepens at night.
+const SHADOW_PAD = 12; // PAD in scripts/make-shadows.mjs
+function SheetShadow({ x, y, w, h, polaroid }: { x: number; y: number; w: number; h: number; polaroid?: boolean }) {
+  return (
+    <image
+      href={polaroid ? "/textures/polaroid-shadow.webp" : "/textures/sheet-shadow.webp"}
+      x={x - 2 - SHADOW_PAD}
+      y={y + 3 - SHADOW_PAD}
+      width={w + SHADOW_PAD * 2}
+      height={h + SHADOW_PAD * 2}
+      preserveAspectRatio="none"
+      style={{ opacity: "var(--shadow-soft-opacity)" }}
+    />
+  );
+}
+
 function Sheet({ s, label }: { s: ReturnType<typeof sheetLayout>[number]; label: string }) {
   const ink = { fill: "var(--ink-fixed)" };
   if (s.kind === "polaroid") {
     return (
-      <g filter="url(#sheet-shadow)">
+      <g>
+        <SheetShadow x={s.x} y={s.restTop} w={s.w} h={s.h} polaroid />
         <rect x={s.x} y={s.restTop} width={s.w} height={s.h} rx={1} style={{ fill: "var(--paper-bright)" }} />
         <rect x={s.x + 8} y={s.restTop + 8} width={128} height={128} style={{ ...ink, opacity: 0.12 }} />
       </g>
@@ -162,7 +182,8 @@ function Sheet({ s, label }: { s: ReturnType<typeof sheetLayout>[number]; label:
   }
   const top = s.restTop;
   return (
-    <g filter="url(#sheet-shadow)">
+    <g>
+      <SheetShadow x={s.x} y={top} w={s.w} h={s.h} />
       <rect x={s.x} y={top} width={s.w} height={s.h} rx={1} style={{ fill: "var(--paper)" }} />
       <text x={s.x + s.w - 14} y={top + 11} textAnchor="end" fontSize={12} className={styles.sheetLabel} style={{ ...ink, fontFamily: "var(--font-body)" }}>
         {label}
@@ -223,10 +244,6 @@ export default function FolderStack({
       {/* Shared drawing parts, used by every folder layer */}
       <svg width="0" height="0" className={styles.defs} aria-hidden="true">
         <defs>
-          {/* Soft paper shadow for the sheets inside (guardrails Do 6) */}
-          <filter id="sheet-shadow" x="-5%" y="-5%" width="110%" height="110%">
-            <feDropShadow dx={-2} dy={3} stdDeviation={3} style={{ floodColor: "var(--ink-fixed)", floodOpacity: "var(--shadow-soft-opacity)" }} />
-          </filter>
           <pattern id="folder-paper" patternUnits="userSpaceOnUse" width={256} height={256}>
             <image href="/textures/paper-fibre.webp" width={256} height={256} />
           </pattern>

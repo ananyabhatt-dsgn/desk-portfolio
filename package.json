@@ -12,7 +12,8 @@
     "bake:board": "node scripts/bake-board.mjs",
     "make:icons": "node scripts/make-icons.mjs",
     "make:share": "node scripts/make-share-image.mjs",
-    "make:webp": "node scripts/make-webp.mjs"
+    "make:webp": "node scripts/make-webp.mjs",
+    "make:shadows": "node scripts/make-shadows.mjs"
   },
   "dependencies": {
     "next": "16.4.3",

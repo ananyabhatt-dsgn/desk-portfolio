@@ -9,8 +9,19 @@ import { useSyncExternalStore } from "react";
 export const TRACK = { src: "/audio/placeholder-track.m4a", title: "Track TBD" };
 
 let audio: HTMLAudioElement | null = null;
+// The state the iPod shows, read from the player only when it reports a change. Reading
+// currentTime live gave a slightly different number on every read in Safari, which React
+// takes for an endless change: the iPod froze the page with an error (16 Nov).
+let playing = false;
+let progress = 0;
 const listeners = new Set<() => void>();
-const emit = () => listeners.forEach((fn) => fn());
+const emit = () => {
+  if (audio) {
+    playing = !audio.paused;
+    progress = audio.duration ? audio.currentTime / audio.duration : 0;
+  }
+  listeners.forEach((fn) => fn());
+};
 
 function player() {
   if (!audio) {
@@ -36,14 +47,10 @@ function subscribe(fn: () => void) {
 }
 
 export function useMusicPlaying() {
-  return useSyncExternalStore(subscribe, () => !!audio && !audio.paused, () => false);
+  return useSyncExternalStore(subscribe, () => playing, () => false);
 }
 
 // How far through the track, 0 to 1
 export function useMusicProgress() {
-  return useSyncExternalStore(
-    subscribe,
-    () => (audio && audio.duration ? audio.currentTime / audio.duration : 0),
-    () => 0,
-  );
+  return useSyncExternalStore(subscribe, () => progress, () => 0);
 }
