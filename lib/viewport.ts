@@ -10,14 +10,15 @@ const TABLET = "(min-width: 768px) and (max-width: 1199px) and (orientation: por
 export const isPhone = () => window.matchMedia(PHONE).matches;
 
 // One scene px in screen px: the 1280 frame on desktop, the 390 × 844 frame on the phone
-// (fitted inside the screen on a tall tablet). Mirrors --u in DeskScene.module.css.
+// (fitted inside the screen on a tall tablet; on a short phone shrunk so the desk shows
+// down to the folder stack's foot, 750 scene px). Mirrors --u in DeskScene.module.css.
 export const sceneUnit = () => {
   if (!isPhone()) return window.innerWidth / 1280;
   if (window.matchMedia(TABLET).matches) return Math.min(window.innerWidth / 390, window.innerHeight / 844);
-  return window.innerWidth / 390;
+  return Math.min(window.innerWidth / 390, window.innerHeight / 750);
 };
 
-// How far the scene is shifted right to sit centred (tall tablets only). Mirrors --ox.
+// How far the scene is shifted right to sit centred (tall tablets, short phones). Mirrors --ox.
 export const sceneOffsetX = () => (isPhone() ? (window.innerWidth - 390 * sceneUnit()) / 2 : 0);
 
 // The first element that is actually shown (some controls exist in both layouts)

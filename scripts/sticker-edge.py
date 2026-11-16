@@ -5,7 +5,8 @@ The edge is an off-white contour following the silhouette, sized so it renders a
 
 Run with the project's image tools:
   .tools/rembg/bin/python -I scripts/sticker-edge.py
-Writes <name>-sticker.png next to each source in public/assets/.
+Reads the cut-outs from assets-source/cutouts/ (not published) and writes
+<name>-sticker.png into public/assets/, where the site uses them.
 """
 import math
 import re
@@ -16,6 +17,7 @@ from PIL import Image
 from scipy.ndimage import distance_transform_edt
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "assets-source" / "cutouts"
 ASSETS = ROOT / "public" / "assets"
 EDGE_PX = 3  # on screen, in scene px
 
@@ -45,7 +47,7 @@ def edge_in_source_px(width, mode, value):
 
 
 for name, (mode, value) in TARGETS.items():
-    src = Image.open(ASSETS / name).convert("RGBA")
+    src = Image.open(SOURCE / name).convert("RGBA")
     r = edge_in_source_px(src.width, mode, value)
     pad = math.ceil(r) + 2
     img = Image.new("RGBA", (src.width + 2 * pad, src.height + 2 * pad))

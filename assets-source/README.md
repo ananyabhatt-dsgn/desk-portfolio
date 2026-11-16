@@ -1,8 +1,10 @@
 # Object images
 
+This folder holds the sources for the site's pictures; nothing here is published (16 Nov: moved out of public/assets/, which anyone can open). The site uses the finished files in `public/assets/`: the `-sticker.png` versions made from `cutouts/` by scripts/sticker-edge.py, plus `earphones.png`, `headshot.jpg` and `board-cloth.webp`.
+
 Background-removed PNG cut-outs (transparent background). Missing ones get a placeholder shape until you add them.
 
-Done (1 Nov, cut out from the photos in `source-photos/`):
+Done (1 Nov, cut out from the photos in `source-photos/`; the lamp and iPod cut-outs are in `cutouts/`):
 - `lamp-desk.png`: desk lamp from above, base and arm only
 - `lamp-board-off.png` and `lamp-board-on.png`: the same lamp from the front, mirrored to face the board
 - `ipod.png`: silver iPod nano, screen blanked (the live screen is drawn in code)

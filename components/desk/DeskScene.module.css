@@ -313,8 +313,13 @@
 }
 
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  /* One scene px is the screen width / 390, unless the screen is too short to show the
+     desk down to the folder stack's foot (about 750 scene px, iPhone SE or a phone browser
+     with its toolbars showing, 16 Nov): then the desk shrinks to fit the height and sits
+     centred, with a little wood showing at the sides. Mirrored in lib/viewport.ts. */
   .desk {
-    --u: calc(100vw / 390);
+    --u: min(100vw / 390, 100dvh / 750);
+    --ox: calc((100vw - 390 * var(--u)) / 2);
     /* same grain size in cm at the mobile scale of 14.4 px/cm */
     --wood-tile-w: calc(950 * var(--u));
     --wood-tile-h: calc(760 * var(--u));
