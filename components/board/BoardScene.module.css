@@ -3,7 +3,11 @@
    thread and pins (30), lamp (40), back to my desk (41), settings (42). */
 
 .scene {
-  --u: calc(100vw / 1280);
+  /* the 1280-wide frame fitted inside the window and centred, the wall and desk running
+     on at the sides (16 Nov). It fits 880 tall, not 800, so the desk edge and the lamp's
+     base always show below the board (Ananya, 16 Nov); the phone pans instead (below) */
+  --u: min(100vw / 1280, 100dvh / 880);
+  --ox: calc((100vw - 1280 * var(--u)) / 2);
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -28,6 +32,7 @@
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .scene {
     --u: calc(100dvh / 800);
+    --ox: 0px;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -203,7 +208,7 @@
 .thread {
   position: absolute;
   z-index: 30;
-  left: 0;
+  left: var(--ox, 0px);
   top: 0;
   width: calc(1280 * var(--u));
   height: calc(800 * var(--u));

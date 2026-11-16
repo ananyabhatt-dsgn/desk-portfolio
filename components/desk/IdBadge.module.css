@@ -3,7 +3,9 @@
    --metal-dark, --fabric in tokens.css) are paper mixed with ink. */
 
 .rig {
-  --w: min(340px, 78vw);
+  /* narrower on short screens so the whole card shows below its strap and clip (16 Nov):
+     the case is about 342/216 of its width tall, plus about 110px for the clip and a margin */
+  --w: min(340px, 78vw, (100dvh - clamp(70px, 16vh, 150px) - 110px) * 0.63);
   --rim: 9px;
   /* --strap-above: extra strap hidden above the top edge, so a bounce never shows its end */
   --strap: calc(clamp(70px, 16vh, 150px) + var(--strap-above, 0px));

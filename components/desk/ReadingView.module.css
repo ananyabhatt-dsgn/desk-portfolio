@@ -8,6 +8,14 @@
   z-index: 30;
 }
 
+/* The sheet scrolls, so on desktop it keeps the full-width scale for reading-size text
+   even when the desk is fitted to a short window (16 Nov) */
+@media (min-width: 1200px), (min-width: 768px) and (orientation: landscape) {
+  .reading {
+    --u: calc(100vw / 1280);
+  }
+}
+
 /* Every blurred background: the desk under an 8px blur and a 35% ink scrim (§4) */
 .scrim {
   position: absolute;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import FolderStamp from "./FolderStamp";
+import { sceneUnit } from "@/lib/viewport";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
@@ -61,7 +62,7 @@ export default function OpenFolder({
   // Shrinks the spread on screens too short for it at full size
   useLayoutEffect(() => {
     const measure = () => {
-      const u = window.innerWidth / 1280;
+      const u = sceneUnit();
       setFit(Math.min(1, window.innerHeight / ((BH + 120) * u))); // room for "close folder" above
     };
     measure();

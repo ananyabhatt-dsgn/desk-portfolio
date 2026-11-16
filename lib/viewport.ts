@@ -9,17 +9,18 @@ const TABLET = "(min-width: 768px) and (max-width: 1199px) and (orientation: por
 
 export const isPhone = () => window.matchMedia(PHONE).matches;
 
-// One scene px in screen px: the 1280 frame on desktop, the 390 × 844 frame on the phone
+// One scene px in screen px: the 1280 × 800 frame fitted inside the window on desktop, the 390 × 844 frame on the phone
 // (fitted inside the screen on a tall tablet; on a short phone shrunk so the desk shows
 // down to the folder stack's foot, 750 scene px). Mirrors --u in DeskScene.module.css.
 export const sceneUnit = () => {
-  if (!isPhone()) return window.innerWidth / 1280;
+  if (!isPhone()) return Math.min(window.innerWidth / 1280, window.innerHeight / 800);
   if (window.matchMedia(TABLET).matches) return Math.min(window.innerWidth / 390, window.innerHeight / 844);
   return Math.min(window.innerWidth / 390, window.innerHeight / 750);
 };
 
-// How far the scene is shifted right to sit centred (tall tablets, short phones). Mirrors --ox.
-export const sceneOffsetX = () => (isPhone() ? (window.innerWidth - 390 * sceneUnit()) / 2 : 0);
+// How far the scene is shifted right to sit centred (wide windows, tall tablets, short
+// phones). Mirrors --ox.
+export const sceneOffsetX = () => (window.innerWidth - (isPhone() ? 390 : 1280) * sceneUnit()) / 2;
 
 // The first element that is actually shown (some controls exist in both layouts)
 export function visible<T extends HTMLElement>(selector: string) {

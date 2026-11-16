@@ -86,7 +86,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
 
   const { board, deskStrip } = BOARD;
   const place = (x: number, y: number, w: number, h: number) => ({
-    left: `calc(${x} * var(--u))`,
+    left: `calc(var(--ox, 0px) + ${x} * var(--u))`,
     top: `calc(${y} * var(--u))`,
     width: `calc(${w} * var(--u))`,
     height: `calc(${h} * var(--u))`,
@@ -102,7 +102,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
               stands on it, however tall the window */}
           <div
             className={styles.deskStrip}
-            style={{ ...place(0, deskStrip.y, 1280, deskStrip.h), height: "auto", bottom: 0 }}
+            style={{ ...place(0, deskStrip.y, 1280, deskStrip.h), left: 0, width: "100%", height: "auto", bottom: 0 }}
             aria-hidden="true"
           >
             <div className={styles.wood} />

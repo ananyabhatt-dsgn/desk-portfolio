@@ -1,8 +1,11 @@
-/* --u is one scene px: the 1280px desktop frame (or 390px mobile frame)
-   stretched to the viewport width, so proportions hold on every screen (master doc §8). */
+/* --u is one scene px: the 1280 × 800 desktop frame (or 390px mobile frame) scaled to fit
+   the window, so proportions hold on every screen (master doc §8). On a window wider than
+   1280 × 800 (most laptops, with the browser's toolbars taking height) the frame fits the
+   height and sits centred, the wood and mat running on at the sides; on a taller window it
+   fits the width and the mat runs on below (16 Nov). Mirrored in lib/viewport.ts. */
 .desk {
-  --u: calc(100vw / 1280);
-  --ox: 0px; /* the scene's shift to the right, so it sits centred (tall tablets only) */
+  --u: min(100vw / 1280, 100dvh / 800);
+  --ox: calc((100vw - 1280 * var(--u)) / 2); /* the scene's shift to the right, so it sits centred */
   --u-stack: var(--u); /* the folder stack's own unit (smaller on the phone) */
   --lamp-k: 1; /* the lamp photo's scale (smaller on the phone) */
   --ipod-k: 1;
@@ -31,7 +34,7 @@
 .mat {
   position: absolute;
   z-index: 1;
-  left: calc(-70 * var(--u));
+  left: calc(var(--ox, 0px) - 70 * var(--u));
   top: calc(96 * var(--u));
   width: calc(1164 * var(--u));
   height: calc(873 * var(--u));
@@ -60,7 +63,7 @@
 .glow {
   position: absolute;
   z-index: 1;
-  left: calc(500 * var(--u)); /* centred on the shade, 1060, -40 */
+  left: calc(var(--ox, 0px) + 500 * var(--u)); /* centred on the shade, 1060, -40 */
   top: calc(-600 * var(--u));
   width: calc(1120 * var(--u));
   height: calc(1120 * var(--u));
