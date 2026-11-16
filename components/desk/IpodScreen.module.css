@@ -72,27 +72,26 @@
   stroke-width: 1.2;
 }
 
-/* The default "no artwork" tile: a grey square with a music note */
+/* The default "no artwork" tile: a black music note on a flat grey square */
 .art {
   flex: none;
   align-self: center;
   display: grid;
   place-items: center;
-  width: calc(32 * var(--iu));
+  width: calc(44 * var(--iu));
   aspect-ratio: 1;
-  margin-top: calc(5 * var(--iu));
+  margin-top: calc(7 * var(--iu));
   border-radius: calc(1.5 * var(--iu));
-  background: linear-gradient(160deg, var(--lcd-line), color-mix(in srgb, #2a2622 40%, #fbf8f2));
-  box-shadow: 0 calc(0.8 * var(--iu)) calc(1.5 * var(--iu)) color-mix(in srgb, #2a2622 25%, transparent);
+  background: color-mix(in srgb, #2a2622 18%, #fbf8f2);
 }
 .art svg {
-  width: 62%;
-  height: 62%;
-  fill: var(--lcd);
+  width: 58%;
+  height: 58%;
+  fill: var(--lcd-ink);
 }
 .noteStem {
   fill: none;
-  stroke: var(--lcd);
+  stroke: var(--lcd-ink);
   stroke-width: 1.8;
   stroke-linejoin: round;
 }
@@ -101,18 +100,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: calc(4 * var(--iu));
+  margin-top: calc(6 * var(--iu));
   padding: 0 calc(4 * var(--iu));
   font-family: var(--font-body);
   font-size: calc(12 * var(--iu));
   line-height: 1.05;
   text-align: center;
-}
-.fav {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--lcd-grey);
-  white-space: nowrap;
 }
 .line {
   container-type: inline-size;

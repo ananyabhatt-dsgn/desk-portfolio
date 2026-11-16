@@ -8,8 +8,9 @@ import deskStyles from "./DeskScene.module.css";
 // glass shows); it lights up on hover or focus (feedforward, §7) and stays lit while music
 // plays. Laid out like a real iPod's now-playing screen (16 Nov, Ananya: the earlier
 // paper card looked pasted on): set inside the glass with a black border, a status bar
-// (play / pause glyph, battery), the default "no artwork" music-note tile (no album art
-// exists for the track), "my current fav", title, artist and a progress bar.
+// (play / pause glyph, battery), the default "no artwork" tile (a black music note on a
+// grey square; no album art exists for the track), title, composer and a progress bar.
+// No "my current fav" label (16 Nov, Ananya: it isn't her favourite song).
 export function IpodScreen() {
   const playing = useMusicPlaying();
   const progress = useMusicProgress();
@@ -34,7 +35,6 @@ export function IpodScreen() {
         </svg>
       </div>
       <div className={styles.text}>
-        <div className={styles.fav}>my current fav</div>
         <div className={`${styles.line} ${styles.title}`}>
           <span>{TRACK.title}</span>
         </div>
