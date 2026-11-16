@@ -26,10 +26,10 @@ const SESSION_KEY = "desk-settled";
 // What each group waits for before it can arrive
 const ASSETS: Record<SettleGroup, string[]> = {
   idcard: ["/assets/headshot.jpg"],
-  ipod: ["/assets/ipod-sticker.png", "/assets/earphones.png"],
+  ipod: ["/assets/ipod-sticker.webp", "/assets/earphones.webp"], // earphones: desktop only (see below)
   highlighters: [],
   about: [],
-  lamp: ["/assets/lamp-desk-sticker.png"],
+  lamp: ["/assets/lamp-desk-sticker.webp"],
   folders: ["/textures/paper-fibre.webp"],
 };
 const loaded = (src: string) => {
@@ -68,7 +68,8 @@ export function useSettle() {
     let cancelled = false;
 
     groups.forEach((group, k) => {
-      const ready = Promise.all([...ASSETS[group].map(loaded), group === "folders" || group === "about" ? fonts : null]);
+      const srcs = ASSETS[group].filter((src) => !(isPhone() && src.includes("earphones")));
+      const ready = Promise.all([...srcs.map(loaded), group === "folders" || group === "about" ? fonts : null]);
       const slot = new Promise((r) => later(k * STAGGER, () => r(null)));
       Promise.all([ready, slot]).then(() => {
         if (cancelled) return;

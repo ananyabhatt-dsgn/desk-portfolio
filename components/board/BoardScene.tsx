@@ -34,6 +34,24 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   const zoomTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(zoomTimer.current), []);
 
+  // The board's pictures (cloth, wall, frame wood, lamp) load only once the desk is up,
+  // a moment after the page has loaded, or at once if the visitor heads up here first,
+  // so they don't slow the desk down on a phone connection (speed check, 16 Nov)
+  const [warm, setWarm] = useState(false);
+  useEffect(() => {
+    if (active) setWarm(true);
+  }, [active]);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const later = () => (timer = setTimeout(() => setWarm(true), 1500));
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", later);
+    };
+  }, []);
+
   const closeZoom = useCallback(() => {
     setZoom((z) => (z && !z.closing ? { ...z, closing: true } : z));
     clearTimeout(zoomTimer.current);
@@ -93,7 +111,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   });
 
   return (
-    <section ref={scene} className={styles.scene} aria-label="Notice board" tabIndex={-1} data-board-scene onScroll={onScroll}>
+    <section ref={scene} className={styles.scene} aria-label="Notice board" tabIndex={-1} data-board-scene data-warm={warm || undefined} onScroll={onScroll}>
       <div className={styles.spacer} aria-hidden="true" />
       <div className={styles.stage}>
         <div ref={world} className={styles.world}>
@@ -190,7 +208,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
 
           <ThreadAndPins />
 
-          <BoardLamp />
+          <BoardLamp warm={warm} />
           <svg width="0" height="0" className={styles.defs} aria-hidden="true">
             <clipPath id="board-lamp-shape" clipPathUnits="objectBoundingBox">
               {/* shade, arm, base: traced from the 436 × 674 photo */}
@@ -248,7 +266,7 @@ function ThreadAndPins() {
 // Board lamp (lamp2): front view. The on photo (lined up with the off one, 2 Nov) fades in
 // with the theme and the off one fades out, so only one lamp ever shows. Any
 // visible part switches light and dark; the clickable shape follows the lamp's outline.
-function BoardLamp() {
+function BoardLamp({ warm }: { warm: boolean }) {
   const label = useTheme() === "dark" ? "Turn lamp off" : "Turn lamp on";
   return (
     <DeskObject
@@ -270,8 +288,12 @@ function BoardLamp() {
         />
       }
     >
-      <img src="/assets/lamp-board-off-sticker.png" alt="" className={styles.lampOff} />
-      <img src="/assets/lamp-board-on-sticker.png" alt="" className={styles.lampOn} />
+      {warm && (
+        <>
+          <img src="/assets/lamp-board-off-sticker.webp" alt="" className={styles.lampOff} />
+          <img src="/assets/lamp-board-on-sticker.webp" alt="" className={styles.lampOn} />
+        </>
+      )}
     </DeskObject>
   );
 }

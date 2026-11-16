@@ -9,6 +9,8 @@ const laBelleAurore = La_Belle_Aurore({ weight: ["400"], subsets: ["latin"], var
 const specialElite = Special_Elite({ weight: ["400"], subsets: ["latin"], variable: "--font-special-elite" });
 
 export const metadata: Metadata = {
+  // the live address, so the share preview's picture link is complete
+  metadataBase: new URL("https://ananyabhatt.vercel.app"),
   title: "Ananya Bhatt",
   description: "A portfolio that feels like sitting at my desk.",
 };

@@ -77,6 +77,14 @@
   }
 }
 
+/* Until the board's pictures are wanted (data-warm, BoardScene.tsx) its surfaces stay
+   plain colour, so the desk loads first */
+.scene:not([data-warm]) .wall,
+.scene:not([data-warm]) .felt,
+.scene:not([data-warm]) .length {
+  background-image: none;
+}
+
 /* Cubicle wall: oatmeal fabric, charcoal at night (item 19), smooth with a faint speckle
    like the wall in Ananya's prototype */
 .wall {

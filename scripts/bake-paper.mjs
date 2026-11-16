@@ -2,7 +2,8 @@
 // speckled card photo by kiwihug on Unsplash). The photo's own colour and lighting are
 // removed (high-pass): darker-than-average detail is drawn in ink, lighter detail in paper,
 // both see-through, so the one tile sits over every folder colour in either theme. Made
-// seamless by mixing with a half-offset copy toward the edges. 256 scene px, baked at 2x.
+// seamless by mixing with a half-offset copy toward the edges. 256 scene px, worked at 512px
+// and saved at 384px.
 // Usage: npm run bake:paper  ->  public/textures/paper-fibre.webp
 // (Replaces the code-made fibre texture of 1 Nov, which is in git history.)
 import { createRequire } from "node:module";
@@ -51,7 +52,17 @@ const url = await p.evaluate(async ({ data, crop, dark, light, blurR }) => {
     else { o.data.set([0xfb, 0xf8, 0xf2, Math.min(255, d * +light * 255)], i * 4); }
   }
   g.putImageData(o, 0, 0);
-  return c.toDataURL("image/webp", 0.85);
+  // Saved at 384px with the see-through steps rounded to 16 levels: a third of the file
+  // size of the full 512px tile, with no visible difference (speed check, 16 Nov)
+  const small = document.createElement("canvas");
+  small.width = small.height = 384;
+  const sg = small.getContext("2d");
+  sg.imageSmoothingQuality = "high";
+  sg.drawImage(c, 0, 0, 384, 384);
+  const px2 = sg.getImageData(0, 0, 384, 384);
+  for (let k = 3; k < px2.data.length; k += 4) px2.data[k] = Math.min(255, Math.round(px2.data[k] / 16) * 16);
+  sg.putImageData(px2, 0, 0);
+  return small.toDataURL("image/webp", 0.85);
 }, { data, crop, dark, light, blurR });
 writeFileSync(out, Buffer.from(url.split(",")[1], "base64"));
 await b.close();

@@ -151,6 +151,10 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? styles.swept : ""}`;
   return (
     <main className={styles.desk}>
+      {/* For screen readers: who this is, the same words as the stamp on the Projects
+          folder, which is a picture to them (accessibility pass, 16 Nov) */}
+      <h1 className="sr-only">Ananya Bhatt</h1>
+      <p className="sr-only">Interaction &amp; Digital Product Designer, Dehradun</p>
       <div className={styles.wood} aria-hidden="true" />
       <div className={`${styles.wood} ${styles.woodNight}`} aria-hidden="true" />
 
@@ -170,7 +174,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(3)} ${styles.desktopOnly}`}
         settle={settle.phase.ipod}
       >
-        <img src="/assets/earphones.png" alt="" />
+        {/* lazy: never fetched on the phone, where it is hidden */}
+        <img src="/assets/earphones.webp" alt="" loading="lazy" />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlY)}
@@ -245,7 +250,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
         control={<IpodButton />}
       >
-        <img src="/assets/ipod-sticker.png" alt="" />
+        <img src="/assets/ipod-sticker.webp" alt="" />
         <IpodScreen />
       </DeskObject>
       <DeskObject
@@ -256,7 +261,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.lamp}
         control={<LampButton />}
       >
-        <img src="/assets/lamp-desk-sticker.png" alt="" />
+        <img src="/assets/lamp-desk-sticker.webp" alt="" />
       </DeskObject>
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
       {/* About me steps away while a folder is open: a click on the desk already goes back */}

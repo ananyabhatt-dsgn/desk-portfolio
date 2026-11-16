@@ -5,8 +5,8 @@ The edge is an off-white contour following the silhouette, sized so it renders a
 
 Run with the project's image tools:
   .tools/rembg/bin/python -I scripts/sticker-edge.py
-Reads the cut-outs from assets-source/cutouts/ (not published) and writes
-<name>-sticker.png into public/assets/, where the site uses them.
+Reads the cut-outs from assets-source/cutouts/ and writes <name>-sticker.png into
+assets-source/stickers/; scripts/make-webp.mjs then saves the WebP the site uses.
 """
 import math
 import re
@@ -18,7 +18,7 @@ from scipy.ndimage import distance_transform_edt
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "assets-source" / "cutouts"
-ASSETS = ROOT / "public" / "assets"
+ASSETS = ROOT / "assets-source" / "stickers"
 EDGE_PX = 3  # on screen, in scene px
 
 tokens = (ROOT / "app" / "tokens.css").read_text()

@@ -10,7 +10,9 @@
     "bake:wood": "node scripts/bake-wood.mjs",
     "bake:paper": "node scripts/bake-paper.mjs",
     "bake:board": "node scripts/bake-board.mjs",
-    "make:icons": "node scripts/make-icons.mjs"
+    "make:icons": "node scripts/make-icons.mjs",
+    "make:share": "node scripts/make-share-image.mjs",
+    "make:webp": "node scripts/make-webp.mjs"
   },
   "dependencies": {
     "next": "16.4.3",
