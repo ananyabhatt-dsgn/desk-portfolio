@@ -2,12 +2,14 @@
 
 > Replace this block with your visual theme before pasting. Define:
 > - **Rendering style** of the surfaces and objects (for example flat vector, paper collage, clay 3D, pixel art, line drawing, photographic)
-> - **Colour palette** for the light state and the dark state, including: base surface, mat surface, ink (text and outlines), paper (pages and buttons), accent, the four folder colours, three marker colours, the note colour, the wall, the board, the elevation-shadow colour
-> - **Typefaces** for the five type roles in section 1.6 (display, body, label, handwritten, stamp)
+> - **Colour palette** for the light state and the dark state, including: base surface, mat surface, ink (text and outlines), paper (pages and buttons), accent, the four folder colours, three highlighter colours, the note colour, the wall, the board, the elevation-shadow colour
+> - **Typefaces** for the five type roles in section 1.7 (display, body, label, handwritten, stamp)
 > - **Textures, outline weight, corner radius** and any surface detail
 > - **What the light-to-dark switch looks like** in your theme
 >
 > Everything below this block is the fixed structure: layout, scaling, objects, interactions, motion, flows and content. Do not change it; only skin it.
+>
+> **The objects are the idea, not the style.** Restyle how each object looks, but never swap it for a different object. The iPod stays a click-wheel iPod, the lamp stays a desk lamp, the folders stay tabbed file folders, the ID card stays a membership badge on a lanyard, the notice board stays a pin board with a string. Section 1.3 says exactly what each object must be.
 
 ---
 
@@ -37,28 +39,88 @@ No pages, no navigation bar, no menu. One room, two places to look.
 
 | Scene | Contents | Purpose |
 | --- | --- | --- |
-| **Desk** (landing) | A desk surface with a mat on it. A stack of four folders in the middle. Around it: an ID card on a lanyard, a music player with earphones, a desk lamp, three markers. | Her work: Projects, Resume, Contact, Half baked. |
+| **Desk** (landing) | A desk surface with a mat on it. A stack of four folders in the middle. Around it: an ID card on a lanyard, an iPod with wired earbuds plugged in, a desk lamp, three highlighters. | Her work: Projects, Resume, Contact, Half baked. |
 | **Notice board** (about me) | The wall in front of the desk. A framed board with pinned photos and notes joined by a thread. A desk lamp at the right. | Her as a person: her life journey in time order, hobbies included. |
 
-Objects double as controls: the lamp switches light and dark, the music player plays music, folders open. No written instructions anywhere. Objects explain themselves through elevation, cursor, hover preview and tooltips.
+Objects double as controls: the lamp switches light and dark, the iPod plays music, folders open. No written instructions anywhere. Objects explain themselves through elevation, cursor, hover preview and tooltips.
 
-### 1.3 Camera
+**Why it works:** real-world mapping. Every control is an object that does the same thing in real life. You switch a lamp on to light a room, so the lamp switches the theme. You press play on an iPod, so the iPod plays music. You open a folder to read what is inside, so folders hold the work. You look up from your desk at the board on the wall, so "about me" is up. You pin photos to a board and run a string between them to show a story, so her journey is a string through pinned photos. Visitors already know how every object works, which is why no instructions are needed. Any visual style must keep this: each object has to stay instantly recognisable as that real thing.
+
+### 1.3 The objects (fixed identity, any style)
+
+Each object below is part of the concept. The theme may change its material, colour, detail and rendering, from photographic to flat vector to clay to pixel art, but it must still read at a glance as this exact kind of object, with these defining features.
+
+**iPod (the music device)**
+
+- **What it is:** a 5th-generation-style iPod nano. Not a smartphone, not a generic "music player" card or widget, not a speaker, Walkman, cassette, record player, radio or sound-wave icon. A small, physical, pocket-sized digital music player of the click-wheel era, lying on the desk like a real one.
+- **Shape:** a thin, flat, tall rectangular slab with gently rounded corners, held upright (portrait). Real size about 9 × 3.8 cm; on screen 100 × 213 px, a width-to-height ratio of about 1 : 2.13. Very slim from the side, so from above it reads as a flat card.
+- **Front, upper half:** a tall portrait screen behind a single glass face, with a dark border around the screen. The screen fills most of the width and roughly the top half of the body (about 11 to 89% across and 5 to 57% down).
+- **Front, lower half:** the **click wheel**: a large flat circle, centred, nearly as wide as the body, with a smaller round **centre button** in its middle. Four small marks sit around the wheel: **MENU** at the top, **previous** (two left-pointing triangles with a bar) at the left, **next** (two right-pointing triangles with a bar) at the right, **play/pause** (a triangle and two bars) at the bottom. The wheel is the iPod's signature: it must be clearly circular and clearly a wheel, not buttons in a row.
+- **Body:** one solid, single-colour shell with no visible screws or seams. No brand logo or wordmark.
+- **Earbuds:** a pair of wired in-ear earbuds, plugged into the iPod's bottom edge, cable running up and splitting into two buds. They lie loosely beside it on the desk.
+- **Screen behaviour:** behaves like the iPod's own Now Playing screen (status bar, artwork tile, song title, artist, progress bar), not like a phone app or a web player. Off (blank glass) at rest, lit when hovered or playing.
+- **Role:** a personal object from her own desk, and a real control: the whole iPod is the play/pause button.
+
+**Desk lamp**
+
+- **What it is:** an adjustable desk task lamp: a heavy round base, a jointed arm with elbow joints, and a dome or cone shade at the end of the arm. Not a ceiling light, bulb icon, switch or sun/moon toggle.
+- **On the desk:** seen from directly above, only the round base shows, top right, with the arm leaving it and running off the screen. The rest of the lamp is "above you", out of view.
+- **On the board:** the same lamp seen from the front, standing on the desk edge, its arm reaching up and its shade angled down toward the board. It has an unlit and a lit state; lit, its bulb glows inside the shade.
+- **Role:** the light and dark switch. Lamp off is the light state, lamp on is the dark state, as in a real room at night.
+
+**Folder stack**
+
+- **What it is:** a neat stack of letter-size **file folders**, the kind kept in a filing cabinet: a front cover and a slightly taller back panel folded from one piece of card, with a **tab** sticking up from the back panel's top edge. Not app cards, tabs in a browser, a book, a binder or envelopes.
+- **Defining features:** each folder's tab sits at a different position along the top edge (a staggered "cut" so all four labels show), each tab carries the folder's name, sheets of paper peek out of the top between cover and back panel, and the folders are stacked slightly offset so each one's tab and a band of its body show behind the one in front.
+- **Name stamp:** the top folder (Projects) carries a rubber-stamp impression on its cover, like an old address stamp on an envelope: a double-ruled box with NAME, OCCUPATION and CITY rows. It must look stamped (uneven ink), not printed or typed on a label.
+
+**ID card badge**
+
+- **What it is:** a portrait **membership card** for the made-up "No Idea Creative Club", inside a clear **badge holder** with a rim, clipped to a **lanyard** strap. Like a conference or office ID badge. Not a business card, profile card or avatar circle.
+- **Defining features:** card printed in a single ink colour; the club name in big capitals at the top; small capital field labels with handwritten entries on dotted lines; a photo in a rounded window, set slightly crooked; a signature at the bottom; a clip at the top of the holder; the lanyard coiled loosely beside it on the desk, and hanging straight down from the top of the screen in the big view.
+- **Two sides:** front (identity) and back (skills, software, contact). It turns over like a real card.
+
+**Highlighters**
+
+- **What they are:** three chunky, flat, chisel-tip highlighter pens with caps, in three highlighter colours. Not markers, crayons or pencils. They echo the highlighter strokes used on the index pages inside the folders.
+
+**Cutting mat**
+
+- **What it is:** a self-healing cutting mat, the kind designers cut paper on: a large rectangle printed with a centimetre grid, ruler numbers along its edges and angle guide lines fanning from one corner. Not a placemat, rug or desk pad.
+
+**Notice board**
+
+- **What it is:** a large framed **pin board** (bulletin board) hanging on the wall in front of the desk, the kind you push pins into. Not a whiteboard, gallery wall, timeline graphic or mood board app.
+- **Pieces pinned to it:** **instant-camera photos** (square photo, deeper bottom border with a handwritten caption), **index cards** and plain notes with handwriting on ruled lines, and **sticky notes**.
+- **Pins:** round-headed **map pins** pushed in near the top of each piece.
+- **The string:** one thread tied from pin to pin across the board, sagging naturally between pins, like an investigator's string board. It shows the order of her life story.
+- **The wall:** a cubicle partition wall around the board.
+
+**Desk surface**
+
+- A desk seen from above, large enough to run off every edge of the screen, with the mat lying on it. The theme decides its material.
+
+**Pills and round buttons**
+
+- Small round buttons that sit on the desk like objects: they lift and cast the same elevation shadow as everything else. The "about me", "back to my desk" and "close folder" buttons are circles with a drawn arrow that stretch into a capsule showing a word on hover.
+
+### 1.4 Camera
 
 - **Desk:** straight down, flat, orthographic. No perspective, no vanishing point, no isometric angle.
 - **Notice board:** straight-on front view.
 - **Between them:** a vertical camera pan, as if lifting your head. The desk slides down out of view as the board slides down into view from above.
 - Only exception to flatness: an object may show depth while moving (a folder's front flap tilts toward you in perspective when it peeks open).
-- True physical scale: about 19.4 px per cm, so the frame shows about 66 × 41 cm of desk. Small objects carrying text (ID card, music player) are drawn at 1.25 times real size for legibility.
+- True physical scale: about 19.4 px per cm, so the frame shows about 66 × 41 cm of desk. Small objects carrying text (ID card, iPod) are drawn at 1.25 times real size for legibility.
 
-### 1.4 Object roles
+### 1.5 Object roles
 
 | Role | Objects | Behaviour |
 | --- | --- | --- |
-| **Interactive** | Folder stack, ID card, music player, desk lamp, board lamp, board pieces, all buttons, preview page, index rows | Hard elevation shadow, outlined edge, lift on hover, press on click, pointer cursor |
-| **Decorative** | Earphones, markers, pages under the top page, single board pieces at rest, the open folder spread | Soft shadow, no outline, no reaction; clicks pass through |
+| **Interactive** | Folder stack, ID card, iPod, desk lamp, board lamp, board pieces, all buttons, preview page, index rows | Hard elevation shadow, outlined edge, lift on hover, press on click, pointer cursor |
+| **Decorative** | Earphones, highlighters, pages under the top page, single board pieces at rest, the open folder spread | Soft shadow, no outline, no reaction; clicks pass through |
 | **Surface** | Desk surface, mat, wall, board, frame | Static backgrounds |
 
-### 1.5 Elevation system: how you know what is clickable
+### 1.6 Elevation system: how you know what is clickable
 
 This is the main signifier. Shadow colours and edge styling come from the theme.
 
@@ -73,7 +135,7 @@ This is the main signifier. Shadow colours and edge styling come from the theme.
 - No focus rings. Keyboard focus looks exactly like hover.
 - Interactive objects get a thin outline (vector objects, about 1.5 px) or a contour edge that follows their silhouette (irregular objects, about 3 px).
 
-### 1.6 Type roles and scale
+### 1.7 Type roles and scale
 
 Typefaces come from the theme. The roles and sizes are fixed.
 
@@ -90,7 +152,7 @@ Typefaces come from the theme. The roles and sizes are fixed.
 
 Text rules: sentence case, no letter spacing. Two exceptions copied from real objects: the ID card's club name and field labels, and the stamp's labels (NAME, OCCUPATION, CITY), are capitals. Minimum text 12 px (ID card field labels at 9 px and stamp labels are the exceptions). No arrow characters in text: arrows are drawn icons inside buttons (straight stem, open V head, round ends).
 
-### 1.7 Light and dark states
+### 1.8 Light and dark states
 
 - Two themes: **light** (lamp off) and **dark** (lamp on). Every themed value switches together in one 0.9 s cross-fade.
 - Paper surfaces (pages, cards, notes) stay light in the dark state, as paper does under a lamp.
@@ -100,12 +162,13 @@ Text rules: sentence case, no letter spacing. Two exceptions copied from real ob
   2. **Desk glow.** In the dark state, a faint circle of light about 1120 px across lies on the desk, centred just off the top edge near the lamp.
   3. **Board pool.** In the dark state, a faint circle of light 840 px across lies on the board below and left of the board lamp's shade, and the board lamp shows its bulb lit.
 
-### 1.8 Never do
+### 1.9 Never do
 
 - No top navigation, hamburger menu or written instructions ("click here", "scroll").
 - No grids of identical cards.
 - No sound effects and no autoplay. Music only after a click.
 - No motion longer than about 1 second; no motion the visitor did not cause, except once on first load.
+- Never swap an object for a different object (section 1.3). Restyle it instead.
 - Rejected ideas that must not return: folders fanned out in a grid, a pen stand, handwritten instruction notes beside objects, focus rings, a hover glow on the lamp, status stamps on ideas, a Side ventures or hobbies folder (hobbies live on the notice board), thematic board titles, a label on the mat corner.
 
 ---
@@ -122,7 +185,7 @@ Text rules: sentence case, no letter spacing. Two exceptions copied from real ob
 | Part | Position | Notes |
 | --- | --- | --- |
 | **Desk surface** | Fills the screen, behind everything | |
-| **Mat** | x -70, y 96; 1164 × 873 (60 × 45 cm) | Starts 12% down and runs off the left and bottom edges; its right edge is at 85% of the width. So bare desk shows only as a strip across the top (12% of the height) and down the right (15% of the width), where the lamp and markers sit |
+| **Mat** | x -70, y 96; 1164 × 873 (60 × 45 cm) | Starts 12% down and runs off the left and bottom edges; its right edge is at 85% of the width. So bare desk shows only as a strip across the top (12% of the height) and down the right (15% of the width), where the lamp and highlighters sit |
 
 The mat carries a measuring print: an outline just inside its edge, a fine grid line every 1 cm, a stronger line every 5 cm, ruler ticks every half cm on all four sides, ruler numbers every 1 cm in its margin (12 px), and six faint angle lines fanning from the grid's bottom-left corner at 10, 20, 30, 45, 60 and 80 degrees, each labelled. Decorative only.
 
@@ -131,25 +194,25 @@ The mat carries a measuring print: an outline just inside its edge, a fine grid 
 | Object | x, y | Size | Turn | Layer | Zone |
 | --- | --- | --- | --- | --- | --- |
 | Mat | -70, 96 | 1164 × 873 | 0° | 1 | Left 85% of the screen, below the top strip |
-| Earphones | -30, 357 | 199 × 477 | 8° | 2 | Left edge, middle to bottom. Two earbuds at 45% height, cable running down behind the music player and off the bottom |
-| Marker 1 | 985, 349 | 244 × 62 | -45° | 2 | Right side, middle |
-| Marker 2 | 1042, 423 | 244 × 62 | -45° | 2 | Right side, just below and right of marker 1 |
-| Marker 3 | 970, 434 | 244 × 62 | -45° | 2 | Right side, just below and left |
+| Earphones | -30, 357 | 199 × 477 | 8° | 2 | Left edge, middle to bottom. Two earbuds at 45% height, cable running down behind the iPod and off the bottom |
+| Highlighter 1 | 985, 349 | 244 × 62 | -45° | 2 | Right side, middle |
+| Highlighter 2 | 1042, 423 | 244 × 62 | -45° | 2 | Right side, just below and right of highlighter 1 |
+| Highlighter 3 | 970, 434 | 244 × 62 | -45° | 2 | Right side, just below and left |
 | **Folder stack** | 289, 286 | 592 × 456 | -3° | 3 | Centre. Body spans 23% to 69% of the width and 36% to 93% of the height. Tabs rise about 110 px above |
 | **ID card badge** | 62, 64 | 143 × 220 | 6° | 4 | Top left. Lanyard lies in a loose oval loop up and to the right, reaching about 40% across the top |
-| **Music player** | 21, 550 | 100 × 213 | 10° | 5 | Bottom left corner |
+| **iPod** | 21, 550 | 100 × 213 | 10° | 5 | Bottom left corner |
 | **Desk lamp** | 933, -145 | 425 × 416 | 0° | 6 | Top right corner. Only its round base shows (centre 1206, 100; about 290 px across), about 80% on screen. Its arm leaves the base toward the upper left and runs off the top edge |
 | **About me button** | 592, 21 | 48 × 48 | 0° | 7 | Top centre, on the top strip |
 
-The three markers lie parallel at 45°, caps pointing up and right, overlapping slightly, straddling the mat's right edge.
+The three highlighters lie parallel at 45°, caps pointing up and right, overlapping slightly, straddling the mat's right edge.
 
 Zone map:
 
 | | Left | Centre | Right |
 | --- | --- | --- | --- |
 | **Top** | ID card badge, coiled lanyard | About me button | Lamp base, partly off screen |
-| **Middle** | Earbuds | Folder tabs, then the Projects folder with its name stamp | Three markers |
-| **Bottom** | Music player, earphone cable | Folder body | Bare desk |
+| **Middle** | Earbuds | Folder tabs, then the Projects folder with its name stamp | Three highlighters |
+| **Bottom** | iPod, earphone cable | Folder body | Bare desk |
 
 The stack sits a little left of centre, leaving empty mat on the right for future objects.
 
@@ -157,19 +220,19 @@ The stack sits a little left of centre, leaving empty mat on the right for futur
 
 1. Desk surface
 2. Mat, desk glow
-3. Earphones, markers (decorative)
+3. Earphones, highlighters (decorative)
 4. Folder stack (rises above the ID card's lanyard while a folder peeks)
 5. ID card badge
-6. Music player
+6. iPod
 7. Desk lamp
 8. About me button
-9. While a folder is open: an invisible click-catcher over the desk; the music player and lamp are raised above it and stay usable
+9. While a folder is open: an invisible click-catcher over the desk; the iPod and lamp are raised above it and stay usable
 10. Open folder
 11. Full-screen views (reading view, ID card view) and their dimmed, blurred backdrop
 12. Lamp light burst
 13. Tooltips
 
-Depth comes from overlap (lanyard under the folders, cable under the music player), the two shadow types, the single light direction, and deliberate imperfection: the stack turned 3°, each folder nudged a few px and a fraction of a degree, the stamp 1.5° off, the headshot 2° off in its window.
+Depth comes from overlap (lanyard under the folders, cable under the iPod), the two shadow types, the single light direction, and deliberate imperfection: the stack turned 3°, each folder nudged a few px and a fraction of a degree, the stamp 1.5° off, the headshot 2° off in its window.
 
 ### 2.5 Notice board scene
 
@@ -202,11 +265,11 @@ The board fills almost the whole wall. The six pieces zigzag left to right, alte
 | Mat (portrait, 45 × 60 cm) | -40, 66 | 648 × 864 | 0° | Everything below a thin strip at the top |
 | Folder stack, turned on its side | 5, 286 | 338 wide × 439 tall | 90° | Lower half, almost full width. Tabs run down the right edge, labels reading top to bottom |
 | ID card badge | 118, 112 | 106 × 163 | -5° | Upper middle; lanyard runs up under the lamp |
-| Music player | 19, 83 | 74 × 158 | 12° | Upper left |
+| iPod | 19, 83 | 74 × 158 | 12° | Upper left |
 | Desk lamp base | Centre 330, 58 | About 215 across | 0° | Top right corner, partly off screen |
 | About me button | 16, 20 | 48 tall | 0° | Top left |
 
-Markers and earphones are left off the phone desk.
+Highlighters and earphones are left off the phone desk.
 
 ---
 
@@ -218,7 +281,7 @@ There is no drag and no double-click anywhere. Inputs are hover (desktop), click
 
 **Structure**
 
-- Four landscape folders, each 592 × 456, square corners. Front to back: **Projects**, **Resume**, **Contact**, **Half baked**. Each has its own identity colour from the theme.
+- Four letter-size file folders (description in 1.3), landscape, each 592 × 456, square corners. Front to back: **Projects**, **Resume**, **Contact**, **Half baked**. Each has its own identity colour from the theme.
 - Each folder behind sits 24 px higher than the one in front, so a band of each shows above the last, like a staircase.
 - Each folder has a tab on its top edge: 148 × 28 (a quarter of the width), slanted sides, rounded top corners. Tabs sit in four positions left to right (Projects far left, Half baked far right), spanning the full width so none hides another. Labels centred, display face 18 px, sentence case.
 - Each folder is two layers: a back panel with the tab, standing 10 px taller than the front cover. In that gap the top edges of the sheets inside show: three sheets in Projects and Half baked, one in Resume and Contact.
@@ -256,13 +319,13 @@ Projects responds over its whole body; the folders behind respond on their tabs 
 
 | Object | Destination |
 | --- | --- |
-| Markers | Slide to the right edge, turn almost upright below the lamp, mostly off screen |
+| Highlighters | Slide to the right edge, turn almost upright below the lamp, mostly off screen |
 | ID card badge | Turns on its side, slides half off the left edge, lanyard trailing off the top left |
-| Music player and earphones | Slide together into the bottom-left corner; the player tilts to -14° with its screen fully visible and keeps working |
+| iPod and earphones | Slide together into the bottom-left corner; the iPod tilts to -14° with its screen fully visible and keeps working |
 | About me button | Fades out |
 | Desk lamp | Stays and keeps working |
 
-Groups leave 50 ms apart (markers, ID card, music player), each on a gentle curve over 0.5 s.
+Groups leave 50 ms apart (highlighters, ID card, iPod), each on a gentle curve over 0.5 s.
 
 **Open spread layout**
 
@@ -284,8 +347,8 @@ Groups leave 50 ms apart (markers, ID card, music player), each on a gentle curv
 **Index rows** (Projects, Half baked)
 
 - Each row 44 px tall on a rule: small number, then title (body 18 px).
-- Active row: bold, a small accent tick to its left, and a **marker stroke** behind its title (an uneven-edged band in that folder's marker colour, blended like real highlighter ink).
-- Hover or focus another row: the marker stroke draws across its title left to right in 0.25 s; leaving wipes it back in 0.15 s.
+- Active row: bold, a small accent tick to its left, and a **highlighter stroke** behind its title (an uneven-edged band in that folder's highlighter colour, blended like real highlighter ink).
+- Hover or focus another row: the highlighter stroke draws across its title left to right in 0.25 s; leaving wipes it back in 0.15 s.
 - Click a row: that page shuffles up to the top of the stack (starts 16 px right, 14 px down, turned 1.4°, settles in 0.3 s).
 
 **Preview page** (top page, Projects and Half baked)
@@ -325,7 +388,7 @@ Groups leave 50 ms apart (markers, ID card, music player), each on a gentle curv
 
 **On the desk**
 
-- A portrait membership card inside a badge holder with a rim (143 × 220, 6 px rim, rounded corners), top left, turned 6°.
+- A portrait club membership card (description in 1.3) inside a clear badge holder with a rim (143 × 220, 6 px rim, rounded corners), top left, turned 6°.
 - A clip at the top of the holder; from it a lanyard runs out in one loose closed loop up and to the right across the top of the desk.
 - Two side grips and a diagonal glare band on the holder.
 - Interactive: hard shadow.
@@ -365,19 +428,20 @@ Groups leave 50 ms apart (markers, ID card, music player), each on a gentle curv
 - Controls: music and theme top left, × top right.
 - **Only × or Esc closes.** The badge is pulled up off the top (0.22 s); focus returns to the badge on the desk.
 
-### 3.5 Music player
+### 3.5 iPod
 
 **Structure**
 
-- A slim click-wheel music player, 100 × 213, bottom left, turned 10°, interactive. Upper half a screen; lower half a click wheel marked MENU, back, forward, play/pause around a centre button.
-- At rest the screen is **off**.
+- A 5th-generation-style iPod nano (full description in 1.3), 100 × 213, bottom left, turned 10°, with wired earbuds plugged in. Interactive. Upper half the screen; lower half the click wheel marked MENU, previous, next and play/pause around a centre button.
+- At rest the screen is **off**: blank glass.
 
-**Lit screen** (a live layer inside the screen area, with a border all round)
+**Lit screen** (the iPod's Now Playing screen, drawn as a live layer set inside the glass with a border all round)
 
-- Top: a thin status bar, a play triangle (two pause bars while playing) at the left, a battery at the right.
-- Centre: a rounded square with a **music note** (two joined quavers), standing in for album art.
-- Below: song title in bold, **Thousand Miles**; composer, secondary, **Music Unlimited**.
-- Bottom: a thin rounded progress bar that fills from the left.
+- Top: a thin status bar, a play triangle (two pause bars while playing) at the left, a battery icon at the right.
+- Centre: a rounded square artwork tile with a **music note** (two joined quavers), the default "no artwork" tile iPods show when a song has no cover. No album art and no "favourite" label.
+- Below: song title in bold, **Thousand Miles**; composer in a quieter style, **Music Unlimited**.
+- Bottom: a thin rounded progress bar that fills from the left as the song plays.
+- A faint glare across the top left, so it reads as a screen behind glass.
 - On phones the text is hidden (too small): status bar, note tile and progress bar only.
 
 **Interaction**
@@ -393,11 +457,11 @@ Groups leave 50 ms apart (markers, ID card, music player), each on a gentle curv
 
 ### 3.6 Earphones
 
-A pair of earbuds on a cable, 199 × 477, turned 8°, along the left edge, cable running under the music player as if plugged in. Decorative. Moves with the music player when a folder opens. Not on phones.
+A pair of wired in-ear earbuds on their cable (description in 1.3), 199 × 477, turned 8°, along the left edge, cable running under the iPod as if plugged in. Decorative. Moves with the iPod when a folder opens. Not on phones.
 
 ### 3.7 Desk lamp
 
-**Structure:** seen from directly above, only its round weighted base shows, the arm leaving its centre toward the upper left and off the top edge. Top right corner, partly off screen: "the lamp is up there, out of view". Interactive.
+**Structure:** an adjustable desk lamp (description in 1.3). Seen from directly above, only its round weighted base shows, the arm leaving its centre toward the upper left and off the top edge. Top right corner, partly off screen: "the lamp is up there, out of view". Interactive.
 
 | Action | Result |
 | --- | --- |
@@ -406,9 +470,9 @@ A pair of earbuds on a cable, 199 × 477, turned 8°, along the left edge, cable
 
 Only the round base is clickable. The choice is remembered for the next visit; a first-time visitor gets their device's preference.
 
-### 3.8 Markers
+### 3.8 Highlighters
 
-Three fat, flat markers, 244 × 62 each: a rounded body, a sloped shoulder, a cap with a seam line, no branding. Parallel at 45° on the right. Decorative. They echo the marker strokes inside the folders. Not on phones.
+Three fat, flat, chisel-tip highlighter pens, 244 × 62 each: a rounded body, a sloped shoulder into a cap with a seam line, no branding. Parallel at 45° on the right. Decorative. They echo the highlighter strokes inside the folders. Not on phones.
 
 ### 3.9 About me button
 
@@ -429,13 +493,13 @@ On touch screens the pill always shows its label beside the arrow.
 
 - **Wall:** fills the screen.
 - **Desk strip:** the far edge of the desk along the bottom, where the lamp stands; a thin line marks its top.
-- **Board:** large landscape board in a wide frame (48 px), with mitred corners and a moulded profile (outer band, groove, raised lip, inner edge). The board surface is pinnable. In the dark state the board darkens with the room (45% dimming).
+- **Board:** a large landscape pin board (description in 1.3) in a wide frame (48 px), with mitred corners and a moulded profile (outer band, groove, raised lip, inner edge). The board surface is pinnable. In the dark state the board darkens with the room (45% dimming).
 
 **Pieces** (reusable; soft shadows; each tilted within ±5°)
 
 | Piece | Size | Structure | Current content |
 | --- | --- | --- | --- |
-| Photo print | 144 × 175 | Frame with a square photo, 8 px border at top and sides, handwritten caption (16 px) centred in the deeper bottom border | Photo area reads "photo TBD", caption "caption TBD" |
+| Instant photo | 144 × 175 | Instant-camera print: frame with a square photo, 8 px border at top and sides, handwritten caption (16 px) centred in the deeper bottom border | Photo area reads "photo TBD", caption "caption TBD" |
 | Index card | 208 × 125 | Four faint rules, handwriting (18 px) | "note TBD" |
 | Half-sheet (A6) | 172 × 243 | Nine rules for handwriting, or a printed image | Available, not yet placed |
 | Sticky note | 125 × 125 | Square, handwriting up to about 20 words, sticks without a pin | Available, not yet placed |
@@ -530,7 +594,7 @@ All motion is timed transitions with easing curves; no physics engine. "Spring" 
 | Desk objects pushed aside | 50 ms apart per group | 0.5 s (turn 0.58 s) | Fast start, long glide; horizontal and vertical eased differently for a slight curve |
 | Desk objects return | Start 0.42 s into closing | 0.48 s | Smooth |
 | About me fades out / back | | 0.2 s / 0.25 s | Ease out |
-| Index marker stroke | Draws left to right / wipes back | 0.25 s / 0.15 s | Ease out / ease in |
+| Index highlighter stroke | Draws left to right / wipes back | 0.25 s / 0.15 s | Ease out / ease in |
 | Index page shuffle | From 16 px right, 14 px down, 1.4° | 0.3 s | Lift |
 | Reading view opens from preview page | Sheet reveal | 0.45 s | Smooth |
 | Reading view words and controls | After 0.3 s | 0.18 s | Linear |
@@ -543,7 +607,7 @@ All motion is timed transitions with easing curves; no physics engine. "Spring" 
 | ID card swing after flip | -0.8°, 3.5°, -2.2°, 1°, -0.8° | 1.3 s | Ease out |
 | Pill expands | Width | 0.32 s | Spring |
 | Pill arrow out / label in | Arrow 0.24 s; label 0.22 s after 0.1 s | | Ease in / ease out |
-| Music player screen lights | Fade | 0.18 s | Linear |
+| iPod screen lights | Fade | 0.18 s | Linear |
 | Progress bar | Width steps | 0.25 s | Linear |
 | Theme change | All themed values together | 0.9 s | Ease in-out |
 | Light burst on | Circle 4% to 100%, fading | 0.9 s | Ease out |
@@ -558,13 +622,13 @@ All motion is timed transitions with easing curves; no physics engine. "Spring" 
 
 ### 4.3 First load (once per browser session)
 
-Surfaces appear at once. Objects then arrive one by one, 50 ms apart, in this order: ID card, music player with earphones, markers, About me, lamp, folder stack. Each waits for its artwork to load, then:
+Surfaces appear at once. Objects then arrive one by one, 50 ms apart, in this order: ID card, iPod with earphones, highlighters, About me, lamp, folder stack. Each waits for its artwork to load, then:
 
 - drops in from 12 px above, shrinking from 103% to 100% and fading in over 0.35 s (ease out);
 - its shadow tightens from soft to its final hard offset as it lands.
 
 Built-in cues:
-1. The **music player screen lights** as it lands, for 0.6 s.
+1. The **iPod screen lights** as it lands, for 0.6 s.
 2. The **Projects folder peeks** as the stack lands, holding 0.4 s.
 3. The **About me button opens** into its pill for 1.4 s, then closes.
 
@@ -573,20 +637,20 @@ On slow connections objects arrive as they load, so the desk fills in gradually,
 ### 4.4 Ambient motion
 
 - The hanging ID card sways (0.8° each way, 5 s cycle).
-- Long names on the music player scroll while playing.
+- Long names on the iPod scroll while playing.
 - Nothing else moves by itself.
 
 ### 4.5 Cursor
 
-Pointer over everything clickable: folders, ID card, music player, lamp base, pills, round buttons, index rows, preview page, links, board pieces, the backdrop around the ID card in its big view. Default elsewhere. Decorative objects let clicks pass through.
+Pointer over everything clickable: folders, ID card, iPod, lamp base, pills, round buttons, index rows, preview page, links, board pieces, the backdrop around the ID card in its big view. Default elsewhere. Decorative objects let clicks pass through.
 
 ### 4.6 Sound
 
-No sound effects. One music track, started only by a click on the music player or a music button, looping at 60% volume.
+No sound effects. One music track, started only by a click on the iPod or a music button, looping at 60% volume.
 
 ### 4.7 Keyboard
 
-- Tab order on the desk: the four folders, ID card, music player, lamp, About me. Focus looks like hover (lift, tooltip, peek, pill opening).
+- Tab order on the desk: the four folders, ID card, iPod, lamp, About me. Focus looks like hover (lift, tooltip, peek, pill opening).
 - Enter or Space activates.
 - Esc goes back one step and returns focus to whatever opened the view.
 - Left and right arrows: between case studies in the reading view, between groups in the cluster zoom.
@@ -610,7 +674,7 @@ If the device requests reduced motion, every movement becomes a 150 ms fade: no 
 1. Hover tabs: each folder peeks and shows its kind of sheets.
 2. Click **Projects**: it lifts, turns, flies to centre and opens; the desk clears.
 3. Left: index, first item active. Right: its preview.
-4. Hover another title (marker stroke), click (its page shuffles up).
+4. Hover another title (highlighter stroke), click (its page shuffles up).
 5. Click the preview: it grows into the reading view.
 6. Scroll to read; side arrows or arrow keys for next or previous.
 7. × or Esc: back to the folder. Esc, "close folder" or a click on the desk: folder flies home, objects return.
@@ -635,9 +699,9 @@ Click **Contact**: note on the left; email, LinkedIn, Instagram on the right. Co
 
 ### 5.6 Music
 
-1. Hover the player: screen lights as a preview.
+1. Hover the iPod: its screen lights as a preview.
 2. Click: music plays, screen stays lit, names scroll, bar fills.
-3. Plays through every flow. Stop it on the player or any music button.
+3. Plays through every flow. Stop it on the iPod or any music button.
 
 ### 5.7 Light and dark
 
@@ -671,10 +735,10 @@ Click **Contact**: note on the left; email, LinkedIn, Instagram on the right. Co
 | Notice board, cluster zoom | Back to my desk | Desk |
 | Notice board | Scroll down, Esc | Desk |
 | Any | Lamp or theme button | Same view, other theme |
-| Any | Music player or music button | Same view, music toggled |
+| Any | iPod or music button | Same view, music toggled |
 | Unknown address | | Page not found, then "back to my desk" |
 
-While a folder is open, only the folder, music player and lamp respond. While the ID card view or reading view is open, only that view responds.
+While a folder is open, only the folder, iPod and lamp respond. While the ID card view or reading view is open, only that view responds.
 
 ---
 
@@ -704,7 +768,7 @@ Rule: **never reflow the scene, rescale it.** The desk is a composed picture, fi
 ### 6.3 Phone desk
 
 - Same objects, recomposed for a tall screen (2.6): the folder stack is turned on its side to fill the width, tabs down the right edge.
-- Markers and earphones removed.
+- Highlighters and earphones removed.
 - The stack steps only 6 px per folder so it fits beside the screen edge.
 - Each lower folder's tap area is a strip along its tab, at least 44 px.
 - One scene px = smaller of (width ÷ 390) and (height ÷ 750), so short phones shrink the desk just enough to show the whole stack, centred.
@@ -721,7 +785,7 @@ A tap on a tab opens the folder **straight into a full-screen reading page**; no
 
 - Grows from the folder's place in the stack to full screen (0.48 s), in the folder's colour.
 - Top bar: "close folder" pill left, folder name right.
-- Projects and Half baked: the **index as a dropdown** (outlined, hard shadow) showing the current number and title (marker-highlighted), the word "Index" and a chevron. Tap to list every title, 44 px rows.
+- Projects and Half baked: the **index as a dropdown** (outlined, hard shadow) showing the current number and title (highlighted), the word "Index" and a chevron. Tap to list every title, 44 px rows.
 - Below: the page, nearly full width, scrolling. Title 40 px, headings 24 px, body 17 px. Images run to the page edges.
 - End of a case study: "previous" and "next" pills.
 - Resume: "download pdf", then the resume. Contact: the note, then the three rows.
@@ -760,7 +824,7 @@ Same hanging badge at 78% of screen width. Tap the card or around it to flip.
 | Reveal by clipping from the source rectangle | Reading view grows from the preview page; phone folder grows from the stack |
 | Two-sided flips | Folder cover and ID card |
 | Perspective on one element only | The folder flap leans while the desk stays flat |
-| Multiply-style blending on marker strokes | Marker shows through text like real ink |
+| Multiply-style blending on highlighter strokes | The stroke shows through text like real ink |
 | Dimmed, blurred backdrop for every big view | 8 px blur plus 35% dimming |
 | Radial light circles | Burst, desk glow, board pool |
 | Deferred loading: board artwork loads after the desk; music loads on first click | Fast first view |
@@ -775,9 +839,9 @@ Artwork for every object comes from the theme. These slots must be filled:
 | --- | --- | --- |
 | Desk lamp, top-down (base and arm) | 425 × 416 box, about 290 px base | Interactive; contour edge |
 | Board lamp, front view, unlit and lit | 377 × 583 | Interactive; two matching states |
-| Music player | 100 × 213 | Interactive; screen area at roughly 11 to 89% across and 5 to 57% down of the box, with the lit screen inset inside it |
+| iPod (5th-generation-style nano, click wheel, earbuds plugged in) | 100 × 213 | Interactive; screen area at roughly 11 to 89% across and 5 to 57% down of the box, with the lit screen inset inside it |
 | Earphones | 199 × 477 | Decorative |
-| Markers (3) | 244 × 62 each | Decorative |
+| Highlighters (3) | 244 × 62 each | Decorative |
 | Folder (4), ID card holder, clip, lanyard | As in section 3 | |
 | Board surface and frame | 1180 × 747, frame 48 | |
 | Headshot (content) | Portrait, about 3:4 | Ananya's photo for the ID card |
@@ -852,7 +916,7 @@ Mool Pachaan: Cultural Identity System for Uttarakhand. UX research, self-initia
 | Pills | about me, back to my desk, close folder, previous case study, next case study, previous, next, download pdf |
 | Tooltips | Open ID card, Play music, Pause music, Turn lamp on, Turn lamp off, Close (Esc), Music on, Music off, Dark mode, Light mode, Copy email, Zoom in |
 | Feedback | Copied! |
-| Music player | Thousand Miles, Music Unlimited |
+| iPod | Thousand Miles, Music Unlimited |
 | Open folder | Index, Read the case study, Problem, My role, Outcome |
 | Page not found | Hmm, this page isn't on my desk. |
 
