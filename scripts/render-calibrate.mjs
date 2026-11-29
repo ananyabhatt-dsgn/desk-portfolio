@@ -29,10 +29,10 @@ for (let i = 0; i < 4; i++) {
   const f = out + `folder-${i}-cover-cal.png`;
   if (!existsSync(f)) continue;
   const { data, info } = await grade(sharp(f)).raw().toBuffer({ resolveWithObject: true });
-  // the middle of the flap, folder x 200 to 400, y 330 to 420 (2 px per scene px)
+  // a patch every flap covers (the lowest ends at y 384): folder x 200 to 400, y 200 to 290
   const sum = [0, 0, 0];
   let n = 0;
-  for (let y = (330 + 138) * 2; y < (420 + 138) * 2; y += 2)
+  for (let y = (200 + 138) * 2; y < (290 + 138) * 2; y += 2)
     for (let x = (200 + 40) * 2; x < (400 + 40) * 2; x += 2) {
       const o = (y * info.width + x) * info.channels;
       for (let c = 0; c < 3; c++) sum[c] += lin(data[o + c]);

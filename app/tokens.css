@@ -15,10 +15,10 @@
 @property --desk { syntax: "<color>"; inherits: true; initial-value: #8a5d36; }
 @property --mat { syntax: "<color>"; inherits: true; initial-value: #1f7a52; }
 @property --mat-grid { syntax: "<color>"; inherits: true; initial-value: #b9d9c7; }
-@property --folder-projects { syntax: "<color>"; inherits: true; initial-value: #e8b547; }
-@property --folder-resume { syntax: "<color>"; inherits: true; initial-value: #a9b9cf; }
-@property --folder-contact { syntax: "<color>"; inherits: true; initial-value: #e3a792; }
-@property --folder-half-baked { syntax: "<color>"; inherits: true; initial-value: #b9a8c9; }
+@property --folder-projects { syntax: "<color>"; inherits: true; initial-value: #d3b273; }
+@property --folder-resume { syntax: "<color>"; inherits: true; initial-value: #a7bfd8; }
+@property --folder-contact { syntax: "<color>"; inherits: true; initial-value: #cf8a5c; }
+@property --folder-half-baked { syntax: "<color>"; inherits: true; initial-value: #c99aa6; }
 @property --wall { syntax: "<color>"; inherits: true; initial-value: #cfc6b5; }
 @property --sticky-note { syntax: "<color>"; inherits: true; initial-value: #f7e9a0; }
 @property --shadow-ink { syntax: "<color>"; inherits: true; initial-value: #2a2622; }
@@ -80,10 +80,14 @@
   --desk: #8a5d36; /* shows only before the wood texture loads (the wood's own colour) */
   --mat: #1f7a52;
   --mat-grid: #b9d9c7;
-  --folder-projects: #e8b547; /* mustard, 30 Nov (Ananya); was manila #E7C78E */
-  --folder-resume: #a9b9cf;
-  --folder-contact: #e3a792;
-  --folder-half-baked: #b9a8c9;
+  /* Folder palette, 30 Nov (Ananya: "use colour theory"; the bright mustard was too stark).
+     All four at a similar lightness and gentle saturation, so they read as one set: soft
+     mustard and burnt orange echo the wood, powder blue is the wood's opposite, dusty rose
+     the mat green's opposite. Were #E7C78E, #A9B9CF, #E3A792, #B9A8C9. */
+  --folder-projects: #d3b273; /* soft mustard */
+  --folder-resume: #a7bfd8; /* powder blue */
+  --folder-contact: #cf8a5c; /* burnt orange */
+  --folder-half-baked: #c99aa6; /* dusty rose */
   --wall: #cfc6b5; /* cubicle wall around the notice board */
   --sticky-note: #f7e9a0;
   --wood-night-opacity: 0;
@@ -171,10 +175,10 @@
   --desk: #4b321c;
   --mat: #123d2a;
   --mat-grid: #3e6652;
-  --folder-projects: #b58d37; /* was #B59A63 */
-  --folder-resume: #8998ae;
-  --folder-contact: #bf8976;
-  --folder-half-baked: #9f8fae;
+  --folder-projects: #a98f5c; /* was #B59A63 */
+  --folder-resume: #8699ad;
+  --folder-contact: #be845b; /* lifted so the tab label reads at night (4.6:1) */
+  --folder-half-baked: #ab838d;
   --wall: #3a3733;
   --sticky-note: #d9cb86;
   --wood-night-opacity: 1;
