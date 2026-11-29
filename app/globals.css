@@ -13,9 +13,22 @@ body {
 
 /* Rendered-images test (29 Nov): Blender renders show by day, the drawn versions at night.
    --desk-shade-opacity is 1 by day and 0 at night, and cross-fades with the theme. */
+/* A true cross-fade (30 Nov): the night picture sits on top and does all its fading in the
+   lamp-on half of the switch, while the day picture underneath stays solid, and the other
+   way round when the lamp goes off. Never both half see-through at once, which looked hazy. */
 .render-day {
-  opacity: var(--desk-shade-opacity);
+  opacity: min(1, calc(var(--desk-shade-opacity) * 2));
 }
+.render-night {
+  opacity: min(1, calc((1 - var(--desk-shade-opacity)) * 2));
+}
+/* With day and night renders, the drawn versions are kept only as a fallback underneath */
 .drawn-day {
-  opacity: calc(1 - var(--desk-shade-opacity));
+  opacity: 0;
+}
+
+/* Live (not rendered) parts that lie on the desk, such as the ID card's printed face: at
+   night they sit in the lamp-lit render's dim far corner, so they dim and warm to match */
+.night-dim {
+  filter: brightness(calc(1 - 0.42 * (1 - var(--desk-shade-opacity)))) sepia(calc(0.18 * (1 - var(--desk-shade-opacity))));
 }

@@ -272,7 +272,44 @@ def show(objs, on):
 everything = [desk, mat_body, mat_top, leaves, card] + lamp_parts + pens
 
 
+
+# ---------- night (30 Nov): NIGHT=1 renders the same desk with the lamp on and no sun ----------
+import os
+NIGHT = os.environ.get("NIGHT") == "1"
+# The lamp's shade hangs above the desk's top right, just out of view (scene px; the same
+# spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
+LAMP_HEAD = (1080, -60, 3.6)
+LAMP_AIM = (560, 440, 0)  # the folder stack: what people read sits in the light
+
+
+def night_rig(to_local=lambda x, y: (x, y)):
+    """Turn the sun off and the lamp on. to_local maps scene px to this render's drawing px."""
+    sun.hide_render = True
+    bgnode.inputs[0].default_value = (0.32, 0.34, 0.45, 1)  # a faint cool room
+    bgnode.inputs[1].default_value = 0.075  # enough room light that the far tabs still read
+    spot_data = bpy.data.lights.new("lamp-light", "SPOT")
+    spot_data.energy = 1800  # an evening lamp, bright enough that the tab labels read
+    spot_data.color = (1.0, 0.85, 0.66)  # warm white bulb, about 3200K: blue paper keeps its colour
+    spot_data.spot_size = math.radians(118)
+    spot_data.spot_blend = 0.9
+    spot_data.shadow_soft_size = 0.35
+    spot = bpy.data.objects.new("lamp-light", spot_data)
+    hx, hy = to_local(LAMP_HEAD[0], LAMP_HEAD[1])
+    ax, ay = to_local(LAMP_AIM[0], LAMP_AIM[1])
+    spot.location = Vector((hx / 100, -hy / 100, LAMP_HEAD[2]))
+    aim = Vector((ax / 100, -ay / 100, 0)) - spot.location
+    spot.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(spot)
+    return spot
+
+
+if NIGHT:
+    night_rig()
+
+
 def render(name):
+    if NIGHT:
+        name += "-night"
     scene.render.filepath = str(OUT / f"{name}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", name)
@@ -294,7 +331,9 @@ scene.render.film_transparent = True
 render("lamp")
 desk.is_shadow_catcher = mat_body.is_shadow_catcher = mat_top.is_shadow_catcher = False
 
-# 3. the leaf light alone, on a plain card, no sky
+# 3. the leaf light alone, on a plain card, no sky (day only: no sun at night)
+if NIGHT:
+    raise SystemExit(0)
 show(everything, False)
 show([card, leaves], True)
 scene.render.film_transparent = False

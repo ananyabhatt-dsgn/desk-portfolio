@@ -19,12 +19,13 @@ const CARD = { x: RIM, y: RIM, width: BADGE.w - 2 * RIM, height: BADGE.h - 2 * R
 const COIL =
   "M66 -20 C60 -50 90 -62 140 -58 C230 -50 330 -40 400 -12 C455 10 448 62 392 70 C322 80 230 48 180 22 C130 -4 90 -5 77 -20";
 
-export default function IdBadgeDesk({ back }: { back: ReactNode }) {
+export default function IdBadgeDesk({ back, night = false }: { back: ReactNode; night?: boolean }) {
   return (
     <div className={styles.badge}>
       <svg className={styles.art} viewBox={`0 0 ${BADGE.w} ${BADGE.h}`} aria-hidden="true">
         {/* Rendered-images test (29 Nov): the strap rendered in Blender, by day */}
         <image className="render-day" href="/render/badge-strap.webp" x={40} y={-80} width={430} height={170} />
+        {night && <image className="render-night" href="/render/badge-strap-night.webp" x={40} y={-80} width={430} height={170} />}
         {/* Strap: an ink edge, the woven fabric, and a stitched seam down each side */}
         <g className="drawn-day">
           <path d={COIL} className={styles.strapEdge} />
@@ -44,6 +45,7 @@ export default function IdBadgeDesk({ back }: { back: ReactNode }) {
         </defs>
         {/* Rendered-images test (29 Nov): case rim, tab and clip rendered in Blender, by day */}
         <image className="render-day" href="/render/badge-case.webp" x={-20} y={-40} width={190} height={290} />
+        {night && <image className="render-night" href="/render/badge-case-night.webp" x={-20} y={-40} width={190} height={290} />}
         {/* The tab the clip bites, then the metal rim */}
         <g className="drawn-day">
           <rect x={50} y={-8} width={43} height={12} rx={4} className={styles.metal} />
@@ -51,7 +53,9 @@ export default function IdBadgeDesk({ back }: { back: ReactNode }) {
           <rect x={0} y={0} width={BADGE.w} height={BADGE.h} rx={8} className={styles.metal} />
         </g>
 
-        <IdCardFront {...CARD} />
+        <g className="night-dim">
+          <IdCardFront {...CARD} />
+        </g>
 
         {/* Clear plastic: side grips and a flat glare band over the card */}
         <rect x={1.5} y={72} width={5} height={80} rx={2} className={styles.grip} />

@@ -429,20 +429,29 @@
   width: calc(2080 * var(--u));
   height: calc(1100 * var(--u));
   max-width: none;
-  opacity: var(--desk-shade-opacity);
+  opacity: min(1, calc(var(--desk-shade-opacity) * 2)); /* see .render-day in globals.css */
   pointer-events: none;
 }
 .renderLamp {
   z-index: 6; /* the lamp's own layer */
 }
+.renderNight {
+  opacity: min(1, calc((1 - var(--desk-shade-opacity)) * 2)); /* the lamp-lit render, on top */
+}
 .renderLight {
   z-index: 9; /* over every object, under the open folder and the ID card */
   mix-blend-mode: multiply;
+  opacity: var(--desk-shade-opacity); /* the sun's leaves simply fade with the daylight */
 }
-/* The drawn lamp and highlighters stand in only at night (desktop only: the phone desk has
-   no renders yet, so it keeps its drawn lamp by day) */
+/* The warm lift where the sun lands (30 Nov): soft-light, so it warms and lifts the colours
+   without washing out the darks */
+.renderSun {
+  mix-blend-mode: soft-light;
+}
+/* The drawn lamp and highlighters are a fallback under the day and night renders (desktop
+   only: the phone desk has no renders yet, so it keeps its drawn lamp) */
 .dayHidden {
-  opacity: calc(1 - var(--desk-shade-opacity));
+  opacity: 0;
 }
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .dayHidden {
@@ -450,7 +459,17 @@
   }
 }
 
-/* Objects whose day picture is a render carry its shadow already: no drawn shadow by day */
-:global(html:not([data-theme="dark"])) .rendered .shadow {
+/* Objects shown as renders carry their own shadow, by day and at night: no drawn shadow.
+   The phone's folder stack is still drawn, so it keeps its own. */
+.rendered .shadow {
   filter: none !important;
+}
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .stack.rendered .shadow {
+    filter: drop-shadow(var(--shadow-rest)) !important;
+  }
+}
+/* The night render carries the lamp's light, so the drawn glow is off on the desktop desk */
+.glow {
+  display: none;
 }

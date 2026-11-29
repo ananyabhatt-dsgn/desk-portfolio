@@ -9,6 +9,7 @@ import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
 import FolderStack, { folderPose } from "./FolderStack";
 import { EarphonesDrawn, HighlighterDrawn, IpodDrawn, LampTop } from "./Drawn";
+import { useNightRenders } from "@/lib/useNightRenders";
 import IdBadgeDesk from "./IdBadgeDesk";
 import { ContactRows, IdCardBack } from "./IdCardFaces";
 import IdCardSpread from "./IdCardSpread";
@@ -149,6 +150,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   // Each group is pushed a moment after the last (highlighters, ID card, then the iPod)
   const sweep = (group: keyof typeof SWEEPS, p: Placement) => (swept ? sweptAside(p, SWEEPS[group]) : p);
   const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? styles.swept : ""}`;
+  const night = useNightRenders();
   return (
     <main className={styles.desk}>
       {/* For screen readers: who this is, the same words as the stamp on the Projects
@@ -168,6 +170,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           one Blender render lit by one sun; the lamp is its own render with its shadow;
           the leaf light lies over the whole desk. At night the drawn desk shows again. */}
       <img className={`${styles.render} ${styles.desktopOnly}`} src="/render/bg.webp" alt="" aria-hidden="true" />
+      {night && <img className={`${styles.render} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/bg-night.webp" alt="" aria-hidden="true" />}
       <div className={styles.shade} aria-hidden="true" />
       <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
       <div className={`${styles.glowMobile} ${styles.mobileOnly}`} aria-hidden="true" />
@@ -181,6 +184,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       >
         {/* lazy: never fetched on the phone, where it is hidden */}
         <img className="render-day" src="/render/earphones.webp" alt="" loading="lazy" style={{ position: "absolute", left: `${(-40 / 199) * 100}%`, top: `${(-30 / 477) * 100}%`, width: `${(280 / 199) * 100}%`, height: `${(530 / 477) * 100}%`, maxWidth: "none" }} />
+        {night && <img className="render-night" src="/render/earphones-night.webp" alt="" loading="lazy" style={{ position: "absolute", left: `${(-40 / 199) * 100}%`, top: `${(-30 / 477) * 100}%`, width: `${(280 / 199) * 100}%`, height: `${(530 / 477) * 100}%`, maxWidth: "none" }} />}
         <EarphonesDrawn className="drawn-day" />
       </DeskObject>
       <DeskObject
@@ -217,7 +221,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.folders}
       >
         <div className={styles.stackUnits}>
-          <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} cuePeek={settle.peek} />
+          <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} cuePeek={settle.peek} night={night} />
         </div>
       </DeskObject>
       <DeskObject
@@ -239,8 +243,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         }
       >
         <IdBadgeDesk
+          night={night}
           back={
-            <div className={styles.cardBack} data-hit onClick={() => setCard("open")}>
+            <div className={`${styles.cardBack} night-dim`} data-hit onClick={() => setCard("open")}>
               <IdCardBack />
               <ContactRows still />
             </div>
@@ -257,6 +262,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         control={<IpodButton />}
       >
         <img className="render-day" src="/render/ipod.webp" alt="" style={{ position: "absolute", left: "-20%", top: `${(-20 / 213) * 100}%`, width: "140%", height: `${(253 / 213) * 100}%`, maxWidth: "none" }} />
+        {night && <img className="render-night" src="/render/ipod-night.webp" alt="" style={{ position: "absolute", left: "-20%", top: `${(-20 / 213) * 100}%`, width: "140%", height: `${(253 / 213) * 100}%`, maxWidth: "none" }} />}
         <IpodDrawn className="drawn-day" />
         <IpodScreen />
       </DeskObject>
@@ -283,7 +289,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       </DeskObject>
 
       <img className={`${styles.render} ${styles.renderLamp} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" />
+      {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" />}
       <img className={`${styles.render} ${styles.renderLight} ${styles.desktopOnly}`} src="/render/light.webp" alt="" aria-hidden="true" />
+      <img className={`${styles.render} ${styles.renderLight} ${styles.renderSun} ${styles.desktopOnly}`} src="/render/sun.webp" alt="" aria-hidden="true" />
       {open &&
         (open.phone ? (
           <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} />

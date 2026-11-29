@@ -102,6 +102,7 @@ world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = (0.62, 0.67, 0.78, 1)
 world.node_tree.nodes["Background"].inputs[1].default_value = 0.42
 scene.world = world
+bgnode = world.node_tree.nodes["Background"]
 
 bpy.ops.mesh.primitive_plane_add(size=1)
 ground = bpy.context.object
@@ -209,8 +210,70 @@ def bezier_pts(segs, n=40):
 ALL = []
 
 
+
+# ---------- night (30 Nov): NIGHT=1 renders the same desk with the lamp on and no sun ----------
+NIGHT = os.environ.get("NIGHT") == "1"
+# The lamp's shade hangs above the desk's top right, just out of view (scene px; the same
+# spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
+LAMP_HEAD = (1080, -60, 3.6)
+LAMP_AIM = (560, 440, 0)  # the folder stack: what people read sits in the light
+
+
+def night_rig(to_local=lambda x, y: (x, y)):
+    """Turn the sun off and the lamp on. to_local maps scene px to this render's drawing px."""
+    sun.hide_render = True
+    bgnode.inputs[0].default_value = (0.32, 0.34, 0.45, 1)  # a faint cool room
+    bgnode.inputs[1].default_value = 0.075  # enough room light that the far tabs still read
+    spot_data = bpy.data.lights.new("lamp-light", "SPOT")
+    spot_data.energy = 1800  # an evening lamp, bright enough that the tab labels read
+    spot_data.color = (1.0, 0.85, 0.66)  # warm white bulb, about 3200K: blue paper keeps its colour
+    spot_data.spot_size = math.radians(118)
+    spot_data.spot_blend = 0.9
+    spot_data.shadow_soft_size = 0.35
+    spot = bpy.data.objects.new("lamp-light", spot_data)
+    hx, hy = to_local(LAMP_HEAD[0], LAMP_HEAD[1])
+    ax, ay = to_local(LAMP_AIM[0], LAMP_AIM[1])
+    spot.location = Vector((hx / 100, -hy / 100, LAMP_HEAD[2]))
+    aim = Vector((ax / 100, -ay / 100, 0)) - spot.location
+    spot.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(spot)
+    return spot
+
+
+# Where each object's drawing sits on the desk (layout box x, y, w, h and turn), so the lamp
+# can be placed in the drawing's own coordinates at night. Folder drawings start at the
+# stack's top left.
+PLACE = {
+    "folder": (289, 286, 592, 456, -3),
+    "ipod": (21, 550, 100, 213, 10),
+    "earphones": (-30, 357, 199, 477, 8),
+    "badge": (62, 64, 143, 220, 6),
+}
+
+
+def local_of(place):
+    bx, by, bw, bh, r = place
+    cx, cy = bx + bw / 2, by + bh / 2
+    a = math.radians(-r)  # undo the site's turn
+
+    def f(x, y):
+        dx, dy = x - cx, y - cy
+        return (bw / 2 + dx * math.cos(a) - dy * math.sin(a), bh / 2 + dx * math.sin(a) + dy * math.cos(a))
+
+    return f
+
+
+night_spot = None
+
+
 def render(name, objs, region, ground_z, turn, scale):
     """region: x0, y0, x1, y1 in drawing px. turn: the site's rotation of this object (deg)."""
+    global night_spot
+    if NIGHT:
+        key = "folder" if name.startswith("folder") else ("badge" if name.startswith("badge") else name)
+        if night_spot:
+            bpy.data.objects.remove(night_spot)
+        night_spot = night_rig(local_of(PLACE[key]))
     x0, y0, x1, y1 = region
     for o in ALL:
         o.hide_render = o not in objs
@@ -220,12 +283,13 @@ def render(name, objs, region, ground_z, turn, scale):
     cam_data.ortho_scale = max(w, h) / 100
     scene.render.resolution_x = round(w * scale)
     scene.render.resolution_y = round(h * scale)
+    sun.hide_render = NIGHT
     d = SUN_DIR.copy()
     d.rotate(Euler((0, 0, math.radians(turn))))
     sun.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     if ONLY and name not in ONLY:
         return
-    scene.render.filepath = str(OUT / f"{name}{SUFFIX}.png")
+    scene.render.filepath = str(OUT / f"{name}{SUFFIX}{'-night' if NIGHT else ''}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
 
