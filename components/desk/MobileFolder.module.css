@@ -73,7 +73,9 @@
   padding: calc(8 * var(--u)) calc(14 * var(--u));
   border: 1.5px solid var(--edge-ink);
   border-radius: 2px;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
   color: var(--ink-fixed);
   font-family: var(--font-body);
   font-size: calc(17 * var(--u));
@@ -140,7 +142,9 @@
   list-style: none;
   border: 1.5px solid var(--edge-ink);
   border-radius: 2px;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
   box-shadow: var(--shadow-rest); /* it holds controls: hard shadow */
 }
 .listItem {
@@ -251,7 +255,9 @@ li:last-child .listItem {
   padding: 0 calc(22 * var(--u));
   border: 1.5px solid var(--edge-ink);
   border-radius: 999px;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
   color: var(--ink-fixed);
   font-family: var(--font-display);
   font-weight: 700;

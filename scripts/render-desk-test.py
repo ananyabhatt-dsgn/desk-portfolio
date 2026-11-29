@@ -235,31 +235,25 @@ pens += highlighter("pink", 1063, 426)
 pens += highlighter("orange", 1010, 434, lift=0.05)
 
 # ---------- the leaf screen, used only for the light map ----------
-bpy.ops.mesh.primitive_plane_add(size=1, location=(6, -5, 6))
+# 30 Nov: real leaf shapes (scripts/make-leaves.mjs) held a little above the desk, so the
+# sun throws recognisable leaves, softened by the sun's own width, not noise blobs
+bpy.ops.mesh.primitive_plane_add(size=1, location=(6.4 + 1.0, -5.5 + 0.85, 2.5))
 leaves = bpy.context.object
-leaves.scale = (60, 50, 1)
+leaves.scale = (24, 24, 1)
 leaf_mat = bpy.data.materials.new("leaves")
 leaf_mat.use_nodes = True
 lt = leaf_mat.node_tree
 lt.nodes.remove(lt.nodes["Principled BSDF"])
 out_node = lt.nodes["Material Output"]
-pos = lt.nodes.new("ShaderNodeNewGeometry")
-noise = lt.nodes.new("ShaderNodeTexNoise")
-noise.inputs["Scale"].default_value = 1.1  # on world units: leaf clusters about 60 to 120 scene px
-noise.inputs["Detail"].default_value = 7
-noise.inputs["Roughness"].default_value = 0.66
-lt.links.new(pos.outputs["Position"], noise.inputs["Vector"])
-ramp = lt.nodes.new("ShaderNodeValToRGB")
-ramp.color_ramp.elements[0].position = 0.5
-ramp.color_ramp.elements[1].position = 0.56
+leaf_tex = lt.nodes.new("ShaderNodeTexImage")
+leaf_tex.image = bpy.data.images.load(str(SRC / "leaves.png"))
 transparent = lt.nodes.new("ShaderNodeBsdfTransparent")
 dark = lt.nodes.new("ShaderNodeBsdfDiffuse")
 dark.inputs["Color"].default_value = (0, 0, 0, 1)
 mix = lt.nodes.new("ShaderNodeMixShader")
-lt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-lt.links.new(ramp.outputs["Color"], mix.inputs["Fac"])
-lt.links.new(dark.outputs["BSDF"], mix.inputs[1])
-lt.links.new(transparent.outputs["BSDF"], mix.inputs[2])
+lt.links.new(leaf_tex.outputs["Alpha"], mix.inputs["Fac"])
+lt.links.new(transparent.outputs["BSDF"], mix.inputs[1])
+lt.links.new(dark.outputs["BSDF"], mix.inputs[2])
 lt.links.new(mix.outputs["Shader"], out_node.inputs["Surface"])
 leaves.data.materials.append(leaf_mat)
 leaves.visible_camera = False

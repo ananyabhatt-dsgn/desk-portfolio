@@ -13,10 +13,10 @@
 @property --paper-bright { syntax: "<color>"; inherits: true; initial-value: #fbf8f2; }
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #c8442f; }
 @property --desk { syntax: "<color>"; inherits: true; initial-value: #8a5d36; }
-@property --mat { syntax: "<color>"; inherits: true; initial-value: #1f7a52; }
-@property --mat-grid { syntax: "<color>"; inherits: true; initial-value: #b9d9c7; }
-@property --folder-projects { syntax: "<color>"; inherits: true; initial-value: #a7bfd8; }
-@property --folder-resume { syntax: "<color>"; inherits: true; initial-value: #cf8a5c; }
+@property --mat { syntax: "<color>"; inherits: true; initial-value: #28674e; }
+@property --mat-grid { syntax: "<color>"; inherits: true; initial-value: #a8c7b8; }
+@property --folder-projects { syntax: "<color>"; inherits: true; initial-value: #93afd3; }
+@property --folder-resume { syntax: "<color>"; inherits: true; initial-value: #d89c76; }
 @property --folder-contact { syntax: "<color>"; inherits: true; initial-value: #d3b273; }
 @property --folder-half-baked { syntax: "<color>"; inherits: true; initial-value: #c99aa6; }
 @property --wall { syntax: "<color>"; inherits: true; initial-value: #cfc6b5; }
@@ -78,15 +78,19 @@
   --paper-bright: #fbf8f2;
   --accent: #c8442f;
   --desk: #8a5d36; /* shows only before the wood texture loads (the wood's own colour) */
-  --mat: #1f7a52;
-  --mat-grid: #b9d9c7;
+  /* 30 Nov (review): the mat was the loudest surface; about 20% less saturated, a touch
+     deeper, with softer grid lines. Was #1F7A52, grid #B9D9C7 */
+  --mat: #28674e;
+  --mat-grid: #a8c7b8;
   /* Folder palette, 30 Nov (Ananya: "use colour theory"; the bright mustard was too stark).
      All four at a similar lightness and gentle saturation, so they read as one set: soft
      mustard and burnt orange echo the wood, powder blue is the wood's opposite, dusty rose
      the mat green's opposite. Were #E7C78E, #A9B9CF, #E3A792, #B9A8C9. */
   /* Order from the front, 30 Nov (Ananya): blue, orange, yellow, pink */
-  --folder-projects: #a7bfd8; /* powder blue */
-  --folder-resume: #cf8a5c; /* burnt orange */
+  /* 30 Nov (review): the front folder a step deeper so the biggest shape holds the eye,
+     the orange behind it lighter and softer so it supports. Were #A7BFD8, #CF8A5C */
+  --folder-projects: #93afd3; /* cornflower blue */
+  --folder-resume: #d89c76; /* soft burnt orange */
   --folder-contact: #d3b273; /* soft mustard */
   --folder-half-baked: #c99aa6; /* dusty rose */
   --wall: #cfc6b5; /* cubicle wall around the notice board */
@@ -99,9 +103,10 @@
   /* Mat print */
   /* Test 29 Nov (visual polish): about half as strong, so the grid sits back. Was 0.35,
      0.6, 0.28 */
-  --mat-grid-fine-opacity: 0.18;
-  --mat-grid-strong-opacity: 0.32;
-  --mat-angle-opacity: 0.15;
+  /* softened again 30 Nov (review): were 0.18, 0.32, 0.15 */
+  --mat-grid-fine-opacity: 0.12;
+  --mat-grid-strong-opacity: 0.22;
+  --mat-angle-opacity: 0.1;
 
   /* Fonts */
   --font-display: var(--font-khand), sans-serif; /* Khand SemiBold / Bold */
@@ -120,6 +125,13 @@
   --shadow-hover: -8px 14px 20px color-mix(in srgb, var(--shadow-ink) 34%, transparent);
   --shadow-pressed: -1px 2px 4px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
   --shadow-soft: -3px 6px 10px rgba(42, 38, 34, var(--shadow-soft-opacity));
+  /* Paper buttons (30 Nov, review): the same paper grain as the folders, lit from the top
+     right like everything on the desk: a soft highlight there, a little shade bottom left */
+  --paper-face:
+    radial-gradient(130% 130% at 78% 18%, rgba(255, 252, 244, 0.6) 0%, rgba(255, 252, 244, 0) 55%),
+    radial-gradient(130% 130% at 18% 88%, rgba(42, 38, 34, 0.12) 0%, rgba(42, 38, 34, 0) 58%),
+    url("/textures/paper-fibre.webp");
+  --paper-face-size: auto, auto, calc(160 * var(--u, 1px));
   /* Edges of drawn objects (folders, tabs, pills, badge case): a faint paper edge, not an
      ink outline (test 29 Nov; was #2A2622) */
   --edge-ink: color-mix(in srgb, var(--ink-fixed) 28%, transparent);
@@ -174,10 +186,10 @@
   --paper-bright: #e8dccb;
   --accent: #e0684f; /* only directly on the dark desk */
   --desk: #4b321c;
-  --mat: #123d2a;
-  --mat-grid: #3e6652;
-  --folder-projects: #8699ad;
-  --folder-resume: #be845b; /* lifted so the tab label reads at night (4.6:1) */
+  --mat: #163629; /* was #123D2A */
+  --mat-grid: #3e5c4f; /* was #3E6652 */
+  --folder-projects: #7790ae;
+  --folder-resume: #bf8a64;
   --folder-contact: #a98f5c;
   --folder-half-baked: #ab838d;
   --wall: #3a3733;

@@ -305,7 +305,9 @@
   padding: 0 calc(22 * var(--u));
   border: 1.5px solid var(--edge-ink);
   border-radius: 999px;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
   color: var(--ink-fixed);
   font-family: var(--font-display);
   font-weight: 700;
