@@ -13,17 +13,30 @@ const SH = 132;
 const IN = 5; // the inner rule sits this far inside the outer one
 const ROW = (SH - IN * 2) / 3;
 
+// On the phone the stack is turned 90° (tabs down the right edge), which left the stamp
+// reading sideways. There it is stamped turned back the other way, so it reads upright at
+// the top left of the portrait cover, a little larger (29 Nov, design review).
+const COVER_H = 456; // the folder's height, FolderStack's H
+const UP_MARGIN = 40; // from the cover's top and left edges as seen on the phone
+const UP_SCALE = 1.12;
+
 const ROWS = [
   { label: "NAME", entry: "Ananya Bhatt", x: 46, size: 22 },
   { label: "OCCUPATION", entry: "Interaction & Digital Product Designer", x: 12, size: 15 },
   { label: "CITY", entry: "Dehradun", x: 46, size: 22 },
 ];
 
-export default function FolderStamp() {
+export default function FolderStamp({ upright = false }: { upright?: boolean }) {
   const rough = `stamp-${useId().replace(/[^\w-]/g, "")}`;
   const ink = "var(--ink-fixed)";
   return (
-    <g transform={`translate(${X} ${Y}) rotate(${TURN} ${SW / 2} ${SH / 2})`}>
+    <g
+      transform={
+        upright
+          ? `translate(${UP_MARGIN} ${COVER_H - UP_MARGIN}) rotate(-90) scale(${UP_SCALE}) rotate(${TURN} ${SW / 2} ${SH / 2})`
+          : `translate(${X} ${Y}) rotate(${TURN} ${SW / 2} ${SH / 2})`
+      }
+    >
       <defs>
         {/* Worn ink: edges wobble a little and the ink thins in a few soft patches (darkened 15 Nov) */}
         <filter id={rough} x="-4%" y="-8%" width="108%" height="116%">

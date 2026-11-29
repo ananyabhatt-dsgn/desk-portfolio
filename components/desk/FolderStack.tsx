@@ -300,7 +300,7 @@ export default function FolderStack({
               <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
                 <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
                   <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} />
-                  {i === 0 && <FolderStamp />}
+                  {i === 0 && <FolderStamp upright={phone} />}
                 </svg>
               </div>
             </div>
