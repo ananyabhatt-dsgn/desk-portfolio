@@ -29,6 +29,16 @@ ONLY = [n for n in os.environ.get("ONLY", "").split(",") if n]  # render just th
 SUFFIX = os.environ.get("SUFFIX", "")
 # Folder colour overrides, e.g. FOLDERS='{"0": "#f2c94c"}', for trying colours
 FOLDER_HEX = {int(k): v for k, v in json.loads(os.environ.get("FOLDERS", "{}")).items()}
+TOKENS = (ROOT / "app" / "tokens.css").read_text()
+FOLDER_TOKENS = ["folder-projects", "folder-resume", "folder-contact", "folder-half-baked"]
+
+
+def token_hex(name):
+    """The light-theme value of a colour token (its first definition in :root)."""
+    import re
+    return re.search(r"--%s:\s*(#[0-9a-fA-F]{6})" % name, TOKENS.split(":root {", 1)[1]).group(1)
+
+
 CAL = SRC / "calibration.json"  # per-channel gain so a rendered folder shows its true colour
 GAINS = json.loads(CAL.read_text()) if CAL.exists() else {}  # per folder index
 SUN_DIR = Vector((-0.55, -0.45, -1.3)).normalized()
@@ -230,7 +240,7 @@ jobs = []
 for f in GEO["folders"]:
     i = ORDER[f["name"]]
     nudge = float(f["transform"].split("rotate(")[1].split()[0])
-    base = srgb(FOLDER_HEX[i]) if i in FOLDER_HEX else rgb_css(f["fill"])
+    base = srgb(FOLDER_HEX[i]) if i in FOLDER_HEX else srgb(token_hex(FOLDER_TOKENS[i]))  # the live colour token
     gain = GAINS.get(str(i), [1.0, 1.0, 1.0])
     base = tuple(min(0.95, c * g) for c, g in zip(base, gain))  # calibrated to show its true colour
     paper = material(f"paper-{i}", base, rough=0.82, texture=fibre)
