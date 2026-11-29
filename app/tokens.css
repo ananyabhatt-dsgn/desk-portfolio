@@ -119,9 +119,10 @@
   --dur-theme: 0.9s;
   --dur-burst-on: 0.9s; /* light expands from the lamp shade */
   --dur-burst-off: 0.7s; /* and contracts back into it */
-  /* Desk to notice board: the camera pans up and back down (master doc item 18) */
-  --dur-pan: 0.8s;
-  --ease-pan: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Desk to notice board: the head lifts to look at the board and lowers back (master doc
+     item 18; a flat 0.8s pan until 29 Nov) */
+  --dur-look: 1s;
+  --ease-look: cubic-bezier(0.6, 0, 0.3, 1);
 
   /* Folder open (master doc Open decisions item 15): phase A lifts, turns and travels,
      phase B swings the cover open. Closing plays both backwards, B first. */

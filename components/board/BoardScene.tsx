@@ -80,6 +80,55 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
     bar.current?.style.setProperty("--progress", String(range > 0 ? el.scrollTop / range : 0));
   };
 
+  // Depth with the mouse (29 Nov, from Ananya's Stitch test): on a laptop the board's
+  // layers drift against the pointer by distance, the lamp and desk edge most, the board
+  // and its pieces less, the wall least, so the wall feels like a real room. It settles
+  // back to rest while a group is zoomed, on the desk, on touch screens and with reduced
+  // motion. --mx and --my run from -1 to 1 (BoardScene.module.css sets each layer's share).
+  useEffect(() => {
+    const el = scene.current;
+    if (!el) return;
+    const can =
+      active &&
+      !zooming &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = { x: 0, y: 0 };
+    const now = {
+      x: parseFloat(el.style.getPropertyValue("--mx")) || 0,
+      y: parseFloat(el.style.getPropertyValue("--my")) || 0,
+    };
+    let frame = 0;
+    const step = () => {
+      now.x += (target.x - now.x) * 0.08;
+      now.y += (target.y - now.y) * 0.08;
+      const done = Math.abs(target.x - now.x) < 0.001 && Math.abs(target.y - now.y) < 0.001;
+      if (done) Object.assign(now, target);
+      el.style.setProperty("--mx", now.x.toFixed(4));
+      el.style.setProperty("--my", now.y.toFixed(4));
+      frame = done ? 0 : requestAnimationFrame(step);
+    };
+    const run = () => (frame ||= requestAnimationFrame(step));
+    const onMove = (e: PointerEvent) => {
+      target.x = (e.clientX / window.innerWidth) * 2 - 1;
+      target.y = (e.clientY / window.innerHeight) * 2 - 1;
+      run();
+    };
+    const onLeave = () => {
+      target.x = target.y = 0;
+      run();
+    };
+    if (can) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+    } else run(); // ease back to rest
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+    };
+  }, [active, zooming]);
+
   // Esc or (on desktop) a scroll down goes back to the desk
   useEffect(() => {
     if (!active) return;
@@ -120,7 +169,13 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
               stands on it, however tall the window */}
           <div
             className={styles.deskStrip}
-            style={{ ...place(0, deskStrip.y, 1280, deskStrip.h), left: 0, width: "100%", height: "auto", bottom: 0 }}
+            style={{
+              ...place(0, deskStrip.y, 1280, deskStrip.h),
+              left: "calc(-40 * var(--u))", // runs past the sides, as it drifts with the mouse
+              width: "calc(100% + 80 * var(--u))",
+              height: "auto",
+              bottom: 0,
+            }}
             aria-hidden="true"
           >
             <div className={styles.wood} />
@@ -272,6 +327,7 @@ function BoardLamp({ warm }: { warm: boolean }) {
     <DeskObject
       at={BOARD.lamp}
       elevation="lift"
+      className={styles.near}
       control={
         <button
           type="button"

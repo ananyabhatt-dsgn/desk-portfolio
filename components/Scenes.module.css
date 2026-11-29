@@ -1,60 +1,109 @@
-/* The camera pan between the desk (below) and the notice board (above). Each scene fills
-   the screen; the one out of view hides once the pan has finished. */
+/* The look up between the desk (below) and the notice board (in front), 29 Nov (Ananya,
+   after her Google Stitch test): the camera swings like a head lifting, not a page
+   scrolling. The desk and the board are one room: the board stands upright on the desk's
+   far edge, like the cubicle wall it hangs on. The camera turns about a point half a
+   screen in front of the desk, so it arcs up and forward as it turns, and the desk and
+   the wall stay joined at their corner the whole way. --look is how far the head has
+   turned: 0 straight down at the desk, 90 straight ahead at the board. At rest each view
+   is flat and still, so the desk is still seen from straight above (guardrails, Don't 12). */
+
+@property --look {
+  syntax: "<number>";
+  inherits: false; /* set on each scene, so the many objects inside don't recompute every frame */
+  initial-value: 0;
+}
+
+.world {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  perspective: 130dvh; /* the eye's distance: lower is a wider, more dramatic lens */
+  background: var(--wall);
+}
 
 .scene {
   position: fixed;
   inset: 0;
-  transition:
-    transform var(--dur-pan) var(--ease-pan),
-    visibility 0s linear var(--dur-pan);
+  transform-origin: 50% 50% 50dvh; /* the turning point, half a screen in front */
+  transition: --look var(--dur-look) var(--ease-look);
+}
+.world[data-view="board"] .scene {
+  --look: 90;
 }
 
+/* The desk tips away from you, far edge first, and drops below the view */
 .desk {
-  transform: translateY(0);
+  transform: rotateX(calc(var(--look) * 1deg));
 }
+/* The board starts overhead, edge on, standing on the desk's far edge, and swings down
+   to face you */
 .board {
-  transform: translateY(-100%);
-  visibility: hidden;
+  transform: rotateX(calc((var(--look) - 90) * 1deg));
 }
 
-.world[data-view="board"] .desk {
-  transform: translateY(100%);
-  visibility: hidden;
+/* Mid-turn the far corner looks smaller than the screen, so the desk's wood and the wall
+   run on past the sides. Behind each scene, out of sight at rest. */
+.desk::before,
+.desk::after,
+.board::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -60vw;
+  pointer-events: none;
 }
+.desk::before,
+.desk::after {
+  --wu: min(100vw / 1280, 100dvh / 800);
+  background-image: url("/textures/wood-day.webp");
+  background-size: calc(1280 * var(--wu)) calc(1024 * var(--wu));
+  background-position: 60vw 0;
+}
+.desk::after {
+  background-image: url("/textures/wood-night.webp");
+  opacity: var(--wood-night-opacity);
+}
+.board::before {
+  background: var(--wall);
+}
+
+/* Only the scene in view can be seen or reached once the turn has finished */
+.world[data-view="board"] .desk,
+.world[data-view="desk"] .board {
+  visibility: hidden;
+  transition:
+    --look var(--dur-look) var(--ease-look),
+    visibility 0s linear var(--dur-look);
+}
+.world[data-view="desk"] .desk,
 .world[data-view="board"] .board {
-  transform: translateY(0);
   visibility: visible;
-  transition:
-    transform var(--dur-pan) var(--ease-pan),
-    visibility 0s;
-}
-.world[data-view="desk"] .desk {
-  transition:
-    transform var(--dur-pan) var(--ease-pan),
-    visibility 0s;
 }
 
-/* Reduced motion: no pan, a 150ms cross-fade */
+/* Reduced motion: no turn, a 150ms cross-fade */
 @media (prefers-reduced-motion: reduce) {
-  .scene,
-  .world[data-view] .scene {
+  .scene {
+    transition: none;
+  }
+  .desk,
+  .board {
     transform: none;
+    transition: opacity 150ms linear;
+  }
+  .desk::before,
+  .desk::after,
+  .board::before {
+    display: none;
+  }
+  .world[data-view="board"] .desk,
+  .world[data-view="desk"] .board {
+    opacity: 0;
     transition:
       opacity 150ms linear,
       visibility 0s linear 150ms;
   }
-  .board {
-    opacity: 0;
-  }
+  .world[data-view="desk"] .desk,
   .world[data-view="board"] .board {
     opacity: 1;
-    transition: opacity 150ms linear;
-  }
-  .world[data-view="board"] .desk {
-    opacity: 0;
-  }
-  .world[data-view="desk"] .desk {
-    opacity: 1;
-    transition: opacity 150ms linear;
   }
 }

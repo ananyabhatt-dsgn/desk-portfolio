@@ -35,7 +35,7 @@ Desk objects double as controls. The lamp switches light and dark. The iPod play
 
 - **Desk:** a flat, straight-down (top-down, orthographic) view. There is no perspective, no vanishing point, no isometric angle and no 3D camera. Objects are flat shapes laid on the surface.
 - **Notice board:** a flat, straight-on front view of the wall.
-- **Moving between them:** the camera pans vertically, as if you lifted your head. The desk slides down out of view while the board slides down into view from above.
+- **Moving between them:** the camera swings up like a head lifting. The board stands upright on the desk's far edge, like a real cubicle wall; as the view turns, the desk tips away below and the board swings down to face you, joined at their corner the whole way. On the board, on a laptop, the layers drift slightly against the mouse by distance (wall least, lamp most), so the wall feels like a real room.
 - One exception to flatness: objects may show depth while they move. A folder's front flap tilts toward you in perspective when it opens a little.
 - The desk is drawn at true physical size, about 19.4 px per cm, so the frame shows roughly 66 × 41 cm of desk. Small objects that carry text (ID card, iPod) are drawn at 1.25 times real size so they stay readable.
 
@@ -492,7 +492,7 @@ Three fat, flat highlighters drawn as vector shapes, each 244 × 62: a rounded b
 | Action | Result |
 | --- | --- |
 | Hover or focus | The circle **stretches into a pill** from its centre, growing evenly to both sides with a slight springy overshoot. The arrow slides up and out, and the words **about me** (lowercase Khand Bold 24 px) slide in. It also lifts. |
-| Click | The camera pans up to the notice board (0.8 s). |
+| Click | The camera swings up to the notice board (1 s). |
 | Scroll up with the wheel or trackpad on the bare desk | Same pan. |
 | First visit only | After the desk settles, the button opens into its pill by itself for 1.4 seconds and closes again, so visitors learn what the arrow means. |
 
@@ -540,7 +540,7 @@ Each piece is tilted within 5° either way.
 | In the zoom | ×, Esc or a click outside the group | It flies back to its place (0.34 s). |
 | Board lamp | Click any part of the lamp's shape | Switches light and dark, with the burst starting at its shade. Tooltip: "Turn lamp on" / "Turn lamp off". |
 | Speaker button, top left | Click | Music on or off. |
-| "back to my desk" button, bottom centre | Hover: expands into a pill (down arrow becomes the words). Click | Camera pans back down to the desk. |
+| "back to my desk" button, bottom centre | Hover: expands into a pill (down arrow becomes the words). Click | Camera swings back down to the desk. |
 | Anywhere | Scroll down, or Esc | Back to the desk. |
 
 The zoom has no caption, label or counter. Cluster zoom is desktop only.
@@ -626,7 +626,8 @@ Nothing uses a physics engine. Every motion is a timed transition with a chosen 
 | Theme change | Every colour cross-fades together | 0.9 s | Ease in out |
 | Light burst on | Circle grows from 4% to 100%, fading out | 0.9 s | Ease out |
 | Light burst off | Circle shrinks from 100% to 4%, brightening then gone | 0.7 s | Ease in |
-| Camera pan, desk to board and back | Both scenes slide a full screen height | 0.8 s | Pan |
+| Look up, desk to board and back | The camera turns 90° about a point half a screen in front of the desk, so the desk tips away as the board swings down | 1 s | cubic-bezier(.6,0,.3,1) |
+| Board depth with the mouse (laptops) | Wall 4 px, board and pieces 9 px, lamp and desk edge 22 px at the window's edge, vertical about half | eases in, about 0.5 s | Follows the pointer |
 | Cluster zoom in / out | Fly and scale, up to 2.4 times | 0.45 s / 0.34 s | Smooth |
 | Cluster step along the thread | Slide 80 px and fade | 0.36 s | Smooth |
 | Blurred background | Fades in | 0.3 s | Linear |
@@ -733,10 +734,10 @@ If the visitor's device asks for less motion, every movement above becomes a pla
 ### 5.8 About me (the notice board)
 
 1. Hover the arrow at top centre (it opens to "about me") and click, or scroll up.
-2. The camera pans up to the wall.
+2. The camera swings up to the wall.
 3. Follow the red thread left to right. Hover a piece (it lifts), click (it zooms in).
 4. In the zoom, step along the thread with the arrows. ×, Esc or a click outside returns to the board.
-5. "back to my desk", scrolling down or Esc pans back down.
+5. "back to my desk", scrolling down or Esc swings back down.
 
 ### 5.9 State map
 

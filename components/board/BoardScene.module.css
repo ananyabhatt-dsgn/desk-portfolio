@@ -89,7 +89,7 @@
    like the wall in Ananya's prototype */
 .wall {
   position: absolute;
-  inset: 0;
+  inset: calc(-12 * var(--u)); /* runs past the edges, as it drifts with the mouse */
   background-color: var(--wall);
   background-image: url("/textures/wall-weave.webp");
   background-size: calc(256 * var(--u));
@@ -300,4 +300,22 @@
 }
 .cluster[data-zoomed="true"] .clusterItem {
   visibility: hidden;
+}
+
+/* Depth with the mouse (BoardScene.tsx, 29 Nov). Each layer drifts against the pointer by
+   how near it is: the wall least, the board with its pieces, thread and pins together
+   (so the pins never leave their pieces), the lamp and desk edge most. Scene px at the
+   window's edge; vertical drift is about half. */
+.wall {
+  translate: calc(var(--mx, 0) * -4 * var(--u)) calc(var(--my, 0) * -2 * var(--u));
+}
+.frame,
+.pool,
+.clusterItem,
+.thread {
+  translate: calc(var(--mx, 0) * -9 * var(--u)) calc(var(--my, 0) * -5 * var(--u));
+}
+.deskStrip,
+.near {
+  translate: calc(var(--mx, 0) * -22 * var(--u)) calc(var(--my, 0) * -12 * var(--u));
 }
