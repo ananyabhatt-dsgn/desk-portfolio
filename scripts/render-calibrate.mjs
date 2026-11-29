@@ -20,8 +20,8 @@ const lin = (v) => {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
 const hexLin = (h) => [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16)));
-import { day } from "./render-grade.mjs";
-const grade = (img) => day(img); // the exact day grade the site's folder images get
+import { grade as siteGrade } from "./render-grade.mjs";
+const grade = (img) => siteGrade(img); // the exact grade the site's folder images get
 
 // one gain per folder: each paper colour shifts its own way under the light and the grade
 const old = existsSync(calFile) ? JSON.parse(readFileSync(calFile, "utf8")) : {};

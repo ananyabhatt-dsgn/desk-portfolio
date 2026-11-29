@@ -109,6 +109,15 @@ ground = bpy.context.object
 ground.scale = (60, 60, 1)
 ground.is_shadow_catcher = True
 
+# Day (30 Nov): the window rig, a low side sun through a real window with leaves outside
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+import render_window  # noqa: E402
+
+window_root, window_parts = (None, [])
+if os.environ.get("NIGHT") != "1":
+    window_root, window_parts = render_window.build_window(scene)
+
 
 def material(name, color, rough=0.5, metallic=0.0, coat=0.0, texture=None, tex_tile=2.56):
     m = bpy.data.materials.new(name)
@@ -284,12 +293,29 @@ def render(name, objs, region, ground_z, turn, scale):
     scene.render.resolution_x = round(w * scale)
     scene.render.resolution_y = round(h * scale)
     sun.hide_render = NIGHT
-    d = SUN_DIR.copy()
-    d.rotate(Euler((0, 0, math.radians(turn))))
-    sun.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     if ONLY and name not in ONLY:
         return
-    scene.render.filepath = str(OUT / f"{name}{SUFFIX}{'-night' if NIGHT else ''}.png")
+    if NIGHT:
+        scene.render.filepath = str(OUT / f"{name}{SUFFIX}-night.png")
+        bpy.ops.render.render(write_still=True)
+        print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
+        return
+    # Day: the sun through the window, placed where it stands relative to this object
+    key = "folder" if name.startswith("folder") else ("badge" if name.startswith("badge") else name)
+    render_window.place_for(window_root, PLACE[key])
+    render_window.day_light(sun, bgnode, turn)
+    # 1. lit: the object itself, catching the window light and leaves; no desk under it
+    for o in window_parts:
+        o.hide_render = False
+    ground.hide_render = True
+    scene.render.filepath = str(OUT / f"{name}{SUFFIX}-lit.png")
+    bpy.ops.render.render(write_still=True)
+    # 2. shadow: the object's own shadow on the desk, without the window's patterns (the
+    #    desk render carries those), combined under the lit pass by render-finish.mjs
+    for o in window_parts:
+        o.hide_render = True
+    ground.hide_render = False
+    scene.render.filepath = str(OUT / f"{name}{SUFFIX}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
 

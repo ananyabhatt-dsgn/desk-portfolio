@@ -82,6 +82,17 @@ bgnode.inputs[0].default_value = (0.62, 0.67, 0.78, 1)
 bgnode.inputs[1].default_value = 0.42
 scene.world = world
 
+# Day (30 Nov): a low side sun through a real window with leaves outside (render_window.py)
+import os
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+import render_window  # noqa: E402
+
+window_parts = []
+if os.environ.get("NIGHT") != "1":
+    _root, window_parts = render_window.build_window(scene)
+    render_window.day_light(sun, bgnode)
+
 
 # ---------- materials ----------
 def material(name, color=None, rough=0.5, image=None, transmission=0.0, alpha=1.0, coat=0.0):
@@ -166,7 +177,7 @@ arm.dimensions = "3D"
 arm.bevel_depth = 0.17
 arm.bevel_resolution = 6
 spline = arm.splines.new("BEZIER")
-pts = [bu(LX + 4, LY + 6, 0.6), bu(LX - 20, LY - 60, 2.5), bu(LX - 60, LY - 160, 5.0), bu(LX - 110, LY - 300, 8.0)]  # up and back toward the wall
+pts = [bu(LX + 4, LY + 6, 0.6), bu(LX - 15, LY - 70, 2.2), bu(LX - 40, LY - 190, 3.6), bu(LX - 70, LY - 330, 4.6)]  # up and back toward the wall
 spline.bezier_points.add(len(pts) - 1)
 for bp, p in zip(spline.bezier_points, pts):
     bp.co = p
@@ -315,13 +326,21 @@ def render(name):
     print("rendered", name)
 
 
-# 1. bg: wood, mat, highlighters
+# 1. bg: wood, mat, highlighters (by day lit through the window)
 show(everything, False)
-show([desk, mat_body, mat_top] + pens, True)
+show([desk, mat_body, mat_top] + pens + window_parts, True)
 scene.render.film_transparent = False
 render("bg")
 
-# 2. lamp with its shadow on the desk, the rest see-through
+# 2. lamp. By day two passes: lit through the window with no desk under it, then its own
+#    shadow on the desk without the window's patterns; render-finish.mjs lays one on the other
+if not NIGHT:
+    show(everything, False)
+    show(lamp_parts + window_parts, True)
+    scene.render.film_transparent = True
+    render("lamp-lit")
+    for o in window_parts:
+        o.hide_render = True
 show(everything, False)
 show([desk, mat_body, mat_top] + lamp_parts, True)
 desk.is_shadow_catcher = True
@@ -331,9 +350,8 @@ scene.render.film_transparent = True
 render("lamp")
 desk.is_shadow_catcher = mat_body.is_shadow_catcher = mat_top.is_shadow_catcher = False
 
-# 3. the leaf light alone, on a plain card, no sky (day only: no sun at night)
-if NIGHT:
-    raise SystemExit(0)
+# 3. the old painted-on leaf light is no longer used: the window lights the scene itself
+raise SystemExit(0)
 show(everything, False)
 show([card, leaves], True)
 scene.render.film_transparent = False

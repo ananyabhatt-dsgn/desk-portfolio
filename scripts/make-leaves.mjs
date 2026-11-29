@@ -16,7 +16,9 @@ const leaf = (L, W, bend) =>
   `M0 0 C${L * 0.28} ${-W} ${L * 0.72} ${-W * 0.85 + bend} ${L} ${bend} C${L * 0.72} ${W * 0.85 + bend} ${L * 0.28} ${W} 0 0Z`;
 
 const parts = [];
-for (let t = 0; t < 30; t++) { // dense enough to dapple, open enough for sun between
+const TWIGS = Number(process.env.TWIGS || 30);
+const OUT_NAME = process.env.OUT_NAME || "leaves.png";
+for (let t = 0; t < TWIGS; t++) { // dense enough to dapple, open enough for sun between
   // a twig: a gentle curve across part of the sheet
   let x = between(-100, S + 100);
   let y = between(-100, S + 100);
@@ -45,5 +47,5 @@ for (let t = 0; t < 30; t++) { // dense enough to dapple, open enough for sun be
 }
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><g fill="#000">${parts.join("")}</g></svg>`;
-await sharp(Buffer.from(svg)).png().toFile(root + "assets-source/render/leaves.png");
-console.log("assets-source/render/leaves.png", parts.length, "shapes");
+await sharp(Buffer.from(svg)).png().toFile(root + "assets-source/render/" + OUT_NAME);
+console.log("assets-source/render/" + OUT_NAME, parts.length, "shapes");
