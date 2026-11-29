@@ -286,8 +286,7 @@ export default function FolderStack({
                     y={backTop(i, step) - (phone ? 6 : 8)}
                     textAnchor="middle"
                     fontSize={phone ? TAB_LABEL_PHONE : 18}
-                    fontWeight={600}
-                    style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
+                    style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-stamp)" }} /* test 29 Nov: typed tab labels, as the stamp */
                   >
                     {name}
                   </text>

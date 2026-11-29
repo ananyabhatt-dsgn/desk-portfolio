@@ -104,8 +104,10 @@
 }
 /* The highlighter stroke behind the current title (folder's colour, item 14) */
 .mark {
-  padding: 0 calc(4 * var(--u));
-  background: var(--hl);
+  padding: 0 calc(6 * var(--u));
+  /* test 29 Nov: a marker sweep through the lower letters with slanted chisel ends */
+  background: linear-gradient(var(--hl), var(--hl)) 0 72% / 100% 62% no-repeat;
+  clip-path: polygon(calc(5 * var(--u)) 20%, 100% 18%, calc(100% - 5 * var(--u)) 100%, 0 100%);
   mix-blend-mode: multiply;
 }
 .indexWord {

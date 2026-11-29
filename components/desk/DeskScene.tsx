@@ -163,6 +163,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       <div className={`${styles.mat} ${styles.mobileOnly}`}>
         <CuttingMat widthCm={45} heightCm={60} pxPerCm={14.4} labelEvery={2} />
       </div>
+      <div className={styles.shade} aria-hidden="true" />
       <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
       <div className={`${styles.glowMobile} ${styles.mobileOnly}`} aria-hidden="true" />
 

@@ -168,9 +168,8 @@ export default function OpenFolder({
                     x={label.x}
                     y={label.y}
                     textAnchor="middle"
-                    fontWeight={600}
                     className={styles.tabLabel}
-                    style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-display)" }}
+                    style={{ fill: "var(--ink-fixed)", fontFamily: "var(--font-stamp)" }} /* test 29 Nov: typed, as the stamp */
                   >
                     {folder.name}
                   </text>
@@ -287,7 +286,11 @@ function LeftPanel({
                     {content.kind === "index" && <span className={styles.num}>{String(k + 1).padStart(2, "0")}</span>}
                     <span className={styles.titleWrap}>
                       <svg className={styles.mark} viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M2.5 4.2C20 2.6 46 3.6 70 2.8 82 2.4 92 3 98.6 2.2 99.4 7 98.8 12.5 99.2 17.4 80 18.6 58 17.2 36 18.3 22 19 10 18 1.2 18.6 1.8 13 0.8 8.4 2.5 4.2Z" />
+                        {/* One chisel-tip sweep: slanted ends, a wavering edge, and the ink a
+                            little heavier where the pen paused at each end (test 29 Nov) */}
+                        <path d="M4.2 3.6C18 2.4 36 3.8 54 3 70 2.3 86 3.4 99.2 2.4L96.6 17.4C84 18.3 70 17 54 17.9 36 18.8 20 17.5 1 18.5Z" />
+                        <path d="M4.2 3.6L9.4 3.3 6.8 18.3 1 18.5Z" opacity={0.45} />
+                        <path d="M93.8 2.6L99.2 2.4 96.6 17.4 91.4 17.6Z" opacity={0.4} />
                       </svg>
                       <span className={styles.titleText}>{title}</span>
                     </span>

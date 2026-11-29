@@ -1,4 +1,4 @@
-"""Adds the 3px die-cut sticker edge to interactive photo cut-outs (guardrails Do 5).
+"""Adds the die-cut sticker edge to interactive photo cut-outs (guardrails Do 5).
 
 The edge is an off-white contour following the silhouette, sized so it renders at
 3 scene px at the size each image is shown on the desk or board.
@@ -19,7 +19,7 @@ from scipy.ndimage import distance_transform_edt
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "assets-source" / "cutouts"
 ASSETS = ROOT / "assets-source" / "stickers"
-EDGE_PX = 3  # on screen, in scene px
+EDGE_PX = 1.5  # on screen, in scene px (test 29 Nov: was 3)
 
 tokens = (ROOT / "app" / "tokens.css").read_text()
 edge_hex = re.search(r"--sticker-edge:\s*(#[0-9a-fA-F]{6})", tokens).group(1)

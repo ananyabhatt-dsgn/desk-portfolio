@@ -60,6 +60,18 @@
 
 /* Night glow (master doc §5, lighting accent 2): a faint warm light on the desk in front
    of the lamp shade, dark theme only, fading with the theme. Never takes a click. */
+/* Test 29 Nov (visual polish): by day the light falls off a little toward the edges of
+   the view, as in a photo of a desk, so it isn't lit flat like a scan. On the wood and mat
+   only, under every object. Fades out at night, where the lamp does the lighting. */
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse 72% 68% at 48% 46%, transparent 52%, rgba(42, 38, 34, 0.26) 100%);
+  opacity: var(--desk-shade-opacity);
+  pointer-events: none;
+}
+
 .glow {
   position: absolute;
   z-index: 1;

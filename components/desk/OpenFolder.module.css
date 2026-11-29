@@ -258,11 +258,12 @@
 .mark {
   position: absolute;
   left: calc(-5 * var(--u));
-  top: 8%;
+  top: 26%; /* test 29 Nov: swept through the lower part of the letters, a touch tilted */
   width: calc(100% + 10 * var(--u));
-  height: 92%;
+  height: 72%;
   fill: var(--hl);
   mix-blend-mode: multiply;
+  rotate: -0.8deg;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.15s ease-in;
 }
@@ -376,9 +377,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   cursor: pointer;
-  box-shadow:
-    var(--shadow-rest),
-    inset 0 0 0 1.5px var(--ink-fixed); /* the ink outline of a clickable vector object */
+  /* Test 29 Nov (visual polish): paper casts a soft shadow, not a hard block, and has no
+     ink outline; it still lifts on hover. Was --shadow-rest plus a 1.5px ink outline. */
+  box-shadow: var(--shadow-soft);
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   animation: shuffle-in 0.3s var(--ease-lift);
@@ -393,16 +394,12 @@
 .topPage:focus-visible {
   outline: none;
   transform: var(--lift-move);
-  box-shadow:
-    var(--shadow-hover),
-    inset 0 0 0 1.5px var(--ink-fixed);
+  box-shadow: var(--shadow-paper-lift);
 }
 @media (hover: hover) {
   .topPage:hover {
     transform: var(--lift-move);
-    box-shadow:
-      var(--shadow-hover),
-      inset 0 0 0 1.5px var(--ink-fixed);
+    box-shadow: var(--shadow-paper-lift);
   }
 }
 
