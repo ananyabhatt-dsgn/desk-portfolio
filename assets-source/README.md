@@ -10,10 +10,10 @@ Done (1 Nov, cut out from the photos in `source-photos/`; the lamp and iPod cut-
 - `ipod.png`: silver iPod nano, screen blanked (the live screen is drawn in code)
 - `earphones.png`: earphones with cable
 - `headshot.jpg`: ID card photo, cropped (aged treatment comes later, in code)
+- `highlighter-yellow.png`, `highlighter-orange.png`, `highlighter-pink.png` (29 Nov): cut from `source-photos/highlighters-pastel.jpg` by `npm run cut:highlighters`, then `npm run make:webp`
 
 Still to come:
 - Photos for the notice board polaroids, whenever they're ready
-- `highlighter-yellow.png`, `highlighter-pink.png`, `highlighter-orange.png`: optional; Claude Code can draw these instead
 
 Not needed: `board.png`. The framed green board is drawn in code (decided 1 Nov).
 

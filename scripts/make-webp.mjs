@@ -8,6 +8,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 const root = new URL("../", import.meta.url).pathname;
 const FILES = {
   "assets-source/cutouts/earphones.png": "public/assets/earphones.webp",
+  "assets-source/cutouts/highlighter-yellow.png": "public/assets/highlighter-yellow.webp",
+  "assets-source/cutouts/highlighter-orange.png": "public/assets/highlighter-orange.webp",
+  "assets-source/cutouts/highlighter-pink.png": "public/assets/highlighter-pink.webp",
   "assets-source/stickers/ipod-sticker.png": "public/assets/ipod-sticker.webp",
   "assets-source/stickers/lamp-desk-sticker.png": "public/assets/lamp-desk-sticker.webp",
   "assets-source/stickers/lamp-board-on-sticker.png": "public/assets/lamp-board-on-sticker.webp",

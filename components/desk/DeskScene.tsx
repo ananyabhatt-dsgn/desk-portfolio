@@ -8,7 +8,6 @@ import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
 import FolderStack, { folderPose } from "./FolderStack";
-import Highlighter from "./Highlighter";
 import IdBadgeDesk from "./IdBadgeDesk";
 import { ContactRows, IdCardBack } from "./IdCardFaces";
 import IdCardSpread from "./IdCardSpread";
@@ -183,7 +182,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <Highlighter colour="var(--highlighter-yellow)" />
+        <img src="/assets/highlighter-yellow.webp" alt="" loading="lazy" className={styles.fit} />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlP)}
@@ -191,7 +190,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <Highlighter colour="var(--highlighter-pink)" />
+        <img src="/assets/highlighter-pink.webp" alt="" loading="lazy" className={styles.fit} />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlO)}
@@ -199,7 +198,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <Highlighter colour="var(--highlighter-orange)" />
+        <img src="/assets/highlighter-orange.webp" alt="" loading="lazy" className={styles.fit} />
       </DeskObject>
 
       <DeskObject

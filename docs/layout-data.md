@@ -10,7 +10,7 @@ Ananya's approved object positions, exported from the Desk Layout Board and Mobi
 Sources: [Desk Layout Board](https://claude.ai/artifact/SqvgFU4qu2m5BZ9G4PNQt4), [Mobile Layout Board](https://claude.ai/artifact/Mxdk5aKTXqVr3EPLYPf5tP), full specs in the [Desk Portfolio Master Doc](https://claude.ai/artifact/RdaC9c4Qhf1Dwau6JGeTmd)
 
 ## Desktop: desk scene
-Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov), highlighters 244 × 62 px.
+Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov), highlighters 244 × 62 px (since 29 Nov the photo pens are a little slimmer and sit whole and centred in that box).
 
 | Object (id) | x px | y px | x cm | y cm | Rotation | Layer |
 | --- | --- | --- | --- | --- | --- | --- |

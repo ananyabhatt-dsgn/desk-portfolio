@@ -125,6 +125,12 @@
   height: 100%;
 }
 
+/* Photo cut-outs whose shape differs a little from their layout box (the highlighters,
+   29 Nov): shown whole and centred in it, never stretched */
+.rotor > img.fit {
+  object-fit: contain;
+}
+
 /* Decorative objects: soft shadow, no outline (guardrails Do 6). Clicks pass through
    them to the desk. */
 .soft {
