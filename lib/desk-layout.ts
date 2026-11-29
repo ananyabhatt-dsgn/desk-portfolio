@@ -22,9 +22,11 @@ export const DESK = {
   // 488px box centres it (1206, 100). About 80% of the base shows; the arm runs off the top.
   lamp: { x: 932.8, y: -145.3, w: 424.7, h: 416, rotation: 0, layer: 6 },
   about: { x: 592, y: 21, w: 48, h: 48, rotation: 0, layer: 7 },
-  hlY: { x: 985, y: 349, w: 244, h: 62, rotation: -45, layer: 2 },
-  hlP: { x: 1042, y: 423, w: 244, h: 62, rotation: -45, layer: 2 },
-  hlO: { x: 970, y: 434, w: 244, h: 62, rotation: -45, layer: 2 },
+  // 180px long since 29 Nov (Ananya: shorter than the iPod and the ID card, as real ones
+  // would be); the group drawn in around its old centre (1121, 433) by the same amount
+  hlY: { x: 1021, y: 371, w: 180, h: 46, rotation: -45, layer: 2 },
+  hlP: { x: 1063, y: 426, w: 180, h: 46, rotation: -45, layer: 2 },
+  hlO: { x: 1010, y: 434, w: 180, h: 46, rotation: -45, layer: 2 },
 } satisfies Record<string, Placement>;
 
 // The lamp's clickable area: the round base only, not the empty corners of its image box.

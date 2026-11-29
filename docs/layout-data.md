@@ -10,7 +10,7 @@ Ananya's approved object positions, exported from the Desk Layout Board and Mobi
 Sources: [Desk Layout Board](https://claude.ai/artifact/SqvgFU4qu2m5BZ9G4PNQt4), [Mobile Layout Board](https://claude.ai/artifact/Mxdk5aKTXqVr3EPLYPf5tP), full specs in the [Desk Portfolio Master Doc](https://claude.ai/artifact/RdaC9c4Qhf1Dwau6JGeTmd)
 
 ## Desktop: desk scene
-Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov), highlighters 244 × 62 px (since 29 Nov the photo pens are a little slimmer and sit whole and centred in that box).
+Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov), highlighters 180 × 46 px (29 Nov: photo cut-outs, made shorter than the iPod and ID card, the three drawn in around the same centre; they were 244 × 62).
 
 | Object (id) | x px | y px | x cm | y cm | Rotation | Layer |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,9 +21,9 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 | iPod (`ipod`), 100px wide | 21 | 550 | 1.1 | 28.4 | 10° | 5 |
 | Lamp base (`lamp`), 488px image box, ~290px visible base | 962 | -144 | 49.6 | -7.4 | 0° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
-| Yellow highlighter (`hlY`) | 985 | 349 | 50.8 | 18 | -45° | 2 |
-| Pink highlighter (`hlP`) | 1042 | 423 | 53.7 | 21.8 | -45° | 2 |
-| Orange highlighter (`hlO`, #EA9C50, softened from #FF9A3C 1 Nov) | 970 | 434 | 50 | 22.4 | -45° | 2 |
+| Yellow highlighter (`hlY`) | 1021 | 371 | 52.6 | 19.1 | -45° | 2 |
+| Pink highlighter (`hlP`) | 1063 | 426 | 54.8 | 22 | -45° | 2 |
+| Orange highlighter (`hlO`) | 1010 | 434 | 52.1 | 22.4 | -45° | 2 |
 
 ## Desktop: notice board scene
 Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 208 × 125 px. Red thread (#C8442F) runs pin to pin in this order: pol1, note1, pol2, pol3, note2, pol4. These items are the starting arrangement: polaroids, sticky notes and plain sheets are reusable components that Ananya duplicates and regroups into clusters (see the master doc, Notice board scene). Stage titles name life stages and stay blank until she writes them.
