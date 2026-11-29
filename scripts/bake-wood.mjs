@@ -21,7 +21,7 @@ const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 25
 
 function woodSvg({ from, to, streak }, isNight) {
   const [f, t, s] = [rgb(from), rgb(to), rgb(streak)];
-  const contrast = 2.4;
+  const contrast = 1.25; // route 1 test, 29 Nov: a calmer, illustrated grain (was 2.4)
   const fn = (ch) => {
     const slope = (t[ch] - f[ch]) * contrast;
     const intercept = f[ch] + (t[ch] - f[ch]) * (0.5 - contrast / 2);

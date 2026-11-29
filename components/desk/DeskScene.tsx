@@ -8,6 +8,7 @@ import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
 import FolderStack, { folderPose } from "./FolderStack";
+import { EarphonesDrawn, HighlighterDrawn, IpodDrawn, LampTop } from "./Drawn";
 import IdBadgeDesk from "./IdBadgeDesk";
 import { ContactRows, IdCardBack } from "./IdCardFaces";
 import IdCardSpread from "./IdCardSpread";
@@ -175,7 +176,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
       >
         {/* lazy: never fetched on the phone, where it is hidden */}
-        <img src="/assets/earphones.webp" alt="" loading="lazy" />
+        <EarphonesDrawn />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlY)}
@@ -183,7 +184,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <img src="/assets/highlighter-yellow.webp" alt="" loading="lazy" className={styles.fit} />
+        <HighlighterDrawn colour="#f3e48a" deep="#d9b92e" />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlP)}
@@ -191,7 +192,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <img src="/assets/highlighter-pink.webp" alt="" loading="lazy" className={styles.fit} />
+        <HighlighterDrawn colour="#f3aebf" deep="#d9607e" />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlO)}
@@ -199,7 +200,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <img src="/assets/highlighter-orange.webp" alt="" loading="lazy" className={styles.fit} />
+        <HighlighterDrawn colour="#f4b47c" deep="#e07a2c" />
       </DeskObject>
 
       <DeskObject
@@ -250,7 +251,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
         control={<IpodButton />}
       >
-        <img src="/assets/ipod-sticker.webp" alt="" />
+        <IpodDrawn />
         <IpodScreen />
       </DeskObject>
       <DeskObject
@@ -261,7 +262,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.lamp}
         control={<LampButton />}
       >
-        <img src="/assets/lamp-desk-sticker.webp" alt="" />
+        <LampTop />
       </DeskObject>
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
       {/* About me steps away while a folder is open: a click on the desk already goes back */}
