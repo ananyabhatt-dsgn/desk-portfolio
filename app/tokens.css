@@ -105,11 +105,17 @@
      to a warm near-black (design audit, 15 Nov), because ink on the walnut desk is 1.05:1
      and the shadows that mark what is clickable disappeared. */
   --shadow-ink: #2a2622;
-  --shadow-rest: -4px 4px 0 var(--shadow-ink);
-  --shadow-hover: -7px 7px 0 var(--shadow-ink);
-  --shadow-pressed: 0 0 0 var(--shadow-ink);
-  --shadow-soft: -2px 3px 6px rgba(42, 38, 34, var(--shadow-soft-opacity));
-  --shadow-soft-opacity: 0.25;
+  /* Test 29 Nov (one light): every object, clickable or not, casts the same kind of soft
+     shadow from one light at the top right; clickable ones lift into a longer shadow.
+     Were hard offsets: -4px 4px 0, -7px 7px 0, 0 0 0, and soft -2px 3px 6px. */
+  --shadow-rest: -4px 7px 12px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
+  --shadow-hover: -8px 14px 20px color-mix(in srgb, var(--shadow-ink) 34%, transparent);
+  --shadow-pressed: -1px 2px 4px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
+  --shadow-soft: -3px 6px 10px rgba(42, 38, 34, var(--shadow-soft-opacity));
+  /* Edges of drawn objects (folders, tabs, pills, badge case): a faint paper edge, not an
+     ink outline (test 29 Nov; was #2A2622) */
+  --edge-ink: color-mix(in srgb, var(--ink-fixed) 28%, transparent);
+  --shadow-soft-opacity: 0.3;
   /* Test 29 Nov: a sheet of paper lifted off the folder, a wider and softer shadow */
   --shadow-paper-lift: -5px 9px 16px rgba(42, 38, 34, calc(var(--shadow-soft-opacity) * 1.3));
 

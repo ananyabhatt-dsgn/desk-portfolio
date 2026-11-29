@@ -19,7 +19,7 @@ from scipy.ndimage import distance_transform_edt
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "assets-source" / "cutouts"
 ASSETS = ROOT / "assets-source" / "stickers"
-EDGE_PX = 1.5  # on screen, in scene px (test 29 Nov: was 3)
+EDGE_PX = 0.001  # test 29 Nov: no sticker edge, one treatment for every object (was 1.5, before that 3)
 
 tokens = (ROOT / "app" / "tokens.css").read_text()
 edge_hex = re.search(r"--sticker-edge:\s*(#[0-9a-fA-F]{6})", tokens).group(1)

@@ -280,7 +280,7 @@ export default function FolderStack({
                 <g className={styles.back}>
                   <path d={tabPath(i, true, step)} style={{ fill: colour }} />
                   <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
-                  <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
+                  <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--edge-ink)" }} />
                   <text
                     x={i * TAB_W + TAB_W / 2}
                     y={backTop(i, step) - (phone ? 6 : 8)}
@@ -353,7 +353,7 @@ function Panel({ d, colour }: { d: string; colour: string }) {
     <>
       <path d={d} style={{ fill: colour }} />
       <path d={d} fill="url(#folder-paper)" />
-      <path d={d} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink-fixed)" }} />
+      <path d={d} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--edge-ink)" }} />
     </>
   );
 }

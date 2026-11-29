@@ -134,7 +134,7 @@
   background-color: var(--folder);
   background-image: url("/textures/paper-fibre.webp");
   background-size: calc(294 * var(--u));
-  border: 1.5px solid var(--ink-fixed);
+  border: 1.5px solid var(--edge-ink);
 }
 
 /* "close folder" hangs over the top-left corner of the left panel */
@@ -303,7 +303,7 @@
   text-decoration: none;
   height: max(48 * var(--u), 44px);
   padding: 0 calc(22 * var(--u));
-  border: 1.5px solid var(--ink-fixed);
+  border: 1.5px solid var(--edge-ink);
   border-radius: 999px;
   background: var(--paper);
   color: var(--ink-fixed);

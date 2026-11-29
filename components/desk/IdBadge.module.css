@@ -82,12 +82,12 @@
 }
 .metal {
   fill: var(--metal);
-  stroke: var(--ink-fixed);
+  stroke: var(--edge-ink);
   stroke-width: 1.2;
 }
 .metalDark {
   fill: var(--metal-dark);
-  stroke: var(--ink-fixed);
+  stroke: var(--edge-ink);
   stroke-width: 1.2;
 }
 .hole {
@@ -114,7 +114,7 @@
 .case {
   position: relative;
   padding: var(--rim);
-  border: 1.5px solid var(--ink-fixed);
+  border: 1.5px solid var(--edge-ink);
   border-radius: 14px;
   background: var(--metal);
   backface-visibility: hidden;
@@ -156,7 +156,7 @@
   width: 64px;
   height: 18px;
   margin-left: -32px;
-  border: 1.5px solid var(--ink-fixed);
+  border: 1.5px solid var(--edge-ink);
   border-bottom: 0;
   border-radius: 7px 7px 0 0;
   background: var(--metal);

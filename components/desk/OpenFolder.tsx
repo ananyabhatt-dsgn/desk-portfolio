@@ -229,7 +229,7 @@ function PanelShape({ d }: { d: string }) {
         strokeWidth={1.5}
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
-        style={{ fill: "none", stroke: "var(--ink-fixed)" }}
+        style={{ fill: "none", stroke: "var(--edge-ink)" }}
       />
     </>
   );

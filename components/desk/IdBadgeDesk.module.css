@@ -24,7 +24,7 @@
   stroke-linejoin: round;
 }
 .strapEdge {
-  stroke: var(--ink-fixed);
+  stroke: var(--edge-ink);
   stroke-width: 17;
 }
 .strap {
@@ -43,7 +43,7 @@
 
 .metal {
   fill: var(--metal);
-  stroke: var(--ink-fixed);
+  stroke: var(--edge-ink);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }

@@ -23,7 +23,7 @@
   width: max(48 * var(--u), 44px);
   height: max(48 * var(--u), 44px);
   padding: 0;
-  border: 1.5px solid var(--ink-fixed);
+  border: 1.5px solid var(--edge-ink);
   border-radius: 50%;
   background: var(--paper);
   color: var(--ink-fixed);
