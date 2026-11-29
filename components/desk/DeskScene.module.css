@@ -439,9 +439,15 @@
   z-index: 9; /* over every object, under the open folder and the ID card */
   mix-blend-mode: multiply;
 }
-/* The drawn lamp and highlighters stand in only at night */
+/* The drawn lamp and highlighters stand in only at night (desktop only: the phone desk has
+   no renders yet, so it keeps its drawn lamp by day) */
 .dayHidden {
   opacity: calc(1 - var(--desk-shade-opacity));
+}
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .dayHidden {
+    opacity: 1;
+  }
 }
 
 /* Objects whose day picture is a render carry its shadow already: no drawn shadow by day */
