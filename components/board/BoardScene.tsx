@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, boardClusters, pinPosition, sizeOf } from "@/lib/board-layout";
 import { switchTheme, useTheme } from "@/lib/useTheme";
 import { isPhone, usePhone } from "@/lib/viewport";
+import { useNightRenders } from "@/lib/useNightRenders";
 import DeskObject from "../desk/DeskObject";
 import PillButton from "../desk/PillButton";
 import { Settings } from "../desk/ViewControls";
@@ -38,6 +39,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   // a moment after the page has loaded, or at once if the visitor heads up here first,
   // so they don't slow the desk down on a phone connection (speed check, 16 Nov)
   const [warm, setWarm] = useState(false);
+  const night = useNightRenders();
   useEffect(() => {
     if (active) setWarm(true);
   }, [active]);
@@ -165,6 +167,23 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
       <div className={styles.stage}>
         <div ref={world} className={styles.world}>
           <div className={styles.wall} aria-hidden="true" />
+          {/* Rendered board (30 Nov): the same room as the desk, lit by the window by day
+              and the lamp at night (scripts/render-board-test.py). Each layer drifts with
+              the mouse like the drawn one it covers. */}
+          {warm && (
+            <>
+              <img className={`${styles.rLayer} ${styles.rWall} render-day`} src="/render/board-wall.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+              <img className={`${styles.rLayer} ${styles.rDesk} render-day`} src="/render/board-desk.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+              <img className={`${styles.rLayer} ${styles.rBoard} render-day`} src="/render/board-board.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+              {night && (
+                <>
+                  <img className={`${styles.rLayer} ${styles.rWall} render-night`} src="/render/board-wall-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+                  <img className={`${styles.rLayer} ${styles.rDesk} render-night`} src="/render/board-desk-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+                  <img className={`${styles.rLayer} ${styles.rBoard} render-night`} src="/render/board-board-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+                </>
+              )}
+            </>
+          )}
           {/* The desk's far edge, carried down to the bottom of the screen so the lamp always
               stands on it, however tall the window */}
           <div
@@ -237,7 +256,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
                     key={item.id}
                     at={{ x: item.x, y: item.y, w, h, rotation: item.rotation, layer: item.layer }}
                     elevation="soft"
-                    className={styles.clusterItem}
+                    className={`${styles.clusterItem} ${warm ? deskStyles.rendered : ""}`}
                     control={
                       !phone && (
                         <button
@@ -261,9 +280,17 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
             </div>
           ))}
 
+          {/* the light falling on the pinned cards, laid over them */}
+          {warm && (
+            <>
+              <img className={`${styles.rLayer} ${styles.rCards} render-day`} src="/render/board-cards.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+              {night && <img className={`${styles.rLayer} ${styles.rCards} render-night`} src="/render/board-cards-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />}
+            </>
+          )}
+
           <ThreadAndPins />
 
-          <BoardLamp warm={warm} />
+          <BoardLamp warm={warm} night={night} />
           <svg width="0" height="0" className={styles.defs} aria-hidden="true">
             <clipPath id="board-lamp-shape" clipPathUnits="objectBoundingBox">
               {/* shade, arm, base: traced from the 436 × 674 photo */}
@@ -321,13 +348,13 @@ function ThreadAndPins() {
 // Board lamp (lamp2): front view. The on photo (lined up with the off one, 2 Nov) fades in
 // with the theme and the off one fades out, so only one lamp ever shows. Any
 // visible part switches light and dark; the clickable shape follows the lamp's outline.
-function BoardLamp({ warm }: { warm: boolean }) {
+function BoardLamp({ warm, night }: { warm: boolean; night: boolean }) {
   const label = useTheme() === "dark" ? "Turn lamp off" : "Turn lamp on";
   return (
     <DeskObject
       at={BOARD.lamp}
       elevation="lift"
-      className={styles.near}
+      className={`${styles.near} ${warm ? deskStyles.rendered : ""}`}
       control={
         <button
           type="button"
@@ -344,10 +371,11 @@ function BoardLamp({ warm }: { warm: boolean }) {
         />
       }
     >
+      {/* the rendered lamp (30 Nov): one model with the desk's lamp, day and night */}
       {warm && (
         <>
-          <img src="/assets/lamp-board-off-sticker.webp" alt="" className={styles.lampOff} />
-          <img src="/assets/lamp-board-on-sticker.webp" alt="" className={styles.lampOn} />
+          <img src="/render/board-lamp.webp" alt="" className={`${styles.lampRender} render-day`} />
+          {night && <img src="/render/board-lamp-night.webp" alt="" className={`${styles.lampRender} render-night`} />}
         </>
       )}
     </DeskObject>

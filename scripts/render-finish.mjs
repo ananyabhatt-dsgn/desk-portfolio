@@ -38,3 +38,18 @@ for (const f of ["bg", "lamp", ...objects]) {
   const img = f === "bg" ? grade(sharp(night).removeAlpha(), false) : grade(sharp(night));
   await img.webp({ quality: f === "bg" ? 86 : 88, alphaQuality: 90 }).toFile(out + f + "-night.webp");
 }
+
+// The notice board (30 Nov): its layers by day and at night. The card layer is the light on
+// white cards, laid over the live cards (multiply): the cards' own white taken out, no grade.
+for (const t of ["", "-night"]) {
+  for (const f of ["board-wall", "board-board", "board-desk", "board-lamp"]) {
+    const p = src + f + t + ".png";
+    if (!has(p)) continue;
+    const img = f === "board-wall" ? grade(sharp(p).removeAlpha(), false) : grade(sharp(p));
+    await img.webp({ quality: 86, alphaQuality: 90 }).toFile(out + f + t + ".webp");
+  }
+  const c = src + "board-cards" + t + ".png";
+  if (has(c)) {
+    await sharp(c).linear([1 / 0.85, 1 / 0.85, 1 / 0.85, 1], [0, 0, 0, 0]).webp({ quality: 84, alphaQuality: 90 }).toFile(out + "board-cards" + t + ".webp");
+  }
+}

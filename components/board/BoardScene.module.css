@@ -319,3 +319,49 @@
 .near {
   translate: calc(var(--mx, 0) * -22 * var(--u)) calc(var(--my, 0) * -12 * var(--u));
 }
+
+/* Rendered board (30 Nov). The renders cover scene x -120 to 1400, y -60 to 1000 and
+   drift with the mouse like the drawn layers they replace, which are hidden once loaded */
+.rLayer {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.rWall {
+  z-index: 0;
+  translate: calc(var(--mx, 0) * -4 * var(--u)) calc(var(--my, 0) * -2 * var(--u));
+}
+.rBoard {
+  z-index: 1;
+  translate: calc(var(--mx, 0) * -9 * var(--u)) calc(var(--my, 0) * -5 * var(--u));
+}
+.rDesk {
+  z-index: 1;
+  translate: calc(var(--mx, 0) * -22 * var(--u)) calc(var(--my, 0) * -12 * var(--u));
+}
+/* the light on the cards: over the cards (layers 3 and 4), under the thread and pins */
+.rCards {
+  z-index: 5;
+  mix-blend-mode: multiply;
+  translate: calc(var(--mx, 0) * -9 * var(--u)) calc(var(--my, 0) * -5 * var(--u));
+}
+.scene[data-warm] .wall,
+.scene[data-warm] .deskStrip,
+.scene[data-warm] .frame,
+.scene[data-warm] .pool {
+  opacity: 0;
+}
+/* the pins' shadows are in the render */
+.scene[data-warm] .pinShadow {
+  display: none;
+}
+.lampRender {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* while a group is zoomed its cards are off the board, so the light laid over them goes too */
+.scene:has(.cluster[data-zoomed="true"]) .rCards {
+  opacity: 0;
+}
