@@ -9,17 +9,7 @@ const root = new URL("../", import.meta.url).pathname;
 const src = root + "assets-source/render/out/";
 const out = root + "public/render/";
 
-const LIFT = 1.04; // the renders a touch brighter, all by the same amount, closer to the site's daylight
-// Ananya, 29 Nov: "more vibrant, it looks faded": richer colour and a little more contrast
-const SAT = 1.15; // 1.38 until the exposure fix (30 Nov), which made it garish
-// contrast on the colour only, never on the see-through edges and shadows
-const grade = (img, alpha = true) => img.modulate({ brightness: LIFT, saturation: SAT }).linear(alpha ? [1.08, 1.08, 1.08, 1] : 1.08, alpha ? [-10, -10, -10, 0] : -10);
-// Day (30 Nov, Ananya: "daytime when the entire room is lit and bright rather than
-// yellowish", after the Oryzo reference): clean daylight, a touch brighter, the warm cast of
-// the render's sun taken out (less red, a little more blue)
-const DAY_WB = [0.95, 1.0, 1.06];
-const day = (img, alpha = true) =>
-  grade(img, alpha).modulate({ brightness: 1.11 }).linear(alpha ? [...DAY_WB, 1] : DAY_WB, alpha ? [0, 0, 0, 0] : [0, 0, 0]);
+import { grade, day } from "./render-grade.mjs";
 await day(sharp(src + "bg.png").removeAlpha(), false).webp({ quality: 86 }).toFile(out + "bg.webp");
 await day(sharp(src + "lamp.png")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp.webp");
 
