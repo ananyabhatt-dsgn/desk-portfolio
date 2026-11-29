@@ -276,6 +276,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       >
         <LampTop className={styles.dayHidden} />
       </DeskObject>
+      {/* Soft focus toward the screen edges (30 Nov, after Ananya's Oryzo reference), like a
+          camera lens, so the folders hold the eye. Under the "about me" button, so it stays sharp */}
+      <div className={`${styles.softFocus} ${styles.desktopOnly}`} aria-hidden="true" />
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
       {/* About me steps away while a folder is open: a click on the desk already goes back */}
       <DeskObject

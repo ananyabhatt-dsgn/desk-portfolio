@@ -468,3 +468,22 @@
 .glow {
   display: none;
 }
+
+/* Soft focus toward the edges (30 Nov): a gentle lens blur that grows from nothing around the
+   folder stack to a slight blur at the corners. Above the desk objects (layer 7), below the
+   about me button, the open folder and the ID card view. */
+.softFocus {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(2.2px);
+  backdrop-filter: blur(2.2px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 66% at 47% 57%, transparent 58%, rgba(0, 0, 0, 0.6) 82%, #000 100%);
+  mask-image: radial-gradient(ellipse 62% 66% at 47% 57%, transparent 58%, rgba(0, 0, 0, 0.6) 82%, #000 100%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .softFocus {
+    display: none;
+  }
+}
