@@ -10,12 +10,12 @@ const useUid = () => `d${useId().replace(/[^\w-]/g, "")}`;
 
 // The desk lamp seen from above: a weighted round base in steps, the arm rising from the
 // hub and running off the top left of the view. Box 424.7 × 416; base centre 273.2, 245.3.
-export function LampTop() {
+export function LampTop({ className }: { className?: string }) {
   const id = useUid();
   const cx = 273.2;
   const cy = 245.3;
   return (
-    <svg viewBox="0 0 424.7 416" aria-hidden="true">
+    <svg viewBox="0 0 424.7 416" aria-hidden="true" className={className}>
       <defs>
         <radialGradient id={`${id}b`} cx="68%" cy="30%" r="80%">
           <stop offset="0" stopColor="#4a4540" />
@@ -131,10 +131,10 @@ export function EarphonesDrawn() {
 }
 
 // A pastel highlighter with a clear cap, cap to the right. Box 180 × 46.
-export function HighlighterDrawn({ colour, deep }: { colour: string; deep: string }) {
+export function HighlighterDrawn({ colour, deep, className }: { colour: string; deep: string; className?: string }) {
   const id = useUid();
   return (
-    <svg viewBox="0 0 180 46" aria-hidden="true">
+    <svg viewBox="0 0 180 46" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" stopOpacity={0.45} />

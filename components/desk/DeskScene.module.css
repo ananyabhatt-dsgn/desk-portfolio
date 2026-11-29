@@ -417,3 +417,29 @@
   position: absolute;
   inset: 0;
 }
+
+/* Rendered-images test (29 Nov). Every render covers scene x -400 to 1680, y 0 to 1100.
+   They show by day (--desk-shade-opacity is 1 by day, 0 at night); at night the drawn
+   desk underneath shows again. */
+.render {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--ox, 0px) - 400 * var(--u));
+  top: 0;
+  width: calc(2080 * var(--u));
+  height: calc(1100 * var(--u));
+  max-width: none;
+  opacity: var(--desk-shade-opacity);
+  pointer-events: none;
+}
+.renderLamp {
+  z-index: 6; /* the lamp's own layer */
+}
+.renderLight {
+  z-index: 9; /* over every object, under the open folder and the ID card */
+  mix-blend-mode: multiply;
+}
+/* The drawn lamp and highlighters stand in only at night */
+.dayHidden {
+  opacity: calc(1 - var(--desk-shade-opacity));
+}

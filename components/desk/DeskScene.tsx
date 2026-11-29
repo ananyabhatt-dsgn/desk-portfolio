@@ -164,6 +164,10 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       <div className={`${styles.mat} ${styles.mobileOnly}`}>
         <CuttingMat widthCm={45} heightCm={60} pxPerCm={14.4} labelEvery={2} />
       </div>
+      {/* Rendered-images test (29 Nov): by day, the wood, mat and highlighters come from
+          one Blender render lit by one sun; the lamp is its own render with its shadow;
+          the leaf light lies over the whole desk. At night the drawn desk shows again. */}
+      <img className={`${styles.render} ${styles.desktopOnly}`} src="/render/bg.webp" alt="" aria-hidden="true" />
       <div className={styles.shade} aria-hidden="true" />
       <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
       <div className={`${styles.glowMobile} ${styles.mobileOnly}`} aria-hidden="true" />
@@ -184,7 +188,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <HighlighterDrawn colour="#f3e48a" deep="#d9b92e" />
+        <HighlighterDrawn className={styles.dayHidden} colour="#f3e48a" deep="#d9b92e" />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlP)}
@@ -192,7 +196,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <HighlighterDrawn colour="#f3aebf" deep="#d9607e" />
+        <HighlighterDrawn className={styles.dayHidden} colour="#f3aebf" deep="#d9607e" />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlO)}
@@ -200,7 +204,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         className={`${sweepClass(1)} ${styles.desktopOnly}`}
         settle={settle.phase.highlighters}
       >
-        <HighlighterDrawn colour="#f4b47c" deep="#e07a2c" />
+        <HighlighterDrawn className={styles.dayHidden} colour="#f4b47c" deep="#e07a2c" />
       </DeskObject>
 
       <DeskObject
@@ -262,7 +266,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.lamp}
         control={<LampButton />}
       >
-        <LampTop />
+        <LampTop className={styles.dayHidden} />
       </DeskObject>
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
       {/* About me steps away while a folder is open: a click on the desk already goes back */}
@@ -276,6 +280,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <AboutMeButton onClick={onAboutMe} cue={settle.aboutCue} />
       </DeskObject>
 
+      <img className={`${styles.render} ${styles.renderLamp} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" />
+      <img className={`${styles.render} ${styles.renderLight} ${styles.desktopOnly}`} src="/render/light.webp" alt="" aria-hidden="true" />
       {open &&
         (open.phone ? (
           <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} />
