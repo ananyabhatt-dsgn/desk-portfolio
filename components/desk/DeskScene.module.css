@@ -443,11 +443,6 @@
   mix-blend-mode: multiply;
   opacity: var(--desk-shade-opacity); /* the sun's leaves simply fade with the daylight */
 }
-/* The warm lift where the sun lands (30 Nov): soft-light, so it warms and lifts the colours
-   without washing out the darks */
-.renderSun {
-  mix-blend-mode: soft-light;
-}
 /* The drawn lamp and highlighters are a fallback under the day and night renders (desktop
    only: the phone desk has no renders yet, so it keeps its drawn lamp) */
 .dayHidden {

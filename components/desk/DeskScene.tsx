@@ -291,7 +291,6 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       <img className={`${styles.render} ${styles.renderLamp} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" />
       {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" />}
       <img className={`${styles.render} ${styles.renderLight} ${styles.desktopOnly}`} src="/render/light.webp" alt="" aria-hidden="true" />
-      <img className={`${styles.render} ${styles.renderLight} ${styles.renderSun} ${styles.desktopOnly}`} src="/render/sun.webp" alt="" aria-hidden="true" />
       {open &&
         (open.phone ? (
           <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} />
