@@ -256,7 +256,8 @@ export default function FolderStack({
             <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
               <g transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
                 <g className={styles.back}>
-                  <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} />
+                  {!phone && <image className="render-day" href={`/render/folder-${i}-back.webp`} {...RENDER_BOX} />}
+                  <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} className={phone ? undefined : "drawn-day"} />
                 </g>
                 {layout.map((s) => (
                   <g
@@ -278,9 +279,19 @@ export default function FolderStack({
                   </g>
                 ))}
                 <g className={styles.back}>
-                  <path d={tabPath(i, true, step)} style={{ fill: colour }} />
-                  <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
-                  <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--edge-ink)" }} />
+                  {!phone && (
+                    <>
+                      <clipPath id={`tab-clip-${i}`}>
+                        <path d={tabPath(i, true, step)} />
+                      </clipPath>
+                      <image className="render-day" href={`/render/folder-${i}-back.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />
+                    </>
+                  )}
+                  <g className={phone ? undefined : "drawn-day"}>
+                    <path d={tabPath(i, true, step)} style={{ fill: colour }} />
+                    <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
+                    <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--edge-ink)" }} />
+                  </g>
                   <text
                     x={i * TAB_W + TAB_W / 2}
                     y={backTop(i, step) - (phone ? 6 : 8)}
@@ -298,7 +309,8 @@ export default function FolderStack({
             <div className={styles.nudge} style={{ translate: `calc(${dx} * var(--u)) 0`, rotate: `${rot}deg`, transformOrigin: `50% ${pct(cy)}` }}>
               <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
                 <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
-                  <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} />
+                  {!phone && <image className="render-day" href={`/render/folder-${i}-cover.webp`} {...RENDER_BOX} />}
+                  <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} className={phone ? undefined : "drawn-day"} />
                   {i === 0 && <FolderStamp upright={phone} />}
                 </svg>
               </div>
@@ -348,12 +360,16 @@ export default function FolderStack({
 }
 
 // A folder panel: fill colour, paper texture, ink outline
-function Panel({ d, colour }: { d: string; colour: string }) {
+function Panel({ d, colour, className }: { d: string; colour: string; className?: string }) {
   return (
-    <>
+    <g className={className}>
       <path d={d} style={{ fill: colour }} />
       <path d={d} fill="url(#folder-paper)" />
       <path d={d} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--edge-ink)" }} />
-    </>
+    </g>
   );
 }
+
+// Rendered-images test (29 Nov): each folder's back panel and front flap, rendered in
+// Blender over folder x -40 to 632, y -138 to 496 (scripts/render-objects-test.py)
+const RENDER_BOX = { x: -40, y: -138, width: 672, height: 634 };

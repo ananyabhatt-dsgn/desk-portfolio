@@ -443,3 +443,8 @@
 .dayHidden {
   opacity: calc(1 - var(--desk-shade-opacity));
 }
+
+/* Objects whose day picture is a render carry its shadow already: no drawn shadow by day */
+:global(html:not([data-theme="dark"])) .rendered .shadow {
+  filter: none !important;
+}

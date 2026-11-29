@@ -51,10 +51,10 @@ export function LampTop({ className }: { className?: string }) {
 
 // The silver iPod nano, face up. Box 100 × 213. The black glass matches where the lit
 // screen (IpodScreen) sits: x 11.2 to 88.8, y 11.3 to 122.2.
-export function IpodDrawn() {
+export function IpodDrawn({ className }: { className?: string }) {
   const id = useUid();
   return (
-    <svg viewBox="0 0 100 213" aria-hidden="true">
+    <svg viewBox="0 0 100 213" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id={`${id}b`} x1="1" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#eeedea" />
@@ -94,7 +94,7 @@ export function IpodDrawn() {
 
 // White earphones with their cable, lying loose. Box 199 × 477; the cable ends at the
 // bottom, where it runs on to the iPod.
-export function EarphonesDrawn() {
+export function EarphonesDrawn({ className }: { className?: string }) {
   const id = useUid();
   const bud = (x: number, y: number, turn: number) => (
     <g transform={`translate(${x} ${y}) rotate(${turn})`}>
@@ -105,7 +105,7 @@ export function EarphonesDrawn() {
     </g>
   );
   return (
-    <svg viewBox="0 0 199 477" aria-hidden="true" overflow="visible">
+    <svg viewBox="0 0 199 477" aria-hidden="true" overflow="visible" className={className}>
       <defs>
         <radialGradient id={`${id}h`} cx="65%" cy="30%" r="80%">
           <stop offset="0" stopColor="#ffffff" />

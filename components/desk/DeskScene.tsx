@@ -176,11 +176,12 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       <DeskObject
         at={sweep("ipod", DESK.earphones)}
         elevation="soft"
-        className={`${sweepClass(3)} ${styles.desktopOnly}`}
+        className={`${sweepClass(3)} ${styles.desktopOnly} ${styles.rendered}`}
         settle={settle.phase.ipod}
       >
         {/* lazy: never fetched on the phone, where it is hidden */}
-        <EarphonesDrawn />
+        <img className="render-day" src="/render/earphones.webp" alt="" loading="lazy" style={{ position: "absolute", left: `${(-40 / 199) * 100}%`, top: `${(-30 / 477) * 100}%`, width: `${(280 / 199) * 100}%`, height: `${(530 / 477) * 100}%`, maxWidth: "none" }} />
+        <EarphonesDrawn className="drawn-day" />
       </DeskObject>
       <DeskObject
         at={sweep("highlighters", DESK.hlY)}
@@ -211,7 +212,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         at={DESK.folders}
         atMobile={DESK_MOBILE.folders}
         elevation="lift"
-        className={styles.stack}
+        className={`${styles.stack} ${styles.rendered}`}
         inert={isOpen || cardOpen}
         settle={settle.phase.folders}
       >
@@ -223,7 +224,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         at={sweep("idcard", DESK.idcard)}
         atMobile={DESK_MOBILE.idcard}
         elevation="lift"
-        className={sweepClass(2)}
+        className={`${sweepClass(2)} ${styles.rendered}`}
         inert={isOpen || cardOpen}
         settle={settle.phase.idcard}
         control={
@@ -250,12 +251,13 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         at={{ ...sweep("ipod", DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
         atMobile={DESK_MOBILE.ipod}
         elevation="lift"
-        className={`${sweepClass(3)} ${settle.ipodCue ? styles.cue : ""}`}
+        className={`${sweepClass(3)} ${settle.ipodCue ? styles.cue : ""} ${styles.rendered}`}
         inert={cardOpen}
         settle={settle.phase.ipod}
         control={<IpodButton />}
       >
-        <IpodDrawn />
+        <img className="render-day" src="/render/ipod.webp" alt="" style={{ position: "absolute", left: "-20%", top: `${(-20 / 213) * 100}%`, width: "140%", height: `${(253 / 213) * 100}%`, maxWidth: "none" }} />
+        <IpodDrawn className="drawn-day" />
         <IpodScreen />
       </DeskObject>
       <DeskObject

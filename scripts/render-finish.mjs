@@ -9,8 +9,13 @@ const root = new URL("../", import.meta.url).pathname;
 const src = root + "assets-source/render/out/";
 const out = root + "public/render/";
 
-await sharp(src + "bg.png").webp({ quality: 86 }).toFile(out + "bg.webp");
-await sharp(src + "lamp.png").webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp.webp");
+const LIFT = 1.08; // the renders a touch brighter, all by the same amount, closer to the site's daylight
+// Ananya, 29 Nov: "more vibrant, it looks faded": richer colour and a little more contrast
+const SAT = 1.38;
+// contrast on the colour only, never on the see-through edges and shadows
+const grade = (img, alpha = true) => img.modulate({ brightness: LIFT, saturation: SAT }).linear(alpha ? [1.08, 1.08, 1.08, 1] : 1.08, alpha ? [-10, -10, -10, 0] : -10);
+await grade(sharp(src + "bg.png").removeAlpha(), false).webp({ quality: 86 }).toFile(out + "bg.webp");
+await grade(sharp(src + "lamp.png")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp.webp");
 
 const { data, info } = await sharp(src + "light.png").greyscale().raw().toBuffer({ resolveWithObject: true });
 const { width: W, height: H } = info;
@@ -31,7 +36,9 @@ for (let y = 0; y < H; y++) {
   }
 }
 await sharp(rgb, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 80 }).toFile(out + "light.webp");
-for (const f of ["bg", "lamp", "light"]) {
-  const m = await sharp(out + f + ".webp").metadata();
-  console.log(f, m.width, m.height, (m.size / 1024).toFixed(0) + " KB");
+// Part 2: the objects, each on its own see-through image
+const objects = ["ipod", "earphones", "badge-strap", "badge-case"];
+for (let i = 0; i < 4; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
+for (const f of objects) {
+  await grade(sharp(src + f + ".png")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
 }

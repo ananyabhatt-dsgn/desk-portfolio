@@ -23,11 +23,15 @@ export default function IdBadgeDesk({ back }: { back: ReactNode }) {
   return (
     <div className={styles.badge}>
       <svg className={styles.art} viewBox={`0 0 ${BADGE.w} ${BADGE.h}`} aria-hidden="true">
+        {/* Rendered-images test (29 Nov): the strap rendered in Blender, by day */}
+        <image className="render-day" href="/render/badge-strap.webp" x={40} y={-80} width={430} height={170} />
         {/* Strap: an ink edge, the woven fabric, and a stitched seam down each side */}
-        <path d={COIL} className={styles.strapEdge} />
-        <path d={COIL} className={styles.strap} />
-        <path d={COIL} className={styles.stitches} />
-        <path d={COIL} className={styles.strapMiddle} />
+        <g className="drawn-day">
+          <path d={COIL} className={styles.strapEdge} />
+          <path d={COIL} className={styles.strap} />
+          <path d={COIL} className={styles.stitches} />
+          <path d={COIL} className={styles.strapMiddle} />
+        </g>
       </svg>
 
       {back}
@@ -38,10 +42,14 @@ export default function IdBadgeDesk({ back }: { back: ReactNode }) {
             <rect {...CARD} rx={4} />
           </clipPath>
         </defs>
+        {/* Rendered-images test (29 Nov): case rim, tab and clip rendered in Blender, by day */}
+        <image className="render-day" href="/render/badge-case.webp" x={-20} y={-40} width={190} height={290} />
         {/* The tab the clip bites, then the metal rim */}
-        <rect x={50} y={-8} width={43} height={12} rx={4} className={styles.metal} />
-        <rect x={58} y={-5} width={27} height={3.5} rx={1.75} className={styles.metalDark} />
-        <rect x={0} y={0} width={BADGE.w} height={BADGE.h} rx={8} className={styles.metal} />
+        <g className="drawn-day">
+          <rect x={50} y={-8} width={43} height={12} rx={4} className={styles.metal} />
+          <rect x={58} y={-5} width={27} height={3.5} rx={1.75} className={styles.metalDark} />
+          <rect x={0} y={0} width={BADGE.w} height={BADGE.h} rx={8} className={styles.metal} />
+        </g>
 
         <IdCardFront {...CARD} />
 
@@ -50,7 +58,7 @@ export default function IdBadgeDesk({ back }: { back: ReactNode }) {
         <rect x={BADGE.w - 6.5} y={72} width={5} height={80} rx={2} className={styles.grip} />
         <polygon points="84,6 112,6 45,214 17,214" className={styles.glare} clipPath="url(#badge-desk-window)" />
 
-        <BadgeClip x={62.5} y={-24} width={18} height={29} />
+        <BadgeClip x={62.5} y={-24} width={18} height={29} className="drawn-day" />
       </svg>
     </div>
   );

@@ -1,0 +1,309 @@
+"""Rendered-images test, part 2 (29 Nov): the folders, iPod, earphones and ID badge.
+
+Same sun, sky and camera as scripts/render-desk-test.py. Each object is rendered on its
+own, straight down, with its soft shadow on a see-through background, in the object's own
+drawing coordinates (scene px), so the site can lay each image exactly where the drawing
+was and keep every movement (peek, open, sweep). The site turns some objects (the stack
+-3deg, the iPod 10deg...); each is rendered with the sun turned the other way by the same
+amount, so once the site turns it, its shadow falls bottom left like everything else.
+
+Outlines come from assets-source/render/geometry.json (exported from the page).
+Run: /Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/render-objects-test.py
+"""
+import json
+import math
+from pathlib import Path
+
+import bpy
+from mathutils import Euler, Vector
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "assets-source" / "render"
+OUT = SRC / "out"
+OUT.mkdir(parents=True, exist_ok=True)
+GEO = json.loads((SRC / "geometry.json").read_text())
+SAMPLES = 64
+SUN_DIR = Vector((-0.55, -0.45, -1.3)).normalized()
+
+
+def P(x, y, z=0.0):
+    """Drawing px (y down) to Blender units (y up)."""
+    return Vector((x / 100, -y / 100, z))
+
+
+def srgb(hexstr):
+    def ch(v):
+        c = int(v, 16) / 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    h = hexstr.lstrip("#")
+    return (ch(h[0:2]), ch(h[2:4]), ch(h[4:6]))
+
+
+def rgb_css(s):
+    r, g, b = [int(v) for v in s[s.index("(") + 1 : s.index(")")].split(",")[:3]]
+    return srgb(f"{r:02x}{g:02x}{b:02x}")
+
+
+# ---------- scene ----------
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+try:
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type = "METAL"
+    prefs.get_devices()
+    for d in prefs.devices:
+        d.use = True
+    scene.cycles.device = "GPU"
+except Exception as e:
+    print("GPU not available:", e)
+scene.cycles.samples = SAMPLES
+scene.cycles.use_denoising = True
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGBA"
+scene.render.film_transparent = True
+scene.view_settings.view_transform = "Standard"
+
+cam_data = bpy.data.cameras.new("cam")
+cam_data.type = "ORTHO"
+cam_data.clip_end = 200
+cam = bpy.data.objects.new("cam", cam_data)
+scene.collection.objects.link(cam)
+scene.camera = cam
+
+sun_data = bpy.data.lights.new("sun", "SUN")
+sun_data.energy = 0.85
+sun_data.angle = math.radians(3.5)
+sun_data.color = (1.0, 0.9, 0.78)
+sun = bpy.data.objects.new("sun", sun_data)
+scene.collection.objects.link(sun)
+
+world = bpy.data.worlds.new("world")
+world.use_nodes = True
+world.node_tree.nodes["Background"].inputs[0].default_value = (0.62, 0.67, 0.78, 1)
+world.node_tree.nodes["Background"].inputs[1].default_value = 0.42
+scene.world = world
+
+bpy.ops.mesh.primitive_plane_add(size=1)
+ground = bpy.context.object
+ground.scale = (60, 60, 1)
+ground.is_shadow_catcher = True
+
+
+def material(name, color, rough=0.5, metallic=0.0, coat=0.0, texture=None, tex_tile=2.56):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (*color, 1)
+    p.inputs["Roughness"].default_value = rough
+    p.inputs["Metallic"].default_value = metallic
+    if coat:
+        p.inputs["Coat Weight"].default_value = coat
+    if texture:  # the site's paper fibre, laid over the colour where it has grain
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(str(texture))
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1 / tex_tile, 1 / tex_tile, 1)
+        nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["A"].default_value = (*color, 1)
+        half = nt.nodes.new("ShaderNodeMath")
+        half.operation = "MULTIPLY"
+        half.inputs[1].default_value = 0.5  # the fibre shows, without greying the colour
+        nt.links.new(tex.outputs["Alpha"], half.inputs[0])
+        nt.links.new(half.outputs["Value"], mix.inputs["Factor"])
+        nt.links.new(tex.outputs["Color"], mix.inputs["B"])
+        nt.links.new(mix.outputs["Result"], p.inputs["Base Color"])
+    return m
+
+
+def slab(name, pts, z, thick, mat, bevel=0.0):
+    """A flat piece of the given outline (drawing px), lying with its top at z (BU)."""
+    verts = [P(x, y, z) for x, y in pts]
+    area = sum(a.x * b.y - b.x * a.y for a, b in zip(verts, verts[1:] + verts[:1]))
+    if area < 0:  # face up, so the thickness goes down from the top
+        verts.reverse()
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], [list(range(len(verts)))])
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    scene.collection.objects.link(obj)
+    sol = obj.modifiers.new("solid", "SOLIDIFY")
+    sol.thickness = thick
+    sol.offset = -1
+    if bevel:
+        bv = obj.modifiers.new("bevel", "BEVEL")
+        bv.width = bevel
+        bv.segments = 3
+        bv.limit_method = "ANGLE"
+    obj.data.materials.append(mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+def rounded_rect(x, y, w, h, r, n=10):
+    pts = []
+    for cx, cy, a0 in [(x + w - r, y + r, -90), (x + w - r, y + h - r, 0), (x + r, y + h - r, 90), (x + r, y + r, 180)]:
+        for k in range(n + 1):
+            a = math.radians(a0 + 90 * k / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+def circle(cx, cy, r, n=96):
+    return [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+
+def tube(name, pts, radius, mat):
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 4
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for p, (x, y, z) in zip(sp.points, pts):
+        v = P(x, y, z)
+        p.co = (v.x, v.y, v.z, 1)
+    obj = bpy.data.objects.new(name, cu)
+    obj.data.materials.append(mat)
+    scene.collection.objects.link(obj)
+    return obj
+
+
+def bezier_pts(segs, n=40):
+    """Cubic segments [(p0, c1, c2, p1), ...] in drawing px, sampled into a polyline."""
+    out = []
+    for p0, c1, c2, p1 in segs:
+        for k in range(n):
+            t = k / n
+            out.append(tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d for a, b, c, d in zip(p0, c1, c2, p1)))
+    out.append(segs[-1][3])
+    return out
+
+
+ALL = []
+
+
+def render(name, objs, region, ground_z, turn, scale):
+    """region: x0, y0, x1, y1 in drawing px. turn: the site's rotation of this object (deg)."""
+    x0, y0, x1, y1 = region
+    for o in ALL:
+        o.hide_render = o not in objs
+    ground.location = (0, 0, ground_z)
+    cam.location = P((x0 + x1) / 2, (y0 + y1) / 2, 40)
+    w, h = x1 - x0, y1 - y0
+    cam_data.ortho_scale = max(w, h) / 100
+    scene.render.resolution_x = round(w * scale)
+    scene.render.resolution_y = round(h * scale)
+    d = SUN_DIR.copy()
+    d.rotate(Euler((0, 0, math.radians(turn))))
+    sun.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    scene.render.filepath = str(OUT / f"{name}.png")
+    bpy.ops.render.render(write_still=True)
+    print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
+
+
+fibre = ROOT / "public" / "textures" / "paper-fibre.webp"
+ORDER = {"Projects": 0, "Resume": 1, "Contact": 2, "Half baked": 3}
+STACK_TURN = -3
+
+# ---------- the folders: back panel with tab, and front flap, each its own image ----------
+FOLDER_REGION = (-40, -138, 632, 496)
+jobs = []
+for f in GEO["folders"]:
+    i = ORDER[f["name"]]
+    nudge = float(f["transform"].split("rotate(")[1].split()[0])
+    paper = material(f"paper-{i}", rgb_css(f["fill"]), rough=0.82, texture=fibre)
+    height = (3 - i) * 0.06  # Half baked lies lowest; each folder sits on the next
+    back = slab(f"back-{i}", f["back"], height + 0.008, 0.008, paper, bevel=0.002)
+    cover = slab(f"cover-{i}", f["cover"], height + 0.034, 0.008, paper, bevel=0.002)
+    ALL += [back, cover]
+    jobs.append((f"folder-{i}-back", [back], FOLDER_REGION, height - 0.02, STACK_TURN + nudge, 2))
+    jobs.append((f"folder-{i}-cover", [cover], FOLDER_REGION, height + 0.008, STACK_TURN + nudge, 2))
+
+# ---------- iPod: brushed silver body, black glass, click wheel. Box 100 x 213 ----------
+silver = material("silver", srgb("#dcdbd7"), rough=0.3, metallic=0.55)
+glass = material("glass", srgb("#121110"), rough=0.08, coat=1.0)
+wheel = material("wheel", srgb("#2a2826"), rough=0.45)
+button = material("button", srgb("#d5d4d0"), rough=0.28, metallic=0.8)
+label = material("label", srgb("#e8e6e1"), rough=0.6)
+ipod = [
+    slab("ipod-body", rounded_rect(1.5, 1.5, 97, 210, 8), 0.07, 0.07, silver, bevel=0.012),
+    slab("ipod-glass", rounded_rect(11.2, 11.3, 77.6, 110.9, 2.5), 0.0705, 0.001, glass),
+    slab("ipod-wheel", circle(50, 163, 31), 0.0703, 0.001, wheel),
+    slab("ipod-button", circle(50, 163, 12.5), 0.073, 0.004, button, bevel=0.002),
+]
+bpy.ops.object.text_add(location=P(50, 141.5, 0.0712))
+menu = bpy.context.object
+menu.data.body = "MENU"
+menu.data.size = 0.05
+menu.data.align_x = "CENTER"
+menu.data.materials.append(label)
+ipod.append(menu)
+ALL += ipod
+jobs.append(("ipod", ipod, (-20, -20, 120, 233), 0, 10, 3))
+
+# ---------- earphones: white buds and cable. Box 199 x 477 ----------
+white = material("white-plastic", srgb("#f1efea"), rough=0.22, coat=0.4)
+cable_mat = material("cable", srgb("#dedad3"), rough=0.4)
+left = bezier_pts([((30, 98, 0.016), (34, 190, 0.016), (58, 300, 0.016), (72, 380, 0.016)), ((72, 380, 0.016), (86, 460, 0.016), (78, 455, 0.016), (80, 477, 0.016))])
+right = bezier_pts([((176, 92, 0.016), (170, 180, 0.016), (120, 280, 0.016), (100, 340, 0.016)), ((100, 340, 0.016), (80, 400, 0.016), (84, 420, 0.016), (80, 477, 0.016))])
+ear = [tube("cable-l", left, 0.016, cable_mat), tube("cable-r", right, 0.016, cable_mat)]
+for name, (x, y, turn) in {"bud-l": (26, 40, -6), "bud-r": (172, 34, 8)}.items():
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=P(x, y, 0.09))
+    bud = bpy.context.object
+    bud.scale = (0.22, 0.19, 0.09)
+    bud.rotation_euler = (0, 0, math.radians(-turn))
+    bpy.ops.object.shade_smooth()
+    bud.data.materials.append(white)
+    stem_dir = Vector((math.sin(math.radians(turn)), 1, 0))
+    stem = tube(name + "-stem", [(x, y + 10, 0.05), (x + stem_dir.x * 58, y + 58, 0.04)], 0.045, white)
+    ear += [bud, stem]
+bpy.ops.mesh.primitive_cube_add(size=1, location=P(94, 372, 0.03))
+remote = bpy.context.object
+remote.scale = (0.09, 0.44, 0.05)
+remote.rotation_euler = (0, 0, math.radians(-18))
+bv = remote.modifiers.new("bevel", "BEVEL")
+bv.width = 0.04
+bv.segments = 6
+bpy.ops.object.shade_smooth()
+remote.data.materials.append(white)
+ear.append(remote)
+ALL += ear
+jobs.append(("earphones", ear, (-40, -30, 240, 500), 0, 8, 2))
+
+# ---------- ID badge: the woven strap (one image) and the case rim and clip (another) ----------
+fabric = material("fabric", srgb("#dcd6cc"), rough=0.9)
+metal = material("metal", srgb("#d8d3ca"), rough=0.3, metallic=0.5)
+metal_dark = material("metal-dark", srgb("#8d877d"), rough=0.35, metallic=0.75)
+coil = GEO["coil"]
+strap_pts = []
+for k in range(len(coil)):
+    a, b = coil[max(0, k - 1)], coil[min(len(coil) - 1, k + 1)]
+    tx, ty = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(tx, ty) or 1
+    strap_pts.append((coil[k], (-ty / n, tx / n)))
+half = 7
+outline = [(p[0] + nx * half, p[1] + ny * half) for p, (nx, ny) in strap_pts] + [
+    (p[0] - nx * half, p[1] - ny * half) for p, (nx, ny) in reversed(strap_pts)
+]
+strap = slab("strap", outline, 0.012, 0.012, fabric, bevel=0.003)
+ALL.append(strap)
+jobs.append(("badge-strap", [strap], (40, -80, 470, 90), 0, 6, 2))
+case = [
+    slab("case", rounded_rect(0, 0, 143, 220, 8), 0.05, 0.05, metal, bevel=0.01),
+    slab("case-tab", rounded_rect(50, -8, 43, 12, 4), 0.045, 0.04, metal, bevel=0.006),
+    slab("clip-ring", rounded_rect(66.55, -24, 9.9, 7.2, 1.4), 0.075, 0.02, metal_dark, bevel=0.004),
+    slab("clip-body", rounded_rect(65.2, -17.7, 12.6, 19.8, 1.8), 0.085, 0.03, metal, bevel=0.006),
+]
+ALL += case
+jobs.append(("badge-case", case, (-20, -40, 170, 250), 0, 6, 3))
+
+for job in jobs:
+    render(*job)

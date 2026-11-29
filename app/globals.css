@@ -10,3 +10,12 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
 }
+
+/* Rendered-images test (29 Nov): Blender renders show by day, the drawn versions at night.
+   --desk-shade-opacity is 1 by day and 0 at night, and cross-fades with the theme. */
+.render-day {
+  opacity: var(--desk-shade-opacity);
+}
+.drawn-day {
+  opacity: calc(1 - var(--desk-shade-opacity));
+}
