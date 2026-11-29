@@ -77,8 +77,8 @@ const leaves = [
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="-400 0 2080 1100">
   <rect x="-400" y="0" width="2080" height="1100" fill="#000"/>
   <g fill="#fff">
-    ${pane(-60, 1750, -330, -22)}
-    ${pane(-60, 1750, 22, 300)}
+    ${pane(-60, 1850, -440, -22)}
+    ${pane(-60, 1850, 22, 430)}
   </g>
   <g fill="#000">
     ${pane(820, 880, -360, 340)}
@@ -89,8 +89,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 const sunRaw = await sharp(Buffer.from(svg)).greyscale().blur(7).raw().toBuffer();
 const sunFar = await sharp(Buffer.from(svg)).greyscale().blur(16).raw().toBuffer();
 const smooth = (e0, e1, v) => { const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-const ROOM = [0.86, 0.86, 0.88]; // where the sun doesn't reach: the room's softer, slightly cool daylight
-const light = Buffer.alloc(W * H * 3);
+// 30 Nov (Ananya's Oryzo desk reference): sun and shade need real contrast to read as
+// daytime. Shade a clear step darker; where the sun lands, a warm-white lift (sun.webp)
+const ROOM = [0.74, 0.74, 0.77]; // where the sun doesn't reach: the room's softer, slightly cool daylight
+const LIFT_SUN = [255, 246, 228]; // warm white, not orange
+const light = Buffer.alloc(W * H * 3), lift = Buffer.alloc(W * H * 3);
 for (let y = 0; y < H; y++) {
   for (let x = 0; x < W; x++) {
     const sx = x / PX - 400, sy = y / PX;
@@ -105,10 +108,14 @@ for (let y = 0; y < H; y++) {
     for (let c = 0; c < 3; c++) {
       const v = ROOM[c] + (1 - ROOM[c]) * sun;
       light[o + c] = Math.round(255 * (v + (1 - v) * 0.55 * inStack));
+      // soft-light: mid grey changes nothing; brighter and a touch warm where the sun lands,
+      // so sunlit wood and mat glow without their darks going hazy
+      lift[o + c] = Math.round(128 + (LIFT_SUN[c] - 128) * sun * 0.3);
     }
   }
 }
 await sharp(light, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 82 }).toFile(out + "light.webp");
+await sharp(lift, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 82 }).toFile(out + "sun.webp");
 // Part 2: the objects, each on its own see-through image
 const objects = ["ipod", "earphones", "badge-strap", "badge-case"];
 for (let i = 0; i < 4; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
