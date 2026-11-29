@@ -53,6 +53,7 @@ scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.view_settings.view_transform = "Standard"  # keeps the site's own texture colours
+scene.view_settings.exposure = 0.6  # 30 Nov: brighter, closer to the site's daylight
 
 # ---------- camera: straight down, orthographic ----------
 cam_data = bpy.data.cameras.new("cam")
@@ -305,4 +306,5 @@ show([card, leaves], True)
 scene.render.film_transparent = False
 bgnode.inputs[1].default_value = 0.0
 scene.view_settings.view_transform = "Standard"
+scene.view_settings.exposure = 0.0
 render("light")

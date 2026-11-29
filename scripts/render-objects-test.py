@@ -12,6 +12,7 @@ Run: /Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/render-objec
 """
 import json
 import math
+import os
 from pathlib import Path
 
 import bpy
@@ -23,6 +24,13 @@ OUT = SRC / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 GEO = json.loads((SRC / "geometry.json").read_text())
 SAMPLES = 64
+EXPOSURE = 0.6  # 30 Nov: the first renders came out about half as bright as the site's colours
+ONLY = [n for n in os.environ.get("ONLY", "").split(",") if n]  # render just these jobs
+SUFFIX = os.environ.get("SUFFIX", "")
+# Folder colour overrides, e.g. FOLDERS='{"0": "#f2c94c"}', for trying colours
+FOLDER_HEX = {int(k): v for k, v in json.loads(os.environ.get("FOLDERS", "{}")).items()}
+CAL = SRC / "calibration.json"  # per-channel gain so a rendered folder shows its true colour
+GAINS = json.loads(CAL.read_text()) if CAL.exists() else {}  # per folder index
 SUN_DIR = Vector((-0.55, -0.45, -1.3)).normalized()
 
 
@@ -63,6 +71,7 @@ scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.film_transparent = True
 scene.view_settings.view_transform = "Standard"
+scene.view_settings.exposure = EXPOSURE
 
 cam_data = bpy.data.cameras.new("cam")
 cam_data.type = "ORTHO"
@@ -204,7 +213,9 @@ def render(name, objs, region, ground_z, turn, scale):
     d = SUN_DIR.copy()
     d.rotate(Euler((0, 0, math.radians(turn))))
     sun.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-    scene.render.filepath = str(OUT / f"{name}.png")
+    if ONLY and name not in ONLY:
+        return
+    scene.render.filepath = str(OUT / f"{name}{SUFFIX}.png")
     bpy.ops.render.render(write_still=True)
     print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
 
@@ -219,7 +230,10 @@ jobs = []
 for f in GEO["folders"]:
     i = ORDER[f["name"]]
     nudge = float(f["transform"].split("rotate(")[1].split()[0])
-    paper = material(f"paper-{i}", rgb_css(f["fill"]), rough=0.82, texture=fibre)
+    base = srgb(FOLDER_HEX[i]) if i in FOLDER_HEX else rgb_css(f["fill"])
+    gain = GAINS.get(str(i), [1.0, 1.0, 1.0])
+    base = tuple(min(0.95, c * g) for c, g in zip(base, gain))  # calibrated to show its true colour
+    paper = material(f"paper-{i}", base, rough=0.82, texture=fibre)
     height = (3 - i) * 0.06  # Half baked lies lowest; each folder sits on the next
     back = slab(f"back-{i}", f["back"], height + 0.008, 0.008, paper, bevel=0.002)
     cover = slab(f"cover-{i}", f["cover"], height + 0.034, 0.008, paper, bevel=0.002)
@@ -227,27 +241,98 @@ for f in GEO["folders"]:
     jobs.append((f"folder-{i}-back", [back], FOLDER_REGION, height - 0.02, STACK_TURN + nudge, 2))
     jobs.append((f"folder-{i}-cover", [cover], FOLDER_REGION, height + 0.008, STACK_TURN + nudge, 2))
 
-# ---------- iPod: brushed silver body, black glass, click wheel. Box 100 x 213 ----------
-silver = material("silver", srgb("#dcdbd7"), rough=0.3, metallic=0.55)
-glass = material("glass", srgb("#121110"), rough=0.08, coat=1.0)
-wheel = material("wheel", srgb("#2a2826"), rough=0.45)
-button = material("button", srgb("#d5d4d0"), rough=0.28, metallic=0.8)
-label = material("label", srgb("#e8e6e1"), rough=0.6)
+# ---------- iPod nano: brushed aluminium, glass window over the screen, click wheel with
+# its printed labels, a slightly domed centre button. Box 100 x 213 (30 Nov: more detail) ----------
+def brushed(name, hexcol, rough=0.3):
+    """Aluminium brushed along the length: fine streaks in the roughness and the tone."""
+    m = material(name, srgb(hexcol), rough=rough, metallic=1.0)
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (600, 6, 600)  # long streaks along y
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 1.0
+    noise.inputs["Detail"].default_value = 6
+    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], noise.inputs["Vector"])
+    rng = nt.nodes.new("ShaderNodeMapRange")
+    rng.inputs["To Min"].default_value = rough - 0.08
+    rng.inputs["To Max"].default_value = rough + 0.1
+    nt.links.new(noise.outputs["Fac"], rng.inputs["Value"])
+    nt.links.new(rng.outputs["Result"], p.inputs["Roughness"])
+    return m
+
+
+def poly_slab(name, pts, z, mat):
+    return slab(name, pts, z, 0.0004, mat)
+
+
+alu = brushed("alu", "#d9dad8", 0.3)
+alu_button = brushed("alu-button", "#e4e5e3", 0.26)
+bezel = material("bezel", srgb("#0b0b0b"), rough=0.16, coat=1.0)
+lcd = material("lcd", srgb("#15181b"), rough=0.2, coat=1.0)
+wheel = material("wheel", srgb("#232221"), rough=0.5, coat=0.15)
+gap = material("gap", srgb("#121110"), rough=0.6)
+label = material("label", srgb("#f1f0ec"), rough=0.55)
+TOP = 0.068
 ipod = [
-    slab("ipod-body", rounded_rect(1.5, 1.5, 97, 210, 8), 0.07, 0.07, silver, bevel=0.012),
-    slab("ipod-glass", rounded_rect(11.2, 11.3, 77.6, 110.9, 2.5), 0.0705, 0.001, glass),
-    slab("ipod-wheel", circle(50, 163, 31), 0.0703, 0.001, wheel),
-    slab("ipod-button", circle(50, 163, 12.5), 0.073, 0.004, button, bevel=0.002),
+    slab("ipod-body", rounded_rect(1.5, 1.5, 97, 210, 9.5), TOP, TOP, alu, bevel=0.03),
+    slab("ipod-bezel", rounded_rect(11.2, 11.3, 77.6, 110.9, 3), TOP + 0.0003, 0.0006, bezel),
+    slab("ipod-lcd", rounded_rect(17.2, 14.7, 69, 103.3, 1), TOP + 0.0004, 0.0002, lcd),
+    slab("ipod-wheel", circle(50, 163, 31, 160), TOP + 0.0005, 0.0012, wheel, bevel=0.0008),
+    slab("ipod-gap", circle(50, 163, 13.4, 120), TOP + 0.0006, 0.0002, gap),
 ]
-bpy.ops.object.text_add(location=P(50, 141.5, 0.0712))
+bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=96, ring_count=48, location=P(50, 163, TOP))
+dome = bpy.context.object
+dome.scale = (0.125, 0.125, 0.007)
+bpy.ops.object.shade_smooth()
+dome.data.materials.append(alu_button)
+ipod.append(dome)
+# the printed labels: MENU, back, forward, play/pause
+bpy.ops.object.text_add(location=P(50, 141.8, TOP + 0.0018))
 menu = bpy.context.object
 menu.data.body = "MENU"
-menu.data.size = 0.05
+menu.data.size = 0.052
+menu.data.space_character = 1.15
 menu.data.align_x = "CENTER"
 menu.data.materials.append(label)
 ipod.append(menu)
+Z = TOP + 0.0018
+tri = lambda cx, cy, s, d: [(cx - d * s, cy), (cx + d * s, cy - s * 0.9), (cx + d * s, cy + s * 0.9)]
+ipod += [
+    poly_slab("prev-a", tri(26.6, 163, 1.8, 1), Z, label),
+    poly_slab("prev-b", tri(30.2, 163, 1.8, 1), Z, label),
+    poly_slab("prev-bar", rounded_rect(23.9, 161.2, 0.9, 3.6, 0.2, 2), Z, label),
+    poly_slab("next-a", tri(69.8, 163, 1.8, -1), Z, label),
+    poly_slab("next-b", tri(73.4, 163, 1.8, -1), Z, label),
+    poly_slab("next-bar", rounded_rect(75.2, 161.2, 0.9, 3.6, 0.2, 2), Z, label),
+    poly_slab("play", tri(47.4, 186, 1.8, -1), Z, label),
+    poly_slab("pause-a", rounded_rect(50.6, 184.2, 1, 3.6, 0.2, 2), Z, label),
+    poly_slab("pause-b", rounded_rect(52.6, 184.2, 1, 3.6, 0.2, 2), Z, label),
+]
+# a soft window card up and to the right, seen only in reflections: the glass and the metal
+# catch one long light from the same side as the sun
+bpy.ops.mesh.primitive_plane_add(size=1, location=P(150, -120, 2.2))
+card = bpy.context.object
+card.scale = (7, 5, 1)  # big and soft, so the glass shows a broad glow, not a shape
+card.rotation_euler = (math.radians(-38), math.radians(30), 0)
+em = bpy.data.materials.new("window-card")
+em.use_nodes = True
+emn = em.node_tree
+emn.nodes.remove(emn.nodes["Principled BSDF"])
+emi = emn.nodes.new("ShaderNodeEmission")
+emi.inputs["Strength"].default_value = 0.55
+emi.inputs["Color"].default_value = (1.0, 0.95, 0.88, 1)
+emn.links.new(emi.outputs["Emission"], emn.nodes["Material Output"].inputs["Surface"])
+card.data.materials.append(em)
+card.visible_camera = False
+card.visible_diffuse = False
+card.visible_shadow = False
+card.visible_transmission = False
+ipod.append(card)
 ALL += ipod
-jobs.append(("ipod", ipod, (-20, -20, 120, 233), 0, 10, 3))
+jobs.append(("ipod", ipod, (-20, -20, 120, 233), 0, 10, 4))
 
 # ---------- earphones: white buds and cable. Box 199 x 477 ----------
 white = material("white-plastic", srgb("#f1efea"), rough=0.22, coat=0.4)

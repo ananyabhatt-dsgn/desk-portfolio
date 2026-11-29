@@ -12,7 +12,7 @@
 @property --paper { syntax: "<color>"; inherits: true; initial-value: #f7f0e4; }
 @property --paper-bright { syntax: "<color>"; inherits: true; initial-value: #fbf8f2; }
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #c8442f; }
-@property --desk { syntax: "<color>"; inherits: true; initial-value: #d6b88d; }
+@property --desk { syntax: "<color>"; inherits: true; initial-value: #8a5d36; }
 @property --mat { syntax: "<color>"; inherits: true; initial-value: #1f7a52; }
 @property --mat-grid { syntax: "<color>"; inherits: true; initial-value: #b9d9c7; }
 @property --folder-projects { syntax: "<color>"; inherits: true; initial-value: #e7c78e; }
@@ -62,19 +62,22 @@
   --frame-wood-streak: #61290d;
 
   /* Wood tones, used by scripts/bake-wood.mjs to make the two desk textures */
-  --wood-day-from: #c9a679;
-  --wood-day-to: #e2c9a0;
-  --wood-day-streak: #b08a5a;
-  --wood-night-from: #2b211a;
-  --wood-night-to: #3b2e24;
-  --wood-night-streak: #241b15;
+  /* Test 30 Nov (Ananya's reference desk): one warm mid-brown hardwood with fine straight
+     grain for both themes; at night the same wood, only in less light (about 55%), so it
+     stays the same table. Was pine #C9A679 to #E2C9A0 by day, walnut #2B211A to #3B2E24. */
+  --wood-day-from: #6b4529;
+  --wood-day-to: #a8723f;
+  --wood-day-streak: #3f2817;
+  --wood-night-from: #3a2516;
+  --wood-night-to: #5c3e22;
+  --wood-night-streak: #22150c;
 
   /* Light theme (lamp off) */
   --ink: #2a2622;
   --paper: #f7f0e4;
   --paper-bright: #fbf8f2;
   --accent: #c8442f;
-  --desk: #c9a679; /* shows only before the wood texture loads (the wood's own colour) */
+  --desk: #8a5d36; /* shows only before the wood texture loads (the wood's own colour) */
   --mat: #1f7a52;
   --mat-grid: #b9d9c7;
   --folder-projects: #e7c78e;
@@ -165,7 +168,7 @@
   --paper: #e8dccb;
   --paper-bright: #e8dccb;
   --accent: #e0684f; /* only directly on the dark desk */
-  --desk: #2b211a;
+  --desk: #4b321c;
   --mat: #123d2a;
   --mat-grid: #3e6652;
   --folder-projects: #b59a63;

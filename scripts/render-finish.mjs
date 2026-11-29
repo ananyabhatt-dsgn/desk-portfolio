@@ -9,9 +9,9 @@ const root = new URL("../", import.meta.url).pathname;
 const src = root + "assets-source/render/out/";
 const out = root + "public/render/";
 
-const LIFT = 1.08; // the renders a touch brighter, all by the same amount, closer to the site's daylight
+const LIFT = 1.0; // the renders a touch brighter, all by the same amount, closer to the site's daylight
 // Ananya, 29 Nov: "more vibrant, it looks faded": richer colour and a little more contrast
-const SAT = 1.38;
+const SAT = 1.15; // 1.38 until the exposure fix (30 Nov), which made it garish
 // contrast on the colour only, never on the see-through edges and shadows
 const grade = (img, alpha = true) => img.modulate({ brightness: LIFT, saturation: SAT }).linear(alpha ? [1.08, 1.08, 1.08, 1] : 1.08, alpha ? [-10, -10, -10, 0] : -10);
 await grade(sharp(src + "bg.png").removeAlpha(), false).webp({ quality: 86 }).toFile(out + "bg.webp");

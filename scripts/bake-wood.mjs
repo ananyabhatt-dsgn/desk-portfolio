@@ -21,7 +21,7 @@ const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 25
 
 function woodSvg({ from, to, streak }, isNight) {
   const [f, t, s] = [rgb(from), rgb(to), rgb(streak)];
-  const contrast = 1.25; // route 1 test, 29 Nov: a calmer, illustrated grain (was 2.4)
+  const contrast = 1.9; // 30 Nov: a mid-brown hardwood with fine, straight grain (Ananya's reference)
   const fn = (ch) => {
     const slope = (t[ch] - f[ch]) * contrast;
     const intercept = f[ch] + (t[ch] - f[ch]) * (0.5 - contrast / 2);
@@ -33,29 +33,26 @@ function woodSvg({ from, to, streak }, isNight) {
     const seed = 11 + p * 7;
     filters.push(`
       <filter id="grain${p}" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.0023 0.055" numOctaves="5" seed="${seed}" stitchTiles="stitch" result="n"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.09" numOctaves="5" seed="${seed}" stitchTiles="stitch" result="n"/>
         <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g"/>
         <feComponentTransfer in="g" result="base">
           <feFuncR ${fn(0)}/><feFuncG ${fn(1)}/><feFuncB ${fn(2)}/><feFuncA type="linear" slope="0" intercept="1"/>
         </feComponentTransfer>
 
-        <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.21" numOctaves="2" seed="${seed + 3}" stitchTiles="stitch" result="sn"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.003 0.32" numOctaves="2" seed="${seed + 3}" stitchTiles="stitch" result="sn"/>
         <feColorMatrix in="sn" type="matrix" values="0 0 0 0 ${s[0]}  0 0 0 0 ${s[1]}  0 0 0 0 ${s[2]}  5.5 0 0 0 -3.15" result="streaks"/>
         <feComposite in="streaks" in2="base" operator="over" result="withStreaks"/>
 
-        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.75" numOctaves="2" seed="${seed + 5}" stitchTiles="stitch" result="fn"/>
-        <feColorMatrix in="fn" type="matrix" values="0 0 0 0 ${s[0]}  0 0 0 0 ${s[1]}  0 0 0 0 ${s[2]}  ${isNight ? 0.9 : 0.7} 0 0 0 -0.3" result="fibre"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 1.2" numOctaves="2" seed="${seed + 5}" stitchTiles="stitch" result="fn"/>
+        <feColorMatrix in="fn" type="matrix" values="0 0 0 0 ${s[0]}  0 0 0 0 ${s[1]}  0 0 0 0 ${s[2]}  0.8 0 0 0 -0.3" result="fibre"/>
         <feComposite in="fibre" in2="withStreaks" operator="over"/>
       </filter>`);
     planks.push(`<rect x="0" y="${p * PLANK}" width="${W}" height="${PLANK}" filter="url(#grain${p})"/>`);
   }
 
   // A few small knots: rings pulled along the grain by the same kind of noise
-  const knots = [
-    [430, 50, 22, 7],
-    [1188, 470, 18, 6],
-    [560, 860, 30, 10],
-  ]
+  // 30 Nov: no knots, a clean straight-grained top like the reference
+  const knots = []
     .map(
       ([cx, cy, rx, ry]) => `
       <g filter="url(#wobble)" opacity="${isNight ? 0.3 : 0.22}">
