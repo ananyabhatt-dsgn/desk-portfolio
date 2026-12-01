@@ -17,7 +17,6 @@
 @property --mat-grid { syntax: "<color>"; inherits: true; initial-value: #a8c7b8; }
 @property --folder-projects { syntax: "<color>"; inherits: true; initial-value: #93afd3; }
 @property --folder-resume { syntax: "<color>"; inherits: true; initial-value: #d89c76; }
-@property --folder-contact { syntax: "<color>"; inherits: true; initial-value: #d3b273; }
 @property --folder-half-baked { syntax: "<color>"; inherits: true; initial-value: #c99aa6; }
 @property --wall { syntax: "<color>"; inherits: true; initial-value: #cfc6b5; }
 @property --sticky-note { syntax: "<color>"; inherits: true; initial-value: #f7e9a0; }
@@ -86,12 +85,12 @@
      All four at a similar lightness and gentle saturation, so they read as one set: soft
      mustard and burnt orange echo the wood, powder blue is the wood's opposite, dusty rose
      the mat green's opposite. Were #E7C78E, #A9B9CF, #E3A792, #B9A8C9. */
-  /* Order from the front, 30 Nov (Ananya): blue, orange, yellow, pink */
+  /* Order from the front, 30 Nov (Ananya): blue, orange, pink. Contact (soft mustard
+     #D3B273) was folded into Resume on 1 Dec */
   /* 30 Nov (review): the front folder a step deeper so the biggest shape holds the eye,
      the orange behind it lighter and softer so it supports. Were #A7BFD8, #CF8A5C */
   --folder-projects: #93afd3; /* cornflower blue */
   --folder-resume: #d89c76; /* soft burnt orange */
-  --folder-contact: #d3b273; /* soft mustard */
   --folder-half-baked: #c99aa6; /* dusty rose */
   --wall: #cfc6b5; /* cubicle wall around the notice board */
   --sticky-note: #f7e9a0;
@@ -173,7 +172,7 @@
   --ease-read: cubic-bezier(0.45, 0, 0.25, 1);
 
   transition-property: --ink, --paper, --paper-bright, --accent, --desk, --mat, --mat-grid,
-    --folder-projects, --folder-resume, --folder-contact, --folder-half-baked,
+    --folder-projects, --folder-resume, --folder-half-baked,
     --wall, --sticky-note, --shadow-ink, --wood-night-opacity, --lamp-glow-opacity, --board-dim,
     --desk-shade-opacity;
   transition-duration: var(--dur-theme);
@@ -190,7 +189,6 @@
   --mat-grid: #3e5c4f; /* was #3E6652 */
   --folder-projects: #7790ae;
   --folder-resume: #bf8a64;
-  --folder-contact: #a98f5c;
   --folder-half-baked: #ab838d;
   --wall: #3a3733;
   --sticky-note: #d9cb86;

@@ -30,7 +30,7 @@ SUFFIX = os.environ.get("SUFFIX", "")
 # Folder colour overrides, e.g. FOLDERS='{"0": "#f2c94c"}', for trying colours
 FOLDER_HEX = {int(k): v for k, v in json.loads(os.environ.get("FOLDERS", "{}")).items()}
 TOKENS = (ROOT / "app" / "tokens.css").read_text()
-FOLDER_TOKENS = ["folder-projects", "folder-resume", "folder-contact", "folder-half-baked"]
+FOLDER_TOKENS = ["folder-projects", "folder-resume", "folder-half-baked"]  # three folders since 1 Dec
 
 
 def token_hex(name):
@@ -321,11 +321,11 @@ def render(name, objs, region, ground_z, turn, scale):
 
 
 fibre = ROOT / "public" / "textures" / "paper-fibre.webp"
-ORDER = {"Projects": 0, "Resume": 1, "Contact": 2, "Half baked": 3}
+ORDER = {"Projects": 0, "Resume": 1, "Half baked": 2}
 STACK_TURN = -3
 
 # ---------- the folders: back panel with tab, and front flap, each its own image ----------
-FOLDER_REGION = (-40, -138, 632, 496)
+FOLDER_REGION = (-40, -182, 632, 496)  # top raised from -138 on 1 Dec: the lower folders stand higher (STEP 64)
 jobs = []
 for f in GEO["folders"]:
     i = ORDER[f["name"]]
@@ -334,7 +334,7 @@ for f in GEO["folders"]:
     gain = GAINS.get(str(i), [1.0, 1.0, 1.0])
     base = tuple(min(0.95, c * g) for c, g in zip(base, gain))  # calibrated to show its true colour
     paper = material(f"paper-{i}", base, rough=0.82, texture=fibre)
-    height = (3 - i) * 0.06  # Half baked lies lowest; each folder sits on the next
+    height = (len(ORDER) - 1 - i) * 0.06  # the last folder lies lowest; each folder sits on the next
     back = slab(f"back-{i}", f["back"], height + 0.008, 0.008, paper, bevel=0.002)
     cover = slab(f"cover-{i}", f["cover"], height + 0.034, 0.008, paper, bevel=0.002)
     ALL += [back, cover]

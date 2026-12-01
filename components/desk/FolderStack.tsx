@@ -34,19 +34,18 @@ type Folder = { name: string; colour: string; sheets: SheetKind; count: number; 
 export const FOLDERS: Folder[] = [
   { name: "Projects", colour: "var(--folder-projects)", sheets: "case", count: 3, label: "2026 case study" },
   { name: "Resume", colour: "var(--folder-resume)", sheets: "page", count: 1, label: "Resume" },
-  { name: "Contact", colour: "var(--folder-contact)", sheets: "page", count: 1, label: "Note" },
   { name: "Half baked", colour: "var(--folder-half-baked)", sheets: "case", count: 3, label: "Rough idea" },
 ];
 
 export const W = 592;
 export const H = 456;
-const TAB_W = W / 4; // 1/4-cut tabs: four positions, one per folder (16 Nov, after Side ventures was dropped)
+const TAB_W = W / 3; // 1/3-cut tabs: three folders since 1 Dec (Contact folded into Resume); 1/4 cut before
 const TAB_H = 28;
 export const BACK = 10; // the back panel stands this much above the front cover
-const STEP = 24; // each lower folder sits this much higher, so a band of it shows (stacked index folders reference, 1 Nov)
+const STEP = 64; // each lower folder sits this much higher, so a band of it shows (stacked index folders reference, 1 Nov); 24 before, raised 1 Dec so each of the three folders shows a real band
 // On the phone the stack must fit beside the screen edge, so the lower folders step out
 // only a little, as on the approved mobile layout
-const STEP_PHONE = 6;
+const STEP_PHONE = 14; // 6 with four folders; three since 1 Dec, so a little more of each shows
 const topOf = (step: number) => -(BACK + step * (FOLDERS.length - 1) + TAB_H + 8); // room above the box for tabs
 
 const INTENT_DELAY = 120; // ms before a hover counts (item 15)
@@ -377,4 +376,4 @@ function Panel({ d, colour, className }: { d: string; colour: string; className?
 
 // Rendered-images test (29 Nov): each folder's back panel and front flap, rendered in
 // Blender over folder x -40 to 632, y -138 to 496 (scripts/render-objects-test.py)
-const RENDER_BOX = { x: -40, y: -138, width: 672, height: 634 };
+const RENDER_BOX = { x: -40, y: -182, width: 672, height: 678 }; // FOLDER_REGION in scripts/render-objects-test.py

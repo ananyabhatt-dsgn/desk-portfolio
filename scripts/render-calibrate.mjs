@@ -13,7 +13,7 @@ const out = root + "assets-source/render/out/";
 const calFile = root + "assets-source/render/calibration.json";
 const tokens = readFileSync(root + "app/tokens.css", "utf8");
 const token = (n) => tokens.match(new RegExp(`--${n}:\\s*(#[0-9a-fA-F]{6})`))[1];
-const FOLDERS = ["folder-projects", "folder-resume", "folder-contact", "folder-half-baked"];
+const FOLDERS = ["folder-projects", "folder-resume", "folder-half-baked"]; // three folders since 1 Dec
 
 const lin = (v) => {
   const c = v / 255;
@@ -26,14 +26,14 @@ const grade = (img) => siteGrade(img); // the exact grade the site's folder imag
 // one gain per folder: each paper colour shifts its own way under the light and the grade
 const old = existsSync(calFile) ? JSON.parse(readFileSync(calFile, "utf8")) : {};
 const gains = { ...old };
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < FOLDERS.length; i++) {
   const f = out + `folder-${i}-cover-cal.png`;
   if (!existsSync(f)) continue;
   const { data, info } = await grade(sharp(f)).raw().toBuffer({ resolveWithObject: true });
   // a patch every flap covers (the lowest ends at y 384): folder x 200 to 400, y 200 to 290
   const sum = [0, 0, 0];
   let n = 0;
-  for (let y = (200 + 138) * 2; y < (290 + 138) * 2; y += 2)
+  for (let y = (200 + 182) * 2; y < (290 + 182) * 2; y += 2)
     for (let x = (200 + 40) * 2; x < (400 + 40) * 2; x += 2) {
       const o = (y * info.width + x) * info.channels;
       for (let c = 0; c < 3; c++) sum[c] += lin(data[o + c]);

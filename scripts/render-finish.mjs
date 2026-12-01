@@ -25,7 +25,7 @@ await grade(await withLit("lamp")).webp({ quality: 88, alphaQuality: 90 }).toFil
 // no light layers are painted on afterwards. Day and night share one grade (render-grade.mjs).
 // Part 2: the objects, each on its own see-through image
 const objects = ["ipod", "earphones", "badge-strap", "badge-case"];
-for (let i = 0; i < 4; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
+for (let i = 0; i < 3; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
 for (const f of objects) {
   await grade(await withLit(f)).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
 }

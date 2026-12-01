@@ -6,8 +6,7 @@
 
 export type FolderContent =
   | { kind: "index"; highlight: string; items: string[]; pageLabel: string }
-  | { kind: "resume"; highlight: string }
-  | { kind: "contact"; highlight: string };
+  | { kind: "resume"; highlight: string }; // also holds the contact details (1 Dec)
 
 const ORDINALS = ["one", "two", "three"];
 
@@ -19,7 +18,6 @@ export const FOLDER_CONTENT: Record<string, FolderContent> = {
     pageLabel: "Case study",
   },
   Resume: { kind: "resume", highlight: "var(--index-highlight-yellow)" },
-  Contact: { kind: "contact", highlight: "var(--index-highlight-green)" },
   "Half baked": {
     kind: "index",
     highlight: "var(--index-highlight-yellow)",

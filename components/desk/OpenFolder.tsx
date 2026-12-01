@@ -258,18 +258,19 @@ function LeftPanel({
       {content.kind !== "resume" && <p className={`${styles.small} ${styles.paperFoot}`}>Index</p>}
 
       {content.kind === "resume" ? (
-        // Resume: "Download PDF" only (settled 1 Nov)
+        // Resume: "Download PDF" (settled 1 Nov), and since 1 Dec the contact details too,
+        // as the Contact folder was folded in here
         <div className={styles.download}>
           <a className={styles.plainPill} href={RESUME_PDF} download="Ananya Bhatt resume.pdf">
             download pdf
           </a>
+          <p className={styles.note}>{CONTACT_NOTE}</p>
+          <ContactLinks />
         </div>
       ) : (
         <>
           <h2 className={styles.indexTitle}>{name}</h2>
-          {content.kind === "contact" ? (
-            <p className={styles.note}>{CONTACT_NOTE}</p>
-          ) : (
+          {(
             <ol className={styles.index}>
               {content.items.map((title, k) => (
                 <li key={title}>
@@ -323,14 +324,10 @@ function RightPanel({ content, active, onRead }: { content: FolderContent; activ
           title={content.items[active]}
           onRead={onRead}
         />
-      ) : content.kind === "resume" ? (
+      ) : (
         // The resume is longer than the page, so it scrolls inside it
         <div className={`${styles.page} ${styles.plainPage} ${styles.scrollPage}`} tabIndex={0} role="region" aria-label="Resume page">
           <ResumePage />
-        </div>
-      ) : (
-        <div className={`${styles.page} ${styles.plainPage}`}>
-          <ContactLinks />
         </div>
       )}
     </div>

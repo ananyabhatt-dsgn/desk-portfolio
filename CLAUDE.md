@@ -42,7 +42,7 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 
 The ID card's fourth front field, case study and Half baked pages, notice board photos (including hobbies, since Side ventures was dropped 16 Nov), notes and stage titles (blank chalk spaces). Content comes last: the basic site gets published first (15 Nov).
 
-Settled 1 Nov: folder names Projects, Resume, Contact, Half baked are final (Side ventures dropped 16 Nov; hobbies go on the notice board). Resume left panel is "Download PDF" only. Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
+Settled 1 Nov: folder names Projects, Resume, Half baked are final (Side ventures dropped 16 Nov, hobbies go on the notice board; Contact folded into Resume 1 Dec). Resume left panel: "Download PDF", then the contact note and links (1 Dec). Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).
 
 Settled 2 Nov: email is ananyabhatt2000@gmail.com.
 

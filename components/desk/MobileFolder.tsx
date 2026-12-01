@@ -211,12 +211,7 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
           </a>
         </div>
         <ResumePage phone />
-      </>
-    );
-  }
-  if (content.kind === "contact") {
-    return (
-      <>
+        {/* contact details at the end of the resume (1 Dec: the Contact folder folded in) */}
         <p className={styles.body}>{CONTACT_NOTE}</p>
         <ContactLinks phone />
       </>
