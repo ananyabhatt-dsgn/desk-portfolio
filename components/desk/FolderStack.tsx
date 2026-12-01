@@ -41,6 +41,11 @@ export const W = 592;
 export const H = 456;
 const TAB_W = W / 3; // 1/3-cut tabs: three folders since 1 Dec (Contact folded into Resume); 1/4 cut before
 const TAB_H = 28;
+// Where folder i's tab sits across the folder. Desktop (1 Dec, Ananya: the middle tab looked
+// odd once each folder showed a wide band): all three tabs line up at the right end, the side
+// away from the name stamp and the ID card's lanyard. Phone: the folders step out only a few
+// px, so the tabs stay staggered along the screen edge or they would hide each other.
+export const tabX = (i: number, phone = false) => (phone ? i : FOLDERS.length - 1) * TAB_W;
 export const BACK = 10; // the back panel stands this much above the front cover
 const STEP = 64; // each lower folder sits this much higher, so a band of it shows (stacked index folders reference, 1 Nov); 24 before, raised 1 Dec so each of the three folders shows a real band
 // On the phone the stack must fit beside the screen edge, so the lower folders step out
@@ -75,8 +80,8 @@ const bottom = (i: number, step = STEP) => H - i * step;
 
 // Back panel: body plus a tab with slanted sides and rounded top corners. Its tab sits in
 // position i; top and bottom default to its place in the stack.
-export function backPath(i: number, top = backTop(i), bottomY = bottom(i)) {
-  const x0 = i * TAB_W;
+export function backPath(i: number, top = backTop(i), bottomY = bottom(i), phone = false) {
+  const x0 = tabX(i, phone);
   const x1 = x0 + TAB_W;
   const t = top - TAB_H;
   const tab = `L${x0 + 3} ${t + 5}Q${x0 + 4} ${t} ${x0 + 9} ${t}H${x1 - 9}Q${x1 - 4} ${t} ${x1 - 3} ${t + 5}L${x1} ${top}`;
@@ -85,7 +90,7 @@ export function backPath(i: number, top = backTop(i), bottomY = bottom(i)) {
 
 // Tab label position for tab i on a back panel whose top edge is at `top`
 export function tabLabelAt(i: number, top = backTop(i)) {
-  return { x: i * TAB_W + TAB_W / 2, y: top - 8 };
+  return { x: tabX(i) + TAB_W / 2, y: top - 8 };
 }
 
 // Where folder i's body (the front cover area, W × H) sits on the desk: its centre in
@@ -109,7 +114,7 @@ export function folderPose(i: number) {
 // label always stays in sight
 function tabPath(i: number, closed: boolean, step: number) {
   const top = backTop(i, step);
-  const x0 = i * TAB_W;
+  const x0 = tabX(i, step === STEP_PHONE);
   const x1 = x0 + TAB_W;
   const t = top - TAB_H;
   return `M${x0} ${top}L${x0 + 3} ${t + 5}Q${x0 + 4} ${t} ${x0 + 9} ${t}H${x1 - 9}Q${x1 - 4} ${t} ${x1 - 3} ${t + 5}L${x1} ${top}${closed ? "Z" : ""}`;
@@ -120,7 +125,7 @@ function tabPath(i: number, closed: boolean, step: number) {
 // area is a strip along its tab reaching TOUCH_DEPTH in from the edge (over the folder in
 // front, which it sits above), at least 44px across; Projects keeps its whole body.
 function hitPolygon(i: number, step: number, pad = 0) {
-  const x0 = i * TAB_W;
+  const x0 = tabX(i, pad > 0);
   const x1 = x0 + TAB_W;
   const top = TAB_H + pad;
   const h = bottom(i, step) - (backTop(i, step) - top);
@@ -164,14 +169,16 @@ function SheetShadow({ x, y, w, h }: { x: number; y: number; w: number; h: numbe
   );
 }
 
-function Sheet({ s, label }: { s: ReturnType<typeof sheetLayout>[number]; label: string }) {
+// phone: the label sits at the sheet's far end as before; desktop: at the near (left) end,
+// clear of the tabs, which all sit at the right since 1 Dec
+function Sheet({ s, label, phone }: { s: ReturnType<typeof sheetLayout>[number]; label: string; phone: boolean }) {
   const ink = { fill: "var(--ink-fixed)" };
   const top = s.restTop;
   return (
     <g>
       <SheetShadow x={s.x} y={top} w={s.w} h={s.h} />
       <rect x={s.x} y={top} width={s.w} height={s.h} rx={1} style={{ fill: "var(--paper)" }} />
-      <text x={s.x + s.w - 14} y={top + 11} textAnchor="end" fontSize={12} className={styles.sheetLabel} style={{ ...ink, fontFamily: "var(--font-body)" }}>
+      <text x={phone ? s.x + s.w - 14 : s.x + 14} y={top + 11} textAnchor={phone ? "end" : "start"} fontSize={12} className={styles.sheetLabel} style={{ ...ink, fontFamily: "var(--font-body)" }}>
         {label}
       </text>
       {s.kind === "case" ? (
@@ -259,7 +266,7 @@ export default function FolderStack({
                 <g className={styles.back}>
                   {!phone && <image className="render-day" href={`/render/folder-${i}-back.webp`} {...RENDER_BOX} />}
                   {!phone && night && <image className="render-night" href={`/render/folder-${i}-back-night.webp`} {...RENDER_BOX} />}
-                  <Panel d={backPath(i, backTop(i, step), bottom(i, step))} colour={colour} className={phone ? undefined : "drawn-day"} />
+                  <Panel d={backPath(i, backTop(i, step), bottom(i, step), phone)} colour={colour} className={phone ? undefined : "drawn-day"} />
                 </g>
                 {layout.map((s) => (
                   <g
@@ -277,7 +284,7 @@ export default function FolderStack({
                       } as CSSProperties
                     }
                   >
-                    <Sheet s={s} label={label} />
+                    <Sheet s={s} label={label} phone={phone} />
                   </g>
                 ))}
                 <g className={styles.back}>
@@ -296,7 +303,7 @@ export default function FolderStack({
                     <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--edge-ink)" }} />
                   </g>
                   <text
-                    x={i * TAB_W + TAB_W / 2}
+                    x={tabX(i, phone) + TAB_W / 2}
                     y={backTop(i, step) - (phone ? 6 : 8)}
                     textAnchor="middle"
                     fontSize={phone ? TAB_LABEL_PHONE : 18}
