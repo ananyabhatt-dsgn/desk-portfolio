@@ -26,9 +26,9 @@ export function CloseButton({ className = "", onClick }: { className?: string; o
 
 // Settings (master doc Components, §7): state shown by the icon's shape.
 // Where the lamp is in view (the notice board), only the speaker shows.
-export function Settings({ className = "", bulb = true }: { className?: string; bulb?: boolean }) {
+export function Settings({ className = "", bulb = true, ...rest }: { className?: string; bulb?: boolean; "data-state"?: string }) {
   return (
-    <div className={`${className} ${styles.settings}`}>
+    <div className={`${className} ${styles.settings}`} {...rest}>
       <MusicButton />
       {bulb && <BulbButton />}
     </div>

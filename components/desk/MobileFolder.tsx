@@ -5,6 +5,7 @@ import { FOLDERS } from "./FolderStack";
 import { CASE_STUDY, CASE_STUDY_LEDE, CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
+import { Settings } from "./ViewControls";
 import styles from "./MobileFolder.module.css";
 
 // A folder on the phone (master doc Build notes, Mobile 3): a tap on a tab opens the folder
@@ -87,10 +88,13 @@ export default function MobileFolder({
             <div className={styles.closeSpot}>
               <PillButton label="close folder" name="Close folder" arrow="left" anchor="start" onClick={onClose} />
             </div>
-            <h2 className={styles.name}>{folder.name}</h2>
+            {/* Settings (music, light/dark), as in every view (3 Dec). The folder's name
+                moves into the index button; a folder without an index keeps it here. */}
+            {!items && <h2 className={styles.name}>{folder.name}</h2>}
+            <Settings className={styles.barSettings} />
           </header>
 
-          {items && <IndexPicker items={items} active={active} onPick={pick} numbered={content.kind === "index"} />}
+          {items && <IndexPicker items={items} active={active} onPick={pick} numbered={content.kind === "index"} folder={folder.name} />}
 
           <div ref={scroller} className={styles.scroller}>
             <article className={styles.page} key={active}>
@@ -124,7 +128,9 @@ function IndexPicker({
   active,
   onPick,
   numbered,
+  folder,
 }: {
+  folder: string;
   items: string[];
   active: number;
   onPick: (k: number) => void;
@@ -137,14 +143,14 @@ function IndexPicker({
         type="button"
         className={styles.pickerButton}
         aria-expanded={listOpen}
-        aria-label={`Index, showing ${items[active]}`}
+        aria-label={`${folder} index, showing ${items[active]}`}
         onClick={() => setListOpen((o) => !o)}
       >
         {numbered && <span className={styles.num}>{two(active)}</span>}
         <span className={styles.current}>
           <span className={styles.mark}>{items[active]}</span>
         </span>
-        <span className={styles.indexWord}>Index</span>
+        <span className={styles.indexWord}>{folder}</span>
         <svg viewBox="0 0 12 12" className={styles.chevron} data-open={listOpen} aria-hidden="true">
           <path d="M2.5 4.5L6 8l3.5-3.5" />
         </svg>

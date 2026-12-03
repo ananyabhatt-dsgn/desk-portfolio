@@ -8,6 +8,7 @@ import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
+import { Settings } from "./ViewControls";
 import styles from "./OpenFolder.module.css";
 
 // The open folder (master doc Open decisions item 15 step 2, storyboard 04.1).
@@ -123,6 +124,10 @@ export default function OpenFolder({
     <>
       {/* The visible desk around the folder: a click anywhere on it closes the folder */}
       <div className={styles.catcher} onClick={onClose} aria-hidden="true" />
+
+      {/* Settings top left (master doc Folder views, Global rules): music and light/dark.
+          (3 Dec, Ananya: they had gone missing from the open folder) */}
+      <Settings className={styles.settings} data-state={reading === "off" ? state : "reading"} />
 
       <div
         className={styles.layer}

@@ -300,3 +300,13 @@ li:last-child .listItem {
     transition: none;
   }
 }
+
+/* Settings sit in the top bar, at its right (doubled class: wins over the views' absolute
+   top-left placement) */
+.bar .barSettings.barSettings {
+  position: static;
+  margin-left: auto;
+}
+.bar .name + .barSettings.barSettings {
+  margin-left: calc(12 * var(--u));
+}

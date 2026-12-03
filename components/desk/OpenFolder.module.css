@@ -140,7 +140,7 @@
 /* "close folder" hangs over the top-left corner of the left panel */
 .closeSpot {
   position: absolute;
-  left: calc(-24 * var(--u));
+  left: calc(32 * var(--u)); /* -24 until 3 Dec: moved in so the settings row fits before it */
   top: calc(-72 * var(--u));
   width: max(48 * var(--u), 44px);
   height: max(48 * var(--u), 44px);
@@ -505,5 +505,26 @@
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+
+/* Settings (music, light/dark) top left of the screen, in a row before "close folder".
+   They fade in once the folder has opened and step aside while the reading view is up
+   (it brings its own). Doubled class: wins over ViewControls' row layout. */
+.settings.settings {
+  position: fixed;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s linear;
+}
+.settings.settings[data-state="open"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.25s linear 0.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings.settings[data-state="open"] {
+    transition: opacity 0.15s linear;
   }
 }

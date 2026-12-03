@@ -265,6 +265,12 @@
 .settings {
   z-index: 42;
 }
+/* On the pale plaster wall the paper button all but vanished (3 Dec, Ananya: "the audio
+   button is gone"): a firmer ink edge and a deeper soft shadow keep it in sight */
+.settings button {
+  border-color: color-mix(in srgb, var(--ink-fixed) 60%, transparent);
+  box-shadow: var(--shadow-paper-lift);
+}
 
 /* A group of pieces (cluster) is the clickable unit (master doc, Cluster): at rest each
    piece keeps its soft paper shadow; on hover or focus the whole group lifts with the
