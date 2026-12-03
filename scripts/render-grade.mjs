@@ -8,8 +8,16 @@ const SAT = 1.15; // 1.38 until the exposure fix (30 Nov), which made it garish
 const rgbLinear = (img, alpha, a, b) =>
   img.linear(alpha ? [a, a, a, 1] : a, alpha ? [b, b, b, 0] : b);
 
-export const grade = (img, alpha = true) =>
-  rgbLinear(img.modulate({ brightness: LIFT, saturation: SAT }), alpha, 1.08, -10);
+// sunny (4 Dec, Ananya: oryzo.ai's warm, yellowish, bright daylight): by day the base grade
+// is warmed a little (more red, less blue) and a touch brighter, without lifting the darks
+const SUN_WB = [1.07, 1.0, 0.88];
+// (one linear step: sharp keeps only the last one given, so the warmth is folded into it)
+export const grade = (img, alpha = true, sunny = false) => {
+  const m = img.modulate({ brightness: LIFT * (sunny ? 1.06 : 1), saturation: SAT });
+  if (!sunny) return rgbLinear(m, alpha, 1.08, -10);
+  const a = SUN_WB.map((w) => 1.08 * w), b = SUN_WB.map((w) => -10 * w);
+  return m.linear(alpha ? [...a, 1] : a, alpha ? [...b, 0] : b);
+};
 
 // Day (30 Nov). Clean daylight: the warm cast of the render's sun taken out (less red, a
 // little more blue). Then, Ananya: "use high contrast in the light mode so it doesn't look

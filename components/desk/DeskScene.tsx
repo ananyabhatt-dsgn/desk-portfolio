@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DESK, DESK_MOBILE, type Placement } from "@/lib/desk-layout";
+import LAYOUT from "@/lib/layout.json";
 import { useSettle } from "@/lib/useSettle";
 import { isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
@@ -23,7 +24,28 @@ import styles from "./DeskScene.module.css";
 // The specs render covers -45..315 x -30..200 of their 270 x 112 box (scripts/render-objects-test.py)
 // The MP3 player render covers -95..132 x -12..192 of its 119 x 179 box (its plug sticks out
 // on the left); the earphones render is exactly their box
-const PLAYER_IMG: React.CSSProperties = { position: "absolute", left: `${(-90 / 94.9) * 100}%`, top: `${(-30 / 143.8) * 100}%`, width: `${(224.9 / 94.9) * 100}%`, height: `${(243.8 / 143.8) * 100}%`, maxWidth: "none" };
+// PLAYER_REGION in scripts/render-objects-test.py: x -90 to 134.9, y -110 to 213.8 (4 Dec: taller at the top for the shadow)
+const PLAYER_IMG: React.CSSProperties = { position: "absolute", left: `${(-90 / 94.9) * 100}%`, top: `${(-110 / 143.8) * 100}%`, width: `${(224.9 / 94.9) * 100}%`, height: `${(323.8 / 143.8) * 100}%`, maxWidth: "none" };
+// Choice A (4 Dec): an object moved aside for an open folder has its own picture rendered
+// where it lands ("<name>-away"), so its shadow falls the way the sun does there. The resting
+// picture fades into it as the object settles, and back as it returns (.pic-rest, .pic-away in
+// globals.css, keyed to .is-swept on the object). Desktop only: the phone never sweeps.
+const PIC_WRAP: React.CSSProperties = { position: "absolute", inset: 0 };
+function Pics({ name, night, style, lazy = false }: { name: string; night: boolean; style: React.CSSProperties; lazy?: boolean }) {
+  const load = lazy ? "lazy" : undefined;
+  return (
+    <>
+      <span className="pic-rest" style={PIC_WRAP}>
+        <img className="render-day" src={`/render/${name}.webp`} alt="" loading={load} style={style} />
+        {night && <img className="render-night" src={`/render/${name}-night.webp`} alt="" loading={load} style={style} />}
+      </span>
+      <span className={`pic-away ${styles.desktopOnly}`} style={PIC_WRAP}>
+        <img className="render-day" src={`/render/${name}-away.webp`} alt="" loading="lazy" style={style} />
+        {night && <img className="render-night" src={`/render/${name}-away-night.webp`} alt="" loading="lazy" style={style} />}
+      </span>
+    </>
+  );
+}
 const FILL_IMG: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none" };
 const SPECS_IMG: React.CSSProperties = { position: "absolute", left: `${(-45 / 270) * 100}%`, top: `${(-30 / 112) * 100}%`, width: `${(360 / 270) * 100}%`, height: `${(230 / 112) * 100}%`, maxWidth: "none" };
 
@@ -55,13 +77,12 @@ const CARD_CLOSE_MS = 220;
 //   iPod and earphones (the cable stays attached): bottom left, the iPod tilted -14° with
 //     its screen fully in view;
 //   the ID card badge: turned on its side, half off the left edge below "close folder",
-//     its lanyard trailing off the top left.
+//     its lanyard trailing off the top left;
+//   the lamp (4 Dec, Ananya): slid further into the top right corner, not turned, so its
+//     rendered shadow still falls the way the sun does. Its picture moves with it (LAMP_AWAY).
 // All of them stay clear of the open spread (x 116 to 1207 on the 1280 frame).
 type Sweep = { turn: number; from: { x: number; y: number }; to: { x: number; y: number } };
-const SWEEPS = {
-  ipod: { turn: -14, from: { x: 140, y: 470 }, to: { x: 52, y: 735 } }, // the true-size player (3 Dec)
-  idcard: { turn: -90, from: { x: 133.5, y: 174 }, to: { x: 0, y: 300 } },
-} satisfies Record<string, Sweep>;
+const SWEEPS = LAYOUT.openFolder.sweeps satisfies Record<string, Sweep>; // lib/layout.json
 
 function sweptAside(p: Placement, sweep: Sweep): Placement {
   const a = (sweep.turn * Math.PI) / 180;
@@ -155,8 +176,13 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const swept = isOpen && !closing && !open.phone;
   // Each group is pushed a moment after the last (ID card, then the iPod)
   const sweep = (group: keyof typeof SWEEPS, p: Placement) => (swept ? sweptAside(p, SWEEPS[group]) : p);
-  const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? styles.swept : ""}`;
+  const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? `${styles.swept} is-swept` : ""}`;
   const night = useNightRenders();
+  // the ID card's moved-aside pictures load once a folder has been opened on the big screen
+  const [awayPics, setAwayPics] = useState(false);
+  useEffect(() => {
+    if (swept) setAwayPics(true);
+  }, [swept]);
   // The layout editor, for Ananya to place things by hand: open the desk with ?edit=1
   const [editing, setEditing] = useState(false);
   useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
@@ -198,8 +224,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
       >
         {/* lazy: never fetched on the phone, where it is hidden */}
-        <img className="render-day" src="/render/earphones.webp" alt="" loading="lazy" style={FILL_IMG} />
-        {night && <img className="render-night" src="/render/earphones-night.webp" alt="" loading="lazy" style={FILL_IMG} />}
+        <Pics name="earphones" night={night} style={FILL_IMG} lazy />
         <EarphonesDrawn className="drawn-day" />
       </DeskObject>
       {/* Ananya's specs (3 Dec): decorative, rendered by day and night, off the phone desk */}
@@ -243,6 +268,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       >
         <IdBadgeDesk
           night={night}
+          away={awayPics}
           back={
             <div className={`${styles.cardBack} night-dim`} data-hit onClick={() => setCard("open")}>
               <IdCardBack />
@@ -261,16 +287,16 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
         control={<IpodButton />}
       >
-        <img className="render-day" src="/render/ipod.webp" alt="" style={PLAYER_IMG} />
-        {night && <img className="render-night" src="/render/ipod-night.webp" alt="" style={PLAYER_IMG} />}
+        <Pics name="ipod" night={night} style={PLAYER_IMG} />
         <IpodDrawn className="drawn-day" />
         <IpodScreen />
       </DeskObject>
       <DeskObject
-        at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }}
+        at={{ ...sweep("lamp", DESK.lamp), layer: isOpen ? 12 : DESK.lamp.layer }}
         edit="lamp"
         atMobile={DESK_MOBILE.lamp}
         elevation="lift"
+        className={sweepClass(1)}
         inert={cardOpen}
         settle={settle.phase.lamp}
         control={<LampButton />}
@@ -290,8 +316,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <AboutMeButton onClick={onAboutMe} cue={settle.aboutCue} />
       </DeskObject>
 
-      <img className={`${styles.render} ${styles.renderLamp} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" data-edit="lamp" />
-      {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" data-edit="lamp" />}
+      <img className={`${styles.render} ${styles.renderLamp} ${swept ? styles.lampAway : ""} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" data-edit="lamp" />
+      {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${swept ? styles.lampAway : ""} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" data-edit="lamp" />}
       <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.mobileOnly}`} src="/render/lamp-phone.webp" alt="" aria-hidden="true" data-edit="lamp" loading="lazy" />
       {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/lamp-phone-night.webp" alt="" aria-hidden="true" data-edit="lamp" loading="lazy" />}
       {open &&

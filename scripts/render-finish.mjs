@@ -14,16 +14,32 @@ import { existsSync as has } from "node:fs";
 // By day an object comes in two passes: "-lit" (the object in the window light) laid over
 // its shadow pass (the object and its shadow on the desk)
 const withLit = async (name) => {
-  const shadow = src + name + ".png", lit = src + name + "-lit.png";
+  const lit = src + name + "-lit.png";
+  const shadow = await ownShadow(name);
   if (!has(lit)) return sharp(shadow);
   return sharp(await sharp(shadow).composite([{ input: lit }]).png().toBuffer());
 };
-await grade(sharp(src + "bg.png").removeAlpha(), false).webp({ quality: 86 }).toFile(out + "bg.webp");
-await grade(await withLit("lamp")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp.webp");
+// The shadow pass is rendered with the window in place (4 Dec), so it holds the window's
+// shadow as well as the object's. "-win" is the window's alone: dividing the light that is
+// left by it keeps only what the object itself takes away, in sun or in shade.
+async function ownShadow(name) {
+  const file = src + name + ".png", win = src + name + "-win.png";
+  if (!has(win)) return sharp(file).png().toBuffer();
+  const a = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = await sharp(win).ensureAlpha().extractChannel(3).raw().toBuffer();
+  const px = a.data;
+  for (let i = 0; i < w.length; i++) {
+    const left = 1 - px[i * 4 + 3] / 255, winLeft = Math.max(1 - w[i] / 255, 0.02);
+    px[i * 4 + 3] = Math.round(255 * (1 - Math.min(1, left / winLeft)));
+  }
+  return sharp(px, { raw: a.info }).png().toBuffer();
+}
+await grade(sharp(src + "bg.png").removeAlpha(), false, true).webp({ quality: 86 }).toFile(out + "bg.webp");
+await grade(await withLit("lamp"), true, true).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp.webp");
 // The phone desk (3 Dec), when rendered (PHONE=1)
 if (has(src + "bg-phone.png")) {
-  await grade(sharp(src + "bg-phone.png").removeAlpha(), false).webp({ quality: 84 }).toFile(out + "bg-phone.webp");
-  await grade(await withLit("lamp-phone")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp-phone.webp");
+  await grade(sharp(src + "bg-phone.png").removeAlpha(), false, true).webp({ quality: 84 }).toFile(out + "bg-phone.webp");
+  await grade(await withLit("lamp-phone"), true, true).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp-phone.webp");
 }
 
 // The day light now comes from the scene itself (a real window in the render, 30 Nov), so
@@ -36,8 +52,10 @@ for (let i = 0; i < 3; i++) if (has(src + `folder-${i}-back-phone.png`)) objects
 for (let i = 0; i < 3; i++) if (has(src + `spread-folder-${i}.png`)) objects.push(`spread-folder-${i}`);
 // ... and on the phone, where the open folder fills the screen (one page for both themes)
 for (let i = 0; i < 3; i++) if (has(src + `page-folder-${i}-phone.png`)) objects.push(`page-folder-${i}-phone`);
+// ... and where they land when a folder opens (4 Dec, choice A: rendered again there)
+for (const f of [...objects]) if (has(src + f + "-away.png")) objects.push(f + "-away");
 for (const f of objects) {
-  await grade(await withLit(f)).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
+  await grade(await withLit(f), true, !f.startsWith("page-")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
 }
 
 // Night renders (30 Nov): the same pictures with the lamp on, when they exist
@@ -76,7 +94,8 @@ for (const t of ["", "-night", "-phone", "-phone-night"]) { // the phone's own b
   for (const f of ["board-wall", "board-board", "board-desk", "board-lamp"]) {
     const p = src + f + t + ".png";
     if (!has(p)) continue;
-    const img = f === "board-wall" ? grade(sharp(p).removeAlpha(), false) : grade(sharp(p));
+    const sunny = !t.includes("night"); // the day board in the same warm sun (4 Dec)
+    const img = f === "board-wall" ? grade(sharp(p).removeAlpha(), false, sunny) : grade(sharp(p), true, sunny);
     await img.webp({ quality: 86, alphaQuality: 90 }).toFile(out + f + t + ".webp");
   }
   const c = src + "board-cards" + t + ".png";

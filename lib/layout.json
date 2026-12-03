@@ -1,0 +1,149 @@
+{
+  "_about": "The one layout file (4 Dec, docs/one-room-plan.md): read by the site and by the Blender scripts, so a place is only ever typed here. Scene px on the 1280 x 800 desk.",
+  "desk": {
+    "_about": "The big-screen desk, scene px (19.4 px a cm). x, y = top-left before turning; rotation clockwise about the middle; layer = stacking order. The earphones box is where their render lies (the render carries their turn and size, set from the player).",
+    "earphones": {
+      "x": -361,
+      "y": 234,
+      "w": 630,
+      "h": 714,
+      "rotation": 0,
+      "layer": 2
+    },
+    "folders": {
+      "x": 258,
+      "y": 296,
+      "w": 592,
+      "h": 456,
+      "rotation": -3,
+      "layer": 3
+    },
+    "idcard": {
+      "x": -21,
+      "y": -9,
+      "w": 143,
+      "h": 220,
+      "rotation": 6,
+      "layer": 4
+    },
+    "ipod": {
+      "x": -51.4,
+      "y": 528.1,
+      "w": 94.9,
+      "h": 143.8,
+      "rotation": -23,
+      "layer": 5
+    },
+    "lamp": {
+      "x": 1167.1,
+      "y": -333.1,
+      "w": 518.1,
+      "h": 507.5,
+      "rotation": 24,
+      "layer": 6
+    },
+    "about": {
+      "x": 592,
+      "y": 21,
+      "w": 48,
+      "h": 48,
+      "rotation": 0,
+      "layer": 7
+    },
+    "specs": {
+      "x": 1063.2,
+      "y": 285,
+      "w": 245.7,
+      "h": 101.9,
+      "rotation": -14,
+      "layer": 2
+    }
+  },
+  "deskPhone": {
+    "_about": "The phone desk, phone px (14.4 px a cm), 390 x 844 frame. No earphones or specs.",
+    "folders": {
+      "x": -45.5,
+      "y": 336.5,
+      "w": 439,
+      "h": 338,
+      "rotation": 90,
+      "layer": 3
+    },
+    "idcard": {
+      "x": 7,
+      "y": 54,
+      "w": 106.144,
+      "h": 163.299,
+      "rotation": -5,
+      "layer": 4
+    },
+    "ipod": {
+      "x": 10.8,
+      "y": 769.4,
+      "w": 70.441,
+      "h": 106.738,
+      "rotation": 12,
+      "layer": 5
+    },
+    "lamp": {
+      "x": 193.3,
+      "y": -176,
+      "w": 315.044,
+      "h": 308.59,
+      "rotation": 41,
+      "layer": 6
+    },
+    "about": {
+      "x": 156,
+      "y": -3,
+      "w": 48,
+      "h": 48,
+      "rotation": 0,
+      "layer": 7
+    }
+  },
+  "openFolder": {
+    "_about": "While a folder is open, groups move aside: each turns by 'turn' degrees about 'from' and lands at 'to' (scene px). The player's group carries the earphones. Each moved object has its own picture rendered where it lands.",
+    "sweeps": {
+      "ipod": {
+        "turn": -14,
+        "from": {
+          "x": 140,
+          "y": 470
+        },
+        "to": {
+          "x": 52,
+          "y": 735
+        }
+      },
+      "idcard": {
+        "turn": -90,
+        "from": {
+          "x": 133.5,
+          "y": 174
+        },
+        "to": {
+          "x": 0,
+          "y": 300
+        }
+      },
+      "lamp": {
+        "turn": 0,
+        "from": {
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "x": 90,
+          "y": -70
+        }
+      }
+    },
+    "spread": {
+      "x": 37.4,
+      "y": 48,
+      "w": 1260.4,
+      "h": 782
+    }
+  }
+}

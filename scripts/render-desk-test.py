@@ -317,7 +317,7 @@ def night_rig(to_local=lambda x, y: (x, y)):
     # lamp's light bounces off the walls and ceiling, so the darkest wood sits a few tones
     # lighter; the lamp's pool stays the brightest part
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
-    bgnode.inputs[1].default_value = 0.16
+    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.10"))  # 0.16 until 4 Dec: see lamp-bounce (minimal_lamp.py)
     import minimal_lamp as _ml
     hx, hy = to_local(LAMP_HEAD[0], LAMP_HEAD[1])
     ax, ay = to_local(LAMP_AIM[0], LAMP_AIM[1])
@@ -331,7 +331,7 @@ if NIGHT:
 
 
 def render(name):
-    name = name[:-4] + TAG + "-lit" if name.endswith("-lit") else name + TAG  # lamp-phone-lit
+    name = name[:-4] + TAG + name[-4:] if name.endswith(("-lit", "-win")) else name + TAG  # lamp-phone-lit
     if NIGHT:
         name += "-night"
     scene.render.filepath = str(OUT / f"{name}.png")
@@ -360,18 +360,26 @@ if os.environ.get("SKIP_BG") != "1":  # SKIP_BG=1 renders the lamp only
 #    shadow on the desk without the window's patterns; render-finish.mjs lays one on the other
 if not NIGHT:
     show(everything, False)
-    show(lamp_parts + window_parts, True)
+    show(lamp_parts + window_parts + [desk, mat_body, mat_top], True)
+    for o in (desk, mat_body, mat_top):  # there, unseen (4 Dec): no room light from below
+        o.visible_camera = False
     scene.render.film_transparent = True
     render("lamp-lit")
-    for o in window_parts:
-        o.hide_render = True
+    for o in (desk, mat_body, mat_top):
+        o.visible_camera = True
 show(everything, False)
-show([desk, mat_body, mat_top] + lamp_parts, True)
+# 4 Dec: the shadow pass keeps the window in place (the lamp stands in its shade), and by
+# day a second pass, lamp hidden, holds the window's shadow alone for render-finish.mjs to
+# divide out (see ownShadow there)
+show([desk, mat_body, mat_top] + lamp_parts + ([] if NIGHT else window_parts), True)
 desk.is_shadow_catcher = True
 mat_body.is_shadow_catcher = True
 mat_top.is_shadow_catcher = True
 scene.render.film_transparent = True
 render("lamp")
+if not NIGHT:
+    show(lamp_parts, False)
+    render("lamp-win")
 desk.is_shadow_catcher = mat_body.is_shadow_catcher = mat_top.is_shadow_catcher = False
 
 # 3. the old painted-on leaf light is no longer used: the window lights the scene itself

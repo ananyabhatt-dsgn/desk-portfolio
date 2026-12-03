@@ -30,7 +30,7 @@ Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 20
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
-| Green board (`nb2`), about 120 × 57 cm since 3 Dec (was 90 cm wide), grown to the left | -343 | 20 | 0° | 1 |
+| Green board (`nb2`), about 88 × 57 cm since 4 Dec (1150 × 747; 120 cm from x -343 on 3 Dec ran off the screen) | 30 | 20 | 0° | 1 |
 | Stage title 1, blank chalk space (`t1`) | 116 | 178 | -3° | 2 |
 | Stage title 2, blank chalk space (`t2`) | 572 | 417 | -2° | 2 |
 | Stage title 3, blank chalk space (`t3`) | 796 | 199 | -2° | 2 |
@@ -60,7 +60,7 @@ Same landscape board as desktop (1280 × 800 scene) scaled to the phone height a
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
-| Green board (`nb2`), about 120 × 57 cm since 3 Dec (was 90 cm wide), grown to the left | -343 | 20 | 0° | 1 |
+| Green board (`nb2`), about 88 × 57 cm since 4 Dec (1150 × 747; 120 cm from x -343 on 3 Dec ran off the screen) | 30 | 20 | 0° | 1 |
 | Stage title 1, blank chalk space (`t1`) | 116 | 178 | -3° | 2 |
 | Stage title 2, blank chalk space (`t2`) | 572 | 417 | -2° | 2 |
 | Stage title 3, blank chalk space (`t3`) | 796 | 199 | -2° | 2 |

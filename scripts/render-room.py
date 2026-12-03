@@ -184,6 +184,40 @@ for o in board_objs + desk_objs + things:
     o.hide_render = False
     o.visible_camera = not o.name.startswith("glint")  # the specs' window reflection: shine only
 
+# The board's live details in the film (4 Dec, Ananya: the pins and red thread disappeared
+# while the scene switched): the cards' faces, the pins and the thread, taken from the live
+# board by scripts/board-decals.mjs, laid flat just in front of the white card shapes and lit
+# by the room. The white cards and the 3D pins still cast their shadows but are not seen. Only
+# in the film: the board stills leave the cards to the site, which draws them live.
+board_decal = ROOM / "decals" / "board.json"
+if MODE in ("preview", "film") and board_decal.exists():
+    d = json.loads(board_decal.read_text())
+    m = bpy.data.materials.new("decal-board")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = 0.85
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(ROOM / d["file"]))
+    tex.interpolation = "Cubic"
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+    x0, y0, x1, y1 = d["x"], d["y"], d["x"] + d["w"], d["y"] + d["h"]
+    depth = 11.6  # board px in front of the wall: the card planes are at 11, the pin heads at 15
+    me = bpy.data.meshes.new("decal-board")
+    me.from_pydata([bd(x0, y1, depth), bd(x1, y1, depth), bd(x1, y0, depth), bd(x0, y0, depth)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for li, (u, v) in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+        uv.data[li].uv = (u, v)
+    me.materials.append(m)
+    board_face = bpy.data.objects.new("decal-board", me)
+    scene.collection.objects.link(board_face)
+    board_face.visible_shadow = False  # the white cards and pins already cast theirs
+    board_face.visible_diffuse = False
+    for o in cards + pins:
+        o.visible_camera = False
+    board_objs.append(board_face)
+
 # ---------- light: the same window and sun as the desk renders; at night the lamp ----------
 world = bpy.data.worlds.new("world")
 world.use_nodes = True
@@ -199,8 +233,8 @@ for o in window_parts:
 
 board_light = bpy.data.collections.new("board-light")
 scene.collection.children.link(board_light)
-for o in [wall] + board_parts + cards + pins:
-    board_light.objects.link(o)
+for o in [wall] + board_parts + cards + pins + [o for o in board_objs if o.name == "decal-board"]:
+    board_light.objects.link(o)  # (the film's board details are lit as the cards are)
 
 if not NIGHT:
     render_window.day_light(sun, bgnode, 0.0)
@@ -209,7 +243,7 @@ if not NIGHT:
     # so the desk keeps its one set of shadows; everything still casts shadows from it.
     sun2 = bpy.data.objects.new("sun-wall", bpy.data.lights.new("sun-wall", "SUN"))
     sun2.data.energy = 2.1
-    sun2.data.angle = math.radians(1.6)
+    sun2.data.angle = math.radians(6)  # soft, as the desk sun since 4 Dec (was 1.6)
     sun2.data.color = (1.0, 0.965, 0.91)
     sun2.rotation_euler = Vector((-0.86, 0.32, -0.4)).normalized().to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(sun2)
@@ -219,7 +253,7 @@ else:
     for o in window_parts:
         o.hide_render = not o.name.startswith(("wall-", "mullion", "transom"))
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
-    bgnode.inputs[1].default_value = 0.16
+    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.10"))  # 0.16 until 4 Dec: see lamp-bounce (minimal_lamp.py)
     import minimal_lamp
     # the lamp's head and aim as the desk renders print them (EXPORT=1: LAMPHEAD, LAMPAIM);
     # desktop moved 12 cm right on 3 Dec (change list item 19)
@@ -232,7 +266,7 @@ cam_data = bpy.data.cameras.new("cam")
 cam_data.sensor_fit = "HORIZONTAL"
 cam_data.sensor_width = 36
 cam_data.clip_start = 0.05
-cam_data.clip_end = 600
+cam_data.clip_end = 4000
 cam = bpy.data.objects.new("cam", cam_data)
 scene.collection.objects.link(cam)
 scene.camera = cam
@@ -250,7 +284,9 @@ BOARD_DEPTH = 10  # board px in front of the wall: the cloth and the cards
 T1 = Vector((bd(bx + bw / 2, 0, BOARD_DEPTH).x, bd(0, 0, BOARD_DEPTH).y, EYE_Z))
 W1 = bw * K / 100
 SHIFT1 = (bd(0, by + bh / 2).z - EYE_Z) / W1  # lens shift: the board region's middle sits lower
-D0, D1, DIP = 200.0, 40.0, 1.5  # far (nearly flat) at the desk, a natural distance at the board
+# D0 was 200 until 4 Dec: the match check found the lamp head leaning about 18 px outward at
+# the film's first frame (perspective). 3000 starts it flat, like the desk stills (under 2 px)
+D0, D1, DIP = 3000.0, 40.0, 1.5  # far (flat) at the desk, a natural distance at the board
 
 
 def ease(t):

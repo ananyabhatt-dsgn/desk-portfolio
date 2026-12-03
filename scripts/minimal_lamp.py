@@ -168,9 +168,19 @@ def night_lights(collection, head, aim, spill_aim):
     spill.data.use_shadow = False
     spill.location = head
     spill.rotation_euler = (spill_aim - head).to_track_quat("-Z", "Y").to_euler()
-    for o in (spot, spill):
+    # 4 Dec (Ananya: "a little bit more shadow to this left edge" at night): part of the even
+    # room fill (the world, 0.16 to 0.10 in the render scripts) now comes as light bouncing
+    # off the wall and ceiling round the lamp, so the desk keeps its light near the lamp and
+    # falls off a little more toward the far left edge. No shadows: bounced light has none.
+    bounce = bpy.data.objects.new("lamp-bounce", bpy.data.lights.new("lamp-bounce", "POINT"))
+    bounce.data.energy = float(__import__("os").environ.get("BOUNCE", "60"))
+    bounce.data.color = (1.0, 0.88, 0.74)
+    bounce.data.shadow_soft_size = 3.0
+    bounce.data.use_shadow = False
+    bounce.location = head + __import__("mathutils").Vector((0, 0, 3.0))
+    for o in (spot, spill, bounce):
         collection.objects.link(o)
-    return [spot, spill]
+    return [spot, spill, bounce]
 
 
 # Where the spill is aimed (desk px, Blender-unit height): the middle of the wider board, a

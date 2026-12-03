@@ -17,20 +17,29 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Light travelling across the desk: from the right, a little down the screen, about 32
-# degrees above the desk (Blender: x right, y up the screen, z up)
-ELEVATION = math.radians(32)
-_h = Vector((-0.958, -0.287, 0.0)).normalized()
+# Light travelling across the desk: from the right, about 36 degrees above the desk
+# (Blender: x right, y up the screen, z up).
+# 4 Dec (Ananya: the shadows clash with the folders; softer, less contrast, and turned so
+# they don't fall on the folders): the sun now comes from the lower right and travels up
+# the screen, so the lamp's shadow runs up and away along the top of the desk instead of
+# across the folders, and the objects' own shadows fall up and left. It was from the upper
+# right, 32 degrees up.
+ELEVATION = math.radians(36)
+_h = Vector((-0.94, 0.34, 0.0)).normalized()
 SUN_DIR = Vector((_h.x, _h.y, -math.tan(ELEVATION))).normalized()
+# The window moved along the wall with the sun (scene px), so its light still lands on the
+# same part of the desk: a ray now climbs 0.36 px up the screen for each px it travels left
+# where it used to drop 0.30, so the opening sits 833 px further down the wall
+WIN_SHIFT = 833
 
 WALL_X = 19.0  # the wall stands just past the right of the view (scene x 1900)
 # The window opening, in scene px along the wall (scene y) and Blender units up (z).
 # Worked out so the two panes of sun land across the desk with the frame's bars below the
 # name stamp: the mullion lands along a line through scene (1720, 230), the transom past
 # the folder stack.
-OPEN_Y = (-283, 625)
+OPEN_Y = (-283 + WIN_SHIFT, 625 + WIN_SHIFT)
 OPEN_Z = (0.35, 10.8)
-MULLION_Y = (153, 199)
+MULLION_Y = (153 + WIN_SHIFT, 199 + WIN_SHIFT)
 TRANSOM_Z = (5.6, 6.15)
 
 
@@ -64,7 +73,8 @@ def build_window(scene):
         _box("transom", t0 - 0.06, t1, OPEN_Y[0], OPEN_Y[1], TRANSOM_Z[0], TRANSOM_Z[1], root, wall_mat),
     ]
     # Leaves outside the window: a plant a little way out, its shadows soft and stretched
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(WALL_X + 2.6, -1.0, 4.2))
+    # (further out than the window, so it moved 1005 px along with the sun, 4 Dec)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(WALL_X + 2.6, -1.0 - 10.05, 4.2))
     leaves = bpy.context.object
     leaves.name = "leaves-outside"
     leaves.rotation_euler = (math.radians(90), 0, math.radians(90))  # standing, facing the window
@@ -205,8 +215,12 @@ def day_light(sun, world_bg, turn=0.0):
     d = SUN_DIR.copy()
     d.rotate(Euler((0, 0, math.radians(turn))))
     sun.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-    sun.data.energy = 1.9
-    sun.data.angle = math.radians(1.6)
+    # 4 Dec (Ananya: shadows "unnecessarily sharp", "almost soft blurred blobs" for all
+    # shapes, less contrast): a much wider sun (6 degrees, was 1.6) blurs every shadow from
+    # a distance into a soft blob, while things lying on the desk keep a close contact
+    # shadow; a little less sun and more soft room light lift the shadows
+    sun.data.energy = 1.6
+    sun.data.angle = math.radians(6)
     sun.data.color = (1.0, 0.965, 0.91)
     world_bg.inputs[0].default_value = (0.66, 0.7, 0.8, 1)
-    world_bg.inputs[1].default_value = 0.2
+    world_bg.inputs[1].default_value = 0.34

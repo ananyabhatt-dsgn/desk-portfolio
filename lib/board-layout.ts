@@ -52,7 +52,9 @@ export const STAGE_TITLES = [
 ];
 
 export const BOARD = {
-  board: { x: 1230 - 1573, y: 20, w: 1573, h: 747, frame: 48 }, // about 120 × 57 cm (3 Dec, was 90 cm, x 50), wooden frame
+  // About 88 × 57 cm since 4 Dec: inside the screen with wall to its left, its right edge
+  // under the left half of the lamp (it was 120 cm from x -343, running off the left)
+  board: { x: 30, y: 20, w: 1150, h: 747, frame: 48 }, // wooden frame
   deskStrip: { y: 774, h: 26 }, // the desk's far edge along the bottom (runs on down in taller windows)
   // Board lamp: since 3 Dec the desk's own black lamp, seen from the front where it stands
   // in the one room (scripts/render-room.py MODE=board, assets-source/render/room/board-view.json)

@@ -155,9 +155,11 @@ textures = ROOT / "public" / "textures"
 # ---------- the wall: warm plaster ----------
 wall = box("wall", 640, 470, 4000, 3000, -4, 0, material("plaster", srgb("#e4dacb"), rough=0.92, bump=0.06))
 # ---------- the board: frame in the desk's hardwood, a little darker; the cloth ----------
-# 3 Dec (change list item 18): about 120 cm wide (was 90, x 50 to 1230), grown to the left,
-# its right edge where it was: 1573 px at 13.11 px a cm
-B = {"x": 1230 - 1573, "y": 20, "w": 1573, "h": 747, "f": 48}
+# 3 Dec (change list item 18): about 120 cm wide (was 90, x 50 to 1230), grown to the left.
+# 4 Dec (Ananya: it ran off the left of the screen; bring it inside with some wall showing,
+# and further left so the lamp covers its right edge with no more than half of itself):
+# x 30 to 1180, about 88 cm. The board view always shows at least board x 0 to 1280.
+B = {"x": 30, "y": 20, "w": 1150, "h": 747, "f": 48}
 wood_frame = material("frame-wood", srgb("#ffffff"), rough=0.42, image=textures / "wood-day.webp", tile=(3.2, 2.56, "Z"), tint=(0.62, 0.55, 0.5), coat=0.25)
 wood_frame_v = material("frame-wood-v", srgb("#ffffff"), rough=0.42, image=textures / "wood-day.webp", tile=(2.56, 3.2, "Z"), tint=(0.62, 0.55, 0.5), coat=0.25)
 fx, fy, fw, fh, ff = B["x"], B["y"], B["w"], B["h"], B["f"]

@@ -472,6 +472,21 @@
 }
 .renderLamp {
   z-index: 6; /* the lamp's own layer */
+  /* back from the corner as the folder closes, with the iPod and ID card */
+  transition: translate var(--dur-return) cubic-bezier(0.4, 0.05, 0.2, 1) var(--return-at);
+}
+/* A folder is open (4 Dec, Ananya): the lamp slides further into the top right corner,
+   clear of the open folder. LAMP_AWAY: 90 right, 70 up in scene px, the same as the
+   lamp's entry in SWEEPS (DeskScene.tsx) */
+.lampAway {
+  translate: calc(90 * var(--u)) calc(-70 * var(--u));
+  transition: translate var(--dur-push) cubic-bezier(0.2, 0.6, 0.25, 1) 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .renderLamp,
+  .lampAway {
+    transition: none;
+  }
 }
 .renderNight {
   opacity: min(1, calc((1 - var(--desk-shade-opacity)) * 2)); /* the lamp-lit render, on top */

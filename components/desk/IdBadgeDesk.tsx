@@ -19,13 +19,23 @@ const CARD = { x: RIM, y: RIM, width: BADGE.w - 2 * RIM, height: BADGE.h - 2 * R
 const COIL =
   "M66 -20 C60 -50 90 -62 140 -58 C230 -50 330 -40 400 -12 C455 10 448 62 392 70 C322 80 230 48 180 22 C130 -4 90 -5 77 -20";
 
-export default function IdBadgeDesk({ back, night = false }: { back: ReactNode; night?: boolean }) {
+// away: also carry the pictures rendered where the card lands when a folder opens (desktop,
+// choice A, 4 Dec); they fade in under .is-swept (globals.css)
+export default function IdBadgeDesk({ back, night = false, away = false }: { back: ReactNode; night?: boolean; away?: boolean }) {
   return (
     <div className={styles.badge}>
       <svg className={styles.art} viewBox={`0 0 ${BADGE.w} ${BADGE.h}`} aria-hidden="true">
         {/* Rendered-images test (29 Nov): the strap rendered in Blender, by day */}
-        <image className="render-day" href="/render/badge-strap.webp" x={30} y={-100} width={440} height={200} />
-        {night && <image className="render-night" href="/render/badge-strap-night.webp" x={30} y={-100} width={440} height={200} />}
+        <g className="pic-rest">
+          <image className="render-day" href="/render/badge-strap.webp" x={30} y={-100} width={440} height={200} />
+          {night && <image className="render-night" href="/render/badge-strap-night.webp" x={30} y={-100} width={440} height={200} />}
+        </g>
+        {away && (
+          <g className="pic-away">
+            <image className="render-day" href="/render/badge-strap-away.webp" x={30} y={-100} width={440} height={200} />
+            {night && <image className="render-night" href="/render/badge-strap-away-night.webp" x={30} y={-100} width={440} height={200} />}
+          </g>
+        )}
         {/* Strap: an ink edge, the woven fabric, and a stitched seam down each side */}
         <g className="drawn-day">
           <path d={COIL} className={styles.strapEdge} />
@@ -44,8 +54,16 @@ export default function IdBadgeDesk({ back, night = false }: { back: ReactNode; 
           </clipPath>
         </defs>
         {/* Rendered-images test (29 Nov): case rim, tab and clip rendered in Blender, by day */}
-        <image className="render-day" href="/render/badge-case.webp" x={-20} y={-50} width={190} height={300} />
-        {night && <image className="render-night" href="/render/badge-case-night.webp" x={-20} y={-50} width={190} height={300} />}
+        <g className="pic-rest">
+          <image className="render-day" href="/render/badge-case.webp" x={-20} y={-50} width={190} height={300} />
+          {night && <image className="render-night" href="/render/badge-case-night.webp" x={-20} y={-50} width={190} height={300} />}
+        </g>
+        {away && (
+          <g className="pic-away">
+            <image className="render-day" href="/render/badge-case-away.webp" x={-20} y={-50} width={190} height={300} />
+            {night && <image className="render-night" href="/render/badge-case-away-night.webp" x={-20} y={-50} width={190} height={300} />}
+          </g>
+        )}
         {/* The tab the clip bites, then the metal rim */}
         <g className="drawn-day">
           <rect x={50} y={-8} width={43} height={12} rx={4} className={styles.metal} />
@@ -59,8 +77,16 @@ export default function IdBadgeDesk({ back, night = false }: { back: ReactNode; 
 
         {/* Over the card (3 Dec): the sleeve's glossy clear front, and the metal crimp, swivel
             and lobster clasp through the tab's slot, rendered by day and at night */}
-        <image className="render-day" href="/render/badge-sleeve.webp" x={-20} y={-60} width={190} height={310} />
-        {night && <image className="render-night" href="/render/badge-sleeve-night.webp" x={-20} y={-60} width={190} height={310} />}
+        <g className="pic-rest">
+          <image className="render-day" href="/render/badge-sleeve.webp" x={-20} y={-60} width={190} height={310} />
+          {night && <image className="render-night" href="/render/badge-sleeve-night.webp" x={-20} y={-60} width={190} height={310} />}
+        </g>
+        {away && (
+          <g className="pic-away">
+            <image className="render-day" href="/render/badge-sleeve-away.webp" x={-20} y={-60} width={190} height={310} />
+            {night && <image className="render-night" href="/render/badge-sleeve-away-night.webp" x={-20} y={-60} width={190} height={310} />}
+          </g>
+        )}
       </svg>
     </div>
   );

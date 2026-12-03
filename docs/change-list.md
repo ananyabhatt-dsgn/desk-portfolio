@@ -303,3 +303,49 @@ complete.
     too (it now sits partly off the right edge of the desk view), so the look-up film
     stays continuous.
     Done 3 Dec (desktop). The phone keeps its own saved lamp place.
+
+## From 4 Dec
+
+20. **Day shadows clash with the folders; too sharp, too strong** (Ananya, 4 Dec, with
+    screenshots of the desk and the open folder). The lamp's long shadow ran in a hard dark
+    band across the folders, and the window bars and leaves left sharp patterns on the open
+    pages. Wanted: less contrast, soft blurred blobs for every shape, and the light turned so
+    the shadows don't fall on the folders.
+    Done 4 Dec (scripts/render_window.py): the sun now comes from the lower right (it was the
+    upper right) and a little higher, 36 degrees, so the lamp's shadow runs up along the top of
+    the desk, away from the folders; it is 6 degrees wide (was 1.6), which blurs every shadow
+    cast from a distance into a soft blob; less sun and more soft room light. The window moved
+    along the wall with it. Every day picture re-rendered: desk, objects, open folder, board,
+    films, desktop and phone.
+
+21. **Earphones cut off and not the exact model** (same). Their long cable loop was cut in a
+    straight line at scene x -200, which shows in a wide window. The model is used whole, with
+    her sizes from the layout editor (earphones at 71%, buds shrunk to real size, the player
+    at its true size). Done 4 Dec: cut only where the desk picture itself ends.
+
+22. **The lamp moves aside when a folder opens** (same), like the ID card and the player:
+    it slides further into the top right corner and comes back as the folder closes.
+    Done 4 Dec: 90 right and 70 up (scene px), not turned, so its shadow stays true.
+
+23. **The notice board runs off the left of the screen** (Ananya, 4 Dec, with a screenshot).
+    Bring it inside the screen with some wall showing to its left (less than the old 90 cm
+    board had), and further left so the lamp covers its right edge with no more than half
+    of itself. Done 4 Dec: x 30 to 1180 (about 88 cm, was 120 cm from x -343); the cards
+    keep their places. Item 18's 120 cm is replaced.
+
+24. **A little more shadow at the desk's left edge at night** (Ananya, 4 Dec, with a
+    screenshot). Done 4 Dec: part of the even night fill now comes as light bouncing round
+    the lamp, so the desk keeps its light near the lamp and falls off a little more toward
+    the left edge. All night pictures re-rendered.
+
+25. **One room, one layout file, one check** (Ananya, 4 Dec: stop the mismatches, and get the
+    site recruiter-ready fast). Chose Option 2 (rendered pictures, not a live 3D site), in its
+    lean form: docs/one-room-plan.md, with question 1 answered A (objects moved aside for an
+    open folder are rendered again where they land, and fade into it) and question 2 yes (at
+    night the open folder is lit from the lamp's corner place). Daylight target: oryzo.ai's
+    warm, bright sun with mild, soft shadows (screenshots/oryzo-daylight-reference.png).
+    Done 4 Dec: lib/layout.json holds the desk and phone places and the moves aside, read by
+    the site and the render scripts; scripts/check-match.mjs compares the films' first and
+    last frames with the site at rest and flags any difference; scripts/board-decals.mjs puts
+    the board's live cards, pins and thread into the films. After this run the visuals are
+    frozen and the work moves to content.

@@ -30,6 +30,8 @@ GEO = json.loads((SRC / ("geometry-phone.json" if PHONE else "geometry.json")).r
 SAMPLES = 64
 EXPOSURE = 0.6  # 30 Nov: the first renders came out about half as bright as the site's colours
 ONLY = [n for n in os.environ.get("ONLY", "").split(",") if n]  # render just these jobs
+import json as _json  # noqa: E402
+LAYOUT = _json.loads((Path(__file__).resolve().parent.parent / "lib" / "layout.json").read_text())  # the one layout file
 SUFFIX = os.environ.get("SUFFIX", "-phone" if PHONE else "")
 # Folder colour overrides, e.g. FOLDERS='{"0": "#f2c94c"}', for trying colours
 FOLDER_HEX = {int(k): v for k, v in json.loads(os.environ.get("FOLDERS", "{}")).items()}
@@ -112,6 +114,12 @@ bpy.ops.mesh.primitive_plane_add(size=1)
 ground = bpy.context.object
 ground.scale = (60, 60, 1)
 ground.is_shadow_catcher = True
+# as dark as the mat and the wood, for the light it sends back up in the lit pass (4 Dec)
+_gm = bpy.data.materials.new("ground")
+_gm.use_nodes = True
+_gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.1, 0.11, 0.08, 1)
+_gm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.8
+ground.data.materials.append(_gm)
 
 # Day (30 Nov): the window rig, a low side sun through a real window with leaves outside
 import sys
@@ -236,17 +244,18 @@ import minimal_lamp as _ml0  # noqa: E402
 SPILL_AIM = _ml0.SPILL_AIM_DESK
 
 
-def night_rig(to_local=lambda x, y: (x, y)):
-    """Turn the sun off and the lamp on. to_local maps scene px to this render's drawing px."""
+def night_rig(to_local=lambda x, y: (x, y), lamp_shift=(0, 0)):
+    """Turn the sun off and the lamp on. to_local maps scene px to this render's drawing px.
+    lamp_shift: where the lamp has slid to (scene px), for the open folder (4 Dec)."""
     sun.hide_render = True
     # 3 Dec (Ananya: the desk round the lamp went "absurdly dark"): a faint warm fill, as the
     # lamp's light bounces off the walls and ceiling, so the darkest wood sits a few tones
     # lighter; the lamp's pool stays the brightest part
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
-    bgnode.inputs[1].default_value = 0.16
+    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.10"))  # 0.16 until 4 Dec: see lamp-bounce (minimal_lamp.py)
     import minimal_lamp as _ml
-    hx, hy = to_local(LAMP_HEAD[0], LAMP_HEAD[1])
-    ax, ay = to_local(LAMP_AIM[0], LAMP_AIM[1])
+    hx, hy = to_local(LAMP_HEAD[0] + lamp_shift[0], LAMP_HEAD[1] + lamp_shift[1])
+    ax, ay = to_local(LAMP_AIM[0] + lamp_shift[0], LAMP_AIM[1] + lamp_shift[1])
     sx, sy = to_local(SPILL_AIM[0], SPILL_AIM[1])
     return _ml.night_lights(scene.collection, Vector((hx / 100, -hy / 100, LAMP_HEAD[2])),
                             Vector((ax / 100, -ay / 100, 0)), Vector((sx / 100, -sy / 100, SPILL_AIM[2])))
@@ -289,6 +298,8 @@ night_spot = None
 
 
 def place_key(name):
+    if name.endswith("-away"):  # a moved-aside picture (4 Dec): its own place, where it lands
+        return place_key(name[:-5]) + "-away"
     for k in ("folder", "badge", "spread"):
         if name.startswith(k):
             return k
@@ -320,7 +331,10 @@ def render(name, objs, region, ground_z, turn, scale):
         key = place_key(name)
         for o in night_spot or []:
             bpy.data.objects.remove(o)
-        night_spot = night_rig(local_of(PLACE[key]))
+        # an open folder (4 Dec, Ananya: yes): the lamp has slid into the corner, so the pages
+        # are lit from there
+        _ls = LAYOUT["openFolder"]["sweeps"]["lamp"]["to"]
+        night_spot = night_rig(local_of(PLACE[key]), (_ls["x"], _ls["y"]) if key == "spread" and not PHONE else (0, 0))
     x0, y0, x1, y1 = region
     for o in ALL:
         o.hide_render = o not in objs
@@ -345,16 +359,31 @@ def render(name, objs, region, ground_z, turn, scale):
     # 1. lit: the object itself, catching the window light and leaves; no desk under it
     for o in window_parts:
         o.hide_render = False
-    ground.hide_render = True
+    # the desk stays under it, unseen (4 Dec): without it the room light came up from below
+    # and the lamp, ID card and player looked lighter than in the room's film
+    ground.hide_render = False
+    ground.visible_camera = False
+    ground.is_shadow_catcher = False
     scene.render.filepath = str(OUT / f"{name}{SUFFIX}-lit.png")
     bpy.ops.render.render(write_still=True)
-    # 2. shadow: the object's own shadow on the desk, without the window's patterns (the
-    #    desk render carries those), combined under the lit pass by render-finish.mjs
-    for o in window_parts:
-        o.hide_render = True
+    ground.visible_camera = True
+    ground.is_shadow_catcher = True
+    # 2. shadow: the object and its shadow on the desk, with the window in place, so an
+    #    object lying in the window's shade only darkens the soft room light (4 Dec: the
+    #    match check found the player, earphones and ID card casting full-sun shadows in
+    #    the shade). 3. the window's own shadow, object hidden: render-finish.mjs divides it
+    #    out, so the desk picture's window patterns are not doubled
     ground.hide_render = False
     scene.render.filepath = str(OUT / f"{name}{SUFFIX}.png")
     bpy.ops.render.render(write_still=True)
+    for o in objs:
+        o.hide_render = True
+    scene.render.filepath = str(OUT / f"{name}{SUFFIX}-win.png")
+    bpy.ops.render.render(write_still=True)
+    for o in objs:
+        o.hide_render = False
+    for o in window_parts:
+        o.hide_render = True
     print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
 
 
@@ -498,7 +527,7 @@ glass_top.data.materials.clear()
 glass_top.data.materials.append(g2)
 player += [lcd_off, glass_top]
 ALL += player
-PLAYER_REGION = (-90, -30, PLAYER_W + 40, PLAYER_H + 70)  # room for its whole shadow (it was cut off square)
+PLAYER_REGION = (-90, -110, PLAYER_W + 40, PLAYER_H + 70)  # room for its whole shadow; top from -30 on 4 Dec (the sun now throws it up the desk). Site: PLAYER_IMG
 jobs.append(("ipod", player, PLAYER_REGION, 0, PLACE["ipod"][4], 4))
 
 # ----- the earphones (3 Dec, Ananya: "bring the original model here, the entire of it"): the
@@ -542,14 +571,17 @@ def ear_model(i, w):
     return w
 
 
-# the box: the earphones' own extent in scene px, cut where they run off the view
+# the box: the earphones' whole extent in scene px. 4 Dec (Ananya: "the earphones are also
+# cropped weirdly"): it used to be cut at scene x -200, which shows as a straight cut through
+# the cable's long loop in a wide window; now it is cut only where the desk picture itself
+# ends (scene x -400 to 1680, y -300 to 1100), so the whole model lies on the desk
 _xs, _ys = [], []
 for v in _ear.data.vertices:
     q = ear_xf(ear_model(v.index, _ear.matrix_world @ v.co))
     _xs.append(q.x * 100)
     _ys.append(-q.y * 100)
-EAR_BOX = (round(max(min(_xs) - 30, -200)), round(max(min(_ys) - 30, -120)))
-_EW, _EH = round(max(_xs) + 30) - EAR_BOX[0], round(min(max(_ys) + 30, 980)) - EAR_BOX[1]
+EAR_BOX = (round(max(min(_xs) - 40, -400)), round(max(min(_ys) - 40, -300)))
+_EW, _EH = round(max(_xs) + 40) - EAR_BOX[0], round(min(max(_ys) + 40, 1100)) - EAR_BOX[1]
 PLACE["earphones"] = (EAR_BOX[0], EAR_BOX[1], _EW, _EH, 0)
 print("EARBOX", PLACE["earphones"])
 _me = _ear.data.copy()
@@ -1060,6 +1092,27 @@ if PHONE:
         ALL += page
         jobs.append((f"page-folder-{i}", page, (0, 0, 390, 844), 0, 0, 2))
 
+# ---------- Moved aside for an open folder (4 Dec, Ananya chose A): the player, its earphones
+# and the ID card are rendered again where they land (lib/layout.json, openFolder.sweeps), so
+# their shadows fall the way the sun does there; the site fades to these as they settle ----------
+def swept(place, sw):
+    x, y, w, h, r = place
+    a = math.radians(sw["turn"])
+    dx, dy = x + w / 2 - sw["from"]["x"], y + h / 2 - sw["from"]["y"]
+    cx = sw["to"]["x"] + dx * math.cos(a) - dy * math.sin(a)
+    cy = sw["to"]["y"] + dx * math.sin(a) + dy * math.cos(a)
+    return (cx - w / 2, cy - h / 2, w, h, r + sw["turn"])
+
+
+if not PHONE:
+    _groups = {"ipod": "ipod", "earphones": "ipod", "badge": "idcard"}
+    for name, objs, region, gz, turn, scale in list(jobs):
+        key = place_key(name)
+        if key in _groups:
+            sw = LAYOUT["openFolder"]["sweeps"][_groups[key]]
+            PLACE[key + "-away"] = swept(PLACE[key], sw)
+            jobs.append((name + "-away", objs, region, gz, turn + sw["turn"], scale))
+
 # ---------- EXPORT=1 (3 Dec, the one room): instead of rendering, set every object down where
 # the site shows it (its box's place, turn and size) and save them for scripts/render-room.py ----------
 if os.environ.get("EXPORT") == "1":
@@ -1098,6 +1151,8 @@ if os.environ.get("EXPORT") == "1":
                         @ Matrix.Rotation(math.radians(-a_), 4, "Z") @ Matrix.Translation(-B(cx_, cy_)))
     keep = []
     for name, objs, *_ in jobs:
+        if name.endswith("-away"):
+            continue  # the room holds each object once, where it rests
         key = "folder" if name.startswith("folder") else ("badge" if name.startswith("badge") else name)
         if key not in places or key not in built:
             continue

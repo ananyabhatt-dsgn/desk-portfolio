@@ -33,3 +33,32 @@ body {
   /* by day the card lies in the room's shade, away from the window: a little dimmer too */
   filter: brightness(calc(0.58 + 0.3 * var(--desk-shade-opacity))) sepia(calc(0.18 * (1 - var(--desk-shade-opacity))));
 }
+
+/* Moved aside for an open folder (4 Dec, choice A): each object's picture rendered where it
+   lands fades in as it settles (the push is 0.5s), and the resting one fades back in as soon
+   as it starts home. --push: the object's own small delay (DeskScene.module.css). */
+.pic-rest,
+.pic-away {
+  transition: opacity 0.2s ease-out calc(var(--return-at) + var(--push, 0s));
+}
+.pic-away {
+  opacity: 0;
+}
+.is-swept .pic-away {
+  opacity: 1;
+}
+.is-swept .pic-rest {
+  opacity: 0;
+}
+.is-swept .pic-rest,
+.is-swept .pic-away {
+  transition: opacity 0.26s ease-in-out calc(var(--push, 0s) + 0.24s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pic-rest,
+  .pic-away,
+  .is-swept .pic-rest,
+  .is-swept .pic-away {
+    transition: none;
+  }
+}
