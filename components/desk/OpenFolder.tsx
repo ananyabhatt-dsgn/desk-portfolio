@@ -30,6 +30,20 @@ const BW = H * K; // panel width
 const BH = W * K; // panel height
 const TAB_OUT = 28 + 4; // the tab (28) and its outline stand out past the back panel
 const VB_W = H + BACK + TAB_OUT; // back panel drawing, landscape units turned upright
+// The index paper and the page stack on each panel (OpenFolder.module.css .paper and .pages:
+// 42, 56, 440 x 568 book px), in drawing px
+const PAPER_AREA = { x: 42 / K, y: 56 / K, width: 440 / K, height: 568 / K };
+// The pages under the top one peek out (OpenFolder.module.css .underPage: moved, then turned
+// about their middle), in drawing px
+const UNDER_PAGES = [
+  { dx: -7 / K, dy: -9 / K, turn: -0.8 },
+  { dx: 9 / K, dy: -14 / K, turn: 0.9 },
+];
+const underPageTransform = ({ dx, dy, turn }: (typeof UNDER_PAGES)[number]) => {
+  const cx = PAPER_AREA.x + PAPER_AREA.width / 2;
+  const cy = PAPER_AREA.y + PAPER_AREA.height / 2;
+  return `translate(${cx + dx} ${cy + dy}) rotate(${turn}) translate(${-cx} ${-cy})`;
+};
 const READ_CLOSE_MS = 560; // the reading view's words fade, then the sheet shrinks (0.45s)
 const FADE_MS = 150; // reduced motion
 
@@ -163,12 +177,13 @@ export default function OpenFolder({
                 aria-hidden="true"
               >
                 <defs>
-                  <pattern id="book-paper" patternUnits="userSpaceOnUse" width={256} height={256}>
-                    <image href="/textures/paper-fibre.webp" width={256} height={256} />
-                  </pattern>
+                  <clipPath id="book-back-clip">
+                    <path d={backPath(index, -BACK, H)} transform={`translate(${H} 0) rotate(90)`} />
+                  </clipPath>
                 </defs>
+                <OpenPaper index={index} x={-H} clip="book-back-clip" />
                 <g transform={`translate(${H} 0) rotate(90)`}>
-                  <PanelShape d={backPath(index, -BACK, H)} />
+                  <PanelEdge d={backPath(index, -BACK, H)} />
                   <text
                     x={label.x}
                     y={label.y}
@@ -185,12 +200,17 @@ export default function OpenFolder({
                   first so "close folder" and the index come first with the keyboard. */}
               <div className={styles.cover}>
                 <svg className={`${styles.face} ${styles.outside}`} viewBox={`0 0 ${H} ${W}`} aria-hidden="true">
+                  {/* closed, the cover lies over the right panel and catches its light */}
+                  <OpenPaper index={index} x={-H} />
                   <g transform={`translate(${H} 0) rotate(90)`}>
-                    <PanelShape d={`M0 0H${W}V${H}H0Z`} />
+                    <PanelEdge d={`M0 0H${W}V${H}H0Z`} />
                     {index === 0 && <FolderStamp />}
                   </g>
                 </svg>
                 <div className={`${styles.face} ${styles.inside}`} inert={shut}>
+                  <svg className={styles.insidePaper} viewBox={`0 0 ${H} ${W}`} preserveAspectRatio="none" aria-hidden="true">
+                    <OpenPaper index={index} x={0} />
+                  </svg>
                   <div className={styles.closeSpot}>
                     <PillButton label="close folder" name="Close folder" arrow="left" anchor="start" onClick={onClose} />
                   </div>
@@ -204,7 +224,8 @@ export default function OpenFolder({
               </div>
 
               {/* The light where the spread lies open (3 Dec): the window by day, the lamp at
-                  night, rendered in Blender and multiplied over the folder and its pages */}
+                  night, rendered in Blender and multiplied over the papers only (the folder's
+                  own paper is rendered in that light already) */}
               <svg
                 className={styles.light}
                 viewBox={`${-H} 0 ${H + VB_W} ${W}`}
@@ -213,8 +234,11 @@ export default function OpenFolder({
               >
                 <defs>
                   <clipPath id="spread-light-clip">
-                    <rect x={-H} y={0} width={H} height={W} />
-                    <path d={backPath(index, -BACK, H)} transform={`translate(${H} 0) rotate(90)`} />
+                    <rect {...PAPER_AREA} x={-H + PAPER_AREA.x} />
+                    <rect {...PAPER_AREA} />
+                    {UNDER_PAGES.slice(0, content.kind === "index" ? Math.min(content.items.length, 3) - 1 : 0).map((p, n) => (
+                      <rect key={n} {...PAPER_AREA} transform={underPageTransform(p)} />
+                    ))}
                   </clipPath>
                 </defs>
                 <g clipPath="url(#spread-light-clip)">
@@ -243,12 +267,25 @@ export default function OpenFolder({
   );
 }
 
-// Folder colour, paper texture, ink outline (as on the desk)
-function PanelShape({ d }: { d: string }) {
+// The folder's own paper where the spread lies open (3 Dec, change list item 7): rendered in
+// Blender in the very paper, fibre, light and grade of the folder on the desk
+// (scripts/render-objects-test.py "spread-folder-N"), one image under the whole spread (spread
+// x from -H to VB_W). x: where the spread's left edge falls in this drawing; clip: the panel.
+function OpenPaper({ index, x, clip }: { index: number; x: number; clip?: string }) {
+  const at = { x, y: 0, width: H + VB_W, height: W, preserveAspectRatio: "none" } as const;
+  return (
+    <g clipPath={clip ? `url(#${clip})` : undefined}>
+      <rect x={x} y={0} width={H + VB_W} height={W} style={{ fill: "var(--folder)" }} /> {/* until it loads */}
+      <image className="render-day" href={`/render/spread-folder-${index}.webp`} {...at} />
+      <image className="render-night" href={`/render/spread-folder-${index}-night.webp`} {...at} />
+    </g>
+  );
+}
+
+// The ink outline, as on the desk
+function PanelEdge({ d }: { d: string }) {
   return (
     <>
-      <path d={d} style={{ fill: "var(--folder)" }} />
-      <path d={d} fill="url(#book-paper)" />
       <path
         d={d}
         strokeWidth={1.5}

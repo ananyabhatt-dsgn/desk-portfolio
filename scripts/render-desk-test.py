@@ -306,6 +306,8 @@ NIGHT = os.environ.get("NIGHT") == "1"
 # Since 3 Dec: the bulb inside the posed lamp's shade, along the shade's axis
 LAMP_HEAD = LAMP_HEAD_POSED
 LAMP_AIM = LAMP_AIM_POSED
+import minimal_lamp as _ml0  # noqa: E402
+SPILL_AIM = _ml0.SPILL_AIM_DESK if not PHONE else _ml0.SPILL_AIM_PHONE
 
 
 def night_rig(to_local=lambda x, y: (x, y)):
@@ -316,20 +318,12 @@ def night_rig(to_local=lambda x, y: (x, y)):
     # lighter; the lamp's pool stays the brightest part
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
     bgnode.inputs[1].default_value = 0.16
-    spot_data = bpy.data.lights.new("lamp-light", "SPOT")
-    spot_data.energy = 1800  # an evening lamp, bright enough that the tab labels read
-    spot_data.color = (1.0, 0.85, 0.66)  # warm white bulb, about 3200K: blue paper keeps its colour
-    spot_data.spot_size = math.radians(118)
-    spot_data.spot_blend = 0.9
-    spot_data.shadow_soft_size = 0.35
-    spot = bpy.data.objects.new("lamp-light", spot_data)
+    import minimal_lamp as _ml
     hx, hy = to_local(LAMP_HEAD[0], LAMP_HEAD[1])
     ax, ay = to_local(LAMP_AIM[0], LAMP_AIM[1])
-    spot.location = Vector((hx / 100, -hy / 100, LAMP_HEAD[2]))
-    aim = Vector((ax / 100, -ay / 100, 0)) - spot.location
-    spot.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
-    scene.collection.objects.link(spot)
-    return spot
+    sx, sy = to_local(SPILL_AIM[0], SPILL_AIM[1])
+    return _ml.night_lights(scene.collection, Vector((hx / 100, -hy / 100, LAMP_HEAD[2])),
+                            Vector((ax / 100, -ay / 100, 0)), Vector((sx / 100, -sy / 100, SPILL_AIM[2])))
 
 
 if NIGHT:

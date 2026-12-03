@@ -230,8 +230,10 @@ NIGHT = os.environ.get("NIGHT") == "1"
 # spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
 # The bulb inside the wooden lamp's shade and where its axis meets the desk (3 Dec), as
 # scripts/lamp_model.py prints them when render-desk-test.py poses the lamp
-LAMP_HEAD = (986.5, 145.2, 5.77)  # the minimal lamp's light, moved with the layout editor (3 Dec)
-LAMP_AIM = (465.3, 393.8, 0)
+LAMP_HEAD = (986.5 + 233, 145.2, 5.77)  # the minimal lamp's light, moved with the layout editor (3 Dec), then 12 cm right (item 19)
+LAMP_AIM = (465.3 + 233, 393.8, 0)
+import minimal_lamp as _ml0  # noqa: E402
+SPILL_AIM = _ml0.SPILL_AIM_DESK
 
 
 def night_rig(to_local=lambda x, y: (x, y)):
@@ -242,20 +244,12 @@ def night_rig(to_local=lambda x, y: (x, y)):
     # lighter; the lamp's pool stays the brightest part
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
     bgnode.inputs[1].default_value = 0.16
-    spot_data = bpy.data.lights.new("lamp-light", "SPOT")
-    spot_data.energy = 1800  # an evening lamp, bright enough that the tab labels read
-    spot_data.color = (1.0, 0.85, 0.66)  # warm white bulb, about 3200K: blue paper keeps its colour
-    spot_data.spot_size = math.radians(118)
-    spot_data.spot_blend = 0.9
-    spot_data.shadow_soft_size = 0.35
-    spot = bpy.data.objects.new("lamp-light", spot_data)
+    import minimal_lamp as _ml
     hx, hy = to_local(LAMP_HEAD[0], LAMP_HEAD[1])
     ax, ay = to_local(LAMP_AIM[0], LAMP_AIM[1])
-    spot.location = Vector((hx / 100, -hy / 100, LAMP_HEAD[2]))
-    aim = Vector((ax / 100, -ay / 100, 0)) - spot.location
-    spot.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
-    scene.collection.objects.link(spot)
-    return spot
+    sx, sy = to_local(SPILL_AIM[0], SPILL_AIM[1])
+    return _ml.night_lights(scene.collection, Vector((hx / 100, -hy / 100, LAMP_HEAD[2])),
+                            Vector((ax / 100, -ay / 100, 0)), Vector((sx / 100, -sy / 100, SPILL_AIM[2])))
 
 
 # Where each object's drawing sits on the desk (layout box x, y, w, h and turn), so the lamp
@@ -276,6 +270,7 @@ if PHONE:
     PLACE["folder"] = (-45.5 * PK, 336.5 * PK, 439 * PK, 338 * PK, 90)
     LAMP_HEAD = (280.7 * PK, 137.8 * PK, 4.56)  # the phone's minimal lamp, at its shade's opening (3 Dec)
     LAMP_AIM = (55.1 * PK, 390.2 * PK, 0)
+    SPILL_AIM = _ml0.SPILL_AIM_PHONE
 
 
 def local_of(place):
@@ -293,13 +288,20 @@ def local_of(place):
 night_spot = None
 
 
+def place_key(name):
+    for k in ("folder", "badge", "spread"):
+        if name.startswith(k):
+            return k
+    return name
+
+
 def render(name, objs, region, ground_z, turn, scale):
     """region: x0, y0, x1, y1 in drawing px. turn: the site's rotation of this object (deg)."""
     global night_spot
     if NIGHT:
-        key = "folder" if name.startswith("folder") else ("badge" if name.startswith("badge") else name)
-        if night_spot:
-            bpy.data.objects.remove(night_spot)
+        key = place_key(name)
+        for o in night_spot or []:
+            bpy.data.objects.remove(o)
         night_spot = night_rig(local_of(PLACE[key]))
     x0, y0, x1, y1 = region
     for o in ALL:
@@ -319,7 +321,7 @@ def render(name, objs, region, ground_z, turn, scale):
         print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
         return
     # Day: the sun through the window, placed where it stands relative to this object
-    key = "folder" if name.startswith("folder") else ("badge" if name.startswith("badge") else name)
+    key = place_key(name)
     render_window.place_for(window_root, PLACE[key])
     render_window.day_light(sun, bgnode, turn)
     # 1. lit: the object itself, catching the window light and leaves; no desk under it
@@ -345,6 +347,7 @@ STACK_TURN = 90 if PHONE else -3
 # ---------- the folders: back panel with tab, and front flap, each its own image ----------
 FOLDER_REGION = (-40, -182, 632, 496)  # top raised from -138 on 1 Dec: the lower folders stand higher (STEP 64)
 jobs = []
+FOLDER_BASE = {}
 for f in GEO["folders"]:
     i = ORDER[f["name"]]
     nudge = float(f["transform"].split("rotate(")[1].split()[0])
@@ -352,6 +355,7 @@ for f in GEO["folders"]:
     gain = GAINS.get(str(i), [1.0, 1.0, 1.0])
     base = tuple(min(0.95, c * g) for c, g in zip(base, gain))  # calibrated to show its true colour
     paper = material(f"paper-{i}", base, rough=0.82, texture=fibre)
+    FOLDER_BASE[i] = base
     height = (len(ORDER) - 1 - i) * 0.06  # the last folder lies lowest; each folder sits on the next
     back = slab(f"back-{i}", f["back"], height + 0.008, 0.008, paper, bevel=0.002)
     cover = slab(f"cover-{i}", f["cover"], height + 0.034, 0.008, paper, bevel=0.002)
@@ -1011,6 +1015,17 @@ spread_paper = material("spread-paper", (0.8, 0.8, 0.8), rough=0.85)
 spread = [slab("spread", [(0, 0), (1260.4, 0), (1260.4, 782), (0, 782)], 0.012, 0.01, spread_paper)]
 ALL += spread
 jobs.append(("spread", spread, (0, 0, 1260.4, 782), 0, 0, 1))
+
+# The open folder's own paper (3 Dec, change list item 7): each folder's paper, the same
+# colour and fibre as on the desk, lying open where the spread lies and lit there, so the
+# folder never changes material when it opens. The site cuts its panels out of this image.
+# The fibre is drawn larger by the spread's size on screen (1.149 book px a drawing px, the
+# image shown at 0.87 of its px): the folder is nearer, so its grain is too.
+for i in sorted(FOLDER_BASE):
+    open_paper = material(f"open-paper-{i}", FOLDER_BASE[i], rough=0.82, texture=fibre, tex_tile=2.56 * (1 / 0.87) / 0.87)
+    sheet = [slab(f"open-{i}", [(0, 0), (1260.4, 0), (1260.4, 782), (0, 782)], 0.012, 0.01, open_paper)]
+    ALL += sheet
+    jobs.append((f"spread-folder-{i}", sheet, (0, 0, 1260.4, 782), 0, 0, 1))
 
 # ---------- EXPORT=1 (3 Dec, the one room): instead of rendering, set every object down where
 # the site shows it (its box's place, turn and size) and save them for scripts/render-room.py ----------

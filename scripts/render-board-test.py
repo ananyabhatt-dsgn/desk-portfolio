@@ -155,7 +155,9 @@ textures = ROOT / "public" / "textures"
 # ---------- the wall: warm plaster ----------
 wall = box("wall", 640, 470, 4000, 3000, -4, 0, material("plaster", srgb("#e4dacb"), rough=0.92, bump=0.06))
 # ---------- the board: frame in the desk's hardwood, a little darker; the cloth ----------
-B = {"x": 50, "y": 20, "w": 1180, "h": 747, "f": 48}
+# 3 Dec (change list item 18): about 120 cm wide (was 90, x 50 to 1230), grown to the left,
+# its right edge where it was: 1573 px at 13.11 px a cm
+B = {"x": 1230 - 1573, "y": 20, "w": 1573, "h": 747, "f": 48}
 wood_frame = material("frame-wood", srgb("#ffffff"), rough=0.42, image=textures / "wood-day.webp", tile=(3.2, 2.56, "Z"), tint=(0.62, 0.55, 0.5), coat=0.25)
 wood_frame_v = material("frame-wood-v", srgb("#ffffff"), rough=0.42, image=textures / "wood-day.webp", tile=(2.56, 3.2, "Z"), tint=(0.62, 0.55, 0.5), coat=0.25)
 fx, fy, fw, fh, ff = B["x"], B["y"], B["w"], B["h"], B["f"]
@@ -181,6 +183,17 @@ cp.inputs["Roughness"].default_value = 0.95
 ctex = cn.nodes.new("ShaderNodeTexImage")
 ctex.image = bpy.data.images.load(str(ROOT / "public" / "assets" / "board-cloth.webp"))
 cn.links.new(ctex.outputs["Color"], cp.inputs["Base Color"])
+# The cloth photo keeps its proportions on the wider board: as it was on the right, and
+# carried on, mirrored, over the new part on the left (not stretched)
+_reps = ((B["w"] - 2 * B["f"]) / (B["h"] - 2 * B["f"])) / (ctex.image.size[0] / ctex.image.size[1])
+if _reps > 1.0:
+    ctex.extension = "MIRROR"
+    _uv = cn.nodes.new("ShaderNodeTexCoord")
+    _mp = cn.nodes.new("ShaderNodeMapping")
+    _mp.inputs["Scale"].default_value = (_reps, 1, 1)
+    _mp.inputs["Location"].default_value = (1 - _reps, 0, 0)
+    cn.links.new(_uv.outputs["UV"], _mp.inputs["Vector"])
+    cn.links.new(_mp.outputs["Vector"], ctex.inputs["Vector"])
 bpy.ops.mesh.primitive_plane_add(size=1, location=P(fx + fw / 2, fy + fh / 2, 8))
 cloth = bpy.context.object
 cloth.rotation_euler = (math.radians(90), 0, 0)
@@ -240,6 +253,16 @@ for it in items:
         needle = bpy.context.object
         needle.data.materials.append(pin_mat)
         pins += [pin, needle]
+
+# EXPORT=1 (3 Dec, the one room): save the wall, board, cards and pins (board coordinates)
+# for scripts/render-room.py, which stands them behind the desk. Its own desk and lamp stay out:
+# the room has the real ones.
+if os.environ.get("EXPORT") == "1":
+    _out = ROOT / "assets-source" / "render" / "room" / "board.blend"
+    _out.parent.mkdir(exist_ok=True)
+    bpy.data.libraries.write(str(_out), {wall, *board_parts, *cards, *pins}, fake_user=True)
+    print("EXPORTED board to", _out)
+    raise SystemExit(0)
 
 # ---------- the lamp: one model, the same lamp as the desk's (black, stepped round base,
 # a two-part arm, a dome shade turned to the board) fitted to the site's lamp outline:

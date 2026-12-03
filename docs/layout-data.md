@@ -19,7 +19,7 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 | Folder stack (`folders`), layout editor 3 Dec | 258 | 296 | 13.3 | 15.3 | -3° | 3 |
 | ID card badge (`idcard`), layout editor 3 Dec | -21 | -9 | -1.1 | -0.5 | 6° | 4 |
 | MP3 player (`ipod`), 95 × 144 (4.9 × 7.4 cm, true size), screen up, layout editor 3 Dec | -51.4 | 528.1 | -2.6 | 27.2 | -23° | 5 |
-| Minimal black lamp (`lamp`), 122% of real size (Ananya's layout editor, 3 Dec: 43 cm tall), turned 24° clockwise, mostly off the top right; shade at 1066, 101. The renders carry the turn and size | 934.1 | -333.1 | 48.1 | -17.2 | 24° | 6 |
+| Minimal black lamp (`lamp`), 122% of real size (Ananya's layout editor, 3 Dec: 43 cm tall), turned 24° clockwise, mostly off the top right; moved 12 cm right on 3 Dec so it overlaps the notice board less; shade at 1299, 101. The renders carry the turn and size | 1167.1 | -333.1 | 48.1 | -17.2 | 24° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
 | Specs (`specs`), 246 × 102 (91%, Vogue VO 5556), up beside the lamp, layout editor 3 Dec | 1063.2 | 285 | 54.8 | 14.7 | -14° | 2 |
 
@@ -30,7 +30,7 @@ Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 20
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
-| Green board (`nb2`) | 50 | 20 | 0° | 1 |
+| Green board (`nb2`), about 120 × 57 cm since 3 Dec (was 90 cm wide), grown to the left | -343 | 20 | 0° | 1 |
 | Stage title 1, blank chalk space (`t1`) | 116 | 178 | -3° | 2 |
 | Stage title 2, blank chalk space (`t2`) | 572 | 417 | -2° | 2 |
 | Stage title 3, blank chalk space (`t3`) | 796 | 199 | -2° | 2 |
@@ -40,7 +40,7 @@ Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 20
 | Polaroid 3 (`pol3`) | 577 | 461 | -5° | 4 |
 | Note 2 (`note2`) | 804 | 242 | -3° | 3 |
 | Polaroid 4 (`pol4`) | 940 | 503 | 4° | 3 |
-| Lamp (board view) (`lamp2`): the desk's black lamp seen from the front in the one room, 327 × 656, 3 Dec | 854 | 178 | 0° | 40 |
+| Lamp (board view) (`lamp2`): the desk's black lamp seen from the front in the one room, 325 × 656, 12 cm right since 3 Dec | 1027 | 178 | 0° | 40 |
 | Back to my desk (`back2`) | 616 | 748 | 0° | 41 |
 
 ## Mobile: desk scene
@@ -56,11 +56,11 @@ Viewport 390 × 844. Scale 14.4 px/cm, folder stack turned portrait (338 × 439 
 | About me (`about`), layout editor 3 Dec | 156 | -3 | 0° | 7 |
 
 ## Mobile: notice board scene
-Same landscape board as desktop (1280 × 800 scene) scaled to the phone height and panned horizontally by vertical scroll. Item positions are in board-scene px, identical to desktop. "Back to my desk" (`backb`) is pinned bottom left of the phone screen.
+Same landscape board as desktop (1280 × 800 scene) scaled to the phone height and panned horizontally by vertical scroll. Item positions are in board-scene px, identical to desktop, except the lamp (the phone desk's own lamp, 3 Dec). "Back to my desk" (`backb`) is pinned bottom left of the phone screen.
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
-| Green board (`nb2`) | 50 | 20 | 0° | 1 |
+| Green board (`nb2`), about 120 × 57 cm since 3 Dec (was 90 cm wide), grown to the left | -343 | 20 | 0° | 1 |
 | Stage title 1, blank chalk space (`t1`) | 116 | 178 | -3° | 2 |
 | Stage title 2, blank chalk space (`t2`) | 572 | 417 | -2° | 2 |
 | Stage title 3, blank chalk space (`t3`) | 796 | 199 | -2° | 2 |
@@ -70,5 +70,5 @@ Same landscape board as desktop (1280 × 800 scene) scaled to the phone height a
 | Polaroid 3 (`pol3`) | 577 | 461 | -5° | 4 |
 | Note 2 (`note2`) | 804 | 242 | -3° | 3 |
 | Polaroid 4 (`pol4`) | 940 | 503 | 4° | 3 |
-| Lamp (board view) (`lamp2`): the desk's black lamp seen from the front in the one room, 327 × 656, 3 Dec | 854 | 178 | 0° | 40 |
+| Lamp (board view) (`lamp2`): the phone desk's black lamp, seen from where the phone's look up ends, 251 × 541, 3 Dec | 360 | 290 | 0° | 40 |
 | Back to my desk (`backb`) | 16 | 782 | 0° | 46 |

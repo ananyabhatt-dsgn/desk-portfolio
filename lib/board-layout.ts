@@ -52,10 +52,14 @@ export const STAGE_TITLES = [
 ];
 
 export const BOARD = {
-  board: { x: 50, y: 20, w: 1180, h: 747, frame: 48 }, // 90 × 57 cm, wooden frame
+  board: { x: 1230 - 1573, y: 20, w: 1573, h: 747, frame: 48 }, // about 120 × 57 cm (3 Dec, was 90 cm, x 50), wooden frame
   deskStrip: { y: 774, h: 26 }, // the desk's far edge along the bottom (runs on down in taller windows)
-  // Board lamp: front view, 377px wide (436 × 674 photo), standing on the desk strip
-  lamp: { x: 974, y: 289, w: 377, h: 583, rotation: 1, layer: 40 },
+  // Board lamp: since 3 Dec the desk's own black lamp, seen from the front where it stands
+  // in the one room (scripts/render-room.py MODE=board, assets-source/render/room/board-view.json)
+  lamp: { x: 1027, y: 178, w: 325, h: 656, rotation: 0, layer: 40 }, // 12 cm right since 3 Dec (item 19)
+  // On the phone, the phone desk's lamp seen from where the phone's film ends (filled in from
+  // assets-source/render/room/board-view-phone.json)
+  lampPhone: { x: 360, y: 290, w: 251, h: 541, rotation: 0, layer: 40 },
   back: { x: 616, y: 748, w: 48, h: 48, rotation: 0, layer: 41 },
   // Phone: pinned bottom left of the screen (16, 782 in the 390 × 844 frame), in board
   // units (the board's 800px height fills the phone's 844)
@@ -63,7 +67,8 @@ export const BOARD = {
 };
 
 // Where the board lamp's shade opens (scene px): the warm pool of light centres here
-export const BOARD_LAMP_SHADE = { x: 1070, y: 480 };
+export const BOARD_LAMP_SHADE = { x: 1077, y: 383 }; // the black lamp's shade (3 Dec, 12 cm right)
+export const BOARD_LAMP_SHADE_PHONE = { x: 413, y: 475 }; // on the phone (board-view-phone.json)
 
 // The pin sits near the top centre of its item, turned with it
 export const PIN_INSET = 13;

@@ -80,6 +80,38 @@
   visibility: visible;
 }
 
+/* The look as a film of the room (3 Dec): while it plays the scenes stand still underneath,
+   the one left behind until the film covers it, then the one it reaches */
+.filmHolder {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+.film {
+  position: absolute;
+  max-width: none;
+  object-fit: fill; /* the frame is placed exactly; its sides match the scenes' */
+}
+.world[data-film] .scene {
+  transform: none;
+  transition: none;
+}
+.world[data-film="up"][data-phase="a"] .desk,
+.world[data-film="up"][data-phase="b"] .board,
+.world[data-film="down"][data-phase="a"] .board,
+.world[data-film="down"][data-phase="b"] .desk {
+  visibility: visible;
+  transition: none;
+}
+.world[data-film="up"][data-phase="a"] .board,
+.world[data-film="up"][data-phase="b"] .desk,
+.world[data-film="down"][data-phase="a"] .desk,
+.world[data-film="down"][data-phase="b"] .board {
+  visibility: hidden;
+  transition: none;
+}
+
 /* Reduced motion: no turn, a 150ms cross-fade */
 @media (prefers-reduced-motion: reduce) {
   .scene {

@@ -23,7 +23,9 @@ TILT = 25.0  # tip the shade down this much more
 # Ananya's layout editor (3 Dec): the whole lamp moved, turned clockwise on screen and resized
 # about the middle of its layout box. Scene px (desk px; the phone's in phone px, times PK).
 _K = 362 / 488
-EDIT_DESK = dict(c=(1145.15, 62.7), to=(1193.15, -79.35), turn=24.0, scale=1.22)
+# 3 Dec (change list item 19): 12 cm (233 px) further right on the desk, so in the board view
+# it overlaps the board less
+EDIT_DESK = dict(c=(1145.15, 62.7), to=(1193.15 + 233, -79.35), turn=24.0, scale=1.22)
 EDIT_PHONE = dict(c=(330 - 60.85 * _K, 58 - 37.3 * _K), to=(350.8, -21.7), turn=41.0, scale=1.0)
 
 
@@ -111,7 +113,67 @@ def add_lamp(base_px, aim_px, night=False, tilt=TILT, edit=None):
     bulb = bulb + axis * (0.07 * UNITS)  # at the shade's opening, so the socket and shade don't block the light
     t = bulb.z / -axis.z if axis.z < 0 else 0
     hit = bulb + axis * t
+    parts = [ob]
+    if night:  # the bulb glows inside the shade when the lamp is on (change list item 16)
+        parts.append(add_bulb(bulb - axis * (0.035 * UNITS)))
     head = (bulb.x * 100, -bulb.y * 100, bulb.z)
     aim = (hit.x * 100, -hit.y * 100, 0)
     print("LAMP head", tuple(round(v, 2) for v in head), "aim", tuple(round(v, 1) for v in aim))
-    return [ob], head, aim
+    return parts, head, aim
+
+
+def add_bulb(at):
+    """A small warm bulb, glowing (3 Dec): seen inside the shade, and lighting it from inside.
+    It casts no shadow, so the lamp's light (just past it, at the shade's opening) is not blocked."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.021 * UNITS, location=at, segments=32, ring_count=16)
+    ob = bpy.context.object
+    ob.name = "minimal-lamp-bulb"
+    m = bpy.data.materials.new("bulb-glow")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(n)
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (1.0, 0.78, 0.5, 1)
+    em.inputs["Strength"].default_value = 28.0
+    nt.links.new(em.outputs["Emission"], nt.nodes["Material Output"].inputs["Surface"])
+    ob.data.materials.append(m)
+    ob.visible_shadow = False
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    return ob
+
+
+def night_lights(collection, head, aim, spill_aim):
+    """The lamp on (3 Dec, change list item 17): head, aim, spill_aim are points in Blender units.
+    The pool: a wide, soft spot down through the shade's opening. The spill: the light a real
+    lamp scatters round the room, falling back onto the wall and the notice board; very soft
+    and casting no shadows (scattered light has none to speak of)."""
+    warm = (1.0, 0.85, 0.66)  # warm white bulb, about 3200K: blue paper keeps its colour
+    spot = bpy.data.objects.new("lamp-light", bpy.data.lights.new("lamp-light", "SPOT"))
+    spot.data.energy = 1800  # an evening lamp, bright enough that the tab labels read
+    spot.data.color = warm
+    spot.data.spot_size = math.radians(150)  # 118 until 3 Dec: the light spreads further now
+    spot.data.spot_blend = 1.0
+    spot.data.shadow_soft_size = 0.35
+    spot.location = head
+    spot.rotation_euler = (aim - head).to_track_quat("-Z", "Y").to_euler()
+    spill = bpy.data.objects.new("lamp-spill", bpy.data.lights.new("lamp-spill", "SPOT"))
+    spill.data.energy = float(__import__("os").environ.get("SPILL", "750"))
+    spill.data.color = warm
+    spill.data.spot_size = math.radians(150)
+    spill.data.spot_blend = 1.0
+    spill.data.shadow_soft_size = 2.0
+    spill.data.use_shadow = False
+    spill.location = head
+    spill.rotation_euler = (spill_aim - head).to_track_quat("-Z", "Y").to_euler()
+    for o in (spot, spill):
+        collection.objects.link(o)
+    return [spot, spill]
+
+
+# Where the spill is aimed (desk px, Blender-unit height): the middle of the wider board, a
+# little below its centre (the board's middle is about 450 desk px across, 4.5 units up)
+SPILL_AIM_DESK = (450, -283, 4.5)
+SPILL_AIM_PHONE = (437, -283, 4.5)  # the phone's room: the same board, the desk narrower

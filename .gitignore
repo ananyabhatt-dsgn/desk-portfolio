@@ -12,3 +12,8 @@ references/style-references/
 # design audit screenshots (taste skill)
 .taste-skill/
 assets-source/models/
+
+# the one room (3 Dec): Blender files and captured details, made by the scripts
+assets-source/render/room/*.blend
+assets-source/render/room/decals*/
+scripts/__pycache__/

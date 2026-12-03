@@ -326,7 +326,7 @@
   translate: calc(var(--mx, 0) * -22 * var(--u)) calc(var(--my, 0) * -12 * var(--u));
 }
 
-/* Rendered board (30 Nov). The renders cover scene x -120 to 1400, y -60 to 1000 and
+/* Rendered board (30 Nov; one room since 3 Dec). The renders cover board x -416 to 1696, y -50 to 1077 and
    drift with the mouse like the drawn layers they replace, which are hidden once loaded */
 .rLayer {
   position: absolute;
@@ -342,7 +342,7 @@
   translate: calc(var(--mx, 0) * -9 * var(--u)) calc(var(--my, 0) * -5 * var(--u));
 }
 .rDesk {
-  z-index: 1;
+  z-index: 2; /* the desk and what lies on it stand in front of the board */
   translate: calc(var(--mx, 0) * -22 * var(--u)) calc(var(--my, 0) * -12 * var(--u));
 }
 /* the light on the cards: over the cards (layers 3 and 4), under the thread and pins */

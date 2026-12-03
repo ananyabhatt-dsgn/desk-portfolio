@@ -32,22 +32,45 @@ if (has(src + "bg-phone.png")) {
 const objects = ["ipod", "earphones", "badge-strap", "badge-case", "badge-sleeve", "specs", "badge-hang-case", "badge-hang-clip", "badge-hang-strap"];
 for (let i = 0; i < 3; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
 for (let i = 0; i < 3; i++) if (has(src + `folder-${i}-back-phone.png`)) objects.push(`folder-${i}-back-phone`, `folder-${i}-cover-phone`);
+// The open folders' own paper (3 Dec, change list item 7), where the spread lies open
+for (let i = 0; i < 3; i++) if (has(src + `spread-folder-${i}.png`)) objects.push(`spread-folder-${i}`);
 for (const f of objects) {
   await grade(await withLit(f)).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
 }
 
 // Night renders (30 Nov): the same pictures with the lamp on, when they exist
 import { existsSync } from "node:fs";
+// The open folder at night: the spread reaches well past the lamp's pool, so the paper is
+// softened the way the pages' light is (spread-light-night, below: the darkest keeps 55%),
+// or the open folder goes much darker than it is on the desk. Its light is the plain paper's
+// (spread-night.png), brightest = 1; the paper is lifted by (0.45 + 0.55 light) / light.
+const softNight = async (file) => {
+  const light = await sharp(src + "spread-night.png").removeAlpha().greyscale().raw().toBuffer({ resolveWithObject: true });
+  const paper = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let top = 1;
+  for (const v of light.data) top = Math.max(top, v);
+  const px = paper.data;
+  for (let i = 0; i < light.data.length; i++) {
+    const l = Math.max(light.data[i] / top, 0.08);
+    const k = (0.45 + 0.55 * l) / l;
+    for (let c = 0; c < 3; c++) px[i * 3 + c] = Math.min(255, px[i * 3 + c] * k);
+  }
+  return sharp(px, { raw: paper.info }).png();
+};
 for (const f of ["bg", "lamp", "bg-phone", "lamp-phone", ...objects]) {
   const night = src + f + "-night.png";
   if (!existsSync(night)) continue;
+  if (f.startsWith("spread-folder")) {
+    await grade(sharp(await (await softNight(night)).toBuffer()), false).webp({ quality: 88 }).toFile(out + f + "-night.webp");
+    continue;
+  }
   const img = f.startsWith("bg") ? grade(sharp(night).removeAlpha(), false) : grade(sharp(night));
   await img.webp({ quality: f === "bg" ? 86 : 88, alphaQuality: 90 }).toFile(out + f + "-night.webp");
 }
 
 // The notice board (30 Nov): its layers by day and at night. The card layer is the light on
 // white cards, laid over the live cards (multiply): the cards' own white taken out, no grade.
-for (const t of ["", "-night"]) {
+for (const t of ["", "-night", "-phone", "-phone-night"]) { // the phone's own board view since 3 Dec
   for (const f of ["board-wall", "board-board", "board-desk", "board-lamp"]) {
     const p = src + f + t + ".png";
     if (!has(p)) continue;

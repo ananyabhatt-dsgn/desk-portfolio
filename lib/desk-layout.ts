@@ -29,7 +29,7 @@ export const DESK = {
   // 488px box centres it (1206, 100). About 80% of the base shows; the arm runs off the top.
   // Layout editor, 3 Dec: moved up and right, turned 24° clockwise and 22% bigger. The renders
   // carry the turn and size; the box turns with them so the click strip follows.
-  lamp: { x: 934.1, y: -333.1, w: 518.1, h: 507.5, rotation: 24, layer: 6 },
+  lamp: { x: 934.1 + 233, y: -333.1, w: 518.1, h: 507.5, rotation: 24, layer: 6 }, // 12 cm further right, 3 Dec (change list item 19)
   about: { x: 592, y: 21, w: 48, h: 48, rotation: 0, layer: 7 },
   // 180px long since 29 Nov (Ananya: shorter than the iPod and the ID card, as real ones
   // would be); the group drawn in around its old centre (1121, 433) by the same amount
@@ -66,5 +66,5 @@ export const DESK_MOBILE = {
 } satisfies Record<string, Placement>;
 
 // Where the lamp's shade is, in scene px: the light burst and the night glow start here.
-export const LAMP_SHADE = { x: 1066, y: 100.8 }; // the minimal lamp's shade (3 Dec)
+export const LAMP_SHADE = { x: 1066 + 233, y: 100.8 }; // the minimal lamp's shade (3 Dec), 12 cm right (item 19)
 export const LAMP_SHADE_MOBILE = { x: 294.5, y: 121 }; // phone px, the minimal lamp's shade (3 Dec)

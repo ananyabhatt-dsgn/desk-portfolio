@@ -45,11 +45,17 @@
   position: absolute;
   left: 0;
   top: 0;
-  filter: drop-shadow(var(--shadow-rest));
+  /* --shadow-rest and --shadow-soft, written in one colour form: the browser blended the
+     two forms through a yellow-green glow round the folder as it opened (3 Dec) */
+  filter: drop-shadow(-4px 7px 12px rgba(42, 38, 34, 0.4));
   transition: filter var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
 }
-.layer[data-state="open"] .shadow {
-  filter: drop-shadow(var(--shadow-soft));
+:global([data-theme="dark"]) .shadow {
+  filter: drop-shadow(-4px 7px 12px rgba(11, 8, 6, 0.4)); /* the night --shadow-ink */
+}
+.layer[data-state="open"] .shadow,
+:global([data-theme="dark"]) .layer[data-state="open"] .shadow {
+  filter: drop-shadow(-3px 6px 10px rgba(42, 38, 34, var(--shadow-soft-opacity)));
   transition: filter var(--dur-open-b) var(--ease-open-b) var(--dur-open-a);
 }
 
@@ -138,10 +144,15 @@
 /* Inside of the cover: same folder colour and paper, with the index paper clipped on */
 .inside {
   transform: rotateY(180deg);
-  background-color: var(--folder);
-  background-image: url("/textures/paper-fibre.webp");
-  background-size: calc(294 * var(--u));
+  background-color: var(--folder); /* until the rendered paper has loaded */
   border: 1.5px solid var(--edge-ink);
+}
+/* The folder's own rendered paper (3 Dec, change list item 7) */
+.insidePaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* "close folder" hangs over the top-left corner of the left panel */

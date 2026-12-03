@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, boardClusters, pinPosition, sizeOf } from "@/lib/board-layout";
+import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, BOARD_LAMP_SHADE_PHONE, boardClusters, pinPosition, sizeOf } from "@/lib/board-layout";
+import { BOARD_LAMP_SHAPE, BOARD_LAMP_SHAPE_PHONE } from "@/lib/board-lamp-shape";
 import { switchTheme, useTheme } from "@/lib/useTheme";
 import { isPhone, usePhone } from "@/lib/viewport";
 import { useNightRenders } from "@/lib/useNightRenders";
@@ -154,6 +155,9 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   }, [active, onBack, zooming, closeZoom]);
 
   const { board, deskStrip } = BOARD;
+  // the room's board view: the phone has its own, rendered from where its film ends
+  const ph = phone ? "-phone" : "";
+  const view: readonly [number, number, number, number] = phone ? ROOM_VIEW_PHONE : ROOM_VIEW;
   const place = (x: number, y: number, w: number, h: number) => ({
     left: `calc(var(--ox, 0px) + ${x} * var(--u))`,
     top: `calc(${y} * var(--u))`,
@@ -167,19 +171,19 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
       <div className={styles.stage}>
         <div ref={world} className={styles.world}>
           <div className={styles.wall} aria-hidden="true" />
-          {/* Rendered board (30 Nov): the same room as the desk, lit by the window by day
-              and the lamp at night (scripts/render-board-test.py). Each layer drifts with
-              the mouse like the drawn one it covers. */}
+          {/* Rendered board: since 3 Dec one room with the desk (scripts/render-room.py), lit
+              by the window by day and the lamp at night, seen from where the look up film
+              ends. Each layer drifts with the mouse like the drawn one it covers. */}
           {warm && (
             <>
-              <img className={`${styles.rLayer} ${styles.rWall} render-day`} src="/render/board-wall.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
-              <img className={`${styles.rLayer} ${styles.rDesk} render-day`} src="/render/board-desk.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
-              <img className={`${styles.rLayer} ${styles.rBoard} render-day`} src="/render/board-board.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+              <img className={`${styles.rLayer} ${styles.rWall} render-day`} src={`/render/board-wall${ph}.webp`} style={place(...view)} alt="" aria-hidden="true" />
+              <img className={`${styles.rLayer} ${styles.rDesk} render-day`} src={`/render/board-desk${ph}.webp`} style={place(...view)} alt="" aria-hidden="true" />
+              <img className={`${styles.rLayer} ${styles.rBoard} render-day`} src={`/render/board-board${ph}.webp`} style={place(...view)} alt="" aria-hidden="true" />
               {night && (
                 <>
-                  <img className={`${styles.rLayer} ${styles.rWall} render-night`} src="/render/board-wall-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
-                  <img className={`${styles.rLayer} ${styles.rDesk} render-night`} src="/render/board-desk-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
-                  <img className={`${styles.rLayer} ${styles.rBoard} render-night`} src="/render/board-board-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
+                  <img className={`${styles.rLayer} ${styles.rWall} render-night`} src={`/render/board-wall${ph}-night.webp`} style={place(...view)} alt="" aria-hidden="true" />
+                  <img className={`${styles.rLayer} ${styles.rDesk} render-night`} src={`/render/board-desk${ph}-night.webp`} style={place(...view)} alt="" aria-hidden="true" />
+                  <img className={`${styles.rLayer} ${styles.rBoard} render-night`} src={`/render/board-board${ph}-night.webp`} style={place(...view)} alt="" aria-hidden="true" />
                 </>
               )}
             </>
@@ -283,18 +287,18 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
           {/* the light falling on the pinned cards, laid over them */}
           {warm && (
             <>
-              <img className={`${styles.rLayer} ${styles.rCards} render-day`} src="/render/board-cards.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />
-              {night && <img className={`${styles.rLayer} ${styles.rCards} render-night`} src="/render/board-cards-night.webp" style={place(-120, -60, 1520, 1060)} alt="" aria-hidden="true" />}
+              <img className={`${styles.rLayer} ${styles.rCards} render-day`} src={`/render/board-cards${ph}.webp`} style={place(...view)} alt="" aria-hidden="true" />
+              {night && <img className={`${styles.rLayer} ${styles.rCards} render-night`} src={`/render/board-cards${ph}-night.webp`} style={place(...view)} alt="" aria-hidden="true" />}
             </>
           )}
 
           <ThreadAndPins />
 
-          <BoardLamp warm={warm} night={night} />
+          <BoardLamp warm={warm} night={night} phone={phone} />
           <svg width="0" height="0" className={styles.defs} aria-hidden="true">
             <clipPath id="board-lamp-shape" clipPathUnits="objectBoundingBox">
-              {/* shade, arm, base: traced from the 436 × 674 photo */}
-              <path transform="scale(0.0022936 0.0014837)" d={LAMP_OUTLINE} />
+              {/* shade, wire frame and foot, traced from the lamp's render (3 Dec) */}
+              <path d={phone ? BOARD_LAMP_SHAPE_PHONE : BOARD_LAMP_SHAPE} />
             </clipPath>
           </svg>
         </div>
@@ -345,14 +349,20 @@ function ThreadAndPins() {
   );
 }
 
+// The board view of the one room (3 Dec, scripts/render-room.py MODE=board): every rendered
+// layer covers board x -416 to 1696, y -50 to 1077, the end of the look up film
+const ROOM_VIEW = [-416, -50, 2112, 1127] as const;
+const ROOM_VIEW_PHONE = [-40, 0, 1400, 990] as const; // the phone's whole pan
+
 // Board lamp (lamp2): front view. The on photo (lined up with the off one, 2 Nov) fades in
 // with the theme and the off one fades out, so only one lamp ever shows. Any
 // visible part switches light and dark; the clickable shape follows the lamp's outline.
-function BoardLamp({ warm, night }: { warm: boolean; night: boolean }) {
+function BoardLamp({ warm, night, phone }: { warm: boolean; night: boolean; phone: boolean }) {
   const label = useTheme() === "dark" ? "Turn lamp off" : "Turn lamp on";
   return (
     <DeskObject
       at={BOARD.lamp}
+      atMobile={BOARD.lampPhone}
       elevation="lift"
       className={`${styles.near} ${warm ? deskStyles.rendered : ""}`}
       control={
@@ -364,9 +374,14 @@ function BoardLamp({ warm, night }: { warm: boolean; night: boolean }) {
           data-tooltip-dark="Turn lamp off"
           data-hit
           onClick={(e) => {
-            // the shade opens at about 25%, 34% of the lamp photo
+            // the light burst starts at the shade
             const r = e.currentTarget.getBoundingClientRect();
-            switchTheme({ x: r.left + r.width * 0.25, y: r.top + r.height * 0.34 });
+            const lamp = phone ? BOARD.lampPhone : BOARD.lamp;
+            const shade = phone ? BOARD_LAMP_SHADE_PHONE : BOARD_LAMP_SHADE;
+            switchTheme({
+              x: r.left + (r.width * (shade.x - lamp.x)) / lamp.w,
+              y: r.top + (r.height * (shade.y - lamp.y)) / lamp.h,
+            });
           }}
         />
       }
@@ -374,8 +389,8 @@ function BoardLamp({ warm, night }: { warm: boolean; night: boolean }) {
       {/* the rendered lamp (30 Nov): one model with the desk's lamp, day and night */}
       {warm && (
         <>
-          <img src="/render/board-lamp.webp" alt="" className={`${styles.lampRender} render-day`} />
-          {night && <img src="/render/board-lamp-night.webp" alt="" className={`${styles.lampRender} render-night`} />}
+          <img src={`/render/board-lamp${phone ? "-phone" : ""}.webp`} alt="" className={`${styles.lampRender} render-day`} />
+          {night && <img src={`/render/board-lamp${phone ? "-phone" : ""}-night.webp`} alt="" className={`${styles.lampRender} render-night`} />}
         </>
       )}
     </DeskObject>
@@ -393,8 +408,3 @@ const MOULDING: [number, "edgeLight" | "groove" | "lip" | "lipLight" | "innerSha
   [47, "innerShadow"],
 ];
 
-const LAMP_OUTLINE = [
-  "M5 150L45 100L110 70L175 52L215 40L230 18L262 6L285 26L264 62L252 100L244 210L212 294L160 280L90 230L18 182Z",
-  "M240 92L325 120L358 148L356 190L392 270L398 310L366 334L332 440L290 548L254 546L298 430L334 320L328 212L316 172L244 142Z",
-  "M158 604L198 564L250 544L302 548L346 574L370 612L372 658L300 674L198 670L156 650Z",
-].join("");
