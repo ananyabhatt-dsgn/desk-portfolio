@@ -29,7 +29,7 @@ if (has(src + "bg-phone.png")) {
 // The day light now comes from the scene itself (a real window in the render, 30 Nov), so
 // no light layers are painted on afterwards. Day and night share one grade (render-grade.mjs).
 // Part 2: the objects, each on its own see-through image
-const objects = ["ipod", "earphones", "badge-strap", "badge-case", "specs", "badge-hang-case", "badge-hang-clip", "badge-hang-strap"];
+const objects = ["ipod", "earphones", "badge-strap", "badge-case", "badge-sleeve", "specs", "badge-hang-case", "badge-hang-clip", "badge-hang-strap"];
 for (let i = 0; i < 3; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
 for (let i = 0; i < 3; i++) if (has(src + `folder-${i}-back-phone.png`)) objects.push(`folder-${i}-back-phone`, `folder-${i}-cover-phone`);
 for (const f of objects) {

@@ -10,18 +10,18 @@ Ananya's approved object positions, exported from the Desk Layout Board and Mobi
 Sources: [Desk Layout Board](https://claude.ai/artifact/SqvgFU4qu2m5BZ9G4PNQt4), [Mobile Layout Board](https://claude.ai/artifact/Mxdk5aKTXqVr3EPLYPf5tP), full specs in the [Desk Portfolio Master Doc](https://claude.ai/artifact/RdaC9c4Qhf1Dwau6JGeTmd)
 
 ## Desktop: desk scene
-Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov), highlighters 180 × 46 px (29 Nov: photo cut-outs, made shorter than the iPod and ID card, the three drawn in around the same centre; they were 244 × 62).
+Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov). The highlighters left the desk on 3 Dec; their spot waits for the sketchbook.
 
 | Object (id) | x px | y px | x cm | y cm | Rotation | Layer |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -70 | 96 | -3.6 | 4.9 | 0° | 1 |
-| Earphones (`earphones`), 199px wide | -30 | 357 | -1.5 | 18.4 | 8° | 2 |
+| Earphones (`earphones`), one 520 × 740 render box: the model's own layout at true size, mirrored, loops running off the left and bottom, 3 Dec | -100 | 150 | -5.2 | 7.7 | 0° | 2 |
 | Folder stack (`folders`) | 289 | 286 | 14.9 | 14.7 | -3° | 3 |
 | ID card badge (`idcard`), moved 3 Dec (was 62, 64) | -30 | 0 | -1.5 | 0 | 6° | 4 |
-| iPod (`ipod`), 100px wide | 21 | 550 | 1.1 | 28.4 | 10° | 5 |
-| Lamp base (`lamp`), 488px image box, ~290px visible base | 962 | -144 | 49.6 | -7.4 | 0° | 6 |
+| MP3 player (`ipod`), 95 × 144 (4.9 × 7.4 cm, true size), 3 Dec | -13.5 | 476.7 | -0.7 | 24.6 | -20° | 5 |
+| Wooden lamp (`lamp`), real size (14.5 cm base, about 33 cm tall): base centre 1310, -50, partly off the view, shade at 1060, 265 right of the folders, 3 Dec | 932.8 | -145.3 | 48.1 | -7.5 | 0° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
-| Specs (`specs`), 270 × 100, added 3 Dec | 1040 | 610 | 53.6 | 31.4 | -8° | 2 |
+| Specs (`specs`), 270 × 112 (Vogue VO 5556), added 3 Dec | 1040 | 610 | 53.6 | 31.4 | -8° | 2 |
 
 Camera (3 Dec): the 1280 × 800 frame above sits centred inside a 1472 × 920 view, so 15% more desk shows all round and nothing is cut off. Positions stay in the 1280 × 800 frame. The open folder, the ID card big view and their buttons keep the size they had (the old 1280 × 800 unit).
 
@@ -44,15 +44,15 @@ Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 20
 | Back to my desk (`back2`) | 616 | 748 | 0° | 41 |
 
 ## Mobile: desk scene
-Viewport 390 × 844. Scale 14.4 px/cm, folder stack turned portrait (338 × 439 px, tabs down the right edge). ID card badge case 106 × 163 px; its lanyard runs under the lamp. Highlighters and earphones left out.
+Viewport 390 × 844. Scale 14.4 px/cm, folder stack turned portrait (338 × 439 px, tabs down the right edge). ID card badge case 106 × 163 px; its lanyard runs under the lamp. Earphones and specs left out.
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -40 | 66 | 0° | 1 |
 | Folder stack (`folders`) | 5 | 286 | 0° | 3 |
 | ID card badge (`idcard`) | 118 | 112 | -5° | 4 |
-| iPod (`ipod`), 74px wide | 19 | 83 | 12° | 5 |
-| Lamp (`lamp`), 362px wide | 149 | -123 | 0° | 6 |
+| MP3 player (`ipod`), 70 × 107 | 20.8 | 108.4 | 12° | 5 |
+| Wooden lamp (`lamp`), base centre 335, 5, shade hanging down to 335, 160 | 127.3 | -123.9 | 0° | 6 |
 | About me (`about`) | 16 | 20 | 0° | 7 |
 
 ## Mobile: notice board scene

@@ -87,7 +87,99 @@ def build_window(scene):
     leaves.parent = root
     leaves.visible_camera = False
     parts.append(leaves)
+    parts += _branch(root)
     return root, parts
+
+
+# A branch close outside the lower pane (3 Dec, Ananya: leaf and branch shadows on the empty
+# wood right of the mat, where nothing on the desk fights with them). Real leaves on twigs,
+# 0.6 units past the wall, so their shadows come out as soft but recognisable blobs (the sun's
+# width blurs them about 20 px) centred near scene (1310, 330), right of the mat and below
+# the lamp, clear of the folders. A fixed seed keeps every render the same.
+BRANCH_D = 0.6
+BRANCH_AT = (1310, 330)  # scene px where the cluster's shadow centres
+
+
+def _leaf_mesh(name, length, width):
+    import bmesh
+    bm = bmesh.new()
+    n = 14
+    pts = []
+    for k in range(n + 1):  # one side, tip to stalk, then back down the other
+        t = k / n
+        pts.append((t * length, width / 2 * math.sin(math.pi * t) ** 0.8))
+    outline = pts + [(x, -y) for x, y in reversed(pts[1:-1])]
+    verts = [bm.verts.new((x, y, 0)) for x, y in outline]
+    bm.faces.new(verts)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    return mesh
+
+
+def _branch(root):
+    import random
+    rng = random.Random(7)
+    mat = bpy.data.materials.new("branch-leaves")
+    mat.use_nodes = True
+    mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.05, 0.07, 0.04, 1)
+    # where on the plant's plane (y, z) a ray from the sun lands on the desk at BRANCH_AT
+    sx, sy = BRANCH_AT[0] / 100, -BRANCH_AT[1] / 100
+    run = 1 / math.tan(ELEVATION)  # horizontal travel per unit of height
+    hz = Vector((SUN_DIR.x, SUN_DIR.y, 0)).normalized()
+    px = WALL_X + BRANCH_D
+    cz = (px - sx) / (-hz.x * run)
+    cy = sy - hz.y * run * cz
+    parts = []
+
+    def twig(name, pts, r):
+        cu = bpy.data.curves.new(name, "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = r
+        cu.bevel_resolution = 2
+        sp = cu.splines.new("POLY")
+        sp.points.add(len(pts) - 1)
+        for p, (y, z) in zip(sp.points, pts):
+            p.co = (px, y, z, 1)
+        ob = bpy.data.objects.new(name, cu)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.data.materials.append(mat)
+        ob.parent = root
+        ob.visible_camera = False
+        parts.append(ob)
+
+    # the main branch comes in from the upper right, sagging, with three side twigs
+    main = [(cy + 2.6, cz + 1.5), (cy + 1.4, cz + 0.9), (cy + 0.2, cz + 0.3), (cy - 1.0, cz - 0.1), (cy - 2.0, cz - 0.6)]
+    twig("branch-main", main, 0.045)
+    sides = [
+        [(cy + 1.4, cz + 0.9), (cy + 1.0, cz + 1.6), (cy + 0.5, cz + 2.0)],
+        [(cy + 0.2, cz + 0.3), (cy - 0.3, cz - 0.5), (cy - 0.6, cz - 1.2)],
+        [(cy - 1.0, cz - 0.1), (cy - 1.5, cz + 0.6), (cy - 1.9, cz + 0.9)],
+    ]
+    for k, sd in enumerate(sides):
+        twig(f"branch-side-{k}", sd, 0.025)
+    # leaves along every twig, alternating sides, each tilted a little differently
+    for k, line in enumerate([main] + sides):
+        for (y0, z0), (y1, z1) in zip(line, line[1:]):
+            for j in range(3):
+                t = (j + rng.random() * 0.6) / 3
+                y, z = y0 + (y1 - y0) * t, z0 + (z1 - z0) * t
+                ang = math.atan2(z1 - z0, y1 - y0) + (1 if (j + k) % 2 else -1) * rng.uniform(0.6, 1.1)
+                length = rng.uniform(0.65, 1.0)
+                ob = bpy.data.objects.new(f"leaf-{k}-{j}", _leaf_mesh(f"leaf-{k}-{j}", length, length * rng.uniform(0.38, 0.5)))
+                bpy.context.scene.collection.objects.link(ob)
+                ob.location = (px + rng.uniform(-0.15, 0.15), y, z)
+                # the leaf lies in the plant's plane (facing the window), turned along its angle,
+                # then tipped a little toward or away from the sun
+                # (Y first stands the leaf up along z, facing the window; X then turns it
+                # to its angle in the plant's plane)
+                ob.rotation_mode = "YXZ"
+                ob.rotation_euler = (ang - math.pi / 2, -math.pi / 2 + rng.uniform(-0.35, 0.35), 0)
+                ob.data.materials.append(mat)
+                ob.parent = root
+                ob.visible_camera = False
+                parts.append(ob)
+    return parts
 
 
 def place_for(root, place=None):

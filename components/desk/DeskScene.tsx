@@ -19,8 +19,12 @@ import MobileFolder from "./MobileFolder";
 import OpenFolder, { type Pose } from "./OpenFolder";
 import styles from "./DeskScene.module.css";
 
-// The specs render covers -25..295 x -20..125 of their 270 x 100 box (scripts/render-objects-test.py)
-const SPECS_IMG: React.CSSProperties = { position: "absolute", left: `${(-25 / 270) * 100}%`, top: "-20%", width: `${(320 / 270) * 100}%`, height: "145%", maxWidth: "none" };
+// The specs render covers -45..315 x -30..200 of their 270 x 112 box (scripts/render-objects-test.py)
+// The MP3 player render covers -95..132 x -12..192 of its 119 x 179 box (its plug sticks out
+// on the left); the earphones render is exactly their box
+const PLAYER_IMG: React.CSSProperties = { position: "absolute", left: `${(-90 / 94.9) * 100}%`, top: `${(-30 / 143.8) * 100}%`, width: `${(224.9 / 94.9) * 100}%`, height: `${(243.8 / 143.8) * 100}%`, maxWidth: "none" };
+const FILL_IMG: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none" };
+const SPECS_IMG: React.CSSProperties = { position: "absolute", left: `${(-45 / 270) * 100}%`, top: `${(-30 / 112) * 100}%`, width: `${(360 / 270) * 100}%`, height: `${(230 / 112) * 100}%`, maxWidth: "none" };
 
 // The desk: procedural wood with the cutting mat on top (master doc §1), and every
 // desk object at its docs/layout-data.md position. The scene scales with the
@@ -54,7 +58,7 @@ const CARD_CLOSE_MS = 220;
 // All of them stay clear of the open spread (x 116 to 1207 on the 1280 frame).
 type Sweep = { turn: number; from: { x: number; y: number }; to: { x: number; y: number } };
 const SWEEPS = {
-  ipod: { turn: -24, from: { x: 71, y: 656.5 }, to: { x: 58, y: 730 } },
+  ipod: { turn: 6, from: { x: 34.1, y: 548.7 }, to: { x: 52, y: 735 } }, // the true-size player (3 Dec)
   idcard: { turn: -90, from: { x: 133.5, y: 174 }, to: { x: 0, y: 300 } },
 } satisfies Record<string, Sweep>;
 
@@ -189,8 +193,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
       >
         {/* lazy: never fetched on the phone, where it is hidden */}
-        <img className="render-day" src="/render/earphones.webp" alt="" loading="lazy" style={{ position: "absolute", left: `${(-40 / 199) * 100}%`, top: `${(-30 / 477) * 100}%`, width: `${(280 / 199) * 100}%`, height: `${(530 / 477) * 100}%`, maxWidth: "none" }} />
-        {night && <img className="render-night" src="/render/earphones-night.webp" alt="" loading="lazy" style={{ position: "absolute", left: `${(-40 / 199) * 100}%`, top: `${(-30 / 477) * 100}%`, width: `${(280 / 199) * 100}%`, height: `${(530 / 477) * 100}%`, maxWidth: "none" }} />}
+        <img className="render-day" src="/render/earphones.webp" alt="" loading="lazy" style={FILL_IMG} />
+        {night && <img className="render-night" src="/render/earphones-night.webp" alt="" loading="lazy" style={FILL_IMG} />}
         <EarphonesDrawn className="drawn-day" />
       </DeskObject>
       {/* Ananya's specs (3 Dec): decorative, rendered by day and night, off the phone desk */}
@@ -249,8 +253,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
         control={<IpodButton />}
       >
-        <img className="render-day" src="/render/ipod.webp" alt="" style={{ position: "absolute", left: "-20%", top: `${(-20 / 213) * 100}%`, width: "140%", height: `${(253 / 213) * 100}%`, maxWidth: "none" }} />
-        {night && <img className="render-night" src="/render/ipod-night.webp" alt="" style={{ position: "absolute", left: "-20%", top: `${(-20 / 213) * 100}%`, width: "140%", height: `${(253 / 213) * 100}%`, maxWidth: "none" }} />}
+        <img className="render-day" src="/render/ipod.webp" alt="" style={PLAYER_IMG} />
+        {night && <img className="render-night" src="/render/ipod-night.webp" alt="" style={PLAYER_IMG} />}
         <IpodDrawn className="drawn-day" />
         <IpodScreen />
       </DeskObject>

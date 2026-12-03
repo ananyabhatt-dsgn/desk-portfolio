@@ -228,8 +228,10 @@ ALL = []
 NIGHT = os.environ.get("NIGHT") == "1"
 # The lamp's shade hangs above the desk's top right, just out of view (scene px; the same
 # spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
-LAMP_HEAD = (1080, -60, 3.6)
-LAMP_AIM = (560, 440, 0)  # the folder stack: what people read sits in the light
+# The bulb inside the wooden lamp's shade and where its axis meets the desk (3 Dec), as
+# scripts/lamp_model.py prints them when render-desk-test.py poses the lamp
+LAMP_HEAD = (1078.3, 244.9, 5.62)
+LAMP_AIM = (664.7, 771.3, 0)
 
 
 def night_rig(to_local=lambda x, y: (x, y)):
@@ -258,10 +260,10 @@ def night_rig(to_local=lambda x, y: (x, y)):
 # stack's top left.
 PLACE = {
     "folder": (289, 286, 592, 456, -3),
-    "ipod": (21, 550, 100, 213, 10),
-    "earphones": (-30, 357, 199, 477, 8),
+    "ipod": (-13.5, 476.7, 94.9, 143.8, -20),  # the player at true size, where the earphones' plug meets it  # the MP3 player since 3 Dec
+    "earphones": (-100, 150, 520, 740, 0),  # the model's own layout, running off the left and bottom
     "badge": (-30, 0, 143, 220, 6),  # moved 3 Dec with the camera pull-back
-    "specs": (1040, 610, 270, 100, -8),
+    "specs": (1040, 610, 270, 112, -8),
     # the open folder spread (book px x 1.15, the camera's pull-back) where it lies open at
     # 1440 x 900: centred on the desk, a little below the middle
     "spread": (37.4, 48, 1260.4, 782, 0),
@@ -269,8 +271,8 @@ PLACE = {
 if PHONE:
     # DESK_MOBILE.folders (-45.5, 336.5, 439 x 338, turned 90) in desk px
     PLACE["folder"] = (-45.5 * PK, 336.5 * PK, 439 * PK, 338 * PK, 90)
-    LAMP_HEAD = (330 * PK - 126, 58 * PK - 160, 3.6)  # the phone lamp's shade (render-desk-test.py)
-    LAMP_AIM = (174 * PK, 505.5 * PK, 0)
+    LAMP_HEAD = (335 * PK, 143 * PK, 6.49)  # the phone lamp's bulb (render-desk-test.py, real size, 3 Dec)
+    LAMP_AIM = (335 * PK, 717 * PK, 0)
 
 
 def local_of(place):
@@ -354,170 +356,183 @@ for f in GEO["folders"]:
     jobs.append((f"folder-{i}-back", [back], FOLDER_REGION, height - 0.02, STACK_TURN + nudge, 2))
     jobs.append((f"folder-{i}-cover", [cover], FOLDER_REGION, height + 0.008, STACK_TURN + nudge, 2))
 
-# ---------- iPod nano: brushed aluminium, glass window over the screen, click wheel with
-# its printed labels, a slightly domed centre button. Box 100 x 213 (30 Nov: more detail) ----------
-def brushed(name, hexcol, rough=0.3):
-    """Aluminium brushed along the length: fine streaks in the roughness and the tone."""
-    m = material(name, srgb(hexcol), rough=rough, metallic=1.0)
-    nt = m.node_tree
-    p = nt.nodes["Principled BSDF"]
-    geo = nt.nodes.new("ShaderNodeNewGeometry")
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (600, 6, 600)  # long streaks along y
-    noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 1.0
-    noise.inputs["Detail"].default_value = 6
-    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
-    nt.links.new(mp.outputs["Vector"], noise.inputs["Vector"])
-    rng = nt.nodes.new("ShaderNodeMapRange")
-    rng.inputs["To Min"].default_value = rough - 0.08
-    rng.inputs["To Max"].default_value = rough + 0.1
-    nt.links.new(noise.outputs["Fac"], rng.inputs["Value"])
-    nt.links.new(rng.outputs["Result"], p.inputs["Roughness"])
-    return m
+# ---------- the music player and earphones (3 Dec, Ananya: "the colors are also quirky and
+# fun"): "MP3 Player" by Guy in a Poncho (Sketchfab, CC BY), an orange clip player with a
+# white click wheel, and white earphones with orange tips. assets-source/models/mp3-player.glb.
+# True size since 3 Dec (Ananya: "use realistic proportions for everything"): 19.4 px a cm,
+# so the player is 4.9 x 7.4 cm (95 x 144 px). The earphones lie just as the model has them,
+# mirrored so the buds come up by the ID card and the long loops run off the left edge.
+import bmesh  # noqa: E402
+
+GLB = ROOT / "assets-source" / "models" / "mp3-player.glb"
+PXCM = 19.4  # drawing px a cm
+UPM = PXCM  # Blender units a metre (100 px a unit, 100 cm a metre)
+_before = set(bpy.data.objects)
+bpy.ops.import_scene.gltf(filepath=str(GLB))
+_new = [o for o in bpy.data.objects if o not in _before]
+bpy.context.view_layer.update()
+_src = {o.name.split("_")[0]: o for o in _new if o.type == "MESH"}  # MP3, Glass, earphones jack
+for o in _new:
+    o.hide_render = True
+GROUND = 0.0127  # the model's desk, in metres
 
 
-def poly_slab(name, pts, z, mat):
-    return slab(name, pts, z, 0.0004, mat)
+def place_mesh(name, src, verts_keep, anchor, target_px, turn_deg):
+    """A copy of src's mesh (only the vertices in verts_keep, or all), turned by turn_deg
+    about anchor (model metres) and set down with anchor at target_px (drawing px)."""
+    me = src.data.copy()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    if verts_keep is not None:
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in verts_keep], context="VERTS")
+    mw = src.matrix_world
+    c, s_ = math.cos(math.radians(turn_deg)), math.sin(math.radians(turn_deg))
+    t = P(target_px[0], target_px[1], 0)
+    for v in bm.verts:
+        w = mw @ v.co
+        dx, dy = w.x - anchor[0], w.y - anchor[1]
+        v.co = Vector((t.x + (dx * c - dy * s_) * UPM, t.y + (dx * s_ + dy * c) * UPM, (w.z - GROUND) * UPM))
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(ob)
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    return ob
 
 
-alu = brushed("alu", "#d9dad8", 0.3)
-alu_button = brushed("alu-button", "#e4e5e3", 0.26)
-bezel = material("bezel", srgb("#0b0b0b"), rough=0.16, coat=1.0)
-lcd = material("lcd", srgb("#15181b"), rough=0.2, coat=1.0)
-wheel = material("wheel", srgb("#232221"), rough=0.5, coat=0.15)
-gap = material("gap", srgb("#121110"), rough=0.6)
-label = material("label", srgb("#f1f0ec"), rough=0.55)
-TOP = 0.068
-ipod = [
-    slab("ipod-body", rounded_rect(1.5, 1.5, 97, 210, 9.5), TOP, TOP, alu, bevel=0.03),
-    slab("ipod-bezel", rounded_rect(11.2, 11.3, 77.6, 110.9, 3), TOP + 0.0003, 0.0006, bezel),
-    slab("ipod-lcd", rounded_rect(17.2, 14.7, 69, 103.3, 1), TOP + 0.0004, 0.0002, lcd),
-    slab("ipod-wheel", circle(50, 163, 31, 160), TOP + 0.0005, 0.0012, wheel, bevel=0.0008),
-    slab("ipod-gap", circle(50, 163, 13.4, 120), TOP + 0.0006, 0.0002, gap),
-]
-bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=96, ring_count=48, location=P(50, 163, TOP))
-dome = bpy.context.object
-dome.scale = (0.125, 0.125, 0.007)
-bpy.ops.object.shade_smooth()
-dome.data.materials.append(alu_button)
-ipod.append(dome)
-# the printed labels: MENU, back, forward, play/pause
-bpy.ops.object.text_add(location=P(50, 141.8, TOP + 0.0018))
-menu = bpy.context.object
-menu.data.body = "MENU"
-menu.data.size = 0.052
-menu.data.space_character = 1.15
-menu.data.align_x = "CENTER"
-menu.data.materials.append(label)
-ipod.append(menu)
-Z = TOP + 0.0018
-tri = lambda cx, cy, s, d: [(cx - d * s, cy), (cx + d * s, cy - s * 0.9), (cx + d * s, cy + s * 0.9)]
-ipod += [
-    poly_slab("prev-a", tri(26.6, 163, 1.8, 1), Z, label),
-    poly_slab("prev-b", tri(30.2, 163, 1.8, 1), Z, label),
-    poly_slab("prev-bar", rounded_rect(23.9, 161.2, 0.9, 3.6, 0.2, 2), Z, label),
-    poly_slab("next-a", tri(69.8, 163, 1.8, -1), Z, label),
-    poly_slab("next-b", tri(73.4, 163, 1.8, -1), Z, label),
-    poly_slab("next-bar", rounded_rect(75.2, 161.2, 0.9, 3.6, 0.2, 2), Z, label),
-    poly_slab("play", tri(47.4, 186, 1.8, -1), Z, label),
-    poly_slab("pause-a", rounded_rect(50.6, 184.2, 1, 3.6, 0.2, 2), Z, label),
-    poly_slab("pause-b", rounded_rect(52.6, 184.2, 1, 3.6, 0.2, 2), Z, label),
-]
-# a soft window card up and to the right, seen only in reflections: the glass and the metal
-# catch one long light from the same side as the sun
-bpy.ops.mesh.primitive_plane_add(size=1, location=P(150, -120, 2.2))
-card = bpy.context.object
-card.scale = (7, 5, 1)  # big and soft, so the glass shows a broad glow, not a shape
-card.rotation_euler = (math.radians(-38), math.radians(30), 0)
-em = bpy.data.materials.new("window-card")
-em.use_nodes = True
-emn = em.node_tree
-emn.nodes.remove(emn.nodes["Principled BSDF"])
-emi = emn.nodes.new("ShaderNodeEmission")
-emi.inputs["Strength"].default_value = 0.55
-emi.inputs["Color"].default_value = (1.0, 0.95, 0.88, 1)
-emn.links.new(emi.outputs["Emission"], emn.nodes["Material Output"].inputs["Surface"])
-card.data.materials.append(em)
-card.visible_camera = False
-card.visible_diffuse = False
-card.visible_shadow = False
-card.visible_transmission = False
-ipod.append(card)
-ALL += ipod
-jobs.append(("ipod", ipod, (-20, -20, 120, 233), 0, 10, 4))
+# the earphone mesh in its separate pieces (cable segments, buds, remote, plug)
+_ear = _src["earphones jack"]
+_bm = bmesh.new()
+_bm.from_mesh(_ear.data)
+_bm.verts.ensure_lookup_table()
+_seen = set()
+_pieces = []
+for v in _bm.verts:
+    if v.index in _seen:
+        continue
+    stack, comp = [v], []
+    _seen.add(v.index)
+    while stack:
+        a_ = stack.pop()
+        comp.append(a_.index)
+        for e in a_.link_edges:
+            o_ = e.other_vert(a_)
+            if o_.index not in _seen:
+                _seen.add(o_.index)
+                stack.append(o_)
+    pts = [_ear.matrix_world @ _bm.verts[i].co for i in comp]
+    lo = Vector([min(p_[k] for p_ in pts) for k in range(3)])
+    hi = Vector([max(p_[k] for p_ in pts) for k in range(3)])
+    _pieces.append((set(comp), (lo + hi) / 2, hi - lo))
+_bm.free()
 
-# ---------- earphones: white buds and cable. Box 199 x 477 ----------
-white = material("white-plastic", srgb("#f1efea"), rough=0.22, coat=0.4)
-cable_mat = material("cable", srgb("#dedad3"), rough=0.4)
-left = bezier_pts([((30, 98, 0.016), (34, 190, 0.016), (58, 300, 0.016), (72, 380, 0.016)), ((72, 380, 0.016), (86, 460, 0.016), (78, 455, 0.016), (80, 477, 0.016))])
-right = bezier_pts([((176, 92, 0.016), (170, 180, 0.016), (120, 280, 0.016), (100, 340, 0.016)), ((100, 340, 0.016), (80, 400, 0.016), (84, 420, 0.016), (80, 477, 0.016))])
-ear = [tube("cable-l", left, 0.016, cable_mat), tube("cable-r", right, 0.016, cable_mat)]
-for name, (x, y, turn) in {"bud-l": (26, 40, -6), "bud-r": (172, 34, 8)}.items():
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=P(x, y, 0.09))
-    bud = bpy.context.object
-    bud.scale = (0.22, 0.19, 0.09)
-    bud.rotation_euler = (0, 0, math.radians(-turn))
-    bpy.ops.object.shade_smooth()
-    bud.data.materials.append(white)
-    stem_dir = Vector((math.sin(math.radians(turn)), 1, 0))
-    stem = tube(name + "-stem", [(x, y + 10, 0.05), (x + stem_dir.x * 58, y + 58, 0.04)], 0.045, white)
-    ear += [bud, stem]
-bpy.ops.mesh.primitive_cube_add(size=1, location=P(94, 372, 0.03))
-remote = bpy.context.object
-remote.scale = (0.09, 0.44, 0.05)
-remote.rotation_euler = (0, 0, math.radians(-18))
-bv = remote.modifiers.new("bevel", "BEVEL")
-bv.width = 0.04
-bv.segments = 6
-bpy.ops.object.shade_smooth()
-remote.data.materials.append(white)
-ear.append(remote)
+
+def pieces_near(cx, cy, r, max_len=0.035):
+    keep = set()
+    for comp, mid, size in _pieces:
+        if math.hypot(mid.x - cx, mid.y - cy) < r and max(size.x, size.y) < max_len:
+            keep |= comp
+    return keep
+
+
+PLUG = pieces_near(0.0295, 0.0167, 0.032, max_len=0.04)
+PLUG = {i for i in PLUG if True}
+BUD_A = pieces_near(-0.124, 0.152, 0.028)
+BUD_B = pieces_near(-0.005, 0.139, 0.028)
+REMOTE = pieces_near(-0.061, -0.190, 0.036, max_len=0.06)
+
+# ----- the player, screen up: turned half a turn about its middle -----
+PLAYER_ANCHOR = (0.00045, -0.0029)  # the middle of the player, model metres
+PLAYER_W, PLAYER_H = 0.0489 * 100 * PXCM, 0.0741 * 100 * PXCM  # 95 x 144 px
+PLAYER_C = (PLAYER_W / 2, PLAYER_H / 2)  # the box's middle, drawing px
+player = [place_mesh("player", _src["MP3"], None, PLAYER_ANCHOR, PLAYER_C, 180)]
+# the screen, switched off: a dark LCD under clear glass (the model's screen picture, with a
+# band's song name on it, is covered; the site lights its own screen over this)
+lcd_off = place_mesh("player-lcd", _src["Glass"], None, PLAYER_ANCHOR, PLAYER_C, 180)
+lcd_off.location.z -= 0.004
+lcd_off.data.materials.clear()
+lcd_off.data.materials.append(material("lcd-off", srgb("#20262a"), rough=0.35))
+glass_top = place_mesh("player-glass", _src["Glass"], None, PLAYER_ANCHOR, PLAYER_C, 180)
+g2 = bpy.data.materials.new("player-glass")
+g2.use_nodes = True
+g2n = g2.node_tree
+g2n.nodes.remove(g2n.nodes["Principled BSDF"])
+_gc = g2n.nodes.new("ShaderNodeBsdfTransparent")
+_gs = g2n.nodes.new("ShaderNodeBsdfGlossy")
+_gs.inputs["Roughness"].default_value = 0.03
+_gf = g2n.nodes.new("ShaderNodeLayerWeight")
+_gf.inputs["Blend"].default_value = 0.12
+_gm = g2n.nodes.new("ShaderNodeMixShader")
+g2n.links.new(_gf.outputs["Fresnel"], _gm.inputs["Fac"])
+g2n.links.new(_gc.outputs["BSDF"], _gm.inputs[1])
+g2n.links.new(_gs.outputs["BSDF"], _gm.inputs[2])
+g2n.links.new(_gm.outputs["Shader"], g2n.nodes["Material Output"].inputs["Surface"])
+glass_top.data.materials.clear()
+glass_top.data.materials.append(g2)
+player += [lcd_off, glass_top]
+ALL += player
+PLAYER_REGION = (-90, -30, PLAYER_W + 40, PLAYER_H + 70)  # room for its whole shadow (it was cut off square)
+jobs.append(("ipod", player, PLAYER_REGION, 0, PLACE["ipod"][4], 4))
+
+# ----- the earphones: the model's whole cable, buds, remote and plug as it lies, mirrored left
+# to right and turned EAR_TURN degrees (counter-clockwise on screen), the model's player middle
+# set at EAR_AT. The player above is the same model's player, turned half a turn (screen up):
+# its socket then sits 3.9 cm lower than the mirrored plug, so the player moves up by that. ----
+EAR_AT = (60, 620)  # scene px
+EAR_TURN = 20
+EAR_BOX = PLACE["earphones"][:2]
+_ct, _st = math.cos(math.radians(EAR_TURN)), math.sin(math.radians(EAR_TURN))
+
+
+def ear_xf(w):
+    """A model point (metres) to this drawing's Blender units, in the earphones' box."""
+    dx, dy = -(w.x - PLAYER_ANCHOR[0]), w.y - PLAYER_ANCHOR[1]  # mirrored left to right
+    rx, ry = dx * _ct - dy * _st, dx * _st + dy * _ct
+    t = P(EAR_AT[0] - EAR_BOX[0], EAR_AT[1] - EAR_BOX[1], 0)
+    return Vector((t.x + rx * UPM, t.y + ry * UPM, (w.z - GROUND) * UPM))
+
+
+_me = _ear.data.copy()
+_bm = bmesh.new()
+_bm.from_mesh(_me)
+for v in _bm.verts:
+    v.co = ear_xf(_ear.matrix_world @ v.co)
+bmesh.ops.reverse_faces(_bm, faces=_bm.faces)  # mirroring turned the faces inside out
+_bm.to_mesh(_me)
+_bm.free()
+earphones = bpy.data.objects.new("earphones", _me)
+scene.collection.objects.link(earphones)
+for poly in earphones.data.polygons:
+    poly.use_smooth = True
+ear = [earphones]
 ALL += ear
-jobs.append(("earphones", ear, (-40, -30, 240, 500), 0, 8, 2))
+jobs.append(("earphones", ear, (0, 0, PLACE["earphones"][2], PLACE["earphones"][3]), 0, 0, 2))
+# where the player's middle lands (scene px): print it, for DESK.ipod
+_up = 0.0391 * 100 * PXCM  # px
+_pc = (EAR_AT[0] - _up * _st, EAR_AT[1] - _up * _ct)
+print("PLAYER middle", tuple(round(v, 1) for v in _pc), "size", round(PLAYER_W, 1), round(PLAYER_H, 1), "turn", -EAR_TURN)
 
-# ---------- ID badge: the woven strap (one image) and the case rim and clip (another) ----------
-fabric = material("fabric", srgb("#dcd6cc"), rough=0.9)
-metal = material("metal", srgb("#d8d3ca"), rough=0.3, metallic=0.5)
-metal_dark = material("metal-dark", srgb("#8d877d"), rough=0.35, metallic=0.75)
-coil = GEO["coil"]
-strap_pts = []
-for k in range(len(coil)):
-    a, b = coil[max(0, k - 1)], coil[min(len(coil) - 1, k + 1)]
-    tx, ty = b[0] - a[0], b[1] - a[1]
-    n = math.hypot(tx, ty) or 1
-    strap_pts.append((coil[k], (-ty / n, tx / n)))
-half = 7
-outline = [(p[0] + nx * half, p[1] + ny * half) for p, (nx, ny) in strap_pts] + [
-    (p[0] - nx * half, p[1] - ny * half) for p, (nx, ny) in reversed(strap_pts)
-]
-strap = slab("strap", outline, 0.012, 0.012, fabric, bevel=0.003)
-ALL.append(strap)
-jobs.append(("badge-strap", [strap], (40, -80, 470, 90), 0, 6, 2))
-case = [
-    slab("case", rounded_rect(0, 0, 143, 220, 8), 0.05, 0.05, metal, bevel=0.01),
-    slab("case-tab", rounded_rect(50, -8, 43, 12, 4), 0.045, 0.04, metal, bevel=0.006),
-    slab("clip-ring", rounded_rect(66.55, -24, 9.9, 7.2, 1.4), 0.075, 0.02, metal_dark, bevel=0.004),
-    slab("clip-body", rounded_rect(65.2, -17.7, 12.6, 19.8, 1.8), 0.085, 0.03, metal, bevel=0.006),
-]
-ALL += case
-jobs.append(("badge-case", case, (-20, -40, 170, 250), 0, 6, 3))
-
-# ---------- specs (3 Dec): black acetate frames lying lenses up, temples folded under, clear
-# lenses, small metal pins at the hinges. Box 270 x 100 (14 cm across at 19.4 px a cm) ----------
 import bmesh  # noqa: E402
 
 
-def lens_loop(cx, cy, a, b, n=72, power=3.2, taper=0.12):
-    """A soft rectangle, a little wider at the top, like a classic acetate lens."""
+def corner_poly(corners, n=10):
+    """A closed outline through four corners [(x, y, r)], each rounded by radius r (a curve
+    from r before the corner to r after it). Same point count for any corners."""
     pts = []
-    for k in range(n):
-        t = 2 * math.pi * k / n
-        c, s_ = math.cos(t), math.sin(t)
-        x = a * math.copysign(abs(c) ** (2 / power), c)
-        y = b * math.copysign(abs(s_) ** (2 / power), s_)
-        x *= 1 - taper * max(0, y / b)  # y down: the bottom narrows
-        pts.append((cx + x, cy + y))
+    m = len(corners)
+    for k in range(m):
+        (px, py, _), (cx, cy, r), (nx, ny, _) = corners[k - 1], corners[k], corners[(k + 1) % m]
+        def toward(ax, ay, bx, by, d):
+            L = math.hypot(bx - ax, by - ay)
+            return ax + (bx - ax) * d / L, ay + (by - ay) * d / L
+        a0 = toward(cx, cy, px, py, r)
+        a1 = toward(cx, cy, nx, ny, r)
+        for j in range(n + 1):
+            t = j / n
+            pts.append(((1 - t) ** 2 * a0[0] + 2 * (1 - t) * t * cx + t * t * a1[0],
+                        (1 - t) ** 2 * a0[1] + 2 * (1 - t) * t * cy + t * t * a1[1]))
     return pts
 
 
@@ -544,7 +559,7 @@ def ring(name, outer, inner, z, thick, mat, bevel=0.0):
     if bevel:
         bv = obj.modifiers.new("bevel", "BEVEL")
         bv.width = bevel
-        bv.segments = 3
+        bv.segments = 4
         bv.limit_method = "ANGLE"
     obj.data.materials.append(mat)
     for poly in obj.data.polygons:
@@ -552,45 +567,410 @@ def ring(name, outer, inner, z, thick, mat, bevel=0.0):
     return obj
 
 
-acetate = material("acetate", srgb("#0d0c0d"), rough=0.16, coat=1.0)
-pin = material("pin", srgb("#c9c4ba"), rough=0.25, metallic=1.0)
+def ribbon(name, line, w0, w1, z, thick, mat, bevel=0.0):
+    """A flat strip along a polyline of (x, y), its width easing from w0 to w1."""
+    L, R = [], []
+    n = len(line)
+    for k, (x, y) in enumerate(line):
+        ax, ay = line[max(k - 1, 0)]
+        bx, by = line[min(k + 1, n - 1)]
+        dx, dy = bx - ax, by - ay
+        d = math.hypot(dx, dy) or 1
+        nx, ny = -dy / d, dx / d
+        w = (w0 + (w1 - w0) * k / (n - 1)) / 2
+        L.append((x + nx * w, y + ny * w))
+        R.append((x - nx * w, y - ny * w))
+    bm = bmesh.new()
+    vl = [bm.verts.new(P(x, y, z)) for x, y in L]
+    vr = [bm.verts.new(P(x, y, z)) for x, y in R]
+    for k in range(n - 1):
+        bm.faces.new((vl[k], vl[k + 1], vr[k + 1], vr[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        if f.normal.z < 0:
+            f.normal_flip()
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    scene.collection.objects.link(obj)
+    sol = obj.modifiers.new("solid", "SOLIDIFY")
+    sol.thickness = thick
+    sol.offset = -1
+    if bevel:
+        bv = obj.modifiers.new("bevel", "BEVEL")
+        bv.width = bevel
+        bv.segments = 4
+        bv.limit_method = "ANGLE"
+    obj.data.materials.append(mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+# ---------- ID badge (3 Dec, Ananya: the strap looked flat). Three images: the strap; the
+# clear plastic sleeve's back, rim and slotted tab (under the live card); and over the card,
+# the sleeve's glossy front with the metal crimp, swivel and lobster clasp.
+# The strap: deep navy woven fabric (the card's own blue ink #234A8C, a step darker as
+# fabric) with fine ribs and a light stitched seam along both edges, 1 mm thick. It lies in
+# a loose loop up and to the right, twists over twice, and crosses back over itself near
+# the clip, resting on top of itself where it does, so it never keeps one flat band.
+import bmesh  # noqa: E402
+
+NAVY = "#1c3566"
+THREAD = "#cfc9bd"
+
+
+def strap_material():
+    m = bpy.data.materials.new("strap-navy")
+    m.use_nodes = True
+    nt = m.node_tree
+    pb = nt.nodes["Principled BSDF"]
+    pb.inputs["Roughness"].default_value = 0.78
+    pb.inputs["Sheen Weight"].default_value = 0.45
+    pb.inputs["Sheen Roughness"].default_value = 0.4
+    uv = nt.nodes.new("ShaderNodeUVMap")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(uv.outputs["UV"], sep.inputs["Vector"])
+    U, V = sep.outputs["X"], sep.outputs["Y"]  # U: px along the strap, V: 0 to 1 across
+
+    def math_node(op, a_, b_=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for k, v in enumerate((a_, b_)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = v
+            else:
+                nt.links.new(v, n.inputs[k])
+        return n.outputs[0]
+
+    # the weave: fine ribs across the strap, one every 1.6 px, and a faint grain along it
+    ribs = math_node("SINE", math_node("MULTIPLY", U, 2 * math.pi / 1.6))
+    grain = math_node("SINE", math_node("MULTIPLY", V, 2 * math.pi * 7))
+    # the stitched seams: a band near each edge, dashed every 5 px
+    near_l = math_node("MULTIPLY", math_node("GREATER_THAN", V, 0.1), math_node("LESS_THAN", V, 0.17))
+    near_r = math_node("MULTIPLY", math_node("GREATER_THAN", V, 0.83), math_node("LESS_THAN", V, 0.9))
+    dash = math_node("LESS_THAN", math_node("FRACT", math_node("DIVIDE", U, 5.0)), 0.62)
+    stitch = math_node("MULTIPLY", math_node("ADD", near_l, near_r), dash)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs["A"].default_value = (*srgb(NAVY), 1)
+    mix.inputs["B"].default_value = (*srgb(THREAD), 1)
+    nt.links.new(stitch, mix.inputs["Factor"])
+    nt.links.new(mix.outputs["Result"], pb.inputs["Base Color"])
+    height = math_node("ADD", math_node("ADD", math_node("MULTIPLY", ribs, 0.5), math_node("MULTIPLY", grain, 0.15)), math_node("MULTIPLY", stitch, 1.2))
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.45
+    bump.inputs["Distance"].default_value = 0.002
+    nt.links.new(height, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], pb.inputs["Normal"])
+    return m
+
+
+def cubic_chain(segs, n=40):
+    out = []
+    for p0, c1, c2, p1 in segs:
+        for k in range(n):
+            t = k / n
+            out.append(tuple((1 - t) ** 3 * a_ + 3 * (1 - t) ** 2 * t * b_ + 3 * (1 - t) * t * t * c_ + t ** 3 * d_
+                             for a_, b_, c_, d_ in zip(p0, c1, c2, p1)))
+    out.append(segs[-1][3])
+    return out
+
+
+# the strap's path in badge px: out of the crimp, up and along the top, round the far end,
+# back underneath, then up across the outgoing run and down into the crimp again
+STRAP_PATH = cubic_chain([
+    ((68, -42), (62, -60), (80, -66), (120, -64)),
+    ((120, -64), (200, -60), (330, -52), (410, -22)),
+    ((410, -22), (452, -2), (450, 52), (395, 62)),
+    ((395, 62), (330, 72), (250, 52), (205, 20)),
+    ((205, 20), (165, -8), (150, -50), (138, -70)),
+    ((138, -70), (128, -84), (95, -72), (82, -60)),
+    ((82, -60), (77, -54), (75, -48), (75, -42)),
+], n=60)
+STRAP_W = 20  # px across: about 8 mm at the 1.25x size
+STRAP_T = 0.022  # thickness, units
+TWISTS = [(0.24, 0.055), (0.6, 0.06)]  # where along the strap (0 to 1) it turns over, and over how long
+
+
+def strap_mesh():
+    pts = STRAP_PATH
+    n = len(pts)
+    L = [0.0]
+    for k in range(1, n):
+        L.append(L[-1] + math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]))
+    total = L[-1]
+    # turning over: the strap's tilt about its own length goes 0 -> 180 degrees in each twist
+    tilt = []
+    for k in range(n):
+        f = L[k] / total
+        a_ = 0.0
+        for at, span in TWISTS:
+            if f > at + span / 2:
+                a_ += math.pi
+            elif f > at - span / 2:
+                a_ += math.pi * (0.5 - 0.5 * math.cos(math.pi * (f - at + span / 2) / span))
+        tilt.append(a_)
+    # lying on itself: a point lifts by one strap thickness wherever an earlier stretch of
+    # the strap lies under it (and a little extra where it is on edge)
+    lift = []
+    for k in range(n):
+        under = 0
+        for j in range(0, k - 25):
+            if math.hypot(pts[k][0] - pts[j][0], pts[k][1] - pts[j][1]) < STRAP_W * 0.9:
+                under = 1
+                break
+        lift.append(under * (STRAP_T * 1.1))
+    for _ in range(6):  # ease it up and down rather than stepping
+        lift = [lift[0]] + [(lift[k - 1] + 2 * lift[k] + lift[k + 1]) / 4 for k in range(1, n - 1)] + [lift[-1]]
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UVMap")
+    rows = []
+    for k in range(n):
+        x0, y0 = pts[max(k - 1, 0)]
+        x1, y1 = pts[min(k + 1, n - 1)]
+        tx, ty = x1 - x0, -(y1 - y0)
+        tl = math.hypot(tx, ty) or 1
+        tx, ty = tx / tl, ty / tl
+        nx, ny = -ty, tx
+        c, s_ = math.cos(tilt[k]), math.sin(tilt[k])
+        hw = STRAP_W / 200
+        wv = Vector((nx * c * hw, ny * c * hw, abs(s_) * hw))
+        base = P(pts[k][0], pts[k][1], STRAP_T + abs(s_) * hw + lift[k])
+        rows.append((bm.verts.new(base + wv), bm.verts.new(base - wv)))
+    for k in range(n - 1):
+        f = bm.faces.new((rows[k][0], rows[k + 1][0], rows[k + 1][1], rows[k][1]))
+        for loop, (u, v) in zip(f.loops, ((L[k], 0), (L[k + 1], 0), (L[k + 1], 1), (L[k], 1))):
+            loop[uvl].uv = (u, v)
+    me = bpy.data.meshes.new("strap")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("strap", me)
+    scene.collection.objects.link(ob)
+    sol = ob.modifiers.new("solid", "SOLIDIFY")
+    sol.thickness = STRAP_T
+    sol.offset = 0
+    bv = ob.modifiers.new("bevel", "BEVEL")
+    bv.width = 0.006
+    bv.segments = 2
+    bv.limit_method = "ANGLE"
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    ob.data.materials.append(strap_material())
+    return ob
+
+
+strap = strap_mesh()
+ALL.append(strap)
+jobs.append(("badge-strap", [strap], (30, -100, 470, 100), 0, 6, 2))
+
+# ----- the sleeve: clear rigid plastic, 143 x 220, the card inside it 6 px in from each edge
+
+
+def clear_plastic(name, frost=0.0, gloss_blend=0.14):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    clear = nt.nodes.new("ShaderNodeBsdfTransparent")
+    shine = nt.nodes.new("ShaderNodeBsdfGlossy")
+    shine.inputs["Roughness"].default_value = 0.04
+    fres = nt.nodes.new("ShaderNodeLayerWeight")
+    fres.inputs["Blend"].default_value = gloss_blend
+    m1 = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(fres.outputs["Fresnel"], m1.inputs["Fac"])
+    nt.links.new(clear.outputs["BSDF"], m1.inputs[1])
+    nt.links.new(shine.outputs["BSDF"], m1.inputs[2])
+    out = m1
+    if frost:  # a little milky white, so the edge reads as plastic you can see
+        white_ = nt.nodes.new("ShaderNodeBsdfDiffuse")
+        white_.inputs["Color"].default_value = (0.92, 0.93, 0.94, 1)
+        m2 = nt.nodes.new("ShaderNodeMixShader")
+        m2.inputs["Fac"].default_value = frost
+        nt.links.new(m1.outputs["Shader"], m2.inputs[1])
+        nt.links.new(white_.outputs["BSDF"], m2.inputs[2])
+        out = m2
+    nt.links.new(out.outputs["Shader"], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+sheet = clear_plastic("sleeve-sheet")
+edge = clear_plastic("sleeve-edge", frost=0.22, gloss_blend=0.3)
+metal = material("metal", srgb("#d9d5cd"), rough=0.22, metallic=1.0)
+metal_dark = material("metal-dark", srgb("#9a948a"), rough=0.3, metallic=1.0)
+SLEEVE_TOP = 0.034
+back = [
+    slab("sleeve-back", rounded_rect(0, 0, 143, 220, 7), 0.008, 0.007, sheet, bevel=0.002),
+    ring("sleeve-rim", rounded_rect(0, 0, 143, 220, 7, 12), rounded_rect(3.5, 3.5, 136, 213, 4.5, 12), SLEEVE_TOP, SLEEVE_TOP - 0.002, edge, bevel=0.004),
+    # the rigid tab above the card with its slot for the clasp
+    ring("sleeve-tab", rounded_rect(47, -17, 49, 21, 6, 12), rounded_rect(57, -11.5, 29, 6, 3, 12), SLEEVE_TOP, 0.028, edge, bevel=0.004),
+]
+# the card itself is live on the site; a stand-in here only throws its faint shadow inside the
+# sleeve, at its edges
+card_stand_in = slab("card-shadow", rounded_rect(6, 6, 131, 208, 4), 0.022, 0.004, edge)
+card_stand_in.visible_camera = False
+back.append(card_stand_in)
+ALL += back
+jobs.append(("badge-case", back, (-20, -50, 170, 250), 0, 6, 3))
+
+front = [slab("sleeve-front", rounded_rect(3.5, 3.5, 136, 213, 4.5), SLEEVE_TOP + 0.001, 0.004, sheet)]
+front[0].visible_shadow = False  # it lies over the card: no shadow of its own on it
+# the crimp that gathers both strap ends, a swivel, and the lobster clasp through the slot
+front += [
+    slab("crimp", rounded_rect(63, -50, 17, 13, 2.5), 0.07, 0.03, metal, bevel=0.008),
+    slab("crimp-ridge", rounded_rect(65, -46, 13, 2, 0.8), 0.072, 0.002, metal_dark),
+    ring("swivel-eye", circle(71.5, -33, 3.6, 32), circle(71.5, -33, 1.6, 32), 0.07, 0.025, metal, bevel=0.006),
+    slab("swivel", rounded_rect(68.8, -30, 5.4, 9, 2.2), 0.07, 0.04, metal, bevel=0.012),
+    ring("clasp", [(71.5 + 6.5 * math.cos(2 * math.pi * k / 40), -11.5 + 9.5 * math.sin(2 * math.pi * k / 40)) for k in range(40)],
+         [(71.5 + 4.4 * math.cos(2 * math.pi * k / 40), -11.5 + 7.4 * math.sin(2 * math.pi * k / 40)) for k in range(40)],
+         0.062, 0.026, metal, bevel=0.009),
+    slab("clasp-gate", rounded_rect(76.2, -15, 2.2, 7, 1), 0.066, 0.02, metal_dark, bevel=0.004),
+]
+ALL += front
+jobs.append(("badge-sleeve", front, (-20, -60, 170, 250), 0, 6, 3))
+
+# ---------- specs (3 Dec, remade the same day after Ananya's photos of her own pair: Vogue
+# VO 5556, 53□18 140). Lying lenses up, arms folded behind. Box 270 x 112 at 19.4 px a cm:
+# 53 mm lenses (103 px), an 18 mm bridge (35 px), lenses about 42 mm tall (81 px).
+# Squarer lenses, wider at the top; a flat straight brow with the outer top corners square
+# and lifted a touch; rounder bottom corners; a solid straight bridge in line with the brow.
+# Thick glossy jet-black acetate, heaviest along the top. No pins on the front: only a tiny
+# gold hinge glint seen through each lens. Flat black arms, folded and crossing behind the
+# lenses, the inside of the upper one printed "VO 5556  W44  53□18 140". Lenses fully clear,
+# no haze: they reflect only at a glancing angle ----------
+import bmesh  # noqa: E402
+
+
+acetate = material("acetate", srgb("#070607"), rough=0.08, coat=1.0)
+acetate.node_tree.nodes["Principled BSDF"].inputs["Coat Roughness"].default_value = 0.03
+acetate.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0  # one glossy layer, the coat: deep black
+gold = material("hinge-gold", srgb("#d9b46a"), rough=0.22, metallic=1.0)
+ink = material("arm-print", srgb("#f1efe9"), rough=0.6)
+# The lens: clear glass that only reflects at a glancing angle (Fresnel), so seen from above
+# it shows the arms and the desk through it with no milky film
 glass = bpy.data.materials.new("lens-glass")
 glass.use_nodes = True
 gn = glass.node_tree
 gn.nodes.remove(gn.nodes["Principled BSDF"])
 g_clear = gn.nodes.new("ShaderNodeBsdfTransparent")
 g_shine = gn.nodes.new("ShaderNodeBsdfGlossy")
-g_shine.inputs["Roughness"].default_value = 0.04
+g_shine.inputs["Roughness"].default_value = 0.02
+g_fres = gn.nodes.new("ShaderNodeLayerWeight")
+g_fres.inputs["Blend"].default_value = 0.08
 g_mix = gn.nodes.new("ShaderNodeMixShader")
-g_mix.inputs["Fac"].default_value = 0.06  # mostly clear, a faint sheen where light catches
+gn.links.new(g_fres.outputs["Fresnel"], g_mix.inputs["Fac"])
 gn.links.new(g_clear.outputs["BSDF"], g_mix.inputs[1])
 gn.links.new(g_shine.outputs["BSDF"], g_mix.inputs[2])
 gn.links.new(g_mix.outputs["Shader"], gn.nodes["Material Output"].inputs["Surface"])
 
-FRONT = 0.24  # the front sits on the folded temples, about 1.2 cm up
+# 3 Dec, second pass (Ananya: "cartoonish, too big and chonky"): the front lies low on the
+# folded arms, about 8 mm up, so its shadow no longer doubles every edge, and the rims are
+# slimmer, 5 mm at the brow and 3 mm round the rest, as on her pair
+FRONT = 0.155  # top of the front, about 8 mm up
+FT = 0.06  # the front's own thickness, about 3 mm of acetate
 specs = []
-for side, cx in (("l", 70), ("r", 200)):
-    outer = lens_loop(cx, 52, 62, 46)
-    inner = lens_loop(cx, 53, 54.5, 39.5)
-    specs.append(ring(f"rim-{side}", outer, inner, FRONT, 0.05, acetate, bevel=0.008))
-    specs.append(slab(f"lens-{side}", inner, FRONT - 0.02, 0.006, glass))
-# the bridge, a keyhole of acetate between the lenses
-specs.append(slab("bridge", rounded_rect(126, 22, 18, 11, 4), FRONT, 0.05, acetate, bevel=0.012))
-# the hinges: a block down from each top outer corner to the temple, with two metal pins
-for side, hx in (("l", 9), ("r", 261)):
-    specs.append(slab(f"hinge-{side}", rounded_rect(hx - 7, 14, 14, 18, 3), FRONT - 0.04, FRONT - 0.07, acetate, bevel=0.008))
-    for k, px in enumerate((18, 25) if side == "l" else (252, 245)):
-        specs.append(slab(f"pin-{side}{k}", circle(px, 19, 1.7, 24), FRONT + 0.0015, 0.004, pin))
-# the temples, folded flat under the front: each from its hinge across to the far side, the
-# ear end bending down
-left_t = bezier_pts([((9, 26, 0.09), (80, 30, 0.08), (170, 38, 0.06), (226, 44, 0.06)), ((226, 44, 0.06), (244, 47, 0.06), (252, 56, 0.06), (250, 72, 0.06))])
-right_t = bezier_pts([((261, 26, 0.15), (190, 34, 0.14), (100, 50, 0.12), (44, 58, 0.12)), ((44, 58, 0.12), (26, 61, 0.12), (18, 70, 0.12), (21, 84, 0.12))])
-specs += [tube("temple-l", left_t, 0.035, acetate), tube("temple-r", right_t, 0.035, acetate)]
-for o in specs:
-    if o.type == "CURVE":
-        o.data.bevel_resolution = 6
+for side, xn, xt, s_ in (("l", 117.5, 14.5, -1), ("r", 152.5, 255.5, 1)):
+    # s_: the outer (temple) side's direction. Lens opening, then the frame around it:
+    # brow 14 px deep, sides 9, bottom 9, the nose side 6 (the bridge joins there)
+    # the nose side slants in toward the bottom, where the lens rounds off; the top stays flat
+    inner = corner_poly([(xn, 21, 11), (xt, 18, 8), (xt - s_ * 4, 99, 26), (xn + s_ * 13, 101, 22)])
+    outer = corner_poly([(xn - s_ * 5, 11, 9), (xt + s_ * 7, 8, 6), (xt + s_ * 3, 105, 30), (xn + s_ * 8, 107, 26)])
+    specs.append(ring(f"rim-{side}", outer, inner, FRONT, FT, acetate, bevel=0.018))
+    specs.append(slab(f"lens-{side}", inner, FRONT - 0.03, 0.004, glass))
+    # the hinge behind the outer top corner, a tiny gold glint seen through the lens
+    gx = xt - s_ * 3
+    specs.append(slab(f"hinge-{side}", rounded_rect(min(gx, gx + s_ * 7), 19, 7, 4, 1.5), FRONT - FT - 0.01, 0.02, gold, bevel=0.004))
+# the bridge: one solid straight bar in line with the brow
+specs.append(slab("bridge", rounded_rect(119, 11, 32, 12, 3), FRONT, FT, acetate, bevel=0.015))
+
+
+def cubic(p0, c1, c2, p1, n=48):
+    return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d
+                  for a, b, c, d in zip(p0, c1, c2, p1)) for t in (k / n for k in range(n + 1))]
+
+
+# The arms: flat black acetate, wide side up, folded behind the front and crossing. The
+# right arm folded first, so it lies nearer the lenses (on top); the left one under it
+# reaches past the right edge with its ear end curving down.
+arm_r = cubic((262, 12), (200, 22), (110, 38), (50, 46))[:-1] + cubic((50, 46), (30, 48), (20, 58), (24, 80), 20)
+arm_l = cubic((8, 12), (80, 28), (170, 40), (226, 50))[:-1] + cubic((226, 50), (246, 53), (254, 64), (250, 86), 20)
+ARM_TOP = FRONT - FT - 0.01
+specs.append(ribbon("arm-r", arm_r, 9, 6, ARM_TOP, 0.04, acetate, bevel=0.01))
+specs.append(ribbon("arm-l", arm_l, 9, 6, ARM_TOP - 0.045, 0.04, acetate, bevel=0.01))
+
+# The print on the inside of the upper (right) arm, in white, read through the right lens
+# then the left: "VO 5556  W44  53□18 140", about 1.4 mm tall
+def print_text(body, x, y, angle):
+    cu = bpy.data.curves.new(f"print-{body}", "FONT")
+    cu.body = body
+    cu.size = 0.032
+    cu.align_x = "LEFT"
+    cu.align_y = "CENTER"
+    ob = bpy.data.objects.new(f"print-{body}", cu)
+    scene.collection.objects.link(ob)
+    ob.location = P(x, y, ARM_TOP + 0.0006)
+    ob.rotation_euler = (0, 0, -angle)
+    ob.data.materials.append(ink)
+    return ob
+
+
+def along(line, x):
+    """The point on a left-running arm at drawing x, and its slope angle."""
+    for (ax, ay), (bx, by) in zip(line, line[1:]):
+        if (ax - x) * (bx - x) <= 0 and ax != bx:
+            t = (x - ax) / (bx - ax)
+            return ay + (by - ay) * t, math.atan2(ay - by, ax - bx)
+    return line[0][1], 0.0
+
+
+x = 162  # reading left to right along the arm, through the right lens
+for body in ("VO 5556  W44  53", None, "18 140"):
+    y, ang = along(arm_r, x)
+    if body is None:  # the little square between 53 and 18, as a thin outline
+        sq_o = rounded_rect(x + 0.4, y - 1.2, 2.4, 2.4, 0.2)
+        sq_i = rounded_rect(x + 0.75, y - 0.85, 1.7, 1.7, 0.1)
+        specs.append(ring("print-square", sq_o, sq_i, ARM_TOP + 0.0006, 0.0004, ink))
+        x += 3.6
+        continue
+    ob = print_text(body, x, y + 0.4, ang)
+    bpy.context.view_layer.update()
+    specs.append(ob)
+    x += ob.dimensions.x * 100 + 0.6
+# A tall window to the right, seen only in reflections: the glossy acetate catches crisp
+# highlights along its rounded edges, and a lens one small glint, while the frame stays black
+glint_mat = bpy.data.materials.new("glint")
+glint_mat.use_nodes = True
+gm = glint_mat.node_tree
+gm.nodes.remove(gm.nodes["Principled BSDF"])
+em = gm.nodes.new("ShaderNodeEmission")
+em.inputs["Color"].default_value = (1.0, 0.78, 0.55, 1) if NIGHT else (0.95, 0.97, 1.0, 1)
+em.inputs["Strength"].default_value = 3.0 if NIGHT else 6.0
+gm.links.new(em.outputs["Emission"], gm.nodes["Material Output"].inputs["Surface"])
+def glint_plane(name, loc, scale, rot):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc)
+    g = bpy.context.object
+    g.name = name
+    g.scale = scale
+    g.rotation_euler = rot
+    g.data.materials.append(glint_mat)
+    g.visible_camera = False
+    g.visible_diffuse = False
+    g.visible_shadow = False
+    g.visible_transmission = False
+    g.visible_volume_scatter = False
+    specs.append(g)
+
+
+# the window: low on the right, facing the specs, caught by the rounded right-hand edges
+# (by day only: at night the lamp gives its own highlights, and the planes would lift the
+# shadow catcher into a pale box)
+if not NIGHT:
+    glint_plane("glint-window", P(135 + 520, 55, 1.4), (1.6, 7.0, 1), (0, math.radians(-90), 0))
 ALL += specs
-jobs.append(("specs", specs, (-25, -20, 295, 125), 0, -8, 3))
+jobs.append(("specs", specs, (-45, -30, 315, 200), 0, -8, 3))  # room for the night shadow
 
 # ---------- the open folder's light (3 Dec): plain paper the size of the open spread, lit
 # where it lies; the site multiplies this over the spread in the folder's own colour ----------

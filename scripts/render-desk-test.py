@@ -35,7 +35,7 @@ TAG = "-phone" if PHONE else ""
 if PHONE:
     X0, Y0, X1, Y1 = -120 * PK, 0, 510 * PK, 900 * PK
     SCALE = 2.5 / PK  # 2.5 image px per phone px
-SAMPLES = 64
+SAMPLES = int(_os.environ.get("SAMPLES", "64"))
 
 
 def bu(x, y, z=0.0):
@@ -175,32 +175,24 @@ def smooth_bevel(obj, width, segments=4):
     bpy.ops.object.shade_smooth()
 
 
-# ---------- the lamp: weighted round base in steps, the arm rising off the top left ----------
-lamp_parts = []
-LX, LY = 1206, 100  # base centre, scene px
-if PHONE:  # DESK_MOBILE.lamp: base centre at phone (330, 58), the same lamp
-    LX, LY = 330 * PK, 58 * PK
-black = material("lamp-black", color=srgb("#1b1917"), rough=0.42, coat=0.15)[0]
-for r, h, dz in [(1.46, 0.14, 0), (1.18, 0.12, 0.14), (0.97, 0.1, 0.26), (0.3, 0.32, 0.36)]:
-    bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=r, depth=h, location=bu(LX, LY, dz + h / 2))
-    part = bpy.context.object
-    smooth_bevel(part, 0.04)
-    part.data.materials.append(black)
-    lamp_parts.append(part)
-arm = bpy.data.curves.new("arm", "CURVE")
-arm.dimensions = "3D"
-arm.bevel_depth = 0.17
-arm.bevel_resolution = 6
-spline = arm.splines.new("BEZIER")
-pts = [bu(LX + 4, LY + 6, 0.6), bu(LX - 15, LY - 70, 2.2), bu(LX - 40, LY - 190, 3.6), bu(LX - 70, LY - 330, 4.6)]  # up and back toward the wall
-spline.bezier_points.add(len(pts) - 1)
-for bp, p in zip(spline.bezier_points, pts):
-    bp.co = p
-    bp.handle_left_type = bp.handle_right_type = "AUTO"
-arm_obj = bpy.data.objects.new("arm", arm)
-arm_obj.data.materials.append(black)
-scene.collection.objects.link(arm_obj)
-lamp_parts.append(arm_obj)
+# ---------- the lamp (3 Dec): Ananya's wooden desk lamp at its real size, posed so the shade
+# leans out toward the folder stack with the whole base in view (scripts/lamp_model.py) ----------
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lamp_model  # noqa: E402
+
+# 3 Dec, real size (1.6x the model): the base sits up in the top right corner, partly off
+# the view, and the shade leans out over the mat right of the folders, toward their middle
+LX, LY = 1310, -50  # base centre, scene px
+LAMP_TOWARD = (760, 650)
+LAMP_POSE = lamp_model.POSE
+if PHONE:  # DESK_MOBILE.lamp: base centre at phone (330, 58), the same lamp. The phone desk is
+    # narrow, so the lamp reaches less far and leans straight down the right edge: its shade
+    # stays clear of the ID card and above the folder stack, its light falls on the folders
+    LX, LY = 335 * PK, 5 * PK  # raised 3 Dec for the real-size lamp, its shade clear of the folders
+    LAMP_TOWARD = (330 * PK, 420 * PK)
+    LAMP_POSE = (15.0, -10.0, -55.0)
+lamp_parts, LAMP_HEAD_POSED, LAMP_AIM_POSED = lamp_model.add_lamp((LX, LY), LAMP_TOWARD, night=_os.environ.get("NIGHT") == "1", pose=LAMP_POSE)
 
 
 # ---------- three pastel highlighters with clear caps ----------
@@ -305,11 +297,9 @@ import os
 NIGHT = os.environ.get("NIGHT") == "1"
 # The lamp's shade hangs above the desk's top right, just out of view (scene px; the same
 # spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
-LAMP_HEAD = (1080, -60, 3.6)
-LAMP_AIM = (560, 440, 0)  # the folder stack: what people read sits in the light
-if PHONE:  # the shade sits the same way from the base; aimed at the phone's folder stack
-    LAMP_HEAD = (LX - 126, LY - 160, 3.6)
-    LAMP_AIM = (174 * PK, 505.5 * PK, 0)
+# Since 3 Dec: the bulb inside the posed lamp's shade, along the shade's axis
+LAMP_HEAD = LAMP_HEAD_POSED
+LAMP_AIM = LAMP_AIM_POSED
 
 
 def night_rig(to_local=lambda x, y: (x, y)):

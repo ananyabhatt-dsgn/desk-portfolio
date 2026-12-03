@@ -126,10 +126,75 @@ cam = bpy.data.objects.new("cam", cam_data)
 scene.collection.objects.link(cam)
 scene.camera = cam
 
-metal = material("metal", srgb("#d8d3ca"), rough=0.3, metallic=0.5)
-metal_dark = material("metal-dark", srgb("#8d877d"), rough=0.35, metallic=0.75)
-fabric = material("fabric", srgb("#dcd6cc"), rough=0.9)
-thread = material("thread", srgb("#a49d92"), rough=0.8)
+# 3 Dec (Ananya: make the ID card real): the same navy woven strap with light stitching,
+# clear plastic sleeve and metal crimp, swivel and lobster clasp as the badge on the desk
+metal = material("metal", srgb("#d9d5cd"), rough=0.22, metallic=1.0)
+metal_dark = material("metal-dark", srgb("#9a948a"), rough=0.3, metallic=1.0)
+# by day this view is lit brighter than the desk, so the navy is deeper to look the same
+fabric = material("fabric", srgb("#1c3566" if NIGHT else "#122649"), rough=0.78)
+fabric.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.45
+thread = material("thread", srgb("#cfc9bd"), rough=0.7)
+
+
+def clear_plastic(name, frost=0.0, gloss_blend=0.14):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    clear = nt.nodes.new("ShaderNodeBsdfTransparent")
+    shine = nt.nodes.new("ShaderNodeBsdfGlossy")
+    shine.inputs["Roughness"].default_value = 0.04
+    fres = nt.nodes.new("ShaderNodeLayerWeight")
+    fres.inputs["Blend"].default_value = gloss_blend
+    m1 = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(fres.outputs["Fresnel"], m1.inputs["Fac"])
+    nt.links.new(clear.outputs["BSDF"], m1.inputs[1])
+    nt.links.new(shine.outputs["BSDF"], m1.inputs[2])
+    out = m1
+    if frost:
+        white_ = nt.nodes.new("ShaderNodeBsdfDiffuse")
+        white_.inputs["Color"].default_value = (0.92, 0.93, 0.94, 1)
+        m2 = nt.nodes.new("ShaderNodeMixShader")
+        m2.inputs["Fac"].default_value = frost
+        nt.links.new(m1.outputs["Shader"], m2.inputs[1])
+        nt.links.new(white_.outputs["BSDF"], m2.inputs[2])
+        out = m2
+    nt.links.new(out.outputs["Shader"], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+edge = clear_plastic("sleeve-edge", frost=0.22, gloss_blend=0.3)
+
+
+def ring(name, outer, inner, z, thick, mat, bevel=0.0):
+    import bmesh
+    bm = bmesh.new()
+    vo = [bm.verts.new(P(x, y, z)) for x, y in outer]
+    vi = [bm.verts.new(P(x, y, z)) for x, y in inner]
+    n = len(outer)
+    for k in range(n):
+        bm.faces.new((vo[k], vo[(k + 1) % n], vi[(k + 1) % n], vi[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        if f.normal.z < 0:
+            f.normal_flip()
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    scene.collection.objects.link(obj)
+    sol = obj.modifiers.new("solid", "SOLIDIFY")
+    sol.thickness = thick
+    sol.offset = -1
+    if bevel:
+        bv = obj.modifiers.new("bevel", "BEVEL")
+        bv.width = bevel
+        bv.segments = 3
+        bv.limit_method = "ANGLE"
+    obj.data.materials.append(mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
 
 # The weave: fine ribs across the strap, one every 2px, as a bump
 nt = fabric.node_tree
@@ -167,21 +232,24 @@ def job(name, objs, region, scale):
 
 
 # ---------- the case: metal rim (the card covers the middle) and the tab the clip bites ----------
+# the clear rigid sleeve's edge and its tab with the slot (the card covers the middle)
 case = [
-    slab("case", rounded_rect(0, 0, 340, 528, 14), 0.08, 0.08, metal, bevel=0.02),
-    slab("slot", rounded_rect(138, -15, 64, 26, 7), 0.07, 0.05, metal, bevel=0.01),
-    slab("slot-hole", rounded_rect(150, -10, 40, 5, 2.5), 0.0705, 0.002, metal_dark),
+    ring("case", rounded_rect(0, 0, 340, 528, 16, 12), rounded_rect(8, 8, 324, 512, 10, 12), 0.08, 0.075, edge, bevel=0.01),
+    ring("slot", rounded_rect(134, -22, 72, 32, 9, 12), rounded_rect(152, -12, 36, 9, 4.5, 12), 0.075, 0.065, edge, bevel=0.008),
 ]
 ALL += case
 
 # ---------- the clip, in its own 40 x 64 box (BadgeClip) ----------
+# the crimp gathering the strap's end, a swivel, and the lobster clasp hooked through the
+# sleeve's slot
+ell = lambda cx, cy, rx, ry, n=40: [(cx + rx * math.cos(2 * math.pi * k / n), cy + ry * math.sin(2 * math.pi * k / n)) for k in range(n)]
 clip = [
-    slab("loop", rounded_rect(9, 0, 22, 16, 3), 0.03, 0.03, metal_dark, bevel=0.006),
-    slab("loop-hole", rounded_rect(13, 3, 14, 8, 1.5), 0.0305, 0.002, fabric),
-    slab("body", rounded_rect(6, 14, 28, 44, 4), 0.06, 0.05, metal, bevel=0.01),
-    slab("bar", rounded_rect(10, 20, 20, 6, 1.5), 0.064, 0.006, metal_dark, bevel=0.002),
-    slab("rivet", circle(20, 23, 1.6), 0.068, 0.006, metal, bevel=0.002),
-    slab("jaw", rounded_rect(9, 50, 22, 10, 2), 0.066, 0.012, metal_dark, bevel=0.004),
+    slab("crimp", rounded_rect(7, 0, 26, 17, 3), 0.06, 0.05, metal, bevel=0.012),
+    slab("crimp-ridge", rounded_rect(10, 5, 20, 2.4, 1), 0.062, 0.003, metal_dark),
+    ring("swivel-eye", ell(20, 23, 5.5, 5.5, 32), ell(20, 23, 2.6, 2.6, 32), 0.05, 0.035, metal, bevel=0.01),
+    slab("swivel", rounded_rect(16.5, 26, 7, 11, 3), 0.055, 0.05, metal, bevel=0.015),
+    ring("clasp", ell(20, 50, 10, 13), ell(20, 50, 6.8, 9.8), 0.05, 0.04, metal, bevel=0.014),
+    slab("clasp-gate", rounded_rect(27, 45, 3.4, 10, 1.4), 0.054, 0.03, metal_dark, bevel=0.006),
 ]
 ALL += clip
 

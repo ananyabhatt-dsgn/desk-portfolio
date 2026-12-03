@@ -51,12 +51,12 @@
   display: none;
 }
 
-/* Phone: the glow sits by the smaller lamp in the top right (shade at 290, -30) */
+/* Phone: the glow sits by the lamp's shade (335, 160 since 3 Dec) */
 .glowMobile {
   position: absolute;
   z-index: 1;
-  left: calc(var(--ox, 0px) - 10 * var(--u));
-  top: calc(var(--oy, 0px) - 330 * var(--u));
+  left: calc(var(--ox, 0px) + 35 * var(--u));
+  top: calc(var(--oy, 0px) - 140 * var(--u));
   width: calc(600 * var(--u));
   height: calc(600 * var(--u));
   border-radius: 50%;
@@ -82,8 +82,8 @@
 .glow {
   position: absolute;
   z-index: 1;
-  left: calc(var(--ox, 0px) + 500 * var(--u)); /* centred on the shade, 1060, -40 */
-  top: calc(var(--oy, 0px) - 600 * var(--u));
+  left: calc(var(--ox, 0px) + 500 * var(--u)); /* centred on the shade, 1060, 265 (3 Dec) */
+  top: calc(var(--oy, 0px) - 295 * var(--u));
   width: calc(1120 * var(--u));
   height: calc(1120 * var(--u));
   border-radius: 50%;
@@ -328,6 +328,17 @@
 }
 
 /* An invisible clickable area laid over a picture; the picture does the showing. */
+/* The lamp's strip (LampButton): the desk one, and the phone one in the phone rule */
+.lampHit.lampHit {
+  inset: auto;
+  left: var(--d-left);
+  top: var(--d-top);
+  width: var(--d-w);
+  height: var(--d-h);
+  border-radius: calc(var(--d-h) / 2);
+  transform: rotate(var(--d-turn));
+}
+
 .hit {
   position: absolute;
   inset: 0;
@@ -382,6 +393,15 @@
     --u-stack: calc(var(--u) * 0.7416); /* 592 × 456 drawn as 439 × 338 */
     --lamp-k: 0.7418;
     --ipod-k: 0.74;
+  }
+
+  .lampHit.lampHit {
+    left: var(--m-left);
+    top: var(--m-top);
+    width: var(--m-w);
+    height: var(--m-h);
+    border-radius: calc(var(--m-h) / 2);
+    transform: rotate(var(--m-turn));
   }
 
   .twoLayouts {

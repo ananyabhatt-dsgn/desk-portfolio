@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { BadgeClip } from "./IdBadge";
 import { IdCardFront } from "./IdCardFaces";
 import styles from "./IdBadgeDesk.module.css";
 
-// The ID card as it lies on the desk (settled 8 Nov): the card in its clear badge case,
-// seen from above, with the lanyard coiled loosely beside it. Drawn in desktop scene px
+// The ID card as it lies on the desk (settled 8 Nov; made real 3 Dec): the card in a clear
+// rigid plastic sleeve, seen from above, with its navy woven lanyard lying in a loose loop
+// beside it, twisted over twice and crossing itself near the clip. Drawn in desktop scene px
 // (the case is 143 × 220: the 131 × 208 card at 1.25× plus a 6px metal rim); everything
 // scales with the box, so the phone desk shows the same badge smaller. The strap and clip
 // run outside the box, up and to the right. back: the back card that peeks out from
@@ -24,8 +24,8 @@ export default function IdBadgeDesk({ back, night = false }: { back: ReactNode; 
     <div className={styles.badge}>
       <svg className={styles.art} viewBox={`0 0 ${BADGE.w} ${BADGE.h}`} aria-hidden="true">
         {/* Rendered-images test (29 Nov): the strap rendered in Blender, by day */}
-        <image className="render-day" href="/render/badge-strap.webp" x={40} y={-80} width={430} height={170} />
-        {night && <image className="render-night" href="/render/badge-strap-night.webp" x={40} y={-80} width={430} height={170} />}
+        <image className="render-day" href="/render/badge-strap.webp" x={30} y={-100} width={440} height={200} />
+        {night && <image className="render-night" href="/render/badge-strap-night.webp" x={30} y={-100} width={440} height={200} />}
         {/* Strap: an ink edge, the woven fabric, and a stitched seam down each side */}
         <g className="drawn-day">
           <path d={COIL} className={styles.strapEdge} />
@@ -44,8 +44,8 @@ export default function IdBadgeDesk({ back, night = false }: { back: ReactNode; 
           </clipPath>
         </defs>
         {/* Rendered-images test (29 Nov): case rim, tab and clip rendered in Blender, by day */}
-        <image className="render-day" href="/render/badge-case.webp" x={-20} y={-40} width={190} height={290} />
-        {night && <image className="render-night" href="/render/badge-case-night.webp" x={-20} y={-40} width={190} height={290} />}
+        <image className="render-day" href="/render/badge-case.webp" x={-20} y={-50} width={190} height={300} />
+        {night && <image className="render-night" href="/render/badge-case-night.webp" x={-20} y={-50} width={190} height={300} />}
         {/* The tab the clip bites, then the metal rim */}
         <g className="drawn-day">
           <rect x={50} y={-8} width={43} height={12} rx={4} className={styles.metal} />
@@ -57,12 +57,10 @@ export default function IdBadgeDesk({ back, night = false }: { back: ReactNode; 
           <IdCardFront {...CARD} />
         </g>
 
-        {/* Clear plastic: side grips and a flat glare band over the card */}
-        <rect x={1.5} y={72} width={5} height={80} rx={2} className={styles.grip} />
-        <rect x={BADGE.w - 6.5} y={72} width={5} height={80} rx={2} className={styles.grip} />
-        <polygon points="84,6 112,6 45,214 17,214" className={styles.glare} clipPath="url(#badge-desk-window)" />
-
-        <BadgeClip x={62.5} y={-24} width={18} height={29} className="drawn-day" />
+        {/* Over the card (3 Dec): the sleeve's glossy clear front, and the metal crimp, swivel
+            and lobster clasp through the tab's slot, rendered by day and at night */}
+        <image className="render-day" href="/render/badge-sleeve.webp" x={-20} y={-60} width={190} height={310} />
+        {night && <image className="render-night" href="/render/badge-sleeve-night.webp" x={-20} y={-60} width={190} height={310} />}
       </svg>
     </div>
   );
