@@ -8,7 +8,7 @@ import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
 import FolderStack, { folderPose } from "./FolderStack";
-import { EarphonesDrawn, HighlighterDrawn, IpodDrawn, LampTop } from "./Drawn";
+import { EarphonesDrawn, IpodDrawn, LampTop } from "./Drawn";
 import { useNightRenders } from "@/lib/useNightRenders";
 import IdBadgeDesk from "./IdBadgeDesk";
 import { ContactRows, IdCardBack } from "./IdCardFaces";
@@ -34,7 +34,7 @@ const SPECS_IMG: React.CSSProperties = { position: "absolute", left: `${(-25 / 2
 // About me (or scrolling up) looks up at the notice board (Scenes).
 //
 // Phone (master doc Build notes, Mobile): the same objects in their phone places
-// (atMobile), without the highlighters and earphones; a tap on a folder opens it as the
+// (atMobile), without the earphones; a tap on a folder opens it as the
 // reading view (MobileFolder) instead of the open spread.
 // On the first load of the session the objects settle onto the desk (lib/useSettle.ts).
 
@@ -49,14 +49,12 @@ const CARD_CLOSE_MS = 220;
 // as one, turning around a point and landing somewhere new:
 //   iPod and earphones (the cable stays attached): bottom left, the iPod tilted -14° with
 //     its screen fully in view;
-//   the three highlighters: turned nearly upright against the right edge, below the lamp;
 //   the ID card badge: turned on its side, half off the left edge below "close folder",
 //     its lanyard trailing off the top left.
 // All of them stay clear of the open spread (x 116 to 1207 on the 1280 frame).
 type Sweep = { turn: number; from: { x: number; y: number }; to: { x: number; y: number } };
 const SWEEPS = {
   ipod: { turn: -24, from: { x: 71, y: 656.5 }, to: { x: 58, y: 730 } },
-  highlighters: { turn: -40, from: { x: 1121, y: 433 }, to: { x: 1300, y: 560 } },
   idcard: { turn: -90, from: { x: 133.5, y: 174 }, to: { x: 0, y: 300 } },
 } satisfies Record<string, Sweep>;
 
@@ -150,7 +148,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
     };
   }, [active, isOpen, cardOpen, onAboutMe]);
   const swept = isOpen && !closing && !open.phone;
-  // Each group is pushed a moment after the last (highlighters, ID card, then the iPod)
+  // Each group is pushed a moment after the last (ID card, then the iPod)
   const sweep = (group: keyof typeof SWEEPS, p: Placement) => (swept ? sweptAside(p, SWEEPS[group]) : p);
   const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? styles.swept : ""}`;
   const night = useNightRenders();
@@ -169,7 +167,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       <div className={`${styles.mat} ${styles.mobileOnly}`}>
         <CuttingMat widthCm={45} heightCm={60} pxPerCm={14.4} labelEvery={2} />
       </div>
-      {/* Rendered-images test (29 Nov): by day, the wood, mat and highlighters come from
+      {/* Rendered-images test (29 Nov): by day, the wood and mat come from
           one Blender render lit by one sun; the lamp is its own render with its shadow;
           the leaf light lies over the whole desk. At night the drawn desk shows again. */}
       <img className={`${styles.render} ${styles.desktopOnly}`} src="/render/bg.webp" alt="" aria-hidden="true" />
@@ -182,7 +180,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
       <div className={`${styles.glowMobile} ${styles.mobileOnly}`} aria-hidden="true" />
 
-      {/* Highlighters and earphones stay off the phone desk */}
+      {/* The earphones stay off the phone desk. The highlighters left the desk on 3 Dec
+          (Ananya), keeping their spot free for her sketchbook */}
       <DeskObject
         at={sweep("ipod", DESK.earphones)}
         elevation="soft"
@@ -194,41 +193,12 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         {night && <img className="render-night" src="/render/earphones-night.webp" alt="" loading="lazy" style={{ position: "absolute", left: `${(-40 / 199) * 100}%`, top: `${(-30 / 477) * 100}%`, width: `${(280 / 199) * 100}%`, height: `${(530 / 477) * 100}%`, maxWidth: "none" }} />}
         <EarphonesDrawn className="drawn-day" />
       </DeskObject>
-      <DeskObject
-        at={sweep("highlighters", DESK.hlY)}
-        elevation="soft"
-        className={`${sweepClass(1)} ${styles.desktopOnly}`}
-        settle={settle.phase.highlighters}
-      >
-        <HighlighterDrawn className={styles.dayHidden} colour="#f3e48a" deep="#d9b92e" />
-      </DeskObject>
-      <DeskObject
-        at={sweep("highlighters", DESK.hlP)}
-        elevation="soft"
-        className={`${sweepClass(1)} ${styles.desktopOnly}`}
-        settle={settle.phase.highlighters}
-      >
-        <HighlighterDrawn className={styles.dayHidden} colour="#f3aebf" deep="#d9607e" />
-      </DeskObject>
-      <DeskObject
-        at={sweep("highlighters", DESK.hlO)}
-        elevation="soft"
-        className={`${sweepClass(1)} ${styles.desktopOnly}`}
-        settle={settle.phase.highlighters}
-      >
-        <HighlighterDrawn className={styles.dayHidden} colour="#f4b47c" deep="#e07a2c" />
-      </DeskObject>
-
       {/* Ananya's specs (3 Dec): decorative, rendered by day and night, off the phone desk */}
-      <DeskObject at={DESK.specs} elevation="soft" className={`${styles.desktopOnly} ${styles.rendered}`} settle={settle.phase.highlighters}>
+      <DeskObject at={DESK.specs} elevation="soft" className={`${styles.desktopOnly} ${styles.rendered}`} settle={settle.phase.specs}>
         <img className="render-day" src="/render/specs.webp" alt="" loading="lazy" style={SPECS_IMG} />
         {night && <img className="render-night" src="/render/specs-night.webp" alt="" loading="lazy" style={SPECS_IMG} />}
       </DeskObject>
 
-      {/* Soft focus toward the screen edges (30 Nov, after Ananya's Oryzo reference), like a
-          camera lens. It blurs only what lies under it: the wood, the mat and the decorative
-          earphones and highlighters. Everything you can use (folders, ID card, iPod, lamp,
-          buttons) sits above it and stays sharp, so sharpness itself says what works. */}
 
       <DeskObject
         at={DESK.folders}

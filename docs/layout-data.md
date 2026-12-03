@@ -21,9 +21,6 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 | iPod (`ipod`), 100px wide | 21 | 550 | 1.1 | 28.4 | 10° | 5 |
 | Lamp base (`lamp`), 488px image box, ~290px visible base | 962 | -144 | 49.6 | -7.4 | 0° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
-| Yellow highlighter (`hlY`) | 1021 | 371 | 52.6 | 19.1 | -45° | 2 |
-| Pink highlighter (`hlP`) | 1063 | 426 | 54.8 | 22 | -45° | 2 |
-| Orange highlighter (`hlO`) | 1010 | 434 | 52.1 | 22.4 | -45° | 2 |
 | Specs (`specs`), 270 × 100, added 3 Dec | 1040 | 610 | 53.6 | 31.4 | -8° | 2 |
 
 Camera (3 Dec): the 1280 × 800 frame above sits centred inside a 1472 × 920 view, so 15% more desk shows all round and nothing is cut off. Positions stay in the 1280 × 800 frame. The open folder, the ID card big view and their buttons keep the size they had (the old 1280 × 800 unit).

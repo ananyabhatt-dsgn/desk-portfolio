@@ -26,9 +26,6 @@ export const DESK = {
   about: { x: 592, y: 21, w: 48, h: 48, rotation: 0, layer: 7 },
   // 180px long since 29 Nov (Ananya: shorter than the iPod and the ID card, as real ones
   // would be); the group drawn in around its old centre (1121, 433) by the same amount
-  hlY: { x: 1021, y: 371, w: 180, h: 46, rotation: -45, layer: 2 },
-  hlP: { x: 1063, y: 426, w: 180, h: 46, rotation: -45, layer: 2 },
-  hlO: { x: 1010, y: 434, w: 180, h: 46, rotation: -45, layer: 2 },
   // Ananya's specs (3 Dec): black acetate frames folded, lenses up, half on the mat's right
   // edge. Decorative only, desktop only; 270px is 14 cm across at 19.4 px a cm
   specs: { x: 1040, y: 610, w: 270, h: 100, rotation: -8, layer: 2 },

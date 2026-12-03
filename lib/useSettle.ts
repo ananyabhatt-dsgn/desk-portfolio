@@ -12,8 +12,8 @@ import { isPhone } from "./viewport";
 // and Projects holds its peek for 0.4s; then "about me" opens into its pill once and
 // closes back to the arrow (16 Nov). Interaction starts per object once it has landed.
 
-export type SettleGroup = "idcard" | "ipod" | "highlighters" | "about" | "lamp" | "folders";
-const ORDER: SettleGroup[] = ["idcard", "ipod", "highlighters", "about", "lamp", "folders"];
+export type SettleGroup = "idcard" | "ipod" | "specs" | "about" | "lamp" | "folders";
+const ORDER: SettleGroup[] = ["idcard", "ipod", "specs", "about", "lamp", "folders"];
 const STAGGER = 50; // ms between groups (about 60), so the intro stays within 1.2s
 const LAND = 350; // ms, the drop itself
 const IPOD_CUE = 600; // ms the iPod screen stays lit after landing
@@ -27,7 +27,7 @@ const SESSION_KEY = "desk-settled";
 const ASSETS: Record<SettleGroup, string[]> = {
   idcard: ["/assets/headshot.jpg"],
   ipod: ["/assets/ipod-sticker.webp", "/assets/earphones.webp"], // earphones: desktop only (see below)
-  highlighters: [],
+  specs: [],
   about: [],
   lamp: ["/assets/lamp-desk-sticker.webp"],
   folders: ["/textures/paper-fibre.webp"],
@@ -63,8 +63,8 @@ export function useSettle() {
     const later = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
     const set = (fn: (s: State) => State) => setState(fn);
     const fonts = document.fonts?.ready ?? Promise.resolve();
-    // the phone has no highlighters, so its groups close up
-    const groups = ORDER.filter((g) => !(isPhone() && g === "highlighters"));
+    // the phone has no specs, so its groups close up
+    const groups = ORDER.filter((g) => !(isPhone() && g === "specs"));
     let cancelled = false;
 
     groups.forEach((group, k) => {

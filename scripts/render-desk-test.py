@@ -3,7 +3,7 @@
 Builds a small top-down scene in Blender, in the desk's own coordinates (1 Blender unit =
 100 scene px; scene y runs down, Blender y runs up), and renders three images for the
 site:
-  bg.png     wood, cutting mat and the three highlighters, lit by the sun
+  bg.png     wood and cutting mat, lit by the sun (no highlighters since 3 Dec)
   lamp.png   the lamp base and arm with its shadow, on a see-through background
   light.png  the leaf light alone (sun through leaves on a white card), laid over the
              whole desk in the browser so every object, drawn or rendered, sits in it
@@ -256,7 +256,7 @@ def highlighter(name, box_x, box_y, lift=0.0):
     return [body, nib, cap, txt]
 
 
-if not PHONE:  # the highlighters stay off the phone desk
+if False:  # the highlighters left the desk on 3 Dec (Ananya); kept here for the sketchbook's turn
     pens += highlighter("yellow", 1021, 371)
     pens += highlighter("pink", 1063, 426)
     pens += highlighter("orange", 1010, 434, lift=0.05)
