@@ -1,0 +1,170 @@
+/* The layout editor (?edit=1): a working tool on top of the desk, not part of the site */
+.editor {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  font-family: var(--font-body);
+  touch-action: none;
+}
+
+.catcher {
+  position: absolute;
+  inset: 0;
+}
+
+.box {
+  position: fixed;
+  border: 1px dashed color-mix(in srgb, var(--paper-fixed) 70%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--ink-fixed) 45%, transparent);
+  outline-offset: 1px;
+  cursor: grab;
+}
+.box:active {
+  cursor: grabbing;
+}
+.selected {
+  border: 2px solid var(--tool-accent);
+  outline: none;
+  background: color-mix(in srgb, var(--tool-accent) 6%, transparent);
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: -22px;
+  padding: 2px 6px;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--paper-fixed);
+  background: color-mix(in srgb, var(--ink-fixed) 80%, transparent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.selected .label {
+  background: var(--tool-accent);
+}
+
+.stick {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  width: 2px;
+  height: 34px;
+  margin-left: -1px;
+  background: var(--tool-accent);
+  pointer-events: none;
+}
+.turn,
+.size {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--tool-white);
+  border: 2px solid var(--tool-accent);
+}
+.turn {
+  left: 50%;
+  top: -48px;
+  margin-left: -8px;
+  border-radius: 50%;
+  cursor: alias;
+}
+.size {
+  right: -9px;
+  bottom: -9px;
+  border-radius: 3px;
+  cursor: nwse-resize;
+}
+
+.panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px;
+  color: var(--ink-fixed);
+  background: var(--paper-fixed);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+  font-size: 14px;
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.title {
+  margin: 0;
+  font-weight: 700;
+}
+.titleRow + .chips {
+  margin-top: 10px;
+}
+.hint {
+  margin: 10px 0;
+  line-height: 1.4;
+}
+.note {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.chips,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.actions {
+  margin-top: 10px;
+}
+
+.panel button {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+  color: var(--ink-fixed);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ink-fixed) 35%, transparent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.panel button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.panel button.on,
+.panel button.primary {
+  color: var(--tool-white);
+  background: var(--tool-accent);
+  border-color: var(--tool-accent);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  align-items: end;
+}
+.fields label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+.fields input {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--ink-fixed) 35%, transparent);
+  border-radius: 6px;
+  background: var(--tool-white);
+  color: var(--ink-fixed);
+}
+.fields button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}

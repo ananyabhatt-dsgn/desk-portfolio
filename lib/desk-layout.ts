@@ -14,7 +14,7 @@ export type Placement = {
 export const DESK = {
   // The earphones of the MP3 player (3 Dec): one rendered image, not turned, its cable
   // running from the player's plug up past the remote to the buds
-  earphones: { x: -100, y: 150, w: 520, h: 740, rotation: 0, layer: 2 },
+  earphones: { x: -100, y: 100, w: 700, h: 800, rotation: 0, layer: 2 },
   folders: { x: 289, y: 286, w: 592, h: 456, rotation: -3, layer: 3 },
   // The ID card badge case (8 Nov); its clip and coiled lanyard lie outside the box, up and right
   // Moved up and left on 3 Dec (was 62, 64) when the camera pulled back, so its lanyard no
@@ -22,7 +22,7 @@ export const DESK = {
   idcard: { x: -30, y: 0, w: 143, h: 220, rotation: 6, layer: 4 },
   // The music player (3 Dec): "MP3 Player" by Guy in a Poncho (CC BY), 4.9 x 7.4 cm at the
   // 1.25x size for objects with text; its plug stands out on the left
-  ipod: { x: -13.5, y: 476.7, w: 94.9, h: 143.8, rotation: -20, layer: 5 },
+  ipod: { x: 92.6, y: 398.1, w: 94.9, h: 143.8, rotation: 0, layer: 5 },
   // The layout box is 962, -144, 488 wide, with a ~290px visible base. Our photo is framed
   // differently, so it is scaled to a 290px base and placed with the base centred where the
   // 488px box centres it (1206, 100). About 80% of the base shows; the arm runs off the top.
@@ -35,15 +35,14 @@ export const DESK = {
   specs: { x: 1040, y: 610, w: 270, h: 112, rotation: -8, layer: 2 },
 } satisfies Record<string, Placement>;
 
-// The lamp's clickable area (3 Dec, the wooden lamp at real size): one rounded strip from
-// the middle of its base (scene 1310, -50, partly off the view) out along the arm to the
-// middle of its shade (scene 1060, 265). In scene px inside the lamp box: the two end
-// centres and the radius.
-export const LAMP_HIT = { ax: 377.2, ay: 95.3, bx: 127.2, by: 410.3, r: 110 };
-// On the phone the lamp is posed differently: its shade hangs straight down from the base
-// toward the folders (base at phone 335, 5, bulb at 335, 143), so the strip runs down, clear of the ID card.
-// Same box units as above (the whole lamp is scaled by --lamp-k on the phone).
-export const LAMP_HIT_MOBILE = { ax: 280.0, ay: 173.8, bx: 280.0, by: 382.6, r: 110 };
+// The lamp's clickable area (3 Dec, the minimal black lamp): one rounded strip from its wire
+// frame's foot (scene 1250, 90) to the middle of its shade (scene 1110, 240). In scene px
+// inside the lamp box: the two end centres and the radius.
+export const LAMP_HIT = { ax: 317.2, ay: 235.3, bx: 177.2, by: 385.3, r: 110 };
+// On the phone the lamp faces straight down the desk toward the folders (frame at phone
+// 335, 60, shade at 336, 175), so the strip runs down, clear of the ID card. Same box units as
+// above (the whole lamp is scaled by --lamp-k on the phone).
+export const LAMP_HIT_MOBILE = { ax: 280.0, ay: 221.0, bx: 282.0, by: 403.0, r: 108 };
 
 // Mobile desk scene (docs/layout-data.md), 390 × 844 frame at 14.4 px/cm.
 // The folder stack is the desktop stack turned 90° (tabs down the right edge) and scaled
@@ -63,5 +62,5 @@ export const DESK_MOBILE = {
 } satisfies Record<string, Placement>;
 
 // Where the lamp's shade is, in scene px: the light burst and the night glow start here.
-export const LAMP_SHADE = { x: 1060, y: 265 }; // the wooden lamp's shade, at real size since 3 Dec
-export const LAMP_SHADE_MOBILE = { x: 335, y: 160 }; // phone px, the posed shade (3 Dec)
+export const LAMP_SHADE = { x: 1110, y: 240 }; // the minimal lamp's shade (3 Dec)
+export const LAMP_SHADE_MOBILE = { x: 336, y: 175 }; // phone px, the minimal lamp's shade (3 Dec)

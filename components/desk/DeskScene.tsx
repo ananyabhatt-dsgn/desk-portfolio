@@ -15,6 +15,7 @@ import { ContactRows, IdCardBack } from "./IdCardFaces";
 import IdCardSpread from "./IdCardSpread";
 import { IpodButton, IpodScreen } from "./IpodScreen";
 import LampButton from "./LampButton";
+import LayoutEditor from "./LayoutEditor";
 import MobileFolder from "./MobileFolder";
 import OpenFolder, { type Pose } from "./OpenFolder";
 import styles from "./DeskScene.module.css";
@@ -58,7 +59,7 @@ const CARD_CLOSE_MS = 220;
 // All of them stay clear of the open spread (x 116 to 1207 on the 1280 frame).
 type Sweep = { turn: number; from: { x: number; y: number }; to: { x: number; y: number } };
 const SWEEPS = {
-  ipod: { turn: 6, from: { x: 34.1, y: 548.7 }, to: { x: 52, y: 735 } }, // the true-size player (3 Dec)
+  ipod: { turn: -14, from: { x: 140, y: 470 }, to: { x: 52, y: 735 } }, // the true-size player (3 Dec)
   idcard: { turn: -90, from: { x: 133.5, y: 174 }, to: { x: 0, y: 300 } },
 } satisfies Record<string, Sweep>;
 
@@ -156,6 +157,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const sweep = (group: keyof typeof SWEEPS, p: Placement) => (swept ? sweptAside(p, SWEEPS[group]) : p);
   const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? styles.swept : ""}`;
   const night = useNightRenders();
+  // The layout editor, for Ananya to place things by hand: open the desk with ?edit=1
+  const [editing, setEditing] = useState(false);
+  useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
   return (
     <main className={styles.desk}>
       {/* For screen readers: who this is, the same words as the stamp on the Projects
@@ -188,6 +192,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           (Ananya), keeping their spot free for her sketchbook */}
       <DeskObject
         at={sweep("ipod", DESK.earphones)}
+        edit="earphones"
         elevation="soft"
         className={`${sweepClass(3)} ${styles.desktopOnly} ${styles.rendered}`}
         settle={settle.phase.ipod}
@@ -198,7 +203,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <EarphonesDrawn className="drawn-day" />
       </DeskObject>
       {/* Ananya's specs (3 Dec): decorative, rendered by day and night, off the phone desk */}
-      <DeskObject at={DESK.specs} elevation="soft" className={`${styles.desktopOnly} ${styles.rendered}`} settle={settle.phase.specs}>
+      <DeskObject at={DESK.specs} edit="specs" elevation="soft" className={`${styles.desktopOnly} ${styles.rendered}`} settle={settle.phase.specs}>
         <img className="render-day" src="/render/specs.webp" alt="" loading="lazy" style={SPECS_IMG} />
         {night && <img className="render-night" src="/render/specs-night.webp" alt="" loading="lazy" style={SPECS_IMG} />}
       </DeskObject>
@@ -206,6 +211,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
 
       <DeskObject
         at={DESK.folders}
+        edit="folders"
         atMobile={DESK_MOBILE.folders}
         elevation="lift"
         className={`${styles.stack} ${styles.rendered}`}
@@ -218,6 +224,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       </DeskObject>
       <DeskObject
         at={sweep("idcard", DESK.idcard)}
+        edit="idcard"
         atMobile={DESK_MOBILE.idcard}
         elevation="lift"
         className={`${sweepClass(2)} ${styles.rendered}`}
@@ -246,6 +253,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       </DeskObject>
       <DeskObject
         at={{ ...sweep("ipod", DESK.ipod), layer: isOpen ? 12 : DESK.ipod.layer }}
+        edit="ipod"
         atMobile={DESK_MOBILE.ipod}
         elevation="lift"
         className={`${sweepClass(3)} ${settle.ipodCue ? styles.cue : ""} ${styles.rendered}`}
@@ -260,6 +268,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       </DeskObject>
       <DeskObject
         at={{ ...DESK.lamp, layer: isOpen ? 12 : DESK.lamp.layer }}
+        edit="lamp"
         atMobile={DESK_MOBILE.lamp}
         elevation="lift"
         inert={cardOpen}
@@ -272,6 +281,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       {/* About me steps away while a folder is open: a click on the desk already goes back */}
       <DeskObject
         at={DESK.about}
+        edit="about"
         atMobile={DESK_MOBILE.about}
         inert={isOpen || cardOpen}
         settle={settle.phase.about}
@@ -280,10 +290,10 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <AboutMeButton onClick={onAboutMe} cue={settle.aboutCue} />
       </DeskObject>
 
-      <img className={`${styles.render} ${styles.renderLamp} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" />
-      {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" />}
-      <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.mobileOnly}`} src="/render/lamp-phone.webp" alt="" aria-hidden="true" loading="lazy" />
-      {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/lamp-phone-night.webp" alt="" aria-hidden="true" loading="lazy" />}
+      <img className={`${styles.render} ${styles.renderLamp} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" data-edit="lamp" />
+      {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" data-edit="lamp" />}
+      <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.mobileOnly}`} src="/render/lamp-phone.webp" alt="" aria-hidden="true" data-edit="lamp" loading="lazy" />
+      {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/lamp-phone-night.webp" alt="" aria-hidden="true" data-edit="lamp" loading="lazy" />}
       {open &&
         (open.phone ? (
           <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} />
@@ -291,6 +301,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />
         ))}
       {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
+      {editing && <LayoutEditor />}
     </main>
   );
 }

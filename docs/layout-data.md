@@ -15,11 +15,11 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 | Object (id) | x px | y px | x cm | y cm | Rotation | Layer |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -70 | 96 | -3.6 | 4.9 | 0° | 1 |
-| Earphones (`earphones`), one 520 × 740 render box: the model's own layout at true size, mirrored, loops running off the left and bottom, 3 Dec | -100 | 150 | -5.2 | 7.7 | 0° | 2 |
+| Earphones (`earphones`), one 700 × 800 render box: the model's own layout at true size, not mirrored, the buds at a real 2.3 cm (75% of the model's), the cable running off the left edge, 3 Dec | -100 | 100 | -5.2 | 5.2 | 0° | 2 |
 | Folder stack (`folders`) | 289 | 286 | 14.9 | 14.7 | -3° | 3 |
 | ID card badge (`idcard`), moved 3 Dec (was 62, 64) | -30 | 0 | -1.5 | 0 | 6° | 4 |
-| MP3 player (`ipod`), 95 × 144 (4.9 × 7.4 cm, true size), 3 Dec | -13.5 | 476.7 | -0.7 | 24.6 | -20° | 5 |
-| Wooden lamp (`lamp`), real size (14.5 cm base, about 33 cm tall): base centre 1310, -50, partly off the view, shade at 1060, 265 right of the folders, 3 Dec | 932.8 | -145.3 | 48.1 | -7.5 | 0° | 6 |
+| MP3 player (`ipod`), 95 × 144 (4.9 × 7.4 cm, true size), screen up, 3 Dec | 92.6 | 398.1 | 4.8 | 20.5 | 0° | 5 |
+| Minimal black lamp (`lamp`), real size (12 × 17 cm wire frame, 35 cm tall): frame centre 1170, 170, shade tipped 25° further down at 1110, 240, right of the folders, 3 Dec | 932.8 | -145.3 | 48.1 | -7.5 | 0° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
 | Specs (`specs`), 270 × 112 (Vogue VO 5556), added 3 Dec | 1040 | 610 | 53.6 | 31.4 | -8° | 2 |
 
@@ -52,7 +52,7 @@ Viewport 390 × 844. Scale 14.4 px/cm, folder stack turned portrait (338 × 439 
 | Folder stack (`folders`) | 5 | 286 | 0° | 3 |
 | ID card badge (`idcard`) | 118 | 112 | -5° | 4 |
 | MP3 player (`ipod`), 70 × 107 | 20.8 | 108.4 | 12° | 5 |
-| Wooden lamp (`lamp`), base centre 335, 5, shade hanging down to 335, 160 | 127.3 | -123.9 | 0° | 6 |
+| Minimal black lamp (`lamp`), frame centre 335, 60, shade at 336, 175 facing down the desk | 127.3 | -123.9 | 0° | 6 |
 | About me (`about`) | 16 | 20 | 0° | 7 |
 
 ## Mobile: notice board scene

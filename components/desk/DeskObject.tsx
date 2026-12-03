@@ -23,6 +23,7 @@ export default function DeskObject({
   className = "",
   inert,
   settle,
+  edit,
 }: {
   at: Placement;
   atMobile?: Placement;
@@ -32,6 +33,7 @@ export default function DeskObject({
   className?: string;
   inert?: boolean; // out of reach (no clicks, no keyboard) while a folder is open
   settle?: "pending" | "landing";
+  edit?: string; // its name in the layout editor (LayoutEditor.tsx)
 }) {
   const style = (
     atMobile
@@ -58,6 +60,7 @@ export default function DeskObject({
       style={style}
       inert={inert || settle === "pending"}
       data-settle={settle}
+      data-edit={edit}
     >
       <div className={styles.shadow}>
         <div className={styles.rotor}>{children}</div>

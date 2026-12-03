@@ -230,15 +230,18 @@ NIGHT = os.environ.get("NIGHT") == "1"
 # spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
 # The bulb inside the wooden lamp's shade and where its axis meets the desk (3 Dec), as
 # scripts/lamp_model.py prints them when render-desk-test.py poses the lamp
-LAMP_HEAD = (1078.3, 244.9, 5.62)
-LAMP_AIM = (664.7, 771.3, 0)
+LAMP_HEAD = (1054.0, 312.9, 4.56)  # the minimal lamp's light, at its shade's opening (3 Dec)
+LAMP_AIM = (757.9, 659.6, 0)
 
 
 def night_rig(to_local=lambda x, y: (x, y)):
     """Turn the sun off and the lamp on. to_local maps scene px to this render's drawing px."""
     sun.hide_render = True
-    bgnode.inputs[0].default_value = (0.32, 0.34, 0.45, 1)  # a faint cool room
-    bgnode.inputs[1].default_value = 0.075  # enough room light that the far tabs still read
+    # 3 Dec (Ananya: the desk round the lamp went "absurdly dark"): a faint warm fill, as the
+    # lamp's light bounces off the walls and ceiling, so the darkest wood sits a few tones
+    # lighter; the lamp's pool stays the brightest part
+    bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
+    bgnode.inputs[1].default_value = 0.16
     spot_data = bpy.data.lights.new("lamp-light", "SPOT")
     spot_data.energy = 1800  # an evening lamp, bright enough that the tab labels read
     spot_data.color = (1.0, 0.85, 0.66)  # warm white bulb, about 3200K: blue paper keeps its colour
@@ -260,8 +263,8 @@ def night_rig(to_local=lambda x, y: (x, y)):
 # stack's top left.
 PLACE = {
     "folder": (289, 286, 592, 456, -3),
-    "ipod": (-13.5, 476.7, 94.9, 143.8, -20),  # the player at true size, where the earphones' plug meets it  # the MP3 player since 3 Dec
-    "earphones": (-100, 150, 520, 740, 0),  # the model's own layout, running off the left and bottom
+    "ipod": (92.6, 398.1, 94.9, 143.8, 0),  # the MP3 player at true size (3 Dec), middle at EAR_AT
+    "earphones": (-100, 100, 700, 800, 0),  # the model's own layout, as it comes, running off the edges
     "badge": (-30, 0, 143, 220, 6),  # moved 3 Dec with the camera pull-back
     "specs": (1040, 610, 270, 112, -8),
     # the open folder spread (book px x 1.15, the camera's pull-back) where it lies open at
@@ -271,8 +274,8 @@ PLACE = {
 if PHONE:
     # DESK_MOBILE.folders (-45.5, 336.5, 439 x 338, turned 90) in desk px
     PLACE["folder"] = (-45.5 * PK, 336.5 * PK, 439 * PK, 338 * PK, 90)
-    LAMP_HEAD = (335 * PK, 143 * PK, 6.49)  # the phone lamp's bulb (render-desk-test.py, real size, 3 Dec)
-    LAMP_AIM = (335 * PK, 717 * PK, 0)
+    LAMP_HEAD = (336.6 * PK, 196.7 * PK, 4.56)  # the phone's minimal lamp, at its shade's opening (3 Dec)
+    LAMP_AIM = (331.9 * PK, 535.2 * PK, 0)
 
 
 def local_of(place):
@@ -476,19 +479,24 @@ ALL += player
 PLAYER_REGION = (-90, -30, PLAYER_W + 40, PLAYER_H + 70)  # room for its whole shadow (it was cut off square)
 jobs.append(("ipod", player, PLAYER_REGION, 0, PLACE["ipod"][4], 4))
 
-# ----- the earphones: the model's whole cable, buds, remote and plug as it lies, mirrored left
-# to right and turned EAR_TURN degrees (counter-clockwise on screen), the model's player middle
-# set at EAR_AT. The player above is the same model's player, turned half a turn (screen up):
-# its socket then sits 3.9 cm lower than the mirrored plug, so the player moves up by that. ----
-EAR_AT = (60, 620)  # scene px
-EAR_TURN = 20
+# ----- the earphones (3 Dec, Ananya: "bring the original model here, the entire of it"): the
+# model's whole cable, buds, remote and plug exactly as it lies, not mirrored, turned
+# EAR_TURN degrees (counter-clockwise on screen) about the model's player middle, which is
+# set at EAR_AT. Only the two buds are made smaller: the model's are about 3 cm long, real
+# ones 2 to 2.5 cm (Ananya: shrink them to real), so each is scaled 0.75 about the point
+# where its cable joins. The player above is the same model's player, turned the same way.
+# Its place can be moved with the layout editor. ----
+EAR_AT = (140, 470)  # scene px: the player's middle
+EAR_TURN = 180  # the player's screen up
+BUD_SCALE = 0.75
 EAR_BOX = PLACE["earphones"][:2]
 _ct, _st = math.cos(math.radians(EAR_TURN)), math.sin(math.radians(EAR_TURN))
+_BUD_STEMS = ((BUD_A, Vector((-0.1138, 0.1332, GROUND))), (BUD_B, Vector((-0.0240, 0.1260, GROUND))))
 
 
 def ear_xf(w):
     """A model point (metres) to this drawing's Blender units, in the earphones' box."""
-    dx, dy = -(w.x - PLAYER_ANCHOR[0]), w.y - PLAYER_ANCHOR[1]  # mirrored left to right
+    dx, dy = w.x - PLAYER_ANCHOR[0], w.y - PLAYER_ANCHOR[1]
     rx, ry = dx * _ct - dy * _st, dx * _st + dy * _ct
     t = P(EAR_AT[0] - EAR_BOX[0], EAR_AT[1] - EAR_BOX[1], 0)
     return Vector((t.x + rx * UPM, t.y + ry * UPM, (w.z - GROUND) * UPM))
@@ -498,8 +506,11 @@ _me = _ear.data.copy()
 _bm = bmesh.new()
 _bm.from_mesh(_me)
 for v in _bm.verts:
-    v.co = ear_xf(_ear.matrix_world @ v.co)
-bmesh.ops.reverse_faces(_bm, faces=_bm.faces)  # mirroring turned the faces inside out
+    w = _ear.matrix_world @ v.co
+    for keep, stem in _BUD_STEMS:
+        if v.index in keep:
+            w = stem + (w - stem) * BUD_SCALE
+    v.co = ear_xf(w)
 _bm.to_mesh(_me)
 _bm.free()
 earphones = bpy.data.objects.new("earphones", _me)
@@ -509,10 +520,7 @@ for poly in earphones.data.polygons:
 ear = [earphones]
 ALL += ear
 jobs.append(("earphones", ear, (0, 0, PLACE["earphones"][2], PLACE["earphones"][3]), 0, 0, 2))
-# where the player's middle lands (scene px): print it, for DESK.ipod
-_up = 0.0391 * 100 * PXCM  # px
-_pc = (EAR_AT[0] - _up * _st, EAR_AT[1] - _up * _ct)
-print("PLAYER middle", tuple(round(v, 1) for v in _pc), "size", round(PLAYER_W, 1), round(PLAYER_H, 1), "turn", -EAR_TURN)
+print("PLAYER middle", EAR_AT, "size", round(PLAYER_W, 1), round(PLAYER_H, 1), "turn", -(EAR_TURN - 180))
 
 import bmesh  # noqa: E402
 
@@ -627,7 +635,7 @@ def strap_material():
     nt = m.node_tree
     pb = nt.nodes["Principled BSDF"]
     pb.inputs["Roughness"].default_value = 0.78
-    pb.inputs["Sheen Weight"].default_value = 0.45
+    pb.inputs["Sheen Weight"].default_value = 0.2  # matte woven ribbon (3 Dec, second pass)
     pb.inputs["Sheen Roughness"].default_value = 0.4
     uv = nt.nodes.new("ShaderNodeUVMap")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -658,11 +666,12 @@ def strap_material():
     mix.data_type = "RGBA"
     mix.inputs["A"].default_value = (*srgb(NAVY), 1)
     mix.inputs["B"].default_value = (*srgb(THREAD), 1)
-    nt.links.new(stitch, mix.inputs["Factor"])
+    faint = math_node("MULTIPLY", stitch, 0.07)  # the stitching barely shows, as on a real one
+    nt.links.new(faint, mix.inputs["Factor"])
     nt.links.new(mix.outputs["Result"], pb.inputs["Base Color"])
-    height = math_node("ADD", math_node("ADD", math_node("MULTIPLY", ribs, 0.5), math_node("MULTIPLY", grain, 0.15)), math_node("MULTIPLY", stitch, 1.2))
+    height = math_node("ADD", math_node("MULTIPLY", ribs, 0.5), math_node("MULTIPLY", grain, 0.15))
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.45
+    bump.inputs["Strength"].default_value = 0.25
     bump.inputs["Distance"].default_value = 0.002
     nt.links.new(height, bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], pb.inputs["Normal"])
@@ -680,20 +689,19 @@ def cubic_chain(segs, n=40):
     return out
 
 
-# the strap's path in badge px: out of the crimp, up and along the top, round the far end,
-# back underneath, then up across the outgoing run and down into the crimp again
+# 3 Dec, second pass (Ananya: "weird and unrealistic", with a photo of a lanyard lying on a
+# table; "no need if the strap goes over the edges"): a thin flat ribbon in one big loose loop.
+# One side leaves the clip and runs straight off the top edge; the other runs away to the
+# right in a long relaxed S and sweeps up off the top edge too. The loop turns off screen.
 STRAP_PATH = cubic_chain([
-    ((68, -42), (62, -60), (80, -66), (120, -64)),
-    ((120, -64), (200, -60), (330, -52), (410, -22)),
-    ((410, -22), (452, -2), (450, 52), (395, 62)),
-    ((395, 62), (330, 72), (250, 52), (205, 20)),
-    ((205, 20), (165, -8), (150, -50), (138, -70)),
-    ((138, -70), (128, -84), (95, -72), (82, -60)),
-    ((82, -60), (77, -54), (75, -48), (75, -42)),
+    ((22, -112), (30, -82), (52, -62), (68, -42)),  # in from the top edge, down to the crimp
+    ((68, -42), (84, -78), (120, -84), (170, -72)),  # out again, curling right
+    ((170, -72), (240, -56), (262, -12), (330, -6)),
+    ((330, -6), (402, 0), (440, -46), (428, -112)),  # and up off the top edge
 ], n=60)
-STRAP_W = 20  # px across: about 8 mm at the 1.25x size
-STRAP_T = 0.022  # thickness, units
-TWISTS = [(0.24, 0.055), (0.6, 0.06)]  # where along the strap (0 to 1) it turns over, and over how long
+STRAP_W = 17  # px across: about 7 mm at the 1.25x size, a thin ribbon
+STRAP_T = 0.007  # paper thin
+TWISTS = [(0.62, 0.1)]  # one soft half-turn, the lighter back showing for a moment
 
 
 def strap_mesh():
@@ -738,8 +746,9 @@ def strap_mesh():
         nx, ny = -ty, tx
         c, s_ = math.cos(tilt[k]), math.sin(tilt[k])
         hw = STRAP_W / 200
-        wv = Vector((nx * c * hw, ny * c * hw, abs(s_) * hw))
-        base = P(pts[k][0], pts[k][1], STRAP_T + abs(s_) * hw + lift[k])
+        # a ribbon lying down turns over flat: it narrows and rises only a little
+        wv = Vector((nx * c * hw, ny * c * hw, abs(s_) * hw * 0.3))
+        base = P(pts[k][0], pts[k][1], STRAP_T + abs(s_) * hw * 0.3 + lift[k])
         rows.append((bm.verts.new(base + wv), bm.verts.new(base - wv)))
     for k in range(n - 1):
         f = bm.faces.new((rows[k][0], rows[k + 1][0], rows[k + 1][1], rows[k][1]))
@@ -754,7 +763,7 @@ def strap_mesh():
     sol.thickness = STRAP_T
     sol.offset = 0
     bv = ob.modifiers.new("bevel", "BEVEL")
-    bv.width = 0.006
+    bv.width = 0.002
     bv.segments = 2
     bv.limit_method = "ANGLE"
     for poly in ob.data.polygons:

@@ -192,7 +192,12 @@ if PHONE:  # DESK_MOBILE.lamp: base centre at phone (330, 58), the same lamp. Th
     LX, LY = 335 * PK, 5 * PK  # raised 3 Dec for the real-size lamp, its shade clear of the folders
     LAMP_TOWARD = (330 * PK, 420 * PK)
     LAMP_POSE = (15.0, -10.0, -55.0)
-lamp_parts, LAMP_HEAD_POSED, LAMP_AIM_POSED = lamp_model.add_lamp((LX, LY), LAMP_TOWARD, night=_os.environ.get("NIGHT") == "1", pose=LAMP_POSE)
+if _os.environ.get("LAMP") != "wooden":  # the minimal black lamp, chosen 3 Dec (Ananya)
+    import minimal_lamp  # noqa: E402
+    LX, LY = (1170, 170) if not PHONE else (335 * PK, 60 * PK)  # the middle of its wire frame
+    lamp_parts, LAMP_HEAD_POSED, LAMP_AIM_POSED = minimal_lamp.add_lamp((LX, LY), LAMP_TOWARD, night=_os.environ.get("NIGHT") == "1")
+else:  # LAMP=wooden: the wooden lamp, as before
+    lamp_parts, LAMP_HEAD_POSED, LAMP_AIM_POSED = lamp_model.add_lamp((LX, LY), LAMP_TOWARD, night=_os.environ.get("NIGHT") == "1", pose=LAMP_POSE)
 
 
 # ---------- three pastel highlighters with clear caps ----------
@@ -305,8 +310,11 @@ LAMP_AIM = LAMP_AIM_POSED
 def night_rig(to_local=lambda x, y: (x, y)):
     """Turn the sun off and the lamp on. to_local maps scene px to this render's drawing px."""
     sun.hide_render = True
-    bgnode.inputs[0].default_value = (0.32, 0.34, 0.45, 1)  # a faint cool room
-    bgnode.inputs[1].default_value = 0.075  # enough room light that the far tabs still read
+    # 3 Dec (Ananya: the desk round the lamp went "absurdly dark"): a faint warm fill, as the
+    # lamp's light bounces off the walls and ceiling, so the darkest wood sits a few tones
+    # lighter; the lamp's pool stays the brightest part
+    bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
+    bgnode.inputs[1].default_value = 0.16
     spot_data = bpy.data.lights.new("lamp-light", "SPOT")
     spot_data.energy = 1800  # an evening lamp, bright enough that the tab labels read
     spot_data.color = (1.0, 0.85, 0.66)  # warm white bulb, about 3200K: blue paper keeps its colour

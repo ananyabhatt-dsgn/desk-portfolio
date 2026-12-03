@@ -1,0 +1,99 @@
+"""The second lamp to try (3 Dec): "Modern minimal desk lamp" (CGTrader, free, no credit
+needed), assets-source/models/minimal-lamp/Lamp.blend. A bent wire frame (12 x 17 cm on the
+desk), a cone shade on a ball joint, 35 cm tall: modelled at real size, so it is used 1:1.
+It comes bright orange (its texture isn't in the file); here it is black, as agreed.
+
+The model's shade faces -y. Its shade, bulb and ball joint can tip down about the joint
+(TILT degrees more than modelled), so the night light reaches the desk round the lamp too.
+Same call as lamp_model.add_lamp: returns (parts, head, aim).
+"""
+import math
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+MODEL = Path(__file__).resolve().parent.parent / "assets-source" / "models" / "minimal-lamp" / "Lamp.blend"
+UNITS = 19.4  # Blender units a metre (19.4 px a cm, 100 px a unit)
+JOINT = Vector((0.001, 0.006, 0.279))  # the ball joint under the shade, model metres
+SHADE_DOWN = 20.0  # the shade as modelled points this far below level (deg), roughly
+TILT = 25.0  # tip the shade down this much more
+
+
+def _black():
+    m = bpy.data.materials.new("minimal-lamp-black")
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.012, 0.012, 0.013, 1)
+    b.inputs["Roughness"].default_value = 0.38
+    b.inputs["Metallic"].default_value = 0.6
+    return m
+
+
+def add_lamp(base_px, aim_px, night=False, tilt=TILT):
+    with bpy.data.libraries.load(str(MODEL), link=False) as (src, dst):
+        dst.objects = [n for n in src.objects if n == "Table"]
+    src_obj = dst.objects[0]
+    me = src_obj.data.copy()
+    mw = src_obj.matrix_basis.copy()  # its own 0.01 scale (matrix_world is not set until linked)
+
+    # which loose pieces belong to the shade: everything above the frame's top (23.6 cm)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    seen, shade_verts = set(), set()
+    bulb_pts = []
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        stack, isl = [v], []
+        seen.add(v.index)
+        while stack:
+            a = stack.pop()
+            isl.append(a)
+            for e in a.link_edges:
+                o = e.other_vert(a)
+                if o.index not in seen:
+                    seen.add(o.index)
+                    stack.append(o)
+        pts = [mw @ x.co for x in isl]
+        lo = min(p.z for p in pts)
+        if lo > 0.25:  # shade, bulb, ball (not the frame, nor the knuckle below the ball)
+            shade_verts |= {x.index for x in isl}
+            if len(isl) == 457:  # the bulb socket inside the shade
+                bulb_pts = pts
+
+    # place: 1:1, turned so the shade (-y) faces the aim, the frame's middle at base_px
+    bx, by = base_px
+    ax, ay = aim_px
+    turn = math.atan2(-(ay - by), ax - bx)
+    rot = Matrix.Rotation(turn + math.pi / 2, 4, "Z")
+    place = Matrix.Translation(Vector((bx / 100, -by / 100, 0))) @ rot @ Matrix.Scale(UNITS, 4)
+    tip = Matrix.Translation(JOINT) @ Matrix.Rotation(math.radians(tilt), 4, "X") @ Matrix.Translation(-JOINT)
+    for v in bm.verts:
+        w = mw @ v.co
+        if v.index in shade_verts:
+            w = tip @ w
+        v.co = place @ w
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("minimal-lamp", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.data.materials.clear()
+    ob.data.materials.append(_black())
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+
+    # the light: from the bulb, along the shade's axis
+    bulb = sum(bulb_pts, Vector()) / len(bulb_pts) if bulb_pts else JOINT + Vector((0, -0.04, 0.03))
+    bulb = place @ (tip @ bulb)
+    down = math.radians(SHADE_DOWN + tilt)
+    axis = (place.to_3x3() @ Vector((0, -math.cos(down), -math.sin(down)))).normalized()
+    bulb = bulb + axis * (0.07 * UNITS)  # at the shade's opening, so the socket and shade don't block the light
+    t = bulb.z / -axis.z if axis.z < 0 else 0
+    hit = bulb + axis * t
+    head = (bulb.x * 100, -bulb.y * 100, bulb.z)
+    aim = (hit.x * 100, -hit.y * 100, 0)
+    print("LAMP head", tuple(round(v, 2) for v in head), "aim", tuple(round(v, 1) for v in aim))
+    return [ob], head, aim

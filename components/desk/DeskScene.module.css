@@ -51,12 +51,12 @@
   display: none;
 }
 
-/* Phone: the glow sits by the lamp's shade (335, 160 since 3 Dec) */
+/* Phone: the glow sits by the lamp's shade (336, 175 since 3 Dec) */
 .glowMobile {
   position: absolute;
   z-index: 1;
-  left: calc(var(--ox, 0px) + 35 * var(--u));
-  top: calc(var(--oy, 0px) - 140 * var(--u));
+  left: calc(var(--ox, 0px) + 36 * var(--u));
+  top: calc(var(--oy, 0px) - 125 * var(--u));
   width: calc(600 * var(--u));
   height: calc(600 * var(--u));
   border-radius: 50%;
@@ -82,8 +82,8 @@
 .glow {
   position: absolute;
   z-index: 1;
-  left: calc(var(--ox, 0px) + 500 * var(--u)); /* centred on the shade, 1060, 265 (3 Dec) */
-  top: calc(var(--oy, 0px) - 295 * var(--u));
+  left: calc(var(--ox, 0px) + 550 * var(--u)); /* centred on the shade, 1110, 240 (3 Dec) */
+  top: calc(var(--oy, 0px) - 320 * var(--u));
   width: calc(1120 * var(--u));
   height: calc(1120 * var(--u));
   border-radius: 50%;

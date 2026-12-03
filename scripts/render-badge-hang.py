@@ -132,8 +132,10 @@ metal = material("metal", srgb("#d9d5cd"), rough=0.22, metallic=1.0)
 metal_dark = material("metal-dark", srgb("#9a948a"), rough=0.3, metallic=1.0)
 # by day this view is lit brighter than the desk, so the navy is deeper to look the same
 fabric = material("fabric", srgb("#1c3566" if NIGHT else "#122649"), rough=0.78)
-fabric.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.45
-thread = material("thread", srgb("#cfc9bd"), rough=0.7)
+fabric.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.2
+# 3 Dec, second pass (the desk strap made a thin flat ribbon): the stitching only just shows,
+# a thread a few tones lighter than the strap
+thread = material("thread", srgb("#33497a" if NIGHT else "#24396a"), rough=0.75)
 
 
 def clear_plastic(name, frost=0.0, gloss_blend=0.14):
@@ -206,7 +208,7 @@ mul.inputs[1].default_value = 2 * math.pi / 0.02
 sine = nt.nodes.new("ShaderNodeMath")
 sine.operation = "SINE"
 bump = nt.nodes.new("ShaderNodeBump")
-bump.inputs["Strength"].default_value = 0.35
+bump.inputs["Strength"].default_value = 0.25
 bump.inputs["Distance"].default_value = 0.002
 nt.links.new(geo.outputs["Position"], sep.inputs["Vector"])
 nt.links.new(sep.outputs["Y"], mul.inputs[0])
@@ -254,10 +256,10 @@ clip = [
 ALL += clip
 
 # ---------- the strap: a tile 26 x 64 that repeats down the screen ----------
-strap = [slab("strap", [(0, -60), (26, -60), (26, 124), (0, 124)], 0.02, 0.02, fabric, bevel=0.004)]
+strap = [slab("strap", [(0, -60), (26, -60), (26, 124), (0, 124)], 0.008, 0.008, fabric, bevel=0.0015)]
 for sx in (3.5, 22.5):  # a stitched seam down each edge, a stitch every 8px
     for k in range(-8, 17):
-        strap.append(slab(f"stitch-{sx}-{k}", rounded_rect(sx - 0.6, k * 8 + 1, 1.2, 4.5, 0.6, 4), 0.0204, 0.001, thread))
+        strap.append(slab(f"stitch-{sx}-{k}", rounded_rect(sx - 0.6, k * 8 + 1, 1.2, 4.5, 0.6, 4), 0.0082, 0.0004, thread))
 ALL += strap
 
 job("badge-hang-case", case, (-20, -30, 360, 548), 2)
