@@ -4,8 +4,15 @@
    height and sits centred, the wood and mat running on at the sides; on a taller window it
    fits the width and the mat runs on below (16 Nov). Mirrored in lib/viewport.ts. */
 .desk {
-  --u: min(100vw / 1280, 100dvh / 800);
+  /* 3 Dec (Ananya: pull the camera back so the desk breathes and nothing is cut off): the
+     1280 × 800 frame now sits inside a 1472 × 920 view, 15% more desk all round, centred
+     both ways (--oy). --u-ui keeps the open folder, the ID card view and the buttons in
+     them at the size they had. Mirrored in lib/viewport.ts. */
+  --u: min(100vw / 1472, 100dvh / 920);
+  --u-desk: var(--u);
+  --u-ui: min(100vw / 1280, 100dvh / 800);
   --ox: calc((100vw - 1280 * var(--u)) / 2); /* the scene's shift to the right, so it sits centred */
+  --oy: calc((100dvh - 800 * var(--u)) / 2); /* and down */
   --u-stack: var(--u); /* the folder stack's own unit (smaller on the phone) */
   --lamp-k: 1; /* the lamp photo's scale (smaller on the phone) */
   --ipod-k: 1;
@@ -35,7 +42,7 @@
   position: absolute;
   z-index: 1;
   left: calc(var(--ox, 0px) - 70 * var(--u));
-  top: calc(96 * var(--u));
+  top: calc(var(--oy, 0px) + 96 * var(--u));
   width: calc(1164 * var(--u));
   height: calc(873 * var(--u));
 }
@@ -49,7 +56,7 @@
   position: absolute;
   z-index: 1;
   left: calc(var(--ox, 0px) - 10 * var(--u));
-  top: calc(-330 * var(--u));
+  top: calc(var(--oy, 0px) - 330 * var(--u));
   width: calc(600 * var(--u));
   height: calc(600 * var(--u));
   border-radius: 50%;
@@ -76,7 +83,7 @@
   position: absolute;
   z-index: 1;
   left: calc(var(--ox, 0px) + 500 * var(--u)); /* centred on the shade, 1060, -40 */
-  top: calc(-600 * var(--u));
+  top: calc(var(--oy, 0px) - 600 * var(--u));
   width: calc(1120 * var(--u));
   height: calc(1120 * var(--u));
   border-radius: 50%;
@@ -99,7 +106,7 @@
 .object {
   position: absolute;
   left: calc(var(--ox, 0px) + var(--x) * var(--u));
-  top: calc(var(--y) * var(--u));
+  top: calc(var(--oy, 0px) + var(--y) * var(--u));
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
 }
@@ -347,7 +354,9 @@
      centred, with a little wood showing at the sides. Mirrored in lib/viewport.ts. */
   .desk {
     --u: min(100vw / 390, 100dvh / 750);
+    --u-ui: var(--u);
     --ox: calc((100vw - 390 * var(--u)) / 2);
+    --oy: 0px; /* the phone desk keeps its own framing, top aligned */
     /* same grain size in cm at the mobile scale of 14.4 px/cm */
     --wood-tile-w: calc(950 * var(--u));
     --wood-tile-h: calc(760 * var(--u));
@@ -356,7 +365,7 @@
   /* layout-data.md, mobile desk scene: mat at x -40, y 66; portrait 45 x 60 cm at 14.4 px/cm */
   .mat {
     left: calc(var(--ox, 0px) - 40 * var(--u));
-    top: calc(66 * var(--u));
+    top: calc(var(--oy, 0px) + 66 * var(--u));
     width: calc(648 * var(--u));
     height: calc(864 * var(--u));
   }
@@ -390,7 +399,9 @@
 @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
   .desk {
     --u: min(100vw / 390, 100dvh / 844);
+    --u-ui: var(--u);
     --ox: calc((100vw - 390 * var(--u)) / 2);
+    --oy: 0px;
   }
 }
 
@@ -425,9 +436,9 @@
   position: absolute;
   z-index: 1;
   left: calc(var(--ox, 0px) - 400 * var(--u));
-  top: 0;
+  top: calc(var(--oy, 0px) - 300 * var(--u)); /* scene y -300 to 1100 since the camera pulled back (3 Dec) */
   width: calc(2080 * var(--u));
-  height: calc(1100 * var(--u));
+  height: calc(1400 * var(--u));
   max-width: none;
   opacity: min(1, calc(var(--desk-shade-opacity) * 2)); /* see .render-day in globals.css */
   pointer-events: none;

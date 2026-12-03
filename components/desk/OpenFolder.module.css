@@ -11,9 +11,16 @@
   z-index: 10;
 }
 
+/* The book is drawn in --u-ui (the frame before the camera pulled back, 3 Dec), so the open
+   spread keeps its size. The closed copy starts where the desk folder lies, in the desk's
+   own unit and offsets: smaller by 1280 / 1472, the camera's pull-back. */
 .layer {
-  --closed-book: translate(calc((var(--sx) - var(--bw) / 2) * var(--u)), calc((var(--sy) - var(--bh) / 2) * var(--u)))
-    rotate(calc(var(--sr) * 1deg - 90deg)) scale(0.87);
+  --u: var(--u-ui);
+  --closed-book: translate(
+      calc(var(--ox) + var(--sx) * var(--u-desk) - var(--bw) / 2 * var(--u)),
+      calc(var(--oy) + var(--sy) * var(--u-desk) - var(--bh) / 2 * var(--u))
+    )
+    rotate(calc(var(--sr) * 1deg - 90deg)) scale(calc(0.87 * 1280 / 1472));
   --open-book: translate(calc(50vw - var(--bw) / 2 * var(--u)), calc(50vh + (34 - var(--bh) / 2) * var(--u) * var(--fit))) rotate(0deg)
     scale(var(--fit));
   --open-slide: translateX(calc(var(--bw) / 2 * var(--u) * var(--fit)));
@@ -512,6 +519,7 @@
    They fade in once the folder has opened and step aside while the reading view is up
    (it brings its own). Doubled class: wins over ViewControls' row layout. */
 .settings.settings {
+  --u: var(--u-ui);
   position: fixed;
   z-index: 30;
   opacity: 0;
@@ -527,4 +535,22 @@
   .settings.settings[data-state="open"] {
     transition: opacity 0.15s linear;
   }
+}
+
+/* The light on the open spread (3 Dec): multiplied over everything in the book, shown once
+   the folder lies open, gone as soon as it starts to close */
+.light {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  height: calc(var(--bh) * var(--u));
+  overflow: visible;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.layer[data-state="open"] .light {
+  opacity: 1;
+  transition: opacity 0.35s linear calc(var(--dur-open-a) + var(--dur-open-b));
 }

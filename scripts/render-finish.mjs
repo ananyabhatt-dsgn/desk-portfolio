@@ -24,7 +24,7 @@ await grade(await withLit("lamp")).webp({ quality: 88, alphaQuality: 90 }).toFil
 // The day light now comes from the scene itself (a real window in the render, 30 Nov), so
 // no light layers are painted on afterwards. Day and night share one grade (render-grade.mjs).
 // Part 2: the objects, each on its own see-through image
-const objects = ["ipod", "earphones", "badge-strap", "badge-case"];
+const objects = ["ipod", "earphones", "badge-strap", "badge-case", "specs", "badge-hang-case", "badge-hang-clip", "badge-hang-strap"];
 for (let i = 0; i < 3; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
 for (const f of objects) {
   await grade(await withLit(f)).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
@@ -52,4 +52,15 @@ for (const t of ["", "-night"]) {
   if (has(c)) {
     await sharp(c).linear([1 / 0.85, 1 / 0.85, 1 / 0.85, 1], [0, 0, 0, 0]).webp({ quality: 84, alphaQuality: 90 }).toFile(out + "board-cards" + t + ".webp");
   }
+}
+
+// The open folder's light (3 Dec): the window by day and the lamp at night, falling on
+// plain paper where the spread lies open. The site multiplies it over the spread, so it is
+// softened here: the darkest shade keeps about 78% of the light by day and 55% at night, so
+// the pages stay easy to read.
+if (has(src + "spread-lit.png")) {
+  await sharp(src + "spread-lit.png").removeAlpha().linear([0.375, 0.375, 0.375], [165.75, 165.75, 165.75]).webp({ quality: 82 }).toFile(out + "spread-light.webp");
+}
+if (has(src + "spread-night.png")) {
+  await sharp(src + "spread-night.png").removeAlpha().linear([0.55, 0.55, 0.55], [114.75, 114.75, 114.75]).webp({ quality: 82 }).toFile(out + "spread-light-night.webp");
 }

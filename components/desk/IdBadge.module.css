@@ -57,19 +57,21 @@
 }
 
 /* Woven strap with a stitched seam down each edge */
+/* Rendered in Blender (3 Dec): a 26 x 64 tile of the strap repeated down, by day, with
+   the night tile over it as the lamp comes on */
 .strap {
   position: relative;
   width: 26px;
   height: var(--strap);
-  background: var(--fabric);
+  background: url("/render/badge-hang-strap.webp") 0 100% / 26px 64px repeat-y;
   box-shadow: var(--shadow-soft);
 }
 .strap::before {
   content: "";
   position: absolute;
-  inset: 0 3px;
-  border-left: 1px dashed var(--metal-dark);
-  border-right: 1px dashed var(--metal-dark);
+  inset: 0;
+  background: url("/render/badge-hang-strap-night.webp") 0 100% / 26px 64px repeat-y;
+  opacity: min(1, calc((1 - var(--desk-shade-opacity)) * 2));
 }
 
 .clip {
@@ -79,6 +81,15 @@
   height: 64px;
   margin-top: -6px;
   filter: drop-shadow(var(--shadow-soft));
+}
+/* the clip render covers -4..44 x -4..68 of its 40 x 64 box */
+.clip img {
+  position: absolute;
+  left: -10%;
+  top: -6.25%;
+  width: 120%;
+  height: 112.5%;
+  max-width: none;
 }
 .metal {
   fill: var(--metal);
@@ -110,13 +121,12 @@
   transform: rotateY(180deg);
 }
 
-/* Metal rim around clear plastic: an interactive object, so ink outline + hard shadow */
+/* Metal rim around clear plastic: an interactive object, so a hard shadow. The rim and its
+   tab are a render (3 Dec) that covers -20..360 x -30..548 of the 340 x 528 case */
 .case {
   position: relative;
   padding: var(--rim);
-  border: 1.5px solid var(--edge-ink);
   border-radius: 14px;
-  background: var(--metal);
   backface-visibility: hidden;
   box-shadow: var(--shadow-rest);
   transition: box-shadow var(--dur-lift) var(--ease-lift);
@@ -148,7 +158,17 @@
   box-shadow: var(--shadow-pressed);
 }
 
-/* The tab on top of the case that the clip bites */
+.caseRender img {
+  position: absolute;
+  left: calc(-20 / 340 * 100%);
+  top: calc(-30 / 528 * 100%);
+  width: calc(380 / 340 * 100%);
+  height: calc(578 / 528 * 100%);
+  max-width: none;
+  pointer-events: none;
+}
+
+/* The tab on top of the case that the clip bites (drawn; the render carries it since 3 Dec) */
 .slot {
   position: absolute;
   left: 50%;

@@ -15,7 +15,11 @@ export default function IdBadge({ flipped, kick, onFlip: flip }: { flipped: bool
       {/* Two identical swing animations, alternated so every flip restarts the swing */}
       <div className={styles.swing} data-kick={kick === 0 ? "none" : kick % 2 ? "a" : "b"}>
         <div className={styles.strap} aria-hidden="true" />
-        <BadgeClip className={styles.clip} />
+        {/* Rendered in Blender (3 Dec, scripts/render-badge-hang.py), by day and at night */}
+        <span className={styles.clip} aria-hidden="true">
+          <img className="render-day" src="/render/badge-hang-clip.webp" alt="" />
+          <img className="render-night" src="/render/badge-hang-clip-night.webp" alt="" />
+        </span>
         <div
           className={styles.flipper}
           data-flipped={flipped}
@@ -31,14 +35,14 @@ export default function IdBadge({ flipped, kick, onFlip: flip }: { flipped: bool
           }}
         >
           <div className={`${styles.case} ${styles.front}`}>
-            <span className={styles.slot} aria-hidden="true" />
+            <CaseRender />
             <div className={styles.card}>
               <IdCardFront />
             </div>
             <CaseDetails />
           </div>
           <div className={`${styles.case} ${styles.back}`}>
-            <span className={styles.slot} aria-hidden="true" />
+            <CaseRender />
             <div className={styles.card}>
               <IdCardBack />
               <ContactRows />
@@ -48,6 +52,16 @@ export default function IdBadge({ flipped, kick, onFlip: flip }: { flipped: bool
         </div>
       </div>
     </div>
+  );
+}
+
+// The metal rim and the tab the clip bites, rendered (3 Dec); the card lies over the middle
+function CaseRender() {
+  return (
+    <span className={styles.caseRender} aria-hidden="true">
+      <img className="render-day" src="/render/badge-hang-case.webp" alt="" />
+      <img className="render-night" src="/render/badge-hang-case-night.webp" alt="" />
+    </span>
   );
 }
 

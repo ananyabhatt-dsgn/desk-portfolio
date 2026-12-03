@@ -15,7 +15,9 @@ export const DESK = {
   earphones: { x: -30, y: 357, w: 199, h: 477, rotation: 8, layer: 2 }, // 199px wide, height from the cut-out
   folders: { x: 289, y: 286, w: 592, h: 456, rotation: -3, layer: 3 },
   // The ID card badge case (8 Nov); its clip and coiled lanyard lie outside the box, up and right
-  idcard: { x: 62, y: 64, w: 143, h: 220, rotation: 6, layer: 4 },
+  // Moved up and left on 3 Dec (was 62, 64) when the camera pulled back, so its lanyard no
+  // longer lies across the Half baked folder
+  idcard: { x: -30, y: 0, w: 143, h: 220, rotation: 6, layer: 4 },
   ipod: { x: 21, y: 550, w: 100, h: 213, rotation: 10, layer: 5 }, // 100px wide incl. sticker edge
   // The layout box is 962, -144, 488 wide, with a ~290px visible base. Our photo is framed
   // differently, so it is scaled to a 290px base and placed with the base centred where the
@@ -27,6 +29,9 @@ export const DESK = {
   hlY: { x: 1021, y: 371, w: 180, h: 46, rotation: -45, layer: 2 },
   hlP: { x: 1063, y: 426, w: 180, h: 46, rotation: -45, layer: 2 },
   hlO: { x: 1010, y: 434, w: 180, h: 46, rotation: -45, layer: 2 },
+  // Ananya's specs (3 Dec): black acetate frames folded, lenses up, half on the mat's right
+  // edge. Decorative only, desktop only; 270px is 14 cm across at 19.4 px a cm
+  specs: { x: 1040, y: 610, w: 270, h: 100, rotation: -8, layer: 2 },
 } satisfies Record<string, Placement>;
 
 // The lamp's clickable area: the round base only, not the empty corners of its image box.

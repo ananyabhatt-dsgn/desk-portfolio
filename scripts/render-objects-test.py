@@ -256,7 +256,11 @@ PLACE = {
     "folder": (289, 286, 592, 456, -3),
     "ipod": (21, 550, 100, 213, 10),
     "earphones": (-30, 357, 199, 477, 8),
-    "badge": (62, 64, 143, 220, 6),
+    "badge": (-30, 0, 143, 220, 6),  # moved 3 Dec with the camera pull-back
+    "specs": (1040, 610, 270, 100, -8),
+    # the open folder spread (book px x 1.15, the camera's pull-back) where it lies open at
+    # 1440 x 900: centred on the desk, a little below the middle
+    "spread": (37.4, 48, 1260.4, 782, 0),
 }
 
 
@@ -489,6 +493,102 @@ case = [
 ]
 ALL += case
 jobs.append(("badge-case", case, (-20, -40, 170, 250), 0, 6, 3))
+
+# ---------- specs (3 Dec): black acetate frames lying lenses up, temples folded under, clear
+# lenses, small metal pins at the hinges. Box 270 x 100 (14 cm across at 19.4 px a cm) ----------
+import bmesh  # noqa: E402
+
+
+def lens_loop(cx, cy, a, b, n=72, power=3.2, taper=0.12):
+    """A soft rectangle, a little wider at the top, like a classic acetate lens."""
+    pts = []
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        c, s_ = math.cos(t), math.sin(t)
+        x = a * math.copysign(abs(c) ** (2 / power), c)
+        y = b * math.copysign(abs(s_) ** (2 / power), s_)
+        x *= 1 - taper * max(0, y / b)  # y down: the bottom narrows
+        pts.append((cx + x, cy + y))
+    return pts
+
+
+def ring(name, outer, inner, z, thick, mat, bevel=0.0):
+    """A flat ring between two loops with the same number of points."""
+    bm = bmesh.new()
+    vo = [bm.verts.new(P(x, y, z)) for x, y in outer]
+    vi = [bm.verts.new(P(x, y, z)) for x, y in inner]
+    n = len(outer)
+    for k in range(n):
+        bm.faces.new((vo[k], vo[(k + 1) % n], vi[(k + 1) % n], vi[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        if f.normal.z < 0:
+            f.normal_flip()
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    scene.collection.objects.link(obj)
+    sol = obj.modifiers.new("solid", "SOLIDIFY")
+    sol.thickness = thick
+    sol.offset = -1
+    if bevel:
+        bv = obj.modifiers.new("bevel", "BEVEL")
+        bv.width = bevel
+        bv.segments = 3
+        bv.limit_method = "ANGLE"
+    obj.data.materials.append(mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+acetate = material("acetate", srgb("#0d0c0d"), rough=0.16, coat=1.0)
+pin = material("pin", srgb("#c9c4ba"), rough=0.25, metallic=1.0)
+glass = bpy.data.materials.new("lens-glass")
+glass.use_nodes = True
+gn = glass.node_tree
+gn.nodes.remove(gn.nodes["Principled BSDF"])
+g_clear = gn.nodes.new("ShaderNodeBsdfTransparent")
+g_shine = gn.nodes.new("ShaderNodeBsdfGlossy")
+g_shine.inputs["Roughness"].default_value = 0.04
+g_mix = gn.nodes.new("ShaderNodeMixShader")
+g_mix.inputs["Fac"].default_value = 0.06  # mostly clear, a faint sheen where light catches
+gn.links.new(g_clear.outputs["BSDF"], g_mix.inputs[1])
+gn.links.new(g_shine.outputs["BSDF"], g_mix.inputs[2])
+gn.links.new(g_mix.outputs["Shader"], gn.nodes["Material Output"].inputs["Surface"])
+
+FRONT = 0.24  # the front sits on the folded temples, about 1.2 cm up
+specs = []
+for side, cx in (("l", 70), ("r", 200)):
+    outer = lens_loop(cx, 52, 62, 46)
+    inner = lens_loop(cx, 53, 54.5, 39.5)
+    specs.append(ring(f"rim-{side}", outer, inner, FRONT, 0.05, acetate, bevel=0.008))
+    specs.append(slab(f"lens-{side}", inner, FRONT - 0.02, 0.006, glass))
+# the bridge, a keyhole of acetate between the lenses
+specs.append(slab("bridge", rounded_rect(126, 22, 18, 11, 4), FRONT, 0.05, acetate, bevel=0.012))
+# the hinges: a block down from each top outer corner to the temple, with two metal pins
+for side, hx in (("l", 9), ("r", 261)):
+    specs.append(slab(f"hinge-{side}", rounded_rect(hx - 7, 14, 14, 18, 3), FRONT - 0.04, FRONT - 0.07, acetate, bevel=0.008))
+    for k, px in enumerate((18, 25) if side == "l" else (252, 245)):
+        specs.append(slab(f"pin-{side}{k}", circle(px, 19, 1.7, 24), FRONT + 0.0015, 0.004, pin))
+# the temples, folded flat under the front: each from its hinge across to the far side, the
+# ear end bending down
+left_t = bezier_pts([((9, 26, 0.09), (80, 30, 0.08), (170, 38, 0.06), (226, 44, 0.06)), ((226, 44, 0.06), (244, 47, 0.06), (252, 56, 0.06), (250, 72, 0.06))])
+right_t = bezier_pts([((261, 26, 0.15), (190, 34, 0.14), (100, 50, 0.12), (44, 58, 0.12)), ((44, 58, 0.12), (26, 61, 0.12), (18, 70, 0.12), (21, 84, 0.12))])
+specs += [tube("temple-l", left_t, 0.035, acetate), tube("temple-r", right_t, 0.035, acetate)]
+for o in specs:
+    if o.type == "CURVE":
+        o.data.bevel_resolution = 6
+ALL += specs
+jobs.append(("specs", specs, (-25, -20, 295, 125), 0, -8, 3))
+
+# ---------- the open folder's light (3 Dec): plain paper the size of the open spread, lit
+# where it lies; the site multiplies this over the spread in the folder's own colour ----------
+spread_paper = material("spread-paper", (0.8, 0.8, 0.8), rough=0.85)
+spread = [slab("spread", [(0, 0), (1260.4, 0), (1260.4, 782), (0, 782)], 0.012, 0.01, spread_paper)]
+ALL += spread
+jobs.append(("spread", spread, (0, 0, 1260.4, 782), 0, 0, 1))
 
 for job in jobs:
     render(*job)

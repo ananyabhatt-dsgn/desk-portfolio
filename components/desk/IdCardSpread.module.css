@@ -1,6 +1,7 @@
 /* ID card big view: the hanging badge (IdBadge) over the blurred desk. */
 
 .layer {
+  --u: var(--u-ui); /* the size it had before the desk camera pulled back (3 Dec) */
   position: absolute;
   inset: 0;
   z-index: 30;

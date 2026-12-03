@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import FolderStamp from "./FolderStamp";
-import { sceneUnit } from "@/lib/viewport";
+import { uiUnit } from "@/lib/viewport";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
@@ -63,7 +63,7 @@ export default function OpenFolder({
   // Shrinks the spread on screens too short for it at full size
   useLayoutEffect(() => {
     const measure = () => {
-      const u = sceneUnit();
+      const u = uiUnit();
       setFit(Math.min(1, window.innerHeight / ((BH + 120) * u))); // room for "close folder" above
     };
     measure();
@@ -202,6 +202,26 @@ export default function OpenFolder({
               <div className={styles.right} inert={shut}>
                 <RightPanel content={content} active={active} onRead={() => setReading("open")} />
               </div>
+
+              {/* The light where the spread lies open (3 Dec): the window by day, the lamp at
+                  night, rendered in Blender and multiplied over the folder and its pages */}
+              <svg
+                className={styles.light}
+                viewBox={`${-H} 0 ${H + VB_W} ${W}`}
+                style={{ left: `calc(${-H * K} * var(--u))`, width: `calc(${(H + VB_W) * K} * var(--u))` }}
+                aria-hidden="true"
+              >
+                <defs>
+                  <clipPath id="spread-light-clip">
+                    <rect x={-H} y={0} width={H} height={W} />
+                    <path d={backPath(index, -BACK, H)} transform={`translate(${H} 0) rotate(90)`} />
+                  </clipPath>
+                </defs>
+                <g clipPath="url(#spread-light-clip)">
+                  <image className="render-day" href="/render/spread-light.webp" x={-H} y={0} width={H + VB_W} height={W} preserveAspectRatio="none" />
+                  <image className="render-night" href="/render/spread-light-night.webp" x={-H} y={0} width={H + VB_W} height={W} preserveAspectRatio="none" />
+                </g>
+              </svg>
 
             </div>
           </div>

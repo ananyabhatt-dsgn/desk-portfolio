@@ -22,7 +22,7 @@ SRC = ROOT / "assets-source" / "render"
 OUT = SRC / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 
-X0, Y0, X1, Y1 = -400, 0, 1680, 1100  # scene px covered by every render
+X0, Y0, X1, Y1 = -400, -300, 1680, 1100  # scene px covered by every render (top raised 3 Dec: camera pulled back)
 SCALE = 1.5  # image px per scene px
 SAMPLES = 64
 
@@ -330,7 +330,8 @@ def render(name):
 show(everything, False)
 show([desk, mat_body, mat_top] + pens + window_parts, True)
 scene.render.film_transparent = False
-render("bg")
+if os.environ.get("SKIP_BG") != "1":  # SKIP_BG=1 renders the lamp only
+    render("bg")
 
 # 2. lamp. By day two passes: lit through the window with no desk under it, then its own
 #    shadow on the desk without the window's patterns; render-finish.mjs lays one on the other

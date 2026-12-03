@@ -13,7 +13,7 @@ export const isPhone = () => window.matchMedia(PHONE).matches;
 // (fitted inside the screen on a tall tablet; on a short phone shrunk so the desk shows
 // down to the folder stack's foot, 750 scene px). Mirrors --u in DeskScene.module.css.
 export const sceneUnit = () => {
-  if (!isPhone()) return Math.min(window.innerWidth / 1280, window.innerHeight / 800);
+  if (!isPhone()) return Math.min(window.innerWidth / 1472, window.innerHeight / 920); // camera pulled back, 3 Dec
   if (window.matchMedia(TABLET).matches) return Math.min(window.innerWidth / 390, window.innerHeight / 844);
   return Math.min(window.innerWidth / 390, window.innerHeight / 750);
 };
@@ -21,6 +21,12 @@ export const sceneUnit = () => {
 // How far the scene is shifted right to sit centred (wide windows, tall tablets, short
 // phones). Mirrors --ox.
 export const sceneOffsetX = () => (window.innerWidth - (isPhone() ? 390 : 1280) * sceneUnit()) / 2;
+// How far it is shifted down (desktop only, since the camera pulled back). Mirrors --oy.
+export const sceneOffsetY = () => (isPhone() ? 0 : (window.innerHeight - 800 * sceneUnit()) / 2);
+
+// The unit open views (the open folder, the ID card view) are drawn in: the frame before the
+// camera pulled back, so their text keeps its size. Mirrors --u-ui.
+export const uiUnit = () => (isPhone() ? sceneUnit() : Math.min(window.innerWidth / 1280, window.innerHeight / 800));
 
 // The first element that is actually shown (some controls exist in both layouts)
 export function visible<T extends HTMLElement>(selector: string) {

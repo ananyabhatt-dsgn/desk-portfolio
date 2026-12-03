@@ -19,6 +19,9 @@ import MobileFolder from "./MobileFolder";
 import OpenFolder, { type Pose } from "./OpenFolder";
 import styles from "./DeskScene.module.css";
 
+// The specs render covers -25..295 x -20..125 of their 270 x 100 box (scripts/render-objects-test.py)
+const SPECS_IMG: React.CSSProperties = { position: "absolute", left: `${(-25 / 270) * 100}%`, top: "-20%", width: `${(320 / 270) * 100}%`, height: "145%", maxWidth: "none" };
+
 // The desk: procedural wood with the cutting mat on top (master doc §1), and every
 // desk object at its docs/layout-data.md position. The scene scales with the
 // viewport width (1280px desktop frame, 390px mobile frame).
@@ -210,6 +213,12 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.highlighters}
       >
         <HighlighterDrawn className={styles.dayHidden} colour="#f4b47c" deep="#e07a2c" />
+      </DeskObject>
+
+      {/* Ananya's specs (3 Dec): decorative, rendered by day and night, off the phone desk */}
+      <DeskObject at={DESK.specs} elevation="soft" className={`${styles.desktopOnly} ${styles.rendered}`} settle={settle.phase.highlighters}>
+        <img className="render-day" src="/render/specs.webp" alt="" loading="lazy" style={SPECS_IMG} />
+        {night && <img className="render-night" src="/render/specs-night.webp" alt="" loading="lazy" style={SPECS_IMG} />}
       </DeskObject>
 
       {/* Soft focus toward the screen edges (30 Nov, after Ananya's Oryzo reference), like a
