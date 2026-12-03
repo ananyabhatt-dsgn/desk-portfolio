@@ -195,7 +195,8 @@ if PHONE:  # DESK_MOBILE.lamp: base centre at phone (330, 58), the same lamp. Th
 if _os.environ.get("LAMP") != "wooden":  # the minimal black lamp, chosen 3 Dec (Ananya)
     import minimal_lamp  # noqa: E402
     LX, LY = (1170, 170) if not PHONE else (335 * PK, 60 * PK)  # the middle of its wire frame
-    lamp_parts, LAMP_HEAD_POSED, LAMP_AIM_POSED = minimal_lamp.add_lamp((LX, LY), LAMP_TOWARD, night=_os.environ.get("NIGHT") == "1")
+    _edit = minimal_lamp.edit_matrix(minimal_lamp.EDIT_PHONE if PHONE else minimal_lamp.EDIT_DESK, PK if PHONE else 1.0)
+    lamp_parts, LAMP_HEAD_POSED, LAMP_AIM_POSED = minimal_lamp.add_lamp((LX, LY), LAMP_TOWARD, night=_os.environ.get("NIGHT") == "1", edit=_edit)
 else:  # LAMP=wooden: the wooden lamp, as before
     lamp_parts, LAMP_HEAD_POSED, LAMP_AIM_POSED = lamp_model.add_lamp((LX, LY), LAMP_TOWARD, night=_os.environ.get("NIGHT") == "1", pose=LAMP_POSE)
 
@@ -343,6 +344,16 @@ def render(name):
     bpy.ops.render.render(write_still=True)
     print("rendered", name)
 
+
+# EXPORT=1 (3 Dec, the one room): save the desk, mat and lamp for scripts/render-room.py
+if os.environ.get("EXPORT") == "1":
+    _out = SRC / "room" / f"desk{TAG}{'-night' if NIGHT else ''}.blend"
+    _out.parent.mkdir(exist_ok=True)
+    for o in [desk, mat_body, mat_top] + lamp_parts:
+        o.hide_render = False
+    bpy.data.libraries.write(str(_out), {desk, mat_body, mat_top, *lamp_parts}, fake_user=True)
+    print("EXPORTED desk to", _out, "LAMPHEAD", LAMP_HEAD, "LAMPAIM", LAMP_AIM)
+    raise SystemExit(0)
 
 # 1. bg: wood, mat, highlighters (by day lit through the window)
 show(everything, False)

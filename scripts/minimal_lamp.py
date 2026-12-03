@@ -20,6 +20,24 @@ JOINT = Vector((0.001, 0.006, 0.279))  # the ball joint under the shade, model m
 SHADE_DOWN = 20.0  # the shade as modelled points this far below level (deg), roughly
 TILT = 25.0  # tip the shade down this much more
 
+# Ananya's layout editor (3 Dec): the whole lamp moved, turned clockwise on screen and resized
+# about the middle of its layout box. Scene px (desk px; the phone's in phone px, times PK).
+_K = 362 / 488
+EDIT_DESK = dict(c=(1145.15, 62.7), to=(1193.15, -79.35), turn=24.0, scale=1.22)
+EDIT_PHONE = dict(c=(330 - 60.85 * _K, 58 - 37.3 * _K), to=(350.8, -21.7), turn=41.0, scale=1.0)
+
+
+def edit_matrix(edit, k=1.0):
+    """The editor's move as a matrix in Blender units (k: phone px to desk px)."""
+    if not edit:
+        return Matrix.Identity(4)
+    cx, cy = edit["c"][0] * k, edit["c"][1] * k
+    tx, ty = edit["to"][0] * k, edit["to"][1] * k
+    return (Matrix.Translation(Vector((tx / 100, -ty / 100, 0)))
+            @ Matrix.Rotation(math.radians(-edit["turn"]), 4, "Z")
+            @ Matrix.Scale(edit["scale"], 4)
+            @ Matrix.Translation(Vector((-cx / 100, cy / 100, 0))))
+
 
 def _black():
     m = bpy.data.materials.new("minimal-lamp-black")
@@ -31,7 +49,7 @@ def _black():
     return m
 
 
-def add_lamp(base_px, aim_px, night=False, tilt=TILT):
+def add_lamp(base_px, aim_px, night=False, tilt=TILT, edit=None):
     with bpy.data.libraries.load(str(MODEL), link=False) as (src, dst):
         dst.objects = [n for n in src.objects if n == "Table"]
     src_obj = dst.objects[0]
@@ -69,7 +87,7 @@ def add_lamp(base_px, aim_px, night=False, tilt=TILT):
     ax, ay = aim_px
     turn = math.atan2(-(ay - by), ax - bx)
     rot = Matrix.Rotation(turn + math.pi / 2, 4, "Z")
-    place = Matrix.Translation(Vector((bx / 100, -by / 100, 0))) @ rot @ Matrix.Scale(UNITS, 4)
+    place = edit @ Matrix.Translation(Vector((bx / 100, -by / 100, 0))) @ rot @ Matrix.Scale(UNITS, 4) if edit is not None else Matrix.Translation(Vector((bx / 100, -by / 100, 0))) @ rot @ Matrix.Scale(UNITS, 4)
     tip = Matrix.Translation(JOINT) @ Matrix.Rotation(math.radians(tilt), 4, "X") @ Matrix.Translation(-JOINT)
     for v in bm.verts:
         w = mw @ v.co

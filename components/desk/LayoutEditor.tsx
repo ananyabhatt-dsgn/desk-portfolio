@@ -30,7 +30,7 @@ type Edit = { dx: number; dy: number; rot: number; s: number }; // scene px, deg
 type Layout = "desk" | "phone";
 type Edits = Record<Layout, Record<string, Edit>>;
 const NONE: Edit = { dx: 0, dy: 0, rot: 0, s: 1 };
-const KEY = "layout-edits-v1";
+const KEY = "layout-edits-v2"; // v1 held the 3 Dec moves, now built into the layout
 const NAMES: Record<string, string> = {
   folders: "Folders",
   idcard: "ID card and lanyard",

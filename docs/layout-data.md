@@ -15,13 +15,13 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 | Object (id) | x px | y px | x cm | y cm | Rotation | Layer |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -70 | 96 | -3.6 | 4.9 | 0° | 1 |
-| Earphones (`earphones`), one 700 × 800 render box: the model's own layout at true size, not mirrored, the buds at a real 2.3 cm (75% of the model's), the cable running off the left edge, 3 Dec | -100 | 100 | -5.2 | 5.2 | 0° | 2 |
-| Folder stack (`folders`) | 289 | 286 | 14.9 | 14.7 | -3° | 3 |
-| ID card badge (`idcard`), moved 3 Dec (was 62, 64) | -30 | 0 | -1.5 | 0 | 6° | 4 |
-| MP3 player (`ipod`), 95 × 144 (4.9 × 7.4 cm, true size), screen up, 3 Dec | 92.6 | 398.1 | 4.8 | 20.5 | 0° | 5 |
-| Minimal black lamp (`lamp`), real size (12 × 17 cm wire frame, 35 cm tall): frame centre 1170, 170, shade tipped 25° further down at 1110, 240, right of the folders, 3 Dec | 932.8 | -145.3 | 48.1 | -7.5 | 0° | 6 |
+| Earphones (`earphones`), one 459 × 694 render box: the model's own layout, not mirrored, plugged into the player and turned with it (23° counter-clockwise), at 71% (buds about 1.6 cm), the cable running off the left edge; Ananya's layout editor, 3 Dec | -200 | 244 | -10.3 | 12.6 | 0° | 2 |
+| Folder stack (`folders`), layout editor 3 Dec | 258 | 296 | 13.3 | 15.3 | -3° | 3 |
+| ID card badge (`idcard`), layout editor 3 Dec | -21 | -9 | -1.1 | -0.5 | 6° | 4 |
+| MP3 player (`ipod`), 95 × 144 (4.9 × 7.4 cm, true size), screen up, layout editor 3 Dec | -51.4 | 528.1 | -2.6 | 27.2 | -23° | 5 |
+| Minimal black lamp (`lamp`), 122% of real size (Ananya's layout editor, 3 Dec: 43 cm tall), turned 24° clockwise, mostly off the top right; shade at 1066, 101. The renders carry the turn and size | 934.1 | -333.1 | 48.1 | -17.2 | 24° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
-| Specs (`specs`), 270 × 112 (Vogue VO 5556), added 3 Dec | 1040 | 610 | 53.6 | 31.4 | -8° | 2 |
+| Specs (`specs`), 246 × 102 (91%, Vogue VO 5556), up beside the lamp, layout editor 3 Dec | 1063.2 | 285 | 54.8 | 14.7 | -14° | 2 |
 
 Camera (3 Dec): the 1280 × 800 frame above sits centred inside a 1472 × 920 view, so 15% more desk shows all round and nothing is cut off. Positions stay in the 1280 × 800 frame. The open folder, the ID card big view and their buttons keep the size they had (the old 1280 × 800 unit).
 
@@ -40,7 +40,7 @@ Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 20
 | Polaroid 3 (`pol3`) | 577 | 461 | -5° | 4 |
 | Note 2 (`note2`) | 804 | 242 | -3° | 3 |
 | Polaroid 4 (`pol4`) | 940 | 503 | 4° | 3 |
-| Lamp (board view) (`lamp2`), 377px wide | 974 | 289 | 1° | 40 |
+| Lamp (board view) (`lamp2`): the desk's black lamp seen from the front in the one room, 327 × 656, 3 Dec | 854 | 178 | 0° | 40 |
 | Back to my desk (`back2`) | 616 | 748 | 0° | 41 |
 
 ## Mobile: desk scene
@@ -50,10 +50,10 @@ Viewport 390 × 844. Scale 14.4 px/cm, folder stack turned portrait (338 × 439 
 | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -40 | 66 | 0° | 1 |
 | Folder stack (`folders`) | 5 | 286 | 0° | 3 |
-| ID card badge (`idcard`) | 118 | 112 | -5° | 4 |
-| MP3 player (`ipod`), 70 × 107 | 20.8 | 108.4 | 12° | 5 |
-| Minimal black lamp (`lamp`), frame centre 335, 60, shade at 336, 175 facing down the desk | 127.3 | -123.9 | 0° | 6 |
-| About me (`about`) | 16 | 20 | 0° | 7 |
+| ID card badge (`idcard`), layout editor 3 Dec | 7 | 54 | -5° | 4 |
+| MP3 player (`ipod`), 70 × 107, bottom left under the folders, layout editor 3 Dec | 10.8 | 769.4 | 12° | 5 |
+| Minimal black lamp (`lamp`), turned 41° clockwise, shade at 294.5, 121 (layout editor 3 Dec) | 193.3 | -176 | 41° | 6 |
+| About me (`about`), layout editor 3 Dec | 156 | -3 | 0° | 7 |
 
 ## Mobile: notice board scene
 Same landscape board as desktop (1280 × 800 scene) scaled to the phone height and panned horizontally by vertical scroll. Item positions are in board-scene px, identical to desktop. "Back to my desk" (`backb`) is pinned bottom left of the phone screen.
@@ -70,5 +70,5 @@ Same landscape board as desktop (1280 × 800 scene) scaled to the phone height a
 | Polaroid 3 (`pol3`) | 577 | 461 | -5° | 4 |
 | Note 2 (`note2`) | 804 | 242 | -3° | 3 |
 | Polaroid 4 (`pol4`) | 940 | 503 | 4° | 3 |
-| Lamp (board view) (`lamp2`), 377px wide | 974 | 289 | 1° | 40 |
+| Lamp (board view) (`lamp2`): the desk's black lamp seen from the front in the one room, 327 × 656, 3 Dec | 854 | 178 | 0° | 40 |
 | Back to my desk (`backb`) | 16 | 782 | 0° | 46 |

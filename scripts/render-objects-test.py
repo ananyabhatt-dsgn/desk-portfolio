@@ -230,8 +230,8 @@ NIGHT = os.environ.get("NIGHT") == "1"
 # spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
 # The bulb inside the wooden lamp's shade and where its axis meets the desk (3 Dec), as
 # scripts/lamp_model.py prints them when render-desk-test.py poses the lamp
-LAMP_HEAD = (1054.0, 312.9, 4.56)  # the minimal lamp's light, at its shade's opening (3 Dec)
-LAMP_AIM = (757.9, 659.6, 0)
+LAMP_HEAD = (986.5, 145.2, 5.77)  # the minimal lamp's light, moved with the layout editor (3 Dec)
+LAMP_AIM = (465.3, 393.8, 0)
 
 
 def night_rig(to_local=lambda x, y: (x, y)):
@@ -262,11 +262,11 @@ def night_rig(to_local=lambda x, y: (x, y)):
 # can be placed in the drawing's own coordinates at night. Folder drawings start at the
 # stack's top left.
 PLACE = {
-    "folder": (289, 286, 592, 456, -3),
-    "ipod": (92.6, 398.1, 94.9, 143.8, 0),  # the MP3 player at true size (3 Dec), middle at EAR_AT
+    "folder": (258, 296, 592, 456, -3),  # Ananya's layout editor, 3 Dec
+    "ipod": (-51.4, 528.1, 94.9, 143.8, -23),  # layout editor, 3 Dec  # the MP3 player at true size (3 Dec), middle at EAR_AT
     "earphones": (-100, 100, 700, 800, 0),  # the model's own layout, as it comes, running off the edges
-    "badge": (-30, 0, 143, 220, 6),  # moved 3 Dec with the camera pull-back
-    "specs": (1040, 610, 270, 112, -8),
+    "badge": (-21, -9, 143, 220, 6),  # layout editor, 3 Dec  # moved 3 Dec with the camera pull-back
+    "specs": (1063.2, 285, 245.7, 101.9, -14),  # layout editor, 3 Dec (91%: the site scales the render)
     # the open folder spread (book px x 1.15, the camera's pull-back) where it lies open at
     # 1440 x 900: centred on the desk, a little below the middle
     "spread": (37.4, 48, 1260.4, 782, 0),
@@ -274,8 +274,8 @@ PLACE = {
 if PHONE:
     # DESK_MOBILE.folders (-45.5, 336.5, 439 x 338, turned 90) in desk px
     PLACE["folder"] = (-45.5 * PK, 336.5 * PK, 439 * PK, 338 * PK, 90)
-    LAMP_HEAD = (336.6 * PK, 196.7 * PK, 4.56)  # the phone's minimal lamp, at its shade's opening (3 Dec)
-    LAMP_AIM = (331.9 * PK, 535.2 * PK, 0)
+    LAMP_HEAD = (280.7 * PK, 137.8 * PK, 4.56)  # the phone's minimal lamp, at its shade's opening (3 Dec)
+    LAMP_AIM = (55.1 * PK, 390.2 * PK, 0)
 
 
 def local_of(place):
@@ -486,10 +486,14 @@ jobs.append(("ipod", player, PLAYER_REGION, 0, PLACE["ipod"][4], 4))
 # ones 2 to 2.5 cm (Ananya: shrink them to real), so each is scaled 0.75 about the point
 # where its cable joins. The player above is the same model's player, turned the same way.
 # Its place can be moved with the layout editor. ----
-EAR_AT = (140, 470)  # scene px: the player's middle
-EAR_TURN = 180  # the player's screen up
+# Layout editor (3 Dec): the player at -51.4, 528.1 turned 23 deg counter-clockwise, the
+# earphones with it at 71%. The cable, buds and remote shrink about the plug's end, so the
+# plug stays real size in the player's jack.
+EAR_AT = (-51.4 + 94.9 / 2, 528.1 + 143.8 / 2)  # scene px: the player's middle
+EAR_TURN = 180 + 23  # the player's screen up, turned as on the site
 BUD_SCALE = 0.75
-EAR_BOX = PLACE["earphones"][:2]
+EAR_SCALE = 0.71
+EAR_BOX = (0, 0)  # set below from the earphones' own extent
 _ct, _st = math.cos(math.radians(EAR_TURN)), math.sin(math.radians(EAR_TURN))
 _BUD_STEMS = ((BUD_A, Vector((-0.1138, 0.1332, GROUND))), (BUD_B, Vector((-0.0240, 0.1260, GROUND))))
 
@@ -502,15 +506,35 @@ def ear_xf(w):
     return Vector((t.x + rx * UPM, t.y + ry * UPM, (w.z - GROUND) * UPM))
 
 
+_plug_pts = [_ear.matrix_world @ _ear.data.vertices[i].co for i in PLUG]
+_J = max(_plug_pts, key=lambda q: math.hypot(q.x - PLAYER_ANCHOR[0], q.y - PLAYER_ANCHOR[1]))
+_J = Vector((_J.x, _J.y, GROUND))  # where the cable leaves the plug
+
+
+def ear_model(i, w):
+    for keep, stem in _BUD_STEMS:
+        if i in keep:
+            w = stem + (w - stem) * BUD_SCALE
+    if i not in PLUG:
+        w = _J + (w - _J) * EAR_SCALE
+    return w
+
+
+# the box: the earphones' own extent in scene px, cut where they run off the view
+_xs, _ys = [], []
+for v in _ear.data.vertices:
+    q = ear_xf(ear_model(v.index, _ear.matrix_world @ v.co))
+    _xs.append(q.x * 100)
+    _ys.append(-q.y * 100)
+EAR_BOX = (round(max(min(_xs) - 30, -200)), round(max(min(_ys) - 30, -120)))
+_EW, _EH = round(max(_xs) + 30) - EAR_BOX[0], round(min(max(_ys) + 30, 980)) - EAR_BOX[1]
+PLACE["earphones"] = (EAR_BOX[0], EAR_BOX[1], _EW, _EH, 0)
+print("EARBOX", PLACE["earphones"])
 _me = _ear.data.copy()
 _bm = bmesh.new()
 _bm.from_mesh(_me)
 for v in _bm.verts:
-    w = _ear.matrix_world @ v.co
-    for keep, stem in _BUD_STEMS:
-        if v.index in keep:
-            w = stem + (w - stem) * BUD_SCALE
-    v.co = ear_xf(w)
+    v.co = ear_xf(ear_model(v.index, _ear.matrix_world @ v.co))
 _bm.to_mesh(_me)
 _bm.free()
 earphones = bpy.data.objects.new("earphones", _me)
@@ -979,7 +1003,7 @@ def glint_plane(name, loc, scale, rot):
 if not NIGHT:
     glint_plane("glint-window", P(135 + 520, 55, 1.4), (1.6, 7.0, 1), (0, math.radians(-90), 0))
 ALL += specs
-jobs.append(("specs", specs, (-45, -30, 315, 200), 0, -8, 3))  # room for the night shadow
+jobs.append(("specs", specs, (-45, -30, 315, 200), 0, PLACE["specs"][4], 3))  # room for the night shadow
 
 # ---------- the open folder's light (3 Dec): plain paper the size of the open spread, lit
 # where it lies; the site multiplies this over the spread in the folder's own colour ----------
@@ -987,6 +1011,62 @@ spread_paper = material("spread-paper", (0.8, 0.8, 0.8), rough=0.85)
 spread = [slab("spread", [(0, 0), (1260.4, 0), (1260.4, 782), (0, 782)], 0.012, 0.01, spread_paper)]
 ALL += spread
 jobs.append(("spread", spread, (0, 0, 1260.4, 782), 0, 0, 1))
+
+# ---------- EXPORT=1 (3 Dec, the one room): instead of rendering, set every object down where
+# the site shows it (its box's place, turn and size) and save them for scripts/render-room.py ----------
+if os.environ.get("EXPORT") == "1":
+    from mathutils import Matrix
+
+    def B(x, y):
+        return Vector((x / 100, -y / 100, 0))
+
+    def site_matrix(place, built_w, built_h):
+        """Drawing px of an object built in a built_w x built_h box -> desk scene, as the site
+        places, turns and sizes that box."""
+        x, y, w, h, r = place
+        s = w / built_w
+        return (Matrix.Translation(B(x + w / 2, y + h / 2)) @ Matrix.Rotation(math.radians(-r), 4, "Z")
+                @ Matrix.Translation(-B(w / 2, h / 2)) @ Matrix.Scale(s, 4))
+
+    if PHONE:  # the phone desk in desk px: its layout (phone px) times PK, objects at true size
+        def ph(x, y, w, h, r):
+            return (x * PK, y * PK, w * PK, h * PK, r)
+        places = {
+            "folder": PLACE["folder"],
+            "ipod": ph(10.8, 769.4, 94.9 / PK, 143.8 / PK, 12),
+            "badge": ph(7, 54, 143 / PK, 220 / PK, -5),
+        }
+    else:
+        places = dict(PLACE)
+    built = {"folder": (592, 456), "ipod": (94.9, 143.8), "badge": (143, 220), "specs": (270, 112),
+             "earphones": (PLACE["earphones"][2], PLACE["earphones"][3])}
+    folder_xf = {}
+    for f in GEO["folders"]:
+        i = ORDER[f["name"]]
+        t = f["transform"]
+        dx = float(t.split("translate(")[1].split()[0])
+        a_, cx_, cy_ = (float(v) for v in t.split("rotate(")[1].rstrip(")").split())
+        folder_xf[i] = (Matrix.Translation(B(dx, 0)) @ Matrix.Translation(B(cx_, cy_))
+                        @ Matrix.Rotation(math.radians(-a_), 4, "Z") @ Matrix.Translation(-B(cx_, cy_)))
+    keep = []
+    for name, objs, *_ in jobs:
+        key = "folder" if name.startswith("folder") else ("badge" if name.startswith("badge") else name)
+        if key not in places or key not in built:
+            continue
+        if PHONE and key in ("specs", "earphones"):
+            continue  # not on the phone desk
+        M = site_matrix(places[key], *built[key])
+        if key == "folder":
+            M = M @ folder_xf[int(name.split("-")[1])]
+        for o in objs:
+            o.matrix_world = M @ o.matrix_world
+            o.hide_render = False
+            keep.append(o)
+    out = SRC / "room" / f"objects{'-phone' if PHONE else ''}{'-night' if NIGHT else ''}.blend"
+    out.parent.mkdir(exist_ok=True)
+    bpy.data.libraries.write(str(out), set(keep), fake_user=True)
+    print("EXPORTED", len(keep), "objects to", out)
+    raise SystemExit(0)
 
 for job in jobs:
     if PHONE and not job[0].startswith("folder"):
