@@ -298,6 +298,24 @@ def place_key(name):
 def render(name, objs, region, ground_z, turn, scale):
     """region: x0, y0, x1, y1 in drawing px. turn: the site's rotation of this object (deg)."""
     global night_spot
+    if name.startswith("page-"):
+        # the phone's open folder page: even sun, no window patterns, no desk
+        if NIGHT or (ONLY and name not in ONLY):
+            return
+        x0, y0, x1, y1 = region
+        for o in scene.objects:  # nothing else in the room may shade it
+            if o.type != "LIGHT" and o is not cam:
+                o.hide_render = o not in objs
+        sun.hide_render = False
+        render_window.day_light(sun, bgnode, turn)
+        cam.location = P((x0 + x1) / 2, (y0 + y1) / 2, 40)
+        cam_data.ortho_scale = max(x1 - x0, y1 - y0) / 100
+        scene.render.resolution_x = round((x1 - x0) * scale)
+        scene.render.resolution_y = round((y1 - y0) * scale)
+        scene.render.filepath = str(OUT / f"{name}{SUFFIX}.png")
+        bpy.ops.render.render(write_still=True)
+        print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
+        return
     if NIGHT:
         key = place_key(name)
         for o in night_spot or []:
@@ -1027,6 +1045,21 @@ for i in sorted(FOLDER_BASE):
     ALL += sheet
     jobs.append((f"spread-folder-{i}", sheet, (0, 0, 1260.4, 782), 0, 0, 1))
 
+# The phone's open folder (3 Dec, item 7): it grows from the stack to fill the screen, so its
+# paper is one phone screen (390 x 844 phone px) of each folder's paper, the same colour and
+# fibre, in the sun without the window's patterns: pages are read on it. One for both themes,
+# as the phone folder keeps its colour at night.
+if PHONE:
+    for i in sorted(FOLDER_BASE):
+        page_paper = material(f"page-paper-{i}", FOLDER_BASE[i], rough=0.82, texture=fibre)
+        page = [slab(f"page-{i}", [(0, 0), (390, 0), (390, 844), (0, 844)], 0.012, 0.01, page_paper)]
+        for poly in page[0].data.polygons:  # flat: smoothing over its edges shades it
+            poly.use_smooth = False
+        for m in [md for md in page[0].modifiers if md.type in ("BEVEL", "WEIGHTED_NORMAL")]:
+            page[0].modifiers.remove(m)
+        ALL += page
+        jobs.append((f"page-folder-{i}", page, (0, 0, 390, 844), 0, 0, 2))
+
 # ---------- EXPORT=1 (3 Dec, the one room): instead of rendering, set every object down where
 # the site shows it (its box's place, turn and size) and save them for scripts/render-room.py ----------
 if os.environ.get("EXPORT") == "1":
@@ -1084,6 +1117,6 @@ if os.environ.get("EXPORT") == "1":
     raise SystemExit(0)
 
 for job in jobs:
-    if PHONE and not job[0].startswith("folder"):
-        continue  # only the folder stack has its own phone layout
+    if PHONE and not job[0].startswith(("folder", "page")):
+        continue  # only the folder stack (and its open page) has its own phone layout
     render(*job)

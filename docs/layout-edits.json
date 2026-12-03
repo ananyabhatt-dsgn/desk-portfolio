@@ -1,0 +1,66 @@
+{
+  "saved": "2026-12-03T14:25:31.854Z",
+  "desk": {},
+  "phone": {
+    "ipod": {
+      "moved_cm": {
+        "right": -0.7,
+        "down": 45.9
+      },
+      "turned_deg": 0,
+      "size_percent": 100,
+      "new_place": {
+        "x": 10.8,
+        "y": 769.4,
+        "w": 70.4,
+        "h": 106.7,
+        "rotation": 12
+      }
+    },
+    "idcard": {
+      "moved_cm": {
+        "right": -7.7,
+        "down": -4
+      },
+      "turned_deg": 0,
+      "size_percent": 100,
+      "new_place": {
+        "x": 7,
+        "y": 54,
+        "w": 106.1,
+        "h": 163.3,
+        "rotation": -5
+      }
+    },
+    "lamp": {
+      "moved_cm": {
+        "right": 4.6,
+        "down": -3.6
+      },
+      "turned_deg": 41,
+      "size_percent": 100,
+      "new_place": {
+        "x": 193.3,
+        "y": -176,
+        "w": 315,
+        "h": 308.6,
+        "rotation": 41
+      }
+    },
+    "about": {
+      "moved_cm": {
+        "right": 9.7,
+        "down": -1.6
+      },
+      "turned_deg": 0,
+      "size_percent": 100,
+      "new_place": {
+        "x": 156,
+        "y": -3,
+        "w": 48,
+        "h": 48,
+        "rotation": 0
+      }
+    }
+  }
+}

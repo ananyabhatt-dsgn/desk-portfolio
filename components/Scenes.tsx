@@ -30,7 +30,7 @@ const FADE = 0.15; // s: the film fades in over the scene it leaves, and out ove
 
 function filmSrc(dir: Dir) {
   const night = document.documentElement.dataset.theme === "dark" ? "-night" : "";
-  return `/film/look-${dir}${night}${isPhone() ? "-phone" : ""}.mp4`;
+  return `/film/look-${dir}${isPhone() ? "-phone" : ""}${night}.mp4`; // e.g. look-up-phone-night.mp4
 }
 
 // Where a film frame sits on screen at its desk end and its board end

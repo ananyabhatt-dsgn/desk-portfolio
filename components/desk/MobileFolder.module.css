@@ -12,8 +12,11 @@
   position: absolute;
   inset: 0;
   background-color: var(--folder);
-  background-image: url("/textures/paper-fibre.webp");
-  background-size: calc(256 * var(--u));
+  /* the folder's own rendered paper (3 Dec, item 7: the same material as the stack it grows
+     from; scripts/render-objects-test.py "page-folder-N"), one phone screen of it */
+  background-image: var(--page);
+  background-size: cover;
+  background-position: center top;
   outline: none;
   clip-path: var(--from);
   transition: clip-path 0.48s var(--ease-read) 0.06s;

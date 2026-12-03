@@ -34,6 +34,8 @@ for (let i = 0; i < 3; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`
 for (let i = 0; i < 3; i++) if (has(src + `folder-${i}-back-phone.png`)) objects.push(`folder-${i}-back-phone`, `folder-${i}-cover-phone`);
 // The open folders' own paper (3 Dec, change list item 7), where the spread lies open
 for (let i = 0; i < 3; i++) if (has(src + `spread-folder-${i}.png`)) objects.push(`spread-folder-${i}`);
+// ... and on the phone, where the open folder fills the screen (one page for both themes)
+for (let i = 0; i < 3; i++) if (has(src + `page-folder-${i}-phone.png`)) objects.push(`page-folder-${i}-phone`);
 for (const f of objects) {
   await grade(await withLit(f)).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
 }

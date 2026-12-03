@@ -78,7 +78,7 @@ export default function MobileFolder({
       <div
         ref={panel}
         className={styles.panel}
-        style={{ "--folder": folder.colour, "--hl": content.highlight } as React.CSSProperties}
+        style={{ "--folder": folder.colour, "--hl": content.highlight, "--page": `url("/render/page-folder-${index}-phone.webp")` } as React.CSSProperties}
         role="dialog"
         aria-label={`${folder.name} folder`}
         tabIndex={-1}
