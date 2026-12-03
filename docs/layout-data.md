@@ -17,13 +17,16 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 | Cutting mat (`mat`) | -70 | 96 | -3.6 | 4.9 | 0° | 1 |
 | Earphones (`earphones`), 199px wide | -30 | 357 | -1.5 | 18.4 | 8° | 2 |
 | Folder stack (`folders`) | 289 | 286 | 14.9 | 14.7 | -3° | 3 |
-| ID card badge (`idcard`) | 62 | 64 | 3.2 | 3.3 | 6° | 4 |
+| ID card badge (`idcard`), moved 3 Dec (was 62, 64) | -30 | 0 | -1.5 | 0 | 6° | 4 |
 | iPod (`ipod`), 100px wide | 21 | 550 | 1.1 | 28.4 | 10° | 5 |
 | Lamp base (`lamp`), 488px image box, ~290px visible base | 962 | -144 | 49.6 | -7.4 | 0° | 6 |
 | About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
 | Yellow highlighter (`hlY`) | 1021 | 371 | 52.6 | 19.1 | -45° | 2 |
 | Pink highlighter (`hlP`) | 1063 | 426 | 54.8 | 22 | -45° | 2 |
 | Orange highlighter (`hlO`) | 1010 | 434 | 52.1 | 22.4 | -45° | 2 |
+| Specs (`specs`), 270 × 100, added 3 Dec | 1040 | 610 | 53.6 | 31.4 | -8° | 2 |
+
+Camera (3 Dec): the 1280 × 800 frame above sits centred inside a 1472 × 920 view, so 15% more desk shows all round and nothing is cut off. Positions stay in the 1280 × 800 frame. The open folder, the ID card big view and their buttons keep the size they had (the old 1280 × 800 unit).
 
 ## Desktop: notice board scene
 Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 208 × 125 px. Red thread (#C8442F) runs pin to pin in this order: pol1, note1, pol2, pol3, note2, pol4. These items are the starting arrangement: polaroids, sticky notes and plain sheets are reusable components that Ananya duplicates and regroups into clusters (see the master doc, Notice board scene). Stage titles name life stages and stay blank until she writes them.

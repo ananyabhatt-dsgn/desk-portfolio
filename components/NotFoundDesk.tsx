@@ -7,6 +7,7 @@ import styles from "./NotFoundDesk.module.css";
 // The page-not-found page (16 Nov, Ananya chose the handwritten index card): the desk with
 // nothing on it but one ruled index card in her handwriting font, and "back to my desk",
 // a link to the real desk (open at rest, since a lone arrow here wouldn't say where it goes).
+// The desk under it is the rendered one, day and night (3 Dec).
 export default function NotFoundDesk() {
   return (
     <main className={desk.desk}>
@@ -18,6 +19,11 @@ export default function NotFoundDesk() {
       <div className={`${desk.mat} ${desk.mobileOnly}`} aria-hidden="true">
         <CuttingMat widthCm={45} heightCm={60} pxPerCm={14.4} labelEvery={2} />
       </div>
+      {/* The rendered desk, as on the home page (3 Dec: the drawn desk had the old colours) */}
+      <img className={`${desk.render} ${desk.desktopOnly}`} src="/render/bg.webp" alt="" aria-hidden="true" />
+      <img className={`${desk.render} ${desk.renderNight} ${desk.desktopOnly}`} src="/render/bg-night.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img className={`${desk.render} ${desk.renderPhone} ${desk.mobileOnly}`} src="/render/bg-phone.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img className={`${desk.render} ${desk.renderPhone} ${desk.renderNight} ${desk.mobileOnly}`} src="/render/bg-phone-night.webp" alt="" aria-hidden="true" loading="lazy" />
 
       <DeskObject
         at={{ x: 430, y: 250, w: 420, h: 250, rotation: -3, layer: 3 }}

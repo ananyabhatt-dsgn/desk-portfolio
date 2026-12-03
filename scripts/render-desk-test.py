@@ -24,6 +24,17 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 X0, Y0, X1, Y1 = -400, -300, 1680, 1100  # scene px covered by every render (top raised 3 Dec: camera pulled back)
 SCALE = 1.5  # image px per scene px
+
+# The phone desk (3 Dec): PHONE=1 renders the same desk as laid out on the phone. It is built
+# at the desk's real size (desk px, 19.4 a cm) from the phone layout (14.4 a cm), so the lamp,
+# mat and light are the same objects; the images cover phone x -120 to 510, y 0 to 900.
+import os as _os
+PHONE = _os.environ.get("PHONE") == "1"
+PK = 19.4 / 14.4  # phone px to desk px
+TAG = "-phone" if PHONE else ""
+if PHONE:
+    X0, Y0, X1, Y1 = -120 * PK, 0, 510 * PK, 900 * PK
+    SCALE = 2.5 / PK  # 2.5 image px per phone px
 SAMPLES = 64
 
 
@@ -58,7 +69,7 @@ scene.view_settings.exposure = 0.6  # 30 Nov: brighter, closer to the site's day
 # ---------- camera: straight down, orthographic ----------
 cam_data = bpy.data.cameras.new("cam")
 cam_data.type = "ORTHO"
-cam_data.ortho_scale = (X1 - X0) / 100
+cam_data.ortho_scale = max(X1 - X0, Y1 - Y0) / 100  # the longer side (the phone image is tall)
 cam_data.clip_end = 200
 cam = bpy.data.objects.new("cam", cam_data)
 cam.location = bu((X0 + X1) / 2, (Y0 + Y1) / 2, 40)
@@ -143,6 +154,8 @@ desk.data.materials.append(wood_mat)
 
 # ---------- the cutting mat: its own artwork on top, 3px thick ----------
 MAT_X, MAT_Y, MAT_W, MAT_H, MAT_T = -70, 96, 1164, 873, 3
+if PHONE:  # layout-data.md, mobile: x -40, y 66, portrait 45 x 60 cm
+    MAT_X, MAT_Y, MAT_W, MAT_H = -40 * PK, 66 * PK, 648 * PK, 864 * PK
 centre = bu(MAT_X + MAT_W / 2, MAT_Y + MAT_H / 2)
 bpy.ops.mesh.primitive_cube_add(size=1, location=(centre.x, centre.y, MAT_T / 200))
 mat_body = bpy.context.object
@@ -151,7 +164,7 @@ mat_body.data.materials.append(material("mat-side", color=srgb("#1a5f40"), rough
 bpy.ops.mesh.primitive_plane_add(size=1, location=(centre.x, centre.y, MAT_T / 100 + 0.0005))
 mat_top = bpy.context.object
 mat_top.scale = (MAT_W / 100, MAT_H / 100, 1)
-mat_top.data.materials.append(material("mat-top", rough=0.72, image=SRC / "mat-day.png")[0])
+mat_top.data.materials.append(material("mat-top", rough=0.72, image=SRC / ("mat-phone-day.png" if PHONE else "mat-day.png"))[0])
 
 
 def smooth_bevel(obj, width, segments=4):
@@ -165,6 +178,8 @@ def smooth_bevel(obj, width, segments=4):
 # ---------- the lamp: weighted round base in steps, the arm rising off the top left ----------
 lamp_parts = []
 LX, LY = 1206, 100  # base centre, scene px
+if PHONE:  # DESK_MOBILE.lamp: base centre at phone (330, 58), the same lamp
+    LX, LY = 330 * PK, 58 * PK
 black = material("lamp-black", color=srgb("#1b1917"), rough=0.42, coat=0.15)[0]
 for r, h, dz in [(1.46, 0.14, 0), (1.18, 0.12, 0.14), (0.97, 0.1, 0.26), (0.3, 0.32, 0.36)]:
     bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=r, depth=h, location=bu(LX, LY, dz + h / 2))
@@ -241,9 +256,10 @@ def highlighter(name, box_x, box_y, lift=0.0):
     return [body, nib, cap, txt]
 
 
-pens += highlighter("yellow", 1021, 371)
-pens += highlighter("pink", 1063, 426)
-pens += highlighter("orange", 1010, 434, lift=0.05)
+if not PHONE:  # the highlighters stay off the phone desk
+    pens += highlighter("yellow", 1021, 371)
+    pens += highlighter("pink", 1063, 426)
+    pens += highlighter("orange", 1010, 434, lift=0.05)
 
 # ---------- the leaf screen, used only for the light map ----------
 # 30 Nov: real leaf shapes (scripts/make-leaves.mjs) held a little above the desk, so the
@@ -291,6 +307,9 @@ NIGHT = os.environ.get("NIGHT") == "1"
 # spot the drawn night glow was centred on), 42 cm up, pointing down toward the desk.
 LAMP_HEAD = (1080, -60, 3.6)
 LAMP_AIM = (560, 440, 0)  # the folder stack: what people read sits in the light
+if PHONE:  # the shade sits the same way from the base; aimed at the phone's folder stack
+    LAMP_HEAD = (LX - 126, LY - 160, 3.6)
+    LAMP_AIM = (174 * PK, 505.5 * PK, 0)
 
 
 def night_rig(to_local=lambda x, y: (x, y)):
@@ -319,6 +338,7 @@ if NIGHT:
 
 
 def render(name):
+    name = name[:-4] + TAG + "-lit" if name.endswith("-lit") else name + TAG  # lamp-phone-lit
     if NIGHT:
         name += "-night"
     scene.render.filepath = str(OUT / f"{name}.png")

@@ -20,22 +20,28 @@ const withLit = async (name) => {
 };
 await grade(sharp(src + "bg.png").removeAlpha(), false).webp({ quality: 86 }).toFile(out + "bg.webp");
 await grade(await withLit("lamp")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp.webp");
+// The phone desk (3 Dec), when rendered (PHONE=1)
+if (has(src + "bg-phone.png")) {
+  await grade(sharp(src + "bg-phone.png").removeAlpha(), false).webp({ quality: 84 }).toFile(out + "bg-phone.webp");
+  await grade(await withLit("lamp-phone")).webp({ quality: 88, alphaQuality: 90 }).toFile(out + "lamp-phone.webp");
+}
 
 // The day light now comes from the scene itself (a real window in the render, 30 Nov), so
 // no light layers are painted on afterwards. Day and night share one grade (render-grade.mjs).
 // Part 2: the objects, each on its own see-through image
 const objects = ["ipod", "earphones", "badge-strap", "badge-case", "specs", "badge-hang-case", "badge-hang-clip", "badge-hang-strap"];
 for (let i = 0; i < 3; i++) objects.push(`folder-${i}-back`, `folder-${i}-cover`);
+for (let i = 0; i < 3; i++) if (has(src + `folder-${i}-back-phone.png`)) objects.push(`folder-${i}-back-phone`, `folder-${i}-cover-phone`);
 for (const f of objects) {
   await grade(await withLit(f)).webp({ quality: 88, alphaQuality: 90 }).toFile(out + f + ".webp");
 }
 
 // Night renders (30 Nov): the same pictures with the lamp on, when they exist
 import { existsSync } from "node:fs";
-for (const f of ["bg", "lamp", ...objects]) {
+for (const f of ["bg", "lamp", "bg-phone", "lamp-phone", ...objects]) {
   const night = src + f + "-night.png";
   if (!existsSync(night)) continue;
-  const img = f === "bg" ? grade(sharp(night).removeAlpha(), false) : grade(sharp(night));
+  const img = f.startsWith("bg") ? grade(sharp(night).removeAlpha(), false) : grade(sharp(night));
   await img.webp({ quality: f === "bg" ? 86 : 88, alphaQuality: 90 }).toFile(out + f + "-night.webp");
 }
 

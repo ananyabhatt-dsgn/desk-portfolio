@@ -443,6 +443,13 @@
   opacity: min(1, calc(var(--desk-shade-opacity) * 2)); /* see .render-day in globals.css */
   pointer-events: none;
 }
+/* The phone desk's renders (3 Dec) cover phone x -120 to 510, y 0 to 900 */
+.renderPhone {
+  left: calc(var(--ox, 0px) - 120 * var(--u));
+  top: var(--oy, 0px);
+  width: calc(630 * var(--u));
+  height: calc(900 * var(--u));
+}
 .renderLamp {
   z-index: 6; /* the lamp's own layer */
 }
@@ -454,29 +461,20 @@
   mix-blend-mode: multiply;
   opacity: var(--desk-shade-opacity); /* the sun's leaves simply fade with the daylight */
 }
-/* The drawn lamp and highlighters are a fallback under the day and night renders (desktop
-   only: the phone desk has no renders yet, so it keeps its drawn lamp) */
+/* The drawn lamp and highlighters are a fallback under the day and night renders (the
+   phone desk has its own renders since 3 Dec) */
 .dayHidden {
   opacity: 0;
 }
-@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
-  .dayHidden {
-    opacity: 1;
-  }
-}
 
-/* Objects shown as renders carry their own shadow, by day and at night: no drawn shadow.
-   The phone's folder stack is still drawn, so it keeps its own. */
+/* Objects shown as renders carry their own shadow, by day and at night: no drawn shadow
+   (the phone's folder stack too, since 3 Dec) */
 .rendered .shadow {
   filter: none !important;
 }
-@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
-  .stack.rendered .shadow {
-    filter: drop-shadow(var(--shadow-rest)) !important;
-  }
-}
-/* The night render carries the lamp's light, so the drawn glow is off on the desktop desk */
-.glow {
+/* The night renders carry the lamp's light, so the drawn glow is off, on the phone too */
+.glow,
+.glowMobile.glowMobile {
   display: none;
 }
 

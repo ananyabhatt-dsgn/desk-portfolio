@@ -174,6 +174,10 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           the leaf light lies over the whole desk. At night the drawn desk shows again. */}
       <img className={`${styles.render} ${styles.desktopOnly}`} src="/render/bg.webp" alt="" aria-hidden="true" />
       {night && <img className={`${styles.render} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/bg-night.webp" alt="" aria-hidden="true" />}
+      {/* The phone desk's own renders (3 Dec), laid out as on the phone; lazy, so a big
+          screen never fetches them */}
+      <img className={`${styles.render} ${styles.renderPhone} ${styles.mobileOnly}`} src="/render/bg-phone.webp" alt="" aria-hidden="true" loading="lazy" />
+      {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/bg-phone-night.webp" alt="" aria-hidden="true" loading="lazy" />}
       <div className={styles.shade} aria-hidden="true" />
       <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
       <div className={`${styles.glowMobile} ${styles.mobileOnly}`} aria-hidden="true" />
@@ -305,6 +309,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
 
       <img className={`${styles.render} ${styles.renderLamp} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" />
       {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" />}
+      <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.mobileOnly}`} src="/render/lamp-phone.webp" alt="" aria-hidden="true" loading="lazy" />
+      {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/lamp-phone-night.webp" alt="" aria-hidden="true" loading="lazy" />}
       {open &&
         (open.phone ? (
           <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} />

@@ -22,11 +22,15 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets-source" / "render"
 OUT = SRC / "out"
 OUT.mkdir(parents=True, exist_ok=True)
-GEO = json.loads((SRC / "geometry.json").read_text())
+# PHONE=1 (3 Dec): the folder stack as laid out on the phone (turned 90 degrees, its own tab
+# spacing), lit where it lies there. Built at the desk's real size (desk px); writes *-phone*.
+PHONE = os.environ.get("PHONE") == "1"
+PK = 19.4 / 14.4  # phone px to desk px
+GEO = json.loads((SRC / ("geometry-phone.json" if PHONE else "geometry.json")).read_text())
 SAMPLES = 64
 EXPOSURE = 0.6  # 30 Nov: the first renders came out about half as bright as the site's colours
 ONLY = [n for n in os.environ.get("ONLY", "").split(",") if n]  # render just these jobs
-SUFFIX = os.environ.get("SUFFIX", "")
+SUFFIX = os.environ.get("SUFFIX", "-phone" if PHONE else "")
 # Folder colour overrides, e.g. FOLDERS='{"0": "#f2c94c"}', for trying colours
 FOLDER_HEX = {int(k): v for k, v in json.loads(os.environ.get("FOLDERS", "{}")).items()}
 TOKENS = (ROOT / "app" / "tokens.css").read_text()
@@ -262,6 +266,11 @@ PLACE = {
     # 1440 x 900: centred on the desk, a little below the middle
     "spread": (37.4, 48, 1260.4, 782, 0),
 }
+if PHONE:
+    # DESK_MOBILE.folders (-45.5, 336.5, 439 x 338, turned 90) in desk px
+    PLACE["folder"] = (-45.5 * PK, 336.5 * PK, 439 * PK, 338 * PK, 90)
+    LAMP_HEAD = (330 * PK - 126, 58 * PK - 160, 3.6)  # the phone lamp's shade (render-desk-test.py)
+    LAMP_AIM = (174 * PK, 505.5 * PK, 0)
 
 
 def local_of(place):
@@ -326,7 +335,7 @@ def render(name, objs, region, ground_z, turn, scale):
 
 fibre = ROOT / "public" / "textures" / "paper-fibre.webp"
 ORDER = {"Projects": 0, "Resume": 1, "Half baked": 2}
-STACK_TURN = -3
+STACK_TURN = 90 if PHONE else -3
 
 # ---------- the folders: back panel with tab, and front flap, each its own image ----------
 FOLDER_REGION = (-40, -182, 632, 496)  # top raised from -138 on 1 Dec: the lower folders stand higher (STEP 64)
@@ -591,4 +600,6 @@ ALL += spread
 jobs.append(("spread", spread, (0, 0, 1260.4, 782), 0, 0, 1))
 
 for job in jobs:
+    if PHONE and not job[0].startswith("folder"):
+        continue  # only the folder stack has its own phone layout
     render(*job)

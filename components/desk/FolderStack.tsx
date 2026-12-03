@@ -208,6 +208,7 @@ export default function FolderStack({
   // cue: the first-visit cue, which only tilts the cover (no rise)
   const [peek, setPeek] = useState<{ i: number; cue?: boolean } | null>(null);
   const phone = usePhone();
+  const ph = phone ? "-phone" : ""; // the phone's stack has its own renders (3 Dec)
   const pad = phone ? TOUCH_PAD : 0;
   const step = phone ? STEP_PHONE : STEP;
   const TOP = topOf(step);
@@ -264,9 +265,9 @@ export default function FolderStack({
             <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
               <g transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
                 <g className={styles.back}>
-                  {!phone && <image className="render-day" href={`/render/folder-${i}-back.webp`} {...RENDER_BOX} />}
-                  {!phone && night && <image className="render-night" href={`/render/folder-${i}-back-night.webp`} {...RENDER_BOX} />}
-                  <Panel d={backPath(i, backTop(i, step), bottom(i, step), phone)} colour={colour} className={phone ? undefined : "drawn-day"} />
+                  <image className="render-day" href={`/render/folder-${i}-back${ph}.webp`} {...RENDER_BOX} />
+                  {night && <image className="render-night" href={`/render/folder-${i}-back${ph}-night.webp`} {...RENDER_BOX} />}
+                  <Panel d={backPath(i, backTop(i, step), bottom(i, step), phone)} colour={colour} className="drawn-day" />
                 </g>
                 {layout.map((s) => (
                   <g
@@ -288,16 +289,12 @@ export default function FolderStack({
                   </g>
                 ))}
                 <g className={styles.back}>
-                  {!phone && (
-                    <>
-                      <clipPath id={`tab-clip-${i}`}>
-                        <path d={tabPath(i, true, step)} />
-                      </clipPath>
-                      <image className="render-day" href={`/render/folder-${i}-back.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />
-                      {night && <image className="render-night" href={`/render/folder-${i}-back-night.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />}
-                    </>
-                  )}
-                  <g className={phone ? undefined : "drawn-day"}>
+                  <clipPath id={`tab-clip-${i}`}>
+                    <path d={tabPath(i, true, step)} />
+                  </clipPath>
+                  <image className="render-day" href={`/render/folder-${i}-back${ph}.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />
+                  {night && <image className="render-night" href={`/render/folder-${i}-back${ph}-night.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />}
+                  <g className="drawn-day">
                     <path d={tabPath(i, true, step)} style={{ fill: colour }} />
                     <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
                     <path d={tabPath(i, false, step)} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--edge-ink)" }} />
@@ -319,9 +316,9 @@ export default function FolderStack({
             <div className={styles.nudge} style={{ translate: `calc(${dx} * var(--u)) 0`, rotate: `${rot}deg`, transformOrigin: `50% ${pct(cy)}` }}>
               <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
                 <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
-                  {!phone && <image className="render-day" href={`/render/folder-${i}-cover.webp`} {...RENDER_BOX} />}
-                  {!phone && night && <image className="render-night" href={`/render/folder-${i}-cover-night.webp`} {...RENDER_BOX} />}
-                  <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} className={phone ? undefined : "drawn-day"} />
+                  <image className="render-day" href={`/render/folder-${i}-cover${ph}.webp`} {...RENDER_BOX} />
+                  {night && <image className="render-night" href={`/render/folder-${i}-cover${ph}-night.webp`} {...RENDER_BOX} />}
+                  <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} className="drawn-day" />
                   {i === 0 && <FolderStamp upright={phone} />}
                 </svg>
               </div>
