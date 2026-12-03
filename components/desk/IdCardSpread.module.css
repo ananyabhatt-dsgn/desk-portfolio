@@ -1,4 +1,4 @@
-/* ID card big view: the hanging badge (IdBadge) over the blurred desk. */
+/* ID card big view: the hanging badge (IdBadge) over the dimmed desk. */
 
 .layer {
   --u: var(--u-ui); /* the size it had before the desk camera pulled back (3 Dec) */
@@ -7,12 +7,11 @@
   z-index: 30;
 }
 
-/* Every blurred background: 8px blur under a 35% ink scrim (§4) */
+/* Every view over a scene: the scene stays sharp under a 35% ink scrim (no blur since 3 Dec) */
 .scrim {
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--ink-fixed) 35%, transparent);
-  backdrop-filter: blur(8px);
   opacity: 0;
   transition: opacity 0.2s linear;
   cursor: pointer; /* a click here turns the badge over */

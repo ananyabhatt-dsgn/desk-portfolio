@@ -16,12 +16,11 @@
   }
 }
 
-/* Every blurred background: the desk under an 8px blur and a 35% ink scrim (§4) */
+/* Every view over a scene: the desk stays sharp under a 35% ink scrim (no blur since 3 Dec) */
 .scrim {
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--ink-fixed) 35%, transparent);
-  backdrop-filter: blur(8px);
   opacity: 0;
   transition: opacity var(--dur-read) linear 0.08s;
 }

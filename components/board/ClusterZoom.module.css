@@ -7,12 +7,11 @@
   z-index: 40;
 }
 
-/* Every blurred background: 8px blur under a 35% ink scrim (guardrails Do 9) */
+/* Every view over a scene: the board stays sharp under a 35% ink scrim (guardrails Do 9) */
 .scrim {
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--ink-fixed) 35%, transparent);
-  backdrop-filter: blur(8px);
   opacity: 0;
   transition: opacity 0.3s linear;
 }

@@ -229,7 +229,6 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           camera lens. It blurs only what lies under it: the wood, the mat and the decorative
           earphones and highlighters. Everything you can use (folders, ID card, iPod, lamp,
           buttons) sits above it and stays sharp, so sharpness itself says what works. */}
-      <div className={`${styles.softFocus} ${styles.desktopOnly}`} aria-hidden="true" />
 
       <DeskObject
         at={DESK.folders}
