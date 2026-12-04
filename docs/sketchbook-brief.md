@@ -1,0 +1,84 @@
+# Sketchbook: design brief (4 Dec)
+
+Paste this into a new chat in this project. Read CLAUDE.md first; it says how Ananya works.
+
+## What it is
+
+An A5 spiral sketchbook lying on the desk that holds Ananya's artworks. It is the art
+showcase of the portfolio: a visitor notices it, opens it and flips through her work.
+
+## Where it lies (big screen)
+
+- On the wood to the right of the cutting mat, below the specs. This spot was kept free
+  for it when the highlighters left the desk (3 Dec, change list item 10).
+- A5 is 14.8 × 21 cm. At the desk's scale (19.4 px per cm) that is about 287 × 407 px.
+- The wood strip right of the mat is about 283 px wide on a 1280 × 800 screen, so the
+  sketchbook fits almost exactly. Upright, with a slight turn and its edge just over the
+  mat, it will look dropped there naturally. Sizes and turn to be set in the layout editor.
+- The phone desk is arranged differently: it needs its own spot there.
+
+## Already settled (do not change)
+
+- Real size and a real model, made in Blender like every other object. Common sense:
+  real proportions, real paper, real spiral wire.
+- It lives in the one room (docs/one-room-plan.md): same sun by day, same lamp at
+  night, same grade. Its place goes in lib/layout.json only.
+- The daylight look: warm, bright, soft blurred shadows (oryzo.ai), never hard bands.
+- Day and night both, big screen and phone.
+- Motion follows the site's existing timings and easing (tokens file). Respect reduced
+  motion.
+
+## To decide with Ananya (my recommendations in brackets)
+
+1. **The cover.** Plain kraft board, black, or a colour from her palette? Anything on it:
+   a label, her name, a sticker, doodles? (Kraft or black, with one small handwritten
+   label in La Belle Aurore, so it reads as hers and not a product.)
+2. **Closed or open on the desk.** (Closed, with a few pages' edges showing, so it invites
+   a click.)
+3. **Hover.** (The same small lift as the other objects, plus a hint of the cover
+   lifting at the corner.)
+4. **Click: how it opens.**
+   - A. It slides to the middle, grows and opens flat, and pages flip over the spiral.
+     (Recommended: it feels like the real thing and matches the open folder.)
+   - B. It opens in place.
+   - C. A full-screen gallery.
+5. **Flipping pages.** Click or drag the page corner, arrow keys, swipe on the phone. Page
+   turns over the spiral (top-bound or side-bound?). (Side-bound, like most sketchbooks;
+   page turn rendered as a short film or done live in code, to be decided after a test.)
+6. **What a page shows.** One artwork per page, or a spread? Title, year, medium in her
+   handwriting? (One artwork per right page, a small handwritten caption on the left.)
+7. **How many artworks.** She curates them; the build should work with any number, and
+   use placeholders marked TBD until the photos are ready.
+8. **The page paper.** Off-white sketch paper with a light grain, artworks look pasted
+   or drawn on? (Depends on the art: photos of paintings look pasted, digital work printed.)
+9. **Closing.** Click outside, a back button (same as the folder's), or Escape.
+10. **When a folder opens.** The open folder covers its spot, so the sketchbook slides
+    aside like the ID card, player and lamp (rendered again where it lands, choice A of
+    the one-room plan). Where to? (Off the right edge, partly hidden.)
+11. **Sound.** A paper flip sound, muted when the site's sound is off? (Yes, quiet.)
+12. **In the look-up film.** It shows on the desk as the camera tilts up to the board.
+
+## How the work is split between the two chats
+
+- **This new chat:** design the sketchbook with Ananya, model it in Blender, build its
+  open view, page flips and gallery in its own components, and its placeholder pages.
+- **The main chat:** placing it on the desk, the desk scene code, the render scripts and
+  the full re-render with the new light. So only one chat ever touches those files.
+- When the sketchbook is approved, hand over: the Blender model file, its size, the
+  components, and the list of what still needs her artworks.
+
+## Files
+
+- New: components/sketchbook/, a Blender script in scripts/ that builds the model,
+  the source model in assets-source/.
+- Read but do not edit: lib/layout.json, components/desk/DeskScene.tsx,
+  scripts/render-*.py, scripts/render_window.py (the main chat owns them).
+- Rules: docs/guardrails.md, docs/master-doc.md (decision log: rejected ideas never come
+  back), docs/one-room-plan.md.
+- Open .blend and model files only with --disable-autoexec. Ask before installing
+  anything. Commit only on its own branch, never to main without Ananya's approval.
+
+## First step in the new chat
+
+Discuss questions 1 to 6 with Ananya (show small sketches or mock-ups, not long text),
+then a first look at the model, closed, on its own. No full renders yet.
