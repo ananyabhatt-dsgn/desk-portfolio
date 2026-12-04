@@ -349,3 +349,14 @@ complete.
     last frames with the site at rest and flags any difference; scripts/board-decals.mjs puts
     the board's live cards, pins and thread into the films. After this run the visuals are
     frozen and the work moves to content.
+
+26. **Day and night look too alike** (Ananya, 4 Dec, with two screenshots: day slightly
+    warmer and a few tones brighter, night darker, most of all at the desk's edges). The
+    night desk was on average brighter than the day desk: the lamp's wide cone lit it
+    evenly. Tested on the film's first frame (screenshots/4dec/light-test.jpg,
+    night-test.jpg); Ananya chose the test values and then one more step darker at night.
+    Day: sun 2.4 (was 1.6), warmer (1.0, 0.9, 0.76), room light 0.48 (was 0.34); the wall
+    sun in the room film scaled the same way. Night: the pool narrowed to 105° (was 150°),
+    room light 0.03 (was 0.10), bounce 30 (was 60). Day is now about 40% brighter than
+    night. Rendered with the sketchbook in one full run (docs/sketchbook-brief.md), then
+    checked and locked.

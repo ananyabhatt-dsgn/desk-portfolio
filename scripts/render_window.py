@@ -219,8 +219,9 @@ def day_light(sun, world_bg, turn=0.0):
     # shapes, less contrast): a much wider sun (6 degrees, was 1.6) blurs every shadow from
     # a distance into a soft blob, while things lying on the desk keep a close contact
     # shadow; a little less sun and more soft room light lift the shadows
-    sun.data.energy = 1.6
+    import os  # 4 Dec, Ananya: day a few tones brighter and warmer (was 1.6, 1.0/0.965/0.91, 0.34)
+    sun.data.energy = float(os.environ.get("SUN_E", "2.4"))
     sun.data.angle = math.radians(6)
-    sun.data.color = (1.0, 0.965, 0.91)
+    sun.data.color = tuple(float(c) for c in os.environ.get("SUN_RGB", "1.0,0.9,0.76").split(","))
     world_bg.inputs[0].default_value = (0.66, 0.7, 0.8, 1)
-    world_bg.inputs[1].default_value = 0.34
+    world_bg.inputs[1].default_value = float(os.environ.get("WORLD", "0.48"))

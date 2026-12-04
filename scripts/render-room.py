@@ -242,9 +242,9 @@ if not NIGHT:
     # board from the right (as the board view had it). It lights only the wall and the board,
     # so the desk keeps its one set of shadows; everything still casts shadows from it.
     sun2 = bpy.data.objects.new("sun-wall", bpy.data.lights.new("sun-wall", "SUN"))
-    sun2.data.energy = 2.1
+    sun2.data.energy = 3.15  # 2.1 until 4 Dec: brighter with the desk sun (x1.5)
     sun2.data.angle = math.radians(6)  # soft, as the desk sun since 4 Dec (was 1.6)
-    sun2.data.color = (1.0, 0.965, 0.91)
+    sun2.data.color = (1.0, 0.9, 0.76)
     sun2.rotation_euler = Vector((-0.86, 0.32, -0.4)).normalized().to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(sun2)
     sun2.light_linking.receiver_collection = board_light
@@ -253,7 +253,7 @@ else:
     for o in window_parts:
         o.hide_render = not o.name.startswith(("wall-", "mullion", "transom"))
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
-    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.10"))  # 0.16 until 4 Dec: see lamp-bounce (minimal_lamp.py)
+    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.03"))  # 0.16, then 0.10 (4 Dec), 0.03 since the light test (4 Dec): darker edges at night
     import minimal_lamp
     # the lamp's head and aim as the desk renders print them (EXPORT=1: LAMPHEAD, LAMPAIM);
     # desktop moved 12 cm right on 3 Dec (change list item 19)
