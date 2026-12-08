@@ -141,6 +141,8 @@ then a first look at the model, closed, on its own. No full renders yet.
 
 ## The open book in code (8 Dec, first build)
 
+Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them.
+
 - components/sketchbook/OpenSketchbook.tsx: the closed book flies from the desk to the
   middle, the cover turns over the spiral, the book lies open on drawing 1. Click or drag
   a page, or press the arrow keys, to turn; swipe on the phone. Esc, "close sketchbook" or
