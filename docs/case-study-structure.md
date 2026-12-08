@@ -41,7 +41,7 @@ batch shows.
   representation." Has its own limits slide and closing line.
 - **SIP pause:** built 8 Dec from the team deck (class-work/SIP Pause Solution.pdf, not committed).
   Accent: a deeper shade of the deck's Groww green, #006B52, for contrast. A `!!` "My part" box
-  sits at the top; its text is TBD until Ananya says what was hers. A classmate on the same
+  sits at the top; her part (8 Dec): UX research and the UX/UI decisions, not the UI screens; dropping the note from every screen was her idea. A classmate on the same
   team has published this project, so her part is what makes this page hers.
 
 ## File syntax (content/projects/NN-slug/case-study.md)

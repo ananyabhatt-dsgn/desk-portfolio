@@ -4,12 +4,12 @@ lede: Pause before you pause: a small change inside Groww that helps young inves
 meta: Group project, Systems design, M.Des Interaction Design, DTU · Team of 4 · November 2026
 cover: cover.png
 problem: Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.
-role: Group project with Abhinaba Dash, Kavita Pallavi and Mayank Saini. TBD: my part.
+role: Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. Mine: the UX research and the UX and UI decisions, what goes where and why. I didn't make the UI screens.
 outcome: Tested with 6 young investors: none found it pushy, and those who had stopped SIPs before said it could calm them down.
 
 ---
 
-!! TBD: two or three lines on what you did yourself, apart from the team. Team: Abhinaba Dash, Ananya Bhatt, Kavita Pallavi, Mayank Saini.
+!! I didn't make the UI screens. My part was ==the UX research, and the UX and UI decisions: what goes where, and why.== One example: the team first put the investor's own note on every screen. It was my idea to drop it from most of them, because seeing it everywhere would have felt invasive. It now appears only from the third skip in a row, and when cancelling.
 
 ## Every investing decision sits inside a system
 
