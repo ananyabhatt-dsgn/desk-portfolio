@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Khand, La_Belle_Aurore, Special_Elite } from "next/font/google";
+import { Fraunces, Khand, La_Belle_Aurore, Special_Elite } from "next/font/google";
 import "./globals.css";
 
 const khand = Khand({ weight: ["600", "700"], subsets: ["latin"], variable: "--font-khand" });
+// Headings and quotes inside the folders and the reading view (8 Dec, option C of four)
+const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--font-fraunces" });
 // The handwriting font (16 Nov, chosen from Ananya's shortlist, replacing Kalam)
 const laBelleAurore = La_Belle_Aurore({ weight: ["400"], subsets: ["latin"], variable: "--font-la-belle-aurore" });
 // Typewriter letters for the name stamp on the Projects folder only (15 Nov)
@@ -22,7 +24,7 @@ const themeScript = `(function(){var d=document.documentElement,t=null;try{t=loc
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${khand.variable} ${laBelleAurore.variable} ${specialElite.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${khand.variable} ${fraunces.variable} ${laBelleAurore.variable} ${specialElite.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://api.fontshare.com" />

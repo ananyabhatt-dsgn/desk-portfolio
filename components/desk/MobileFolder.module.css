@@ -203,18 +203,20 @@ li:last-child .listItem {
 }
 .title {
   margin: calc(6 * var(--u)) 0 calc(14 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(40 * var(--u));
-  line-height: 0.95;
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(34 * var(--u));
+  line-height: 1.02;
   letter-spacing: -0.01em;
 }
 .heading {
   margin: calc(32 * var(--u)) 0 calc(10 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(24 * var(--u));
-  line-height: 1.05;
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(22 * var(--u));
+  line-height: 1.15;
 }
 .body {
   margin: 0 0 calc(14 * var(--u));

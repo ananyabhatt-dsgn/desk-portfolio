@@ -7,17 +7,19 @@
 
 .name {
   margin: 0 0 calc(4 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(32 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
   line-height: 1.05;
 }
 
 .heading {
   margin: calc(22 * var(--u)) 0 calc(6 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(18 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(17 * var(--u));
   line-height: 1.1;
 }
 
@@ -104,8 +106,9 @@
 .links dt {
   flex: none;
   width: calc(120 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
 }
 .links dd {
   margin: 0;

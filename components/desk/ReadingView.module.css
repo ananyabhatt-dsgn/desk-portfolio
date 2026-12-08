@@ -86,19 +86,21 @@
 
 .title {
   margin: calc(8 * var(--u)) 0 calc(20 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(64 * var(--u));
-  line-height: 0.95;
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(54 * var(--u));
+  line-height: 1.02;
   letter-spacing: -0.01em;
 }
 
 .heading {
   margin: max(48 * var(--u), 44px) 0 calc(14 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(32 * var(--u));
-  line-height: 1.05;
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
+  line-height: 1.15;
 }
 
 .lede,

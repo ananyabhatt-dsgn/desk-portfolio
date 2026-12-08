@@ -23,7 +23,7 @@ Ananya is an interaction designer, not a developer. She steers by describing wha
 
 - Next.js (App Router) + TypeScript + Tailwind CSS, as in the master doc's Build notes. Use only MIT-licensed components.
 - All colours, fonts, shadows and timings live in one tokens file as CSS variables (light and dark). Components use tokens only, never raw hex values.
-- Fonts: Khand SemiBold and Bold, La Belle Aurore (handwriting, 16 Nov), Special Elite (Google Fonts; only for the name stamp on the Projects folder, 15 Nov, and the folder tab labels, 29 Nov); Supreme Regular, Italic, Bold (Fontshare).
+- Fonts: Khand SemiBold and Bold, La Belle Aurore (handwriting, 16 Nov), Special Elite (Google Fonts; only for the name stamp on the Projects folder, 15 Nov, and the folder tab labels, 29 Nov); Supreme Regular, Italic, Bold (Fontshare); Fraunces Medium (Google Fonts, 8 Dec) for page headings, titles and quotes inside the folders and the reading view.
 - Hosting later: Vercel, replacing the holding page at ananyabhatt.vercel.app.
 
 ## How every step works

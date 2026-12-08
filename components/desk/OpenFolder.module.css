@@ -203,9 +203,10 @@
   position: relative;
   height: calc(40 * var(--u));
   margin: 0 0 calc(12 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(32 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
   line-height: calc(40 * var(--u));
 }
 
@@ -439,9 +440,10 @@
 
 .pageTitle {
   margin: calc(4 * var(--u)) 0 calc(16 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(32 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
   line-height: 1.1;
 }
 
@@ -454,9 +456,10 @@
 }
 
 .section {
-  margin: calc(18 * var(--u)) 0 calc(2 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 600;
+  margin: calc(17 * var(--u)) 0 calc(2 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
   font-size: calc(18 * var(--u));
 }
 

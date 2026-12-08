@@ -12,10 +12,11 @@
 .quote {
   margin: calc(28 * var(--u)) 0;
   padding: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(26 * var(--u));
-  line-height: 1.15;
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 400;
+  font-size: calc(24 * var(--u));
+  line-height: 1.25;
 }
 
 /* The page's own grey placeholder box is undone: real pictures size themselves */
