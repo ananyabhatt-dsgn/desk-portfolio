@@ -173,5 +173,5 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
 ## Still to do
 
 - Its place in the room, the closed book's render and the room's light (main chat).
-- Where an artwork's title and text show (open: stored, not shown yet).
+- Titles: not now (8 Dec, Ananya: no drawing titles for now). about.txt still stores them.
 - Her artworks.
