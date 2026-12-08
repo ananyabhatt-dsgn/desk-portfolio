@@ -1,0 +1,65 @@
+/* What the reading view and the phone page share (8 Dec). The project's own pictures keep
+   their own colours; they sit on the paper like prints, with a hairline edge. */
+
+.lede {
+  font-size: 1.12em;
+}
+.meta {
+  margin: 0 0 calc(8 * var(--u));
+  opacity: 0.7;
+}
+
+.quote {
+  margin: calc(28 * var(--u)) 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(26 * var(--u));
+  line-height: 1.15;
+}
+
+/* The page's own grey placeholder box is undone: real pictures size themselves */
+.figure.figure {
+  display: block;
+  aspect-ratio: auto;
+  background: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: calc(20 * var(--u));
+  align-items: start;
+}
+.row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wide img {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-fixed) 12%, transparent);
+}
+
+/* Phone screens: their own rounded corners and a soft lift off the paper */
+.phones .row {
+  padding: 0 calc(24 * var(--u));
+}
+.phones img,
+.cover img {
+  border-radius: 7%/3.3%;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink-fixed) 10%, transparent),
+    0 calc(6 * var(--u)) calc(18 * var(--u)) color-mix(in srgb, var(--ink-fixed) 14%, transparent);
+}
+
+.caption {
+  margin-top: calc(12 * var(--u));
+  opacity: 0.75;
+}
+
+.cover {
+  gap: calc(10 * var(--u));
+  padding: calc(14 * var(--u)) calc(18 * var(--u));
+  background: color-mix(in srgb, var(--ink-fixed) 6%, transparent);
+}

@@ -565,3 +565,8 @@
   opacity: 1;
   transition: opacity 0.35s linear calc(var(--dur-open-a) + var(--dur-open-b));
 }
+
+/* The case study's first screens as its cover (8 Dec) */
+.coverRow {
+  margin-bottom: calc(8 * var(--u));
+}

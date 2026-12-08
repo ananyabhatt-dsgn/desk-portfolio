@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-content.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-content.mjs",
     "build": "next build",
     "start": "next start",
     "shots": "node scripts/screenshots.mjs",
@@ -14,7 +16,8 @@
     "make:share": "node scripts/make-share-image.mjs",
     "make:webp": "node scripts/make-webp.mjs",
     "cut:highlighters": "node scripts/cut-highlighters.mjs",
-    "make:shadows": "node scripts/make-shadows.mjs"
+    "make:shadows": "node scripts/make-shadows.mjs",
+    "content": "node scripts/build-content.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

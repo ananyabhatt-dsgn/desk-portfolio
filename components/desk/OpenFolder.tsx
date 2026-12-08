@@ -4,7 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import FolderStamp from "./FolderStamp";
 import { uiUnit } from "@/lib/viewport";
-import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
+import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type CaseStudy, type FolderContent } from "./folderContent";
+import { CoverRow } from "./CaseStudyBody";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
@@ -256,6 +257,7 @@ export default function OpenFolder({
         <ReadingView
           label={`${content.pageLabel} ${String(active + 1).padStart(2, "0")}`}
           title={items[active]}
+          page={content.pages[active]}
           closing={reading === "closing"}
           previewRect={previewRect}
           onClose={closeReading}
@@ -384,6 +386,7 @@ function RightPanel({ content, active, onRead }: { content: FolderContent; activ
           key={active}
           label={`${content.pageLabel} ${String(active + 1).padStart(2, "0")}`}
           title={content.items[active]}
+          page={content.pages[active]}
           onRead={onRead}
         />
       ) : (
@@ -398,7 +401,7 @@ function RightPanel({ content, active, onRead }: { content: FolderContent; activ
 
 // The case study intro at reduced size; scrolls inside the page. A click (or Enter)
 // opens it full screen.
-function PreviewPage({ label, title, onRead }: { label: string; title: string; onRead: () => void }) {
+function PreviewPage({ label, title, page, onRead }: { label: string; title: string; page: CaseStudy; onRead: () => void }) {
   const [scrolling, setScrolling] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -427,15 +430,19 @@ function PreviewPage({ label, title, onRead }: { label: string; title: string; o
     >
       <p className={styles.small}>{label}</p>
       <h3 className={styles.pageTitle}>{title}</h3>
-      <div className={styles.coverImage}>
-        <span className={styles.small}>Cover image TBD</span>
-      </div>
+      {page.cover?.length ? (
+        <CoverRow page={page} className={styles.coverRow} />
+      ) : (
+        <div className={styles.coverImage}>
+          <span className={styles.small}>Cover image TBD</span>
+        </div>
+      )}
       <h4 className={styles.section}>Problem</h4>
-      <p className={styles.body}>TBD. A sentence or two on the problem.</p>
+      <p className={styles.body}>{page.problem ?? "TBD."}</p>
       <h4 className={styles.section}>My role</h4>
-      <p className={styles.body}>TBD.</p>
+      <p className={styles.body}>{page.role ?? "TBD."}</p>
       <h4 className={styles.section}>Outcome</h4>
-      <p className={styles.body}>TBD, in one line.</p>
+      <p className={styles.body}>{page.outcome ?? "TBD."}</p>
       <p className={styles.readOn}>Read the case study</p>
     </article>
   );

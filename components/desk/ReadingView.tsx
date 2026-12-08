@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { CASE_STUDY, CASE_STUDY_LEDE } from "./folderContent";
+import type { CaseStudy } from "./folderContent";
+import CaseStudyBody from "./CaseStudyBody";
 import PillButton from "./PillButton";
 import { CloseButton, Settings } from "./ViewControls";
 import styles from "./ReadingView.module.css";
@@ -17,6 +18,7 @@ import styles from "./ReadingView.module.css";
 export default function ReadingView({
   label,
   title,
+  page,
   closing,
   previewRect,
   onClose,
@@ -25,6 +27,7 @@ export default function ReadingView({
 }: {
   label: string;
   title: string;
+  page: CaseStudy;
   closing: boolean;
   previewRect: () => DOMRect | null; // where the preview page sits, to grow from and shrink back to
   onClose: () => void;
@@ -101,23 +104,7 @@ export default function ReadingView({
           <div key={title} className={`${styles.content} ${swapped ? styles.swapped : ""}`}>
             <p className={styles.small}>{label}</p>
             <h1 className={styles.title}>{title}</h1>
-            <p className={styles.lede}>{CASE_STUDY_LEDE}</p>
-            {CASE_STUDY.map((block, n) =>
-              "image" in block ? (
-                <figure key={n} className={styles.figure}>
-                  <span className={styles.small}>{block.image}</span>
-                </figure>
-              ) : (
-                <section key={n}>
-                  <h2 className={styles.heading}>{block.heading}</h2>
-                  {block.paragraphs.map((p) => (
-                    <p key={p} className={styles.body}>
-                      {p}
-                    </p>
-                  ))}
-                </section>
-              ),
-            )}
+            <CaseStudyBody page={page} c={styles} />
           </div>
         </article>
       </div>

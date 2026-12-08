@@ -2,7 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FOLDERS } from "./FolderStack";
-import { CASE_STUDY, CASE_STUDY_LEDE, CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
+import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
+import CaseStudyBody from "./CaseStudyBody";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import { Settings } from "./ViewControls";
@@ -188,23 +189,7 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
           {content.pageLabel} {two(active)}
         </p>
         <h1 className={styles.title}>{content.items[active]}</h1>
-        <p className={styles.body}>{CASE_STUDY_LEDE}</p>
-        {CASE_STUDY.map((block, n) =>
-          "image" in block ? (
-            <figure key={n} className={styles.figure}>
-              <span className={styles.small}>{block.image}</span>
-            </figure>
-          ) : (
-            <section key={n}>
-              <h2 className={styles.heading}>{block.heading}</h2>
-              {block.paragraphs.map((p) => (
-                <p key={p} className={styles.body}>
-                  {p}
-                </p>
-              ))}
-            </section>
-          ),
-        )}
+        <CaseStudyBody page={content.pages[active]} c={styles} />
       </>
     );
   }

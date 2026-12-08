@@ -1,0 +1,66 @@
+// The case studies and Half baked pages (8 Dec): one folder per page in content/, read here
+// and turned into lib/content.generated.json plus web images in public/content/. Runs on its
+// own before `npm run dev` and `npm run build`, so adding a page is adding a folder.
+//
+// content/projects/01-ims/case-study.md   (the number sets the order in the index)
+// content/projects/01-ims/images/...      (png or jpg; made into webp here)
+//
+// case-study.md: "key: value" lines (title, lede, meta, cover, problem, role, outcome),
+// then a line "---", then the page:
+//   ## Heading
+//   A paragraph (blank lines between paragraphs)
+//   > A quote, set larger
+//   ![Caption](image.png)                     one wide image
+//   ![Caption](one.png two.png three.png)     phone screens side by side
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import sharp from "sharp";
+
+const root = new URL("../", import.meta.url).pathname;
+const SECTIONS = { projects: "projects", "half-baked": "halfBaked" };
+const out = { projects: [], halfBaked: [] };
+
+async function image(dir, file, pub) {
+  const src = `${dir}/images/${file}`;
+  if (!existsSync(src)) throw new Error(`missing image ${src}`);
+  const name = file.replace(/\.(png|jpe?g)$/i, ".webp");
+  const dest = `${root}public${pub}/${name}`;
+  const meta = await sharp(src).metadata();
+  const width = Math.min(meta.width, 1600);
+  if (!existsSync(dest) || statSync(dest).mtimeMs < statSync(src).mtimeMs) {
+    await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: 86 }).toFile(dest);
+  }
+  return { src: `${pub}/${name}`, w: width, h: Math.round((meta.height * width) / meta.width) };
+}
+
+for (const [folder, key] of Object.entries(SECTIONS)) {
+  const base = `${root}content/${folder}`;
+  if (!existsSync(base)) continue;
+  for (const entry of readdirSync(base).filter((d) => /^\d+-/.test(d)).sort()) {
+    const dir = `${base}/${entry}`;
+    const slug = entry.replace(/^\d+-/, "");
+    const pub = `/content/${folder}/${slug}`;
+    mkdirSync(`${root}public${pub}`, { recursive: true });
+    const [head, body = ""] = readFileSync(`${dir}/case-study.md`, "utf8").split(/^---$/m);
+    const page = { slug };
+    for (const line of head.split("\n")) {
+      const m = line.match(/^(\w+):\s*(.*)$/);
+      if (m) page[m[1]] = m[2].trim();
+    }
+    if (page.cover) page.cover = await Promise.all(page.cover.split(/\s+/).map((f) => image(dir, f, pub)));
+    page.blocks = [];
+    for (const chunk of body.split(/\n\s*\n/).map((c) => c.trim()).filter(Boolean)) {
+      const img = chunk.match(/^!\[(.*)\]\((.+)\)$/s);
+      if (chunk.startsWith("## ")) page.blocks.push({ kind: "heading", text: chunk.slice(3).trim() });
+      else if (chunk.startsWith("> ")) page.blocks.push({ kind: "quote", text: chunk.slice(2).trim() });
+      else if (img) {
+        const files = img[2].trim().split(/\s+/);
+        const images = await Promise.all(files.map((f) => image(dir, f, pub)));
+        page.blocks.push({ kind: files.length > 1 ? "phones" : "image", caption: img[1].trim(), images });
+      } else page.blocks.push({ kind: "p", text: chunk.replace(/\s*\n\s*/g, " ") });
+    }
+    out[key].push(page);
+  }
+}
+
+writeFileSync(`${root}lib/content.generated.json`, JSON.stringify(out, null, 1) + "\n");
+console.log(`content: ${out.projects.length} projects, ${out.halfBaked.length} half baked`);

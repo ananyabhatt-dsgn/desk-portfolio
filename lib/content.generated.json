@@ -1,0 +1,409 @@
+{
+ "projects": [
+  {
+   "slug": "ims",
+   "title": "ims, insurance made simple",
+   "lede": "A guide that explains your own health policy at the moments you can still act on it.",
+   "meta": "Semester project, M.Des Interaction Design · November 2026",
+   "cover": [
+    {
+     "src": "/content/projects/ims/b1-home.webp",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "src": "/content/projects/ims/c1-declared.webp",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "src": "/content/projects/ims/d2-answer.webp",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "problem": "About ₹22 of every ₹100 claimed in Indian health insurance is cut or rejected, often over clauses people never knew were in their policy.",
+   "role": "Solo: research, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
+   "outcome": "A coverage question answered in 3 taps instead of 7 steps, in plain words at a grade 4 reading level.",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "The problem"
+    },
+    {
+     "kind": "p",
+     "text": "Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand."
+    },
+    {
+     "kind": "p",
+     "text": "Most people meet them for the first time at the hospital, when it is too late to act."
+    },
+    {
+     "kind": "p",
+     "text": "In FY 2023-24, about ₹22 of every ₹100 claimed was cut or rejected. In one platform's analysis of about 2 lakh claims, two-thirds of rejections came down to people not knowing what their policy said: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended."
+    },
+    {
+     "kind": "image",
+     "caption": "Where ₹1.17 lakh crore of health claims went in FY 2023-24. Sources: IRDAI Annual Report 2023-24, Lok Sabha reply (Feb 2025), Council for Insurance Ombudsmen.",
+     "images": [
+      {
+       "src": "/content/projects/ims/03-evidence.webp",
+       "w": 1600,
+       "h": 650
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Feeling sure, and being sure"
+    },
+    {
+     "kind": "p",
+     "text": "People often feel they understand their policy. When tested, far fewer do. These are different studies, places and people, so not a direct comparison. Together, they are why this project tests understanding instead of asking about it."
+    },
+    {
+     "kind": "image",
+     "caption": "86% said they understood their policy (CAG Chennai survey, 2022). 14% could explain four basic terms when tested (Loewenstein et al., 2013).",
+     "images": [
+      {
+       "src": "/content/projects/ims/06-saydo.webp",
+       "w": 1600,
+       "h": 617
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Simpler documents haven't fixed it"
+    },
+    {
+     "kind": "p",
+     "text": "India, the US, the EU and the UK all require a simplified summary of the policy. People still misread their cover."
+    },
+    {
+     "kind": "p",
+     "text": "In India, existing tools help at buying and at claiming, rarely in between. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay."
+    },
+    {
+     "kind": "image",
+     "caption": "Who helps at each stage, mapped from each company's public pages (24 Nov 2026).",
+     "images": [
+      {
+       "src": "/content/projects/ims/10-competitive.webp",
+       "w": 1600,
+       "h": 658
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "The problem, redefined"
+    },
+    {
+     "kind": "p",
+     "text": "The wording wasn't the main problem; timing was. Claims are lost on things that happen months after the policy is read, if it is read at all."
+    },
+    {
+     "kind": "quote",
+     "text": "Help today explains the policy, not the person, and arrives after the moment to act has passed."
+    },
+    {
+     "kind": "quote",
+     "text": "How might we help families understand what their health policy means for them, at the moments when they can still act on it?"
+    },
+    {
+     "kind": "image",
+     "caption": "An example journey: a family with a policy bought through an agent. Thoughts and feelings are illustrative, drawn from desk research and public stories.",
+     "images": [
+      {
+       "src": "/content/projects/ims/14-journey.webp",
+       "w": 1600,
+       "h": 583
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Four moments"
+    },
+    {
+     "kind": "p",
+     "text": "The same policy, brought into focus at the four points where things most often go wrong and there is still time to act: when the policy arrives, while living with it, at the hospital, and after discharge."
+    },
+    {
+     "kind": "p",
+     "text": "Five features cover them: a disclosure check, a family cover timeline, hospital mode, a before-you-file check, and \"Am I covered if…?\", which ties the other four together."
+    },
+    {
+     "kind": "p",
+     "text": "Three guardrails shaped every screen. Explain, never recommend, because IRDAI rules don't allow advice on which policy to buy. Your data, your consent, under the DPDP Act. And mobile first: it has to work at the hospital desk."
+    },
+    {
+     "kind": "image",
+     "caption": "The four moments, and what the guide does at each.",
+     "images": [
+      {
+       "src": "/content/projects/ims/21-moments.webp",
+       "w": 1600,
+       "h": 633
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "How the app is organised"
+    },
+    {
+     "kind": "p",
+     "text": "Setup runs once. Then four tabs, each a short tree of screens. The Hospital tab follows one stay from admission to after discharge."
+    },
+    {
+     "kind": "image",
+     "caption": "Information architecture.",
+     "images": [
+      {
+       "src": "/content/projects/ims/22-ia.webp",
+       "w": 1600,
+       "h": 550
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Calm until it matters"
+    },
+    {
+     "kind": "p",
+     "text": "The soft corner colour is the policy's weather: lilac when nothing is due, peach as a deadline nears, and none at all at the hospital, where the type gets larger and only one decision shows at a time."
+    },
+    {
+     "kind": "p",
+     "text": "Every track and bar is drawn to scale: solid for time gone, dashed for time left, a dot for today. Cobalt is for the brand and for actions; burnt orange only for risk and for what you pay, and risk is never shown by colour alone."
+    },
+    {
+     "kind": "image",
+     "caption": "The design system: three states of the policy's weather, type, colour and the core cards.",
+     "images": [
+      {
+       "src": "/content/projects/ims/27-system.webp",
+       "w": 1600,
+       "h": 675
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Moment 1: the first 30 days"
+    },
+    {
+     "kind": "p",
+     "text": "The screens follow a sample family: the Kulkarnis from Pune, on one ₹5 lakh family policy."
+    },
+    {
+     "kind": "p",
+     "text": "Rohan's asthma was left off his proposal form. The app finds the mismatch and drafts the correction while the 30-day free-look is still open."
+    },
+    {
+     "kind": "phones",
+     "caption": "Home shows one deadline on a true-scale track. What was declared is checked against the form, and the letter is drafted before the window closes.",
+     "images": [
+      {
+       "src": "/content/projects/ims/b1-home.webp",
+       "w": 390,
+       "h": 844
+      },
+      {
+       "src": "/content/projects/ims/c1-declared.webp",
+       "w": 390,
+       "h": 844
+      },
+      {
+       "src": "/content/projects/ims/c2-correction.webp",
+       "w": 390,
+       "h": 844
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Am I covered if…?"
+    },
+    {
+     "kind": "p",
+     "text": "Questions are answered from your own policy, with the clause next to the answer."
+    },
+    {
+     "kind": "p",
+     "text": "AI reads the policy once and you confirm each detail. After that, every answer is calculated from those details, not generated, so it can always show its clause and its arithmetic. If the policy doesn't say, Ask says so."
+    },
+    {
+     "kind": "phones",
+     "caption": "A verdict with the wait on a true-scale track, the plain words above the original clause, and each person's timeline of when cover begins.",
+     "images": [
+      {
+       "src": "/content/projects/ims/d2-answer.webp",
+       "w": 390,
+       "h": 844
+      },
+      {
+       "src": "/content/projects/ims/d3-clause.webp",
+       "w": 390,
+       "h": 844
+      },
+      {
+       "src": "/content/projects/ims/f2-mummy.webp",
+       "w": 390,
+       "h": 844
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Moment 3: at the hospital"
+    },
+    {
+     "kind": "p",
+     "text": "Hospital mode drops the colour, enlarges the type and shows one decision at a time. In an emergency, the deadline to tell the insurer counts down in hours, with the call one tap away."
+    },
+    {
+     "kind": "phones",
+     "caption": "The emergency checklist, what each room really costs under the cap, and the bill broken down so it adds up.",
+     "images": [
+      {
+       "src": "/content/projects/ims/g3-emergency.webp",
+       "w": 390,
+       "h": 844
+      },
+      {
+       "src": "/content/projects/ims/g6-room.webp",
+       "w": 390,
+       "h": 844
+      },
+      {
+       "src": "/content/projects/ims/g7-share.webp",
+       "w": 390,
+       "h": 844
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Before and after"
+    },
+    {
+     "kind": "p",
+     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes 7 steps across two documents and a date calculation with the policy, and 3 taps with ims. The plain version of three key clauses reads at grade 4, against grade 14.5 for the originals."
+    },
+    {
+     "kind": "p",
+     "text": "These are my own self-checks. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
+    },
+    {
+     "kind": "image",
+     "caption": "Measured so far, and what the user test will add.",
+     "images": [
+      {
+       "src": "/content/projects/ims/31-validation.webp",
+       "w": 1600,
+       "h": 625
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "What I learned"
+    },
+    {
+     "kind": "p",
+     "text": "The wording wasn't the main problem; timing was."
+    },
+    {
+     "kind": "p",
+     "text": "I would test the plain-language answers with policyholders earlier, before building the screens around them."
+    },
+    {
+     "kind": "p",
+     "text": "Stressful moments need fewer choices, larger type and the next step first. Decoration had to earn its place, so every chart here is to scale."
+    }
+   ]
+  },
+  {
+   "slug": "mool-pachaan",
+   "title": "Mool Pachaan",
+   "lede": "TBD. One or two sentences that say what this project is and why it matters.",
+   "meta": "TBD",
+   "problem": "TBD. A sentence or two on the problem.",
+   "role": "TBD.",
+   "outcome": "TBD, in one line.",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Overview"
+    },
+    {
+     "kind": "p",
+     "text": "TBD. This page is waiting for its content."
+    }
+   ]
+  },
+  {
+   "slug": "sip-pause",
+   "title": "SIP pause",
+   "lede": "TBD. One or two sentences that say what this project is and why it matters.",
+   "meta": "TBD",
+   "problem": "TBD. A sentence or two on the problem.",
+   "role": "Group project, with classmates. TBD: my exact part.",
+   "outcome": "TBD, in one line.",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Overview"
+    },
+    {
+     "kind": "p",
+     "text": "TBD. This page is waiting for its content."
+    }
+   ]
+  }
+ ],
+ "halfBaked": [
+  {
+   "slug": "brew",
+   "title": "Brew coffee rebranding",
+   "lede": "TBD. One or two sentences that say what this project is and why it matters.",
+   "meta": "TBD",
+   "problem": "TBD. A sentence or two on the problem.",
+   "role": "TBD.",
+   "outcome": "TBD, in one line.",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Overview"
+    },
+    {
+     "kind": "p",
+     "text": "TBD. This page is waiting for its content."
+    }
+   ]
+  },
+  {
+   "slug": "pickle-picker",
+   "title": "Pickle picker spoon",
+   "lede": "TBD. One or two sentences that say what this project is and why it matters.",
+   "meta": "TBD",
+   "problem": "TBD. A sentence or two on the problem.",
+   "role": "TBD.",
+   "outcome": "TBD, in one line.",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Overview"
+    },
+    {
+     "kind": "p",
+     "text": "TBD. This page is waiting for its content."
+    }
+   ]
+  }
+ ]
+}
