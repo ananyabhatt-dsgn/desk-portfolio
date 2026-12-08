@@ -9,9 +9,11 @@ batch shows.
 
 1. **Title and tension line.** `title` and `lede` in the file header. `meta` is the strip:
    project type, course, date, team.
-2. **Why it mattered to me.** Two or three lines, first person. Only Ananya writes this.
+2. **Why it mattered to me (optional).** Only when there is a real personal story, like
+   Mool Pachaan's. Two or three lines, first person, written by Ananya. Skipped for ims (8 Dec).
 3. **It wasn't just me.** The evidence, with real counts and named sources.
-4. **In their own words.** One or two real quotes (`>`), with where they came from.
+4. **In their own words.** One or two real quotes (`>`); one line saying where they came
+   from is enough, no label on each quote.
 5. **How it looks today.** The current state, competitors, or how others do it.
 6. **Turning point.** One `>>` line: the problem, redefined. One per case study. The site
    shows it as the same large block in every case study.
@@ -33,7 +35,7 @@ batch shows.
 
 ## Per project
 
-- **ims:** follows the spine (8 Dec). Still needs section 2 from Ananya.
+- **ims:** follows the spine (8 Dec), without section 2. Solo, over 2 months.
 - **Mool Pachaan:** the deck already follows it almost slide for slide (Figma Slides
   XiPW69bC9MhPrFUvM4qxA7). Turning point: "The gap is not cultural absence. The gap is
   representation." Has its own limits slide and closing line.

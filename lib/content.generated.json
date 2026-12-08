@@ -4,7 +4,7 @@
    "slug": "ims",
    "title": "ims, insurance made simple",
    "lede": "A guide that explains your own health policy at the moments you can still act on it.",
-   "meta": "Semester project, M.Des Interaction Design · November 2026 · Solo",
+   "meta": "Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026",
    "cover": [
     {
      "src": "/content/projects/ims/b1-home.webp",
@@ -26,14 +26,6 @@
    "role": "Solo: research, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
    "outcome": "A coverage question answered in 3 taps instead of 7 steps, in plain words at a grade 4 reading level.",
    "blocks": [
-    {
-     "kind": "heading",
-     "text": "Why this mattered to me"
-    },
-    {
-     "kind": "p",
-     "text": "TBD: two or three lines, in your own words, on why you chose this problem."
-    },
     {
      "kind": "heading",
      "text": "It isn't just a few unlucky families"

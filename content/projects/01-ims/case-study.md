@@ -1,16 +1,12 @@
 title: ims, insurance made simple
 lede: A guide that explains your own health policy at the moments you can still act on it.
-meta: Semester project, M.Des Interaction Design · November 2026 · Solo
+meta: Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026
 cover: b1-home.png c1-declared.png d2-answer.png
 problem: About ₹22 of every ₹100 claimed in Indian health insurance is cut or rejected, often over clauses people never knew were in their policy.
 role: Solo: research, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.
 outcome: A coverage question answered in 3 taps instead of 7 steps, in plain words at a grade 4 reading level.
 
 ---
-
-## Why this mattered to me
-
-TBD: two or three lines, in your own words, on why you chose this problem.
 
 ## It isn't just a few unlucky families
 
