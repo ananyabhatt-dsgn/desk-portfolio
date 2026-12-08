@@ -112,5 +112,12 @@ then a first look at the model, closed, on its own. No full renders yet.
 - The front cover is its own part (with the stickers on it), ready to open about the spiral.
 - For the room: sketchbook_model.build(collection) returns the "sketchbook" empty, middle of
   the book, on the desk; scale it by 19.4 (room units a metre) and place it from the layout file.
-- Still to do: the open book and page turn, the hover corner lift, its place in the room (main
-  chat), the page artworks (TBD, her drawings).
+- Open and turning (8 Dec): pose(root, turned, turning, t) lays it open at any moment. Each
+  leaf turns about the coil and rides half a loop along it (as real spiral pages do); a turning
+  sheet bends like paper, its free edge lagging. Turned pages lie blank on the left. Sheets:
+  docs/sketchbook-concept/model-open.jpg and page-turn-test.webp (a rough test at 12 frames a
+  second, the first step of deciding film or live code for the page turn, brief question 5).
+- The drawings: assets-source/sketchbook-pages/placeholder-1..5.png (TBD: her drawings, one
+  picture each, A5 portrait, 902 x 1280 or larger, go in their place).
+- Still to do: the hover corner lift, its place in the room and the room's light (main chat),
+  film or live code for the page turn, her drawings.

@@ -1,23 +1,31 @@
 """The sketchbook (8 Dec, approved by Ananya: matte black, sticker layout C).
 
-An A5 spiral sketchbook built at real size, in metres: matte black board covers, about thirty
-sheets of smooth, thick drawing paper, a steel spiral through punched holes on the left, and
-her four "made by a human" pictures as die-cut vinyl stickers on the front cover, placed as in
-the approved concept (docs/sketchbook-concept, layout C).
+An A5 spiral sketchbook built at real size, in metres: matte black board covers, thirty sheets
+of smooth, thick drawing paper, a steel spiral through punched holes on the left, and her four
+"made by a human" pictures as die-cut vinyl stickers on the front cover, placed as in the
+approved concept (docs/sketchbook-concept, layout C). Each drawing fills a right-hand page
+(assets-source/sketchbook-pages: placeholders until her drawings come, TBD); the backs of the
+sheets, the left pages once turned, stay blank.
 
-Parts (all children of the empty "sketchbook", whose origin is the book's middle, on the desk):
-  sketchbook-cover       front board (its own object, so it can open about the spiral)
-  sketchbook-pages       the sheets, joined
-  sketchbook-back        back board
-  sketchbook-wire        the spiral
-  sketchbook-sticker-*   the four stickers, children of the front cover
+Parts (all children of the empty "sketchbook", whose origin is the closed book's middle, on the desk):
+  sketchbook-cover        front board, leaf 0, with the four sketchbook-sticker-* on it
+  sketchbook-sheet-01..30 the sheets, leaves 1 to 30 (01 is the first page under the cover)
+  sketchbook-back         back board
+  sketchbook-wire         the spiral
+
+Opening and turning: pose(root, turned, turning, t). Every leaf turns about the coil (riding
+half a loop along it, as real spiral pages do); a turning sheet bends like paper, its free edge
+lagging. The book rests on its coil, so the spine sits a few millimetres up, open or closed.
 
 Use from the room:  import sketchbook_model; root = sketchbook_model.build(collection)
-then place and scale the root (the room is 19.4 units a metre, as minimal_lamp.UNITS).
+then place and scale the root (the room is 19.4 units a metre, as minimal_lamp.UNITS), and
+pose(root, ...) for each picture or film frame.
 
-Run on its own (builds it, saves assets-source/models/sketchbook/sketchbook.blend and, with
-PREVIEW=1, renders a few first-look stills of it alone into .../sketchbook/preview/):
+Run on its own (builds it, saves assets-source/models/sketchbook/sketchbook.blend):
   Blender -b --disable-autoexec -P scripts/sketchbook_model.py
+  PREVIEW=1     first-look stills of it closed, alone   (.../sketchbook/preview/)
+  PREVIEW=open  open stills: cover turning, open, a page turning, a later spread
+  PREVIEW=film  a short test: the cover opens, one page turns (.../preview/film/)
 """
 import math
 import os
@@ -30,6 +38,7 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
 STICKERS = ROOT / "assets-source" / "stickers" / "sketchbook"
+PAGES = ROOT / "assets-source" / "sketchbook-pages"
 OUT = ROOT / "assets-source" / "models" / "sketchbook"
 
 MM = 0.001
@@ -94,6 +103,26 @@ def mat_paper():
     return m
 
 
+def mat_art(path):
+    """A drawing on a right-hand page, edge to edge. The page pictures carry the concept's paper
+    colour; this evens it to the model's paper so white areas match the page edge."""
+    m, b, nt = _principled(f"sketchbook-page-{Path(path).stem}")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(path), check_existing=True)
+    tex.interpolation = "Cubic"
+    tex.extension = "EXTEND"
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    nt.links.new(tex.outputs["Color"], mix.inputs["A"])
+    mix.inputs["B"].default_value = (0.935, 0.976, 1.03, 1)
+    nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.9
+    b.inputs["Specular IOR Level"].default_value = 0.25
+    return m
+
+
 def mat_wire():
     m, b, _ = _principled("sketchbook-wire")
     b.inputs["Base Color"].default_value = (0.6, 0.6, 0.62, 1)
@@ -119,6 +148,13 @@ def mat_sticker(name):
 
 
 # ---------- shapes ----------
+COIL_R = T / 2 + 2.4 * MM
+XC = HOLE_X - (COIL_R + math.sqrt(COIL_R ** 2 - (T / 2) ** 2)) / 2   # the coil's middle (book x)
+ZC = T / 2                                                           # ... and height
+LIFT = COIL_R - T / 2 + WIRE_D / 2     # on the desk the book rests on its coil: the spine sits this high
+CURL = 0.9                             # a turning sheet's free edge lags its spine by up to this (radians)
+
+
 def _outline(w, h, r, seg=6):
     """Rounded rectangle, corner at (0, 0), going round anticlockwise."""
     pts = []
@@ -129,8 +165,10 @@ def _outline(w, h, r, seg=6):
     return pts
 
 
-def _slab(name, thick, holes, material):
-    """A sheet or board: rounded rectangle, thick, with the punched holes."""
+def _slab(name, thick, holes, materials, cuts=0.0):
+    """A sheet or board: rounded rectangle, thick, with the punched holes. A sheet gets lines
+    across it every `cuts` metres, so it can bend as it turns. Faces facing up take the second
+    material (a sheet's drawing), the rest the first."""
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
     verts = [bm.verts.new((x, y, 0)) for x, y in _outline(W, H, CORNER_R)]
@@ -140,6 +178,11 @@ def _slab(name, thick, holes, material):
     for v in top:
         v.co.z = thick
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if cuts:
+        x = cuts
+        while x < W - cuts / 2:
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(x, 0, 0), plane_no=(1, 0, 0))
+            x += cuts
     bm.to_mesh(me)
     bm.free()
     ob = bpy.data.objects.new(name, me)
@@ -152,10 +195,16 @@ def _slab(name, thick, holes, material):
     with bpy.context.temp_override(object=ob, active_object=ob):
         bpy.ops.object.modifier_apply(modifier="holes")
     # the hole cut leaves an empty material slot first: clear it, or the faces render plain white
-    ob.data.materials.clear()
-    ob.data.materials.append(material)
-    for p in ob.data.polygons:
-        p.material_index = 0
+    me = ob.data
+    me.materials.clear()
+    for m in materials:
+        me.materials.append(m)
+    for p in me.polygons:
+        p.material_index = 1 if (len(materials) > 1 and p.normal.z > 0.5) else 0
+    uv = me.uv_layers.new(name="page")
+    for lp in me.loops:
+        co = me.vertices[lp.vertex_index].co
+        uv.data[lp.index].uv = (co.x / W, co.y / H)
     return ob
 
 
@@ -180,28 +229,22 @@ def _holes_cutter():
     return ob
 
 
-COIL_R = T / 2 + 2.4 * MM
-
-
 def _wire():
     """One continuous coil: round, centred just outside the spine, passing through every hole
-    (its outermost, upright part is at the holes), the ends tucked back in."""
-    r = COIL_R
+    (its outermost, upright part is at the holes), the cut ends by the spine."""
     ys = _hole_ys()
-    # the coil crosses the whole stack inside the hole: its x across the stack is centred on it
-    xc = HOLE_X - (r + math.sqrt(r * r - (T / 2) ** 2)) / 2
     cu = bpy.data.curves.new("sketchbook-wire", "CURVE")
     cu.dimensions = "3D"
     cu.bevel_depth = WIRE_D / 2
     cu.bevel_resolution = 5
     sp = cu.splines.new("POLY")
     steps = 72
-    a0, a1 = -math.pi * 0.55, (len(ys) - 1) * 2 * math.pi + math.pi * 0.55   # cut ends sit over the cover, by the spine
+    a0, a1 = -math.pi * 0.55, (len(ys) - 1) * 2 * math.pi + math.pi * 0.55
     n = int((a1 - a0) / (2 * math.pi) * steps)
     sp.points.add(n)
     for i in range(n + 1):
         a = a0 + (a1 - a0) * i / n
-        sp.points[i].co = (xc + r * math.cos(a), ys[0] + PITCH * a / (2 * math.pi), T / 2 + r * math.sin(a), 1)
+        sp.points[i].co = (XC + COIL_R * math.cos(a), ys[0] + PITCH * a / (2 * math.pi), ZC + COIL_R * math.sin(a), 1)
     ob = bpy.data.objects.new("sketchbook-wire", cu)
     bpy.context.scene.collection.objects.link(ob)
     return ob
@@ -227,34 +270,140 @@ def _sticker(name, left, top, width, turn, cover_top, k):
     return ob
 
 
-def build(collection=None, seed=8):
-    """Builds the closed sketchbook lying on z = 0, middle at the origin. Returns the root empty."""
+# ---------- turning: every leaf (the cover, then each sheet) turns about the coil ----------
+CENTRE = Matrix.Translation((-W / 2, -H / 2, 0))   # book coords (spine edge at x 0) to the root's
+_TILT = math.atan2(LIFT, W - XC)
+REST_R = Matrix.Translation((W, 0, 0)) @ Matrix.Rotation(_TILT, 4, "Y") @ Matrix.Translation((-W, 0, 0))
+_PL = 2 * XC - W   # the far edge of a turned leaf, lying on the left
+REST_L = Matrix.Translation((_PL, 0, 0)) @ Matrix.Rotation(-_TILT, 4, "Y") @ Matrix.Translation((-_PL, 0, 0))
+
+
+def _turn(angle):
+    """Turned by `angle` (0 lying right, pi lying left, over the top) about the coil. Riding the
+    coil round, a leaf also slides half a loop along the spine: that is why the turned pages of
+    a real spiral book sit a little higher than the ones still to turn."""
+    return (Matrix.Translation((0, PITCH / 2 * angle / math.pi, 0))
+            @ Matrix.Translation((XC, 0, ZC)) @ Matrix.Rotation(-angle, 4, "Y") @ Matrix.Translation((-XC, 0, -ZC)))
+
+
+def _ease(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def _base(ob):
+    return Matrix([ob["base"][i * 4:(i + 1) * 4] for i in range(4)])
+
+
+def _bend(ob, angle, curl):
+    """Bends a turning sheet like paper: rigid between the spine and its holes, then curving,
+    so its free edge lags behind. Arc length kept, so the sheet never stretches."""
+    flat = bpy.data.meshes[ob["flat"]]
+    me = ob.data
+    B = _base(ob)
+    Bi = B.inverted()
+    zi = B.translation.z
+    ca, sa = math.cos(angle), math.sin(angle)
+    px, pz = XC + (HOLE_X - XC) * ca - (zi - ZC) * sa, ZC + (HOLE_X - XC) * sa + (zi - ZC) * ca
+    smax = W - HOLE_X
+    k = curl / smax
+    shift = PITCH / 2 * angle / math.pi
+    for v, vf in zip(me.vertices, flat.vertices):
+        p = B @ vf.co
+        s, dz = p.x - HOLE_X, p.z - zi
+        if s <= 0 or k < 1e-6:
+            phi = angle
+            x, z = px + s * ca, pz + s * sa
+        else:
+            phi = angle - k * s
+            x = px + (sa - math.sin(phi)) / k
+            z = pz + (math.cos(phi) - ca) / k
+        x, z = x - dz * math.sin(phi), z + dz * math.cos(phi)
+        v.co = Bi @ Vector((x, p.y + shift, z))
+    me.update()
+
+
+def pose(root, turned=0, turning=None, t=0.0):
+    """Lays the book open: `turned` leaves lie on the left (0 closed; 1 the cover open on the
+    first drawing; k the cover and k-1 sheets). `turning`: the leaf part way over, t from 0
+    (still on the right) to 1 (laid left). The pages and stack stay as they are, so the room can
+    render any moment of opening and turning."""
+    for ob in root.children_recursive:
+        if "leaf" in ob:
+            k = ob["leaf"]
+            if k == turning:
+                e = _ease(t)
+                angle = math.pi * e
+            else:
+                angle = math.pi if k < turned else 0.0
+            if "flat" in ob:
+                if k == turning and 0 < angle < math.pi:
+                    _bend(ob, angle, CURL * math.sin(math.pi * e))
+                    m = Matrix.Translation((0, 0, LIFT)) @ _base(ob)
+                else:
+                    for v, vf in zip(ob.data.vertices, bpy.data.meshes[ob["flat"]].vertices):
+                        v.co = vf.co
+                    ob.data.update()
+                    m = _turn(angle) @ _base(ob)
+            else:
+                m = _turn(angle) @ _base(ob)
+            if angle <= 1e-6:
+                m = REST_R @ m
+            elif angle >= math.pi - 1e-6:
+                m = REST_L @ m
+            elif "flat" not in ob or k != turning:
+                m = Matrix.Translation((0, 0, LIFT)) @ m
+            ob.matrix_basis = CENTRE @ m
+        elif "base" in ob:   # the back board and the coil stay put
+            m = _base(ob)
+            ob.matrix_basis = CENTRE @ ((REST_R @ m) if ob.name.startswith("sketchbook-back") else Matrix.Translation((0, 0, LIFT)) @ m)
+
+
+def build(collection=None, seed=8, pages=None):
+    """Builds the sketchbook lying closed on z = 0, its middle at the origin. Returns the root
+    empty; pose(root, ...) opens it. `pages`: one picture per drawing, in order (each fills a
+    right-hand page); by default the placeholders in assets-source/sketchbook-pages (TBD)."""
     rnd = random.Random(seed)
     scene = bpy.context.scene
+    if pages is None:
+        pages = sorted(PAGES.glob("placeholder-*.png"))
     holes = _holes_cutter()
     paper, cover_m, wire_m = mat_paper(), mat_cover(), mat_wire()
+    root = bpy.data.objects.new("sketchbook", None)
+    scene.collection.objects.link(root)
+    parts = []
 
-    back = _slab("sketchbook-back", BOARD_T, holes, cover_m)
+    def keep(ob, base, leaf=None):
+        ob["base"] = [base[i][j] for i in range(4) for j in range(4)]
+        if leaf is not None:
+            ob["leaf"] = leaf
+        ob.parent = root
+        parts.append(ob)
 
-    sheet = _slab("sketchbook-sheet", SHEET_T, holes, paper)
-    sheets = []
-    for i in range(SHEETS):
-        o = sheet.copy()
-        o.data = sheet.data.copy()
+    back = _slab("sketchbook-back", BOARD_T, holes, [cover_m])
+    keep(back, Matrix.Identity(4))
+
+    sheet = _slab("sketchbook-sheet", SHEET_T, holes, [paper, paper], cuts=3.5 * MM)
+    flat = sheet.data
+    flat.name = "sketchbook-sheet-flat"
+    flat.use_fake_user = True
+    for k in range(1, SHEETS + 1):           # leaf 1 is the top sheet, the first page under the cover
+        o = bpy.data.objects.new(f"sketchbook-sheet-{k:02d}", flat.copy())
+        o.data.name = o.name
         scene.collection.objects.link(o)
+        if k <= len(pages):
+            o.data.materials[1] = mat_art(pages[k - 1])
+        o["flat"] = flat.name
         # a stack is never perfectly square: each sheet sits a fraction of a millimetre out,
         # so a few edges show beyond the covers at the right and bottom (approved 7 Dec)
-        o.location = (rnd.uniform(0.0, 0.9) * MM, -rnd.uniform(0.0, 0.9) * MM, BOARD_T + i * (SHEET_T + SHEET_GAP))
-        o.rotation_euler.z = math.radians(rnd.uniform(-0.12, 0.12))
-        sheets.append(o)
+        z = BOARD_T + (SHEETS - k) * (SHEET_T + SHEET_GAP)
+        base = (Matrix.Translation((rnd.uniform(0.0, 0.9) * MM, -rnd.uniform(0.0, 0.9) * MM, z))
+                @ Matrix.Rotation(math.radians(rnd.uniform(-0.12, 0.12)), 4, "Z"))
+        keep(o, base, leaf=k)
     bpy.data.objects.remove(sheet)
-    with bpy.context.temp_override(active_object=sheets[0], selected_editable_objects=sheets):
-        bpy.ops.object.join()
-    pages = sheets[0]
-    pages.name = pages.data.name = "sketchbook-pages"
 
-    cover = _slab("sketchbook-cover", BOARD_T, holes, cover_m)
-    cover.location.z = BOARD_T + STACK_T
+    cover = _slab("sketchbook-cover", BOARD_T, holes, [cover_m])
+    keep(cover, Matrix.Translation((0, 0, BOARD_T + STACK_T)), leaf=0)
     for ob in (back, cover):
         bev = ob.modifiers.new("soft edge", "BEVEL")
         bev.width = 0.25 * MM
@@ -263,38 +412,27 @@ def build(collection=None, seed=8):
 
     wire = _wire()
     wire.data.materials.append(wire_m)
-
+    keep(wire, Matrix.Identity(4))
     bpy.data.objects.remove(holes)
-    root = bpy.data.objects.new("sketchbook", None)
-    scene.collection.objects.link(root)
-    bpy.context.view_layer.update()   # so each part's matrix_world holds the place just given it
-    # the coil is rounder than the book is thick, so on the desk the book rests on the coil and
-    # its far edge: the spine side sits a hair higher (common sense, as a real one lies)
-    xc = HOLE_X - (COIL_R + math.sqrt(COIL_R ** 2 - (T / 2) ** 2)) / 2
-    lift = COIL_R - T / 2 + WIRE_D / 2
-    tilt = math.atan2(lift, W - xc)
-    rest = Matrix.Translation((W, 0, 0)) @ Matrix.Rotation(tilt, 4, "Y") @ Matrix.Translation((-W, 0, 0))
-    centre = Matrix.Translation((-W / 2, -H / 2, 0)) @ rest
-    for ob in (back, pages, cover, wire):
-        ob.matrix_world = centre @ ob.matrix_world
-        ob.parent = root
-        ob.matrix_parent_inverse = Matrix.Identity(4)
-    cover_top = BOARD_T + STACK_T + BOARD_T
+
+    pose(root, 0)
     bpy.context.view_layer.update()
+    cover_top = BOARD_T + STACK_T + BOARD_T
     for k, (name, left, top, width, turn) in enumerate(LAYOUT_C):
         st = _sticker(name, left, top, width, turn, cover_top, k)
-        st.matrix_world = centre @ st.matrix_world
+        st.matrix_world = root.matrix_world @ CENTRE @ REST_R @ st.matrix_world
         st.parent = cover
         st.matrix_parent_inverse = cover.matrix_world.inverted()
+    root["pages"] = len(pages)
     if collection is not None and collection != scene.collection:
-        for ob in [root, back, pages, cover, wire] + list(cover.children):
+        for ob in [root] + list(root.children_recursive):
             collection.objects.link(ob)
             scene.collection.objects.unlink(ob)
     return root
 
 
 # ---------- on its own: save it, and a first look ----------
-def _preview(root):
+def _setup():
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     try:
@@ -310,14 +448,11 @@ def _preview(root):
     scene.cycles.use_denoising = True
     scene.view_settings.view_transform = "Standard"   # as the room
     scene.view_settings.exposure = 0.6
-    scene.render.film_transparent = False
-
     world = bpy.data.worlds.new("first-look")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.62, 0.58, 0.52, 1)
     world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.55
     scene.world = world
-
     # a plain warm desk-coloured ground, so the book is judged on its own
     bpy.ops.mesh.primitive_plane_add(size=2.0)
     ground = bpy.context.active_object
@@ -325,50 +460,79 @@ def _preview(root):
     gb.inputs["Base Color"].default_value = (0.30, 0.17, 0.09, 1)
     gb.inputs["Roughness"].default_value = 0.6
     ground.data.materials.append(gm)
-
     # warm, soft sun from the lower right (as the room's window), soft-edged shadows
     sun_d = bpy.data.lights.new("sun", "SUN")
-    sun_d.energy = 4.2
+    sun_d.energy = 3.2
     sun_d.color = (1.0, 0.9, 0.74)
     sun_d.angle = math.radians(14)
     sun = bpy.data.objects.new("sun", sun_d)
     scene.collection.objects.link(sun)
     sun.rotation_euler = (math.radians(42), 0, math.radians(58))
 
-    root.rotation_euler.z = math.radians(-3)   # the slight turn it has in the concept
-    cams = {
-        "top": dict(ortho=0.27, loc=(0, 0, 1.0), rot=(0, 0, 0), res=(1000, 1100)),
-        "angle": dict(lens=60, loc=(0.36, -0.42, 0.30), look=(0.0, -0.005, 0.0), res=(1400, 1000)),
-        "spine": dict(lens=95, loc=(-0.17, -0.2, 0.11), look=(-0.07, -0.06, 0.004), res=(1400, 1000)),
-    }
+
+def _shoot(path, c):
+    scene = bpy.context.scene
+    cd = bpy.data.cameras.new("cam")
+    if "ortho" in c:
+        cd.type = "ORTHO"
+        cd.ortho_scale = c["ortho"]
+    else:
+        cd.lens = c["lens"]
+    cam = bpy.data.objects.new("cam", cd)
+    scene.collection.objects.link(cam)
+    cam.location = c["loc"]
+    if "look" in c:
+        d = Vector(c["look"]) - Vector(c["loc"])
+        cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    scene.camera = cam
+    scene.render.resolution_x, scene.render.resolution_y = c["res"]
+    scene.render.resolution_percentage = c.get("pct", 100)
+    scene.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(cam)
+
+
+def _preview(root, what):
+    _setup()
     out = OUT / "preview"
     out.mkdir(parents=True, exist_ok=True)
-    for name, c in cams.items():
-        cd = bpy.data.cameras.new(name)
-        if "ortho" in c:
-            cd.type = "ORTHO"
-            cd.ortho_scale = c["ortho"]
-        else:
-            cd.lens = c["lens"]
-        cam = bpy.data.objects.new(name, cd)
-        scene.collection.objects.link(cam)
-        cam.location = c["loc"]
-        if "look" in c:
-            d = Vector(c["look"]) - Vector(c["loc"])
-            cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-        else:
-            cam.rotation_euler = c["rot"]
-        scene.camera = cam
-        scene.render.resolution_x, scene.render.resolution_y = c["res"]
-        scene.render.filepath = str(out / f"{name}.png")
-        bpy.ops.render.render(write_still=True)
+    if what == "1":   # closed, at the slight turn it has in the concept
+        root.rotation_euler.z = math.radians(-3)
+        _shoot(out / "top.png", dict(ortho=0.27, loc=(0, 0, 1.0), res=(1000, 1100)))
+        _shoot(out / "angle.png", dict(lens=60, loc=(0.36, -0.42, 0.30), look=(0.0, -0.005, 0.0), res=(1400, 1000)))
+        _shoot(out / "spine.png", dict(lens=95, loc=(-0.17, -0.2, 0.11), look=(-0.07, -0.06, 0.004), res=(1400, 1000)))
+        return
+    # open: straight down on the spiral (as the site's open view), and at an angle
+    sx = XC - W / 2
+    top = dict(ortho=0.36, loc=(sx, 0.004, 1.0), res=(1400, 1000))
+    side = dict(lens=55, loc=(sx + 0.30, -0.46, 0.34), look=(sx, -0.01, 0.0), res=(1400, 1000))
+    if what == "open":
+        for name, args in (("cover-turning", dict(turned=0, turning=0, t=0.5)), ("open-1", dict(turned=1)),
+                           ("page-turning", dict(turned=1, turning=1, t=0.32)), ("open-3", dict(turned=3))):
+            pose(root, **args)
+            _shoot(out / f"{name}.png", top)
+            if name in ("open-1", "page-turning"):
+                _shoot(out / f"{name}-angle.png", side)
+    elif what == "film":   # a test: the cover opens, then one page turns (12 frames a second)
+        fdir = out / "film"
+        fdir.mkdir(exist_ok=True)
+        frames = [dict(turned=0)] * 3
+        frames += [dict(turned=0, turning=0, t=i / 8) for i in range(1, 8)] + [dict(turned=1)] * 5
+        frames += [dict(turned=1, turning=1, t=i / 8) for i in range(1, 8)] + [dict(turned=2)] * 5
+        small = dict(top, res=(840, 600))
+        for i, args in enumerate(frames):
+            pose(root, **args)
+            _shoot(fdir / f"{i:03d}.png", small)
 
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
     root = build()
     OUT.mkdir(parents=True, exist_ok=True)
-    if os.environ.get("PREVIEW") == "1":
-        _preview(root)
+    what = os.environ.get("PREVIEW")
+    if what:
+        _preview(root, what)
+        pose(root, 0)
+        root.rotation_euler.z = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "sketchbook.blend"))
     print("saved", OUT / "sketchbook.blend")
