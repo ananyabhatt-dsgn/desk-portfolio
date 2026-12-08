@@ -1,0 +1,126 @@
+/* The closed sketchbook on the desk: one A5 cover, 451 × 640 page px (× --u) */
+.closed {
+  position: absolute;
+  width: calc(451 * var(--u));
+  height: calc(640 * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+/* The lift every desk object has (guardrails Do 4): up and right on hover or focus,
+   settled onto its shadow when pressed. The shadow sits outside the turn, so it always
+   falls down and to the left. */
+.lift {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(var(--shadow-rest));
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    filter var(--dur-lift) var(--ease-lift);
+}
+.turn {
+  position: absolute;
+  inset: 0;
+}
+
+/* The top page, just under the cover: seen where the corner peels */
+.sheet {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(0.6 * var(--u)), calc(0.7 * var(--u)));
+  border-radius: calc(3.6 * var(--u));
+  background: var(--sb-paper);
+  box-shadow: 0 0 0 0.5px var(--sb-paper-edge);
+}
+
+/* The cover, with its top-right corner cut away as it peels (the same five points at rest,
+   so the cut grows smoothly) */
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(3.6 * var(--u));
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path var(--dur-lift) var(--ease-lift);
+}
+
+/* The peeled corner: the inside of the cover, curling up and back towards the middle */
+.flapWrap {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  pointer-events: none;
+  filter: drop-shadow(-1.5px 2.5px 2px color-mix(in srgb, var(--shadow-ink) 70%, transparent));
+}
+.flap {
+  position: absolute;
+  inset: 0;
+  /* matte black too, but curling up it catches the light from the top right along the fold */
+  background: linear-gradient(
+    45deg,
+    var(--sb-cover) 37%,
+    var(--sb-cover-edge) 45%,
+    color-mix(in srgb, var(--sb-cover-edge) 45%, var(--sb-paper)) 50%
+  );
+  clip-path: polygon(100% 0, 100% 0, 100% 0);
+  transition: clip-path var(--dur-lift) var(--ease-lift);
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: calc(3.6 * var(--u));
+  cursor: pointer;
+}
+.hit:focus-visible {
+  outline: none; /* no focus ring (1 Nov): focus shows as the same lift as hover */
+}
+
+/* Hover and keyboard focus: lift and peel */
+.closed:has(.hit:focus-visible) .lift {
+  transform: var(--lift-move);
+  filter: drop-shadow(var(--shadow-hover));
+}
+.closed:has(.hit:focus-visible) .face {
+  clip-path: polygon(0 0, calc(100% - 44 * var(--u)) 0, 100% calc(44 * var(--u)), 100% 100%, 0 100%);
+}
+.closed:has(.hit:focus-visible) .flap {
+  clip-path: polygon(0 0, 100% 100%, 38% 62%);
+}
+@media (hover: hover) {
+  .closed:has(.hit:hover) .lift {
+    transform: var(--lift-move);
+    filter: drop-shadow(var(--shadow-hover));
+  }
+  .closed:has(.hit:hover) .face {
+    clip-path: polygon(0 0, calc(100% - 44 * var(--u)) 0, 100% calc(44 * var(--u)), 100% 100%, 0 100%);
+  }
+  .closed:has(.hit:hover) .flap {
+    clip-path: polygon(0 0, 100% 100%, 38% 62%);
+  }
+}
+.closed:has(.hit:active) .lift {
+  transform: var(--press-move);
+  filter: drop-shadow(var(--shadow-pressed));
+}
+
+/* Reduced motion: the book doesn't move (the tokens drop the lift); the corner appears
+   with a short fade instead of curling */
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .flap {
+    transition: none;
+  }
+  .flapWrap {
+    opacity: 0;
+    transition: opacity 0.15s linear;
+  }
+  .closed:has(.hit:hover) .flapWrap,
+  .closed:has(.hit:focus-visible) .flapWrap {
+    opacity: 1;
+  }
+}

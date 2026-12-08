@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { sceneOffsetX, sceneOffsetY, sceneUnit, uiUnit } from "@/lib/viewport";
 import type { Artwork } from "./artworks";
-import Cover from "./Cover";
+import ClosedSketchbook from "./ClosedSketchbook";
 import OpenSketchbook, { type SketchbookControls, type SketchbookPose } from "./OpenSketchbook";
 import styles from "./SketchbookPreview.module.css";
 
@@ -57,15 +57,13 @@ export default function SketchbookPreview({ artworks }: { artworks: Artwork[] })
       <img className={`${styles.phone} render-day`} src="/render/bg-phone.webp" alt="" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={`${styles.phone} render-night`} src="/render/bg-phone-night.webp" alt="" />
-      <button
-        type="button"
+      <ClosedSketchbook
         className={styles.standin}
-        aria-label="Sketchbook"
-        onClick={doOpen}
-        style={{ "--x": SPOT.x, "--y": SPOT.y, "--r": `${SPOT.rot}deg`, visibility: open ? "hidden" : "visible" } as CSSProperties}
-      >
-        <Cover />
-      </button>
+        rot={SPOT.rot}
+        onOpen={doOpen}
+        hidden={open}
+        style={{ "--x": SPOT.x, "--y": SPOT.y } as CSSProperties}
+      />
       {open && <OpenSketchbook artworks={artworks} from={pose} closing={closing} onClose={doClose} onClosed={closed} controls={controls} />}
     </main>
   );

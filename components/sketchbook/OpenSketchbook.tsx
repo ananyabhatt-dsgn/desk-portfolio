@@ -370,7 +370,7 @@ export default function OpenSketchbook({
             <div className={styles.closeSpot} inert={shut}>
               <PillButton label="close sketchbook" name="Close sketchbook" arrow="left" anchor="start" onClick={onClose} />
             </div>
-            <div ref={book} className={styles.book} role="dialog" aria-label="Sketchbook" tabIndex={-1}>
+            <div ref={book} className={styles.book} role="dialog" aria-label="Sketchbook" tabIndex={-1} data-moving={moving ? "" : undefined}>
               {/* The pages under the top ones: their edges show a little (fixed thickness) */}
               <div className={styles.under} data-side="right" data-last={turned >= n || undefined} aria-hidden="true" />
               {leftPage >= 0 && <div className={styles.under} data-side="left" data-first={leftPage === 0 || undefined} aria-hidden="true" />}
@@ -386,6 +386,16 @@ export default function OpenSketchbook({
                   <img key={rightArt.slug} className={styles.art} src={rightArt.src} alt={artworkAlt(rightArt)} draggable={false} />
                 )}
               </div>
+
+              {/* Under the pointer, the corner of the page it would turn lifts a little */}
+              <div className={styles.cornerWrap} data-side="right" aria-hidden="true">
+                <div className={styles.corner} />
+              </div>
+              {leftPage >= 1 && (
+                <div className={styles.cornerWrap} data-side="left" aria-hidden="true">
+                  <div className={styles.corner} />
+                </div>
+              )}
 
               <canvas
                 ref={canvas}

@@ -161,9 +161,14 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
   with from = the closed book's centre on screen (px), its turn and its size against the
   open book; closing = true after onClose; unmount on onClosed.
 
+- Hover (8 Dec): components/sketchbook/ClosedSketchbook.tsx is the closed book on the
+  desk: the usual lift, and the cover's top-right corner curls up showing the white page
+  under it (keyboard focus too). It takes the room render as `face` once the main chat has
+  it; the curl is drawn in code over it. In the open book, hovering a page that can turn
+  curls its outer bottom corner.
+
 ## Still to do
 
-- The hover corner lift.
 - Its place in the room, the closed book's render and the room's light (main chat).
 - Where an artwork's title and text show (open: stored, not shown yet).
 - Her artworks.
