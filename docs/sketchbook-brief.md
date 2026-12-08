@@ -139,10 +139,29 @@ then a first look at the model, closed, on its own. No full renders yet.
 - Five placeholders now, marked TBD.
 - Where the text shows is still open: the left page is blank (7 Dec), so it is stored, not shown.
 
+## The open book in code (8 Dec, first build)
+
+- components/sketchbook/OpenSketchbook.tsx: the closed book flies from the desk to the
+  middle, the cover turns over the spiral, the book lies open on drawing 1. Click or drag
+  a page, or press the arrow keys, to turn; swipe on the phone. Esc, "close sketchbook" or
+  a click on the desk closes it: the left side turns back as one, then it flies home.
+- The turning page is drawn live on a canvas (leaf.ts): it bends like the Blender model's
+  paper (the cover board stays flat), each slice shaded by the light at the top right, and
+  casts a soft shadow. The spiral from above is drawn too (Coil.tsx), with the turned pages
+  half a hole higher, as on the model.
+- The light: the open folder's day and night light renders, multiplied over the pages.
+  Paper, cover, wire and timing are tokens (--sb-*, --dur-page-turn in app/tokens.css).
+- The pages come from /sketchbook/artworks.json, made from public/sketchbook/artworks
+  when the site is built. The phone shows the right-hand page with the spiral at its edge.
+- Reduced motion: no flight and no turning; the book and its pages fade.
+- Try it: /sketchbook-preview (only while developing), with a stand-in closed book.
+- For the main chat, to place it in the room: render <OpenSketchbook> like <OpenFolder>,
+  with from = the closed book's centre on screen (px), its turn and its size against the
+  open book; closing = true after onClose; unmount on onClosed.
+
 ## Still to do
 
-- The open book, pages, spiral from above and page turn, built live in code
-  (components/sketchbook/), its paper and light matched to the desk renders, day and night.
 - The hover corner lift.
-- Its place in the room and the room's light (main chat).
+- Its place in the room, the closed book's render and the room's light (main chat).
+- Where an artwork's title and text show (open: stored, not shown yet).
 - Her artworks.

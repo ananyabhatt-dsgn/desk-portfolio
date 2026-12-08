@@ -1,0 +1,290 @@
+/* The open sketchbook. Sizes are page px (× --u): one A5 page is 451 × 640. The box that
+   moves (.pos) is the right-hand page; the left page, the spiral and the turning page sit
+   round it. Like the open folder it lies 34px below the middle so "close sketchbook" can
+   hang above its top-left corner, and it is drawn in the open-view unit (--u-ui). */
+
+/* The visible desk while the book is open: a click on it closes the book */
+.catcher {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.layer {
+  --u: var(--u-ui, min(100vw / 1280, 100dvh / 800));
+  --open: translate(50vw, calc(50dvh + 34 * var(--u) * var(--fit))) rotate(0deg) scale(var(--fit));
+  --away: translate(50vw, calc(50dvh + 64 * var(--u) * var(--fit))) rotate(0deg) scale(calc(var(--fit) * 0.94));
+  --slide: calc((451 + 4.69) / 2 * var(--u)); /* the spiral ends in the middle of the screen */
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+/* The phone shows the right-hand page, with the spiral just in view at the left */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .layer {
+    --u: min((100vw - 32px) / 470, (100dvh - 220px) / 660);
+    --open: translate(50vw, calc(50dvh + 20 * var(--u))) rotate(0deg) scale(1);
+    --away: translate(50vw, calc(50dvh + 60 * var(--u))) rotate(0deg) scale(0.94);
+    --slide: calc(10 * var(--u));
+  }
+}
+
+/* Where the closed book lies on the desk (--from), or just below the middle, faded out */
+.pos {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(451 * var(--u));
+  height: calc(640 * var(--u));
+  transform-origin: 0 0;
+  transform: var(--from, var(--away)) translate(-50%, -50%);
+  opacity: 1;
+}
+.layer[data-from="none"] .pos {
+  opacity: 0;
+}
+.layer[data-state="fly"] .pos,
+.layer[data-state="opening"] .pos,
+.layer[data-state="open"] .pos,
+.layer[data-state="closing"] .pos {
+  transform: var(--open) translate(-50%, -50%);
+  opacity: 1;
+  transition:
+    transform var(--dur-open-a) var(--ease-open-a),
+    opacity 0.25s linear;
+}
+.layer[data-state="flyback"] .pos {
+  transition:
+    transform var(--dur-close-a) var(--ease-close-a),
+    opacity var(--dur-close-a) linear;
+}
+
+/* While the cover turns, the book slides right by half, so it ends centred on the spiral */
+.slide {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-close-b) var(--ease-close-b);
+}
+.layer[data-state="opening"] .slide,
+.layer[data-state="open"] .slide {
+  transform: translateX(var(--slide));
+  transition: transform var(--dur-open-b) var(--ease-open-b);
+}
+
+/* The book: one soft shadow from the light at the top right, harder while it travels */
+.book {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  filter: drop-shadow(var(--shadow-rest));
+  transition: filter var(--dur-close-a) var(--ease-close-a);
+}
+.layer[data-state="open"] .book {
+  filter: drop-shadow(var(--shadow-soft));
+  transition: filter var(--dur-open-b) var(--ease-open-b);
+}
+
+/* ---------- Pages ---------- */
+
+.page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(451 * var(--u));
+  height: calc(640 * var(--u));
+  border-radius: calc(3.6 * var(--u));
+  overflow: hidden;
+  background: var(--sb-paper);
+  box-shadow: 0 0 0 0.5px var(--sb-paper-edge);
+}
+.page[data-side="left"] {
+  left: calc((-4.69 - 451) * var(--u));
+  top: calc(-12.9 * var(--u));
+}
+.page[data-face="cover"],
+.page[data-face="back"] {
+  background: var(--sb-cover);
+  box-shadow: 0 0 0 0.5px var(--sb-cover-edge);
+}
+
+/* A drawing fills the whole page (8 Dec) */
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* The pages below the top one: two sheets and the black board, their edges just showing */
+.under {
+  position: absolute;
+  left: calc(0.9 * var(--u));
+  top: calc(1 * var(--u));
+  width: calc(451 * var(--u));
+  height: calc(640 * var(--u));
+  border-radius: calc(3.6 * var(--u));
+  background: var(--sb-paper);
+  box-shadow:
+    0 0 0 0.5px var(--sb-paper-edge),
+    calc(0.9 * var(--u)) calc(1 * var(--u)) 0 0 var(--sb-paper),
+    calc(0.9 * var(--u)) calc(1 * var(--u)) 0 0.5px var(--sb-paper-edge),
+    calc(2 * var(--u)) calc(2.2 * var(--u)) 0 0 var(--sb-cover);
+}
+.under[data-side="left"] {
+  left: calc((-4.69 - 451 - 0.9) * var(--u));
+  top: calc((-12.9 + 1) * var(--u));
+  box-shadow:
+    0 0 0 0.5px var(--sb-paper-edge),
+    calc(-0.9 * var(--u)) calc(1 * var(--u)) 0 0 var(--sb-paper),
+    calc(-0.9 * var(--u)) calc(1 * var(--u)) 0 0.5px var(--sb-paper-edge),
+    calc(-2 * var(--u)) calc(2.2 * var(--u)) 0 0 var(--sb-cover);
+}
+.under[data-last],
+.under[data-first] {
+  background: var(--sb-cover);
+  box-shadow: none;
+}
+
+/* ---------- Cover ---------- */
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background: var(--sb-cover);
+}
+.sticker {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  /* thin vinyl: the faintest shadow on its own edge */
+  filter: drop-shadow(-0.5px 0.8px 0.6px color-mix(in srgb, var(--shadow-ink) 45%, transparent));
+}
+
+/* ---------- The turning page, the spiral, the light ---------- */
+
+.canvas {
+  position: absolute; /* placed on BOX (geometry.ts) */
+  pointer-events: none;
+}
+
+.coil {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.light {
+  position: absolute;
+  width: calc(1096.6 * var(--u));
+  height: calc(680 * var(--u));
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.layer[data-state="open"] .light {
+  opacity: 1;
+  transition: opacity 0.35s linear;
+}
+
+/* ---------- Clicking, dragging, the keyboard ---------- */
+
+.hit {
+  position: absolute;
+  left: calc((-4.69 - 451) * var(--u));
+  top: calc(-12.9 * var(--u));
+  width: calc((451 * 2 + 4.69) * var(--u));
+  height: calc((640 + 12.9) * var(--u));
+  display: flex;
+  pointer-events: none;
+  touch-action: pan-y; /* a sideways swipe turns the page, an upright one still scrolls */
+}
+.layer[data-state="open"] .hit {
+  pointer-events: auto;
+}
+.hitLeft,
+.hitRight {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hitLeft:disabled,
+.hitRight:disabled {
+  cursor: default;
+}
+.hitLeft:focus-visible,
+.hitRight:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: calc(6 * var(--u));
+}
+
+/* "close sketchbook" above the left page's top-left corner (the right page's on the phone) */
+.closeSpot {
+  position: absolute;
+  z-index: 2;
+  left: calc((-4.69 - 451 + 32) * var(--u));
+  top: calc((-12.9 - 72) * var(--u));
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s linear;
+}
+.layer[data-state="open"] .closeSpot {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.25s linear 0.1s;
+}
+.layer[data-phone] .closeSpot {
+  left: calc(16 * var(--u));
+  top: calc(-76 * var(--u));
+}
+
+/* Settings (music, light / dark) top left, once the book is open, as with a folder */
+.settings.settings {
+  --u: var(--u-ui, min(100vw / 1280, 100dvh / 800));
+  position: fixed;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s linear;
+}
+.settings.settings[data-state="open"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.25s linear 0.1s;
+}
+
+/* At night the spiral sits in the lamp-lit render's dimmer light, like the pages */
+.coil {
+  filter: brightness(calc(0.6 + 0.4 * var(--desk-shade-opacity, 1)));
+}
+
+/* Reduced motion: no flight and no turning, the book and its pages fade (150ms) */
+@media (prefers-reduced-motion: reduce) {
+  .pos,
+  .layer[data-state] .pos {
+    transform: var(--open) translate(-50%, -50%);
+    transition: opacity 0.15s linear;
+  }
+  .layer[data-state="start"] .pos,
+  .layer[data-state="flyback"] .pos {
+    opacity: 0;
+  }
+  .slide,
+  .layer[data-state] .slide {
+    transition: none;
+  }
+  .art {
+    animation: sb-fade var(--dur-page-turn) linear;
+  }
+}
+@keyframes sb-fade {
+  from {
+    opacity: 0;
+  }
+}
