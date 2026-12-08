@@ -56,7 +56,8 @@ showcase of the portfolio: a visitor notices it, opens it and flips through her 
 10. **When a folder opens.** The open folder covers its spot, so the sketchbook slides
     aside like the ID card, player and lamp (rendered again where it lands, choice A of
     the one-room plan). Where to? (Off the right edge, partly hidden.)
-11. **Sound.** A paper flip sound, muted when the site's sound is off? (Yes, quiet.)
+11. **Sound.** Decided 8 Dec: silent. No flip sound (guardrails 11: no sound effects, music
+    only; Ananya: the music would drown it anyway).
 12. **In the look-up film.** It shows on the desk as the camera tilts up to the board.
 
 ## Adding artworks later (8 Dec)
