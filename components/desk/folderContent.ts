@@ -16,6 +16,7 @@ export type CaseStudy = {
   slug: string;
   title: string;
   lede?: string;
+  accent?: string; // the project's own colour, from its deck (8 Dec)
   meta?: string;
   cover?: ContentImage[];
   problem?: string;

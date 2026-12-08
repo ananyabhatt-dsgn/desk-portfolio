@@ -8,6 +8,24 @@ import styles from "./CaseStudyBody.module.css";
 // One case study's words and pictures (8 Dec, from content/), shared by the full-screen
 // reading view and the phone's folder page. Each passes its own type classes, so the
 // type scale stays theirs; this adds only what both share: quotes, images, screens.
+// The project's own accent (from its deck) as a CSS variable, for the label, quotes,
+// turning point and highlights, so the page and its slide pictures read as one piece
+export const accentVars = (page: CaseStudy) =>
+  (page.accent ? { ["--cs" as string]: page.accent } : {}) as React.CSSProperties;
+
+// ==words== in the text become a highlight in the accent colour
+function rich(text: string) {
+  return text.split(/==(.+?)==/g).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className={styles.hl}>
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 export type BodyClasses = { readonly [key: string]: string }; // small, heading, body, figure
 
 type Zoom = { images: ContentImage[]; caption: string; phones: boolean; from: HTMLElement };
@@ -22,7 +40,7 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
     from?.focus({ preventScroll: true });
   }, []);
   return (
-    <>
+    <div className={styles.body} style={accentVars(page)}>
       {page.lede && <p className={`${c.body} ${styles.lede}`}>{page.lede}</p>}
       {page.meta && <p className={`${c.small} ${styles.meta}`}>{page.meta}</p>}
       {page.blocks.map((b, n) => {
@@ -35,20 +53,20 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
         if (b.kind === "quote")
           return (
             <blockquote key={n} className={styles.quote}>
-              {b.text}
+              {rich(b.text)}
             </blockquote>
           );
         if (b.kind === "turn")
           return (
             <div key={n} className={styles.turn}>
               <p className={`${c.small} ${styles.turnLabel}`}>Turning point</p>
-              <p className={styles.turnText}>{b.text}</p>
+              <p className={styles.turnText}>{rich(b.text)}</p>
             </div>
           );
         if (b.kind === "p")
           return (
             <p key={n} className={c.body}>
-              {b.text}
+              {rich(b.text)}
             </p>
           );
         if (!("images" in b)) return null;
@@ -71,7 +89,7 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
         );
       })}
       {zoom && <Lightbox images={zoom.images} caption={zoom.caption} phones={zoom.phones} onClose={close} />}
-    </>
+    </div>
   );
 }
 

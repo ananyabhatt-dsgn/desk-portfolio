@@ -11,6 +11,8 @@
 //   A paragraph (blank lines between paragraphs)
 //   > A quote, set larger
 //   >> The turning point: the problem, redefined (one per case study, set largest)
+//   ==words== inside any text: a highlight in the project's accent colour
+//   accent: #hex in the header: the project's own colour, from its deck
 //   ![Caption](image.png)                     one wide image
 //   ![Caption](one.png two.png three.png)     phone screens side by side
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";

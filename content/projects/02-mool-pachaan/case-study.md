@@ -1,4 +1,5 @@
 title: Mool Pachaan
+accent: #A8361C
 lede: A cultural design language for Uttarakhand, so young Pahadis can see their heritage in the places they live.
 meta: Self-initiated project, M.Des Interaction Design · Solo · 2026
 cover: 02-personal.png
@@ -12,13 +13,13 @@ outcome: A starting design manual for Uttarakhand: principles, two colour palett
 
 My cultural exposure to Uttarakhand was limited to occasional visits to my hometown and whatever my family carried with them. For a long time I thought this was just my experience: a personal gap, something specific to how I grew up.
 
-But the more I talked to people my age, the more I realised this disconnect runs deep across an entire generation.
+But the more I talked to people my age, the more I realised ==this disconnect runs deep across an entire generation==.
 
 ![Aipan, the art form I didn't know the name of.](02-personal.png)
 
 ## Then I found out it wasn't just me
 
-I surveyed 93 people, mostly 18 to 25, almost all of Uttarakhandi ancestry. 60% can't speak their own language. 97% say young people are losing touch. 86% learn about their culture only from family; social media accounts for 13%, friends for 1%.
+I surveyed 93 people, mostly 18 to 25, almost all of Uttarakhandi ancestry. ==60% can't speak their own language==. 97% say young people are losing touch. 86% learn about their culture only from family; social media accounts for 13%, friends for 1%.
 
 We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable.
 
@@ -38,7 +39,7 @@ From the survey and interviews.
 
 Four sources point the same way: sense of place theory, a 2025 study on culturally adapted design, Toronto's Ogimaa Mikana project, and research on heritage and young people. When a place's visual character reflects its culture, belonging follows. When it doesn't, everything starts to look the same. In one study, adapting design to local cultural preferences raised user satisfaction by 27.3%.
 
-Uttarakhand's designed environment carries almost none of its cultural visual heritage. No Aipan on its websites. No Pahadi palette on its signage.
+Uttarakhand's designed environment carries almost none of its cultural visual heritage. ==No Aipan on its websites. No Pahadi palette on its signage.==
 
 ## Uttarakhand shows photos. Other states built a look.
 
@@ -60,11 +61,11 @@ So first, I went looking for what was already there: crafts, festivals, food, ge
 
 The result is the start of an Uttarakhand design manual, built on that research, my own experience and the Te Aranga Māori Design Principles. It covers a design philosophy, a logo system for state, tourism, regional and spiritual use, two colour palettes, Devanagari and Latin type, icons, a pattern library where every element is tagged with its origin, meaning and sensitivity, and guidance on what is appropriate, where, and who to ask.
 
-Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand. Culturally sensitive: ceremonial stays non-commercial, shared stays open, and the system labels which is which. Clear across languages and literacy levels. Contemporary, not an archive. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one.
+Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand. Culturally sensitive: ==ceremonial stays non-commercial, shared stays open==, and the system labels which is which. Clear across languages and literacy levels. Contemporary, not an archive. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one.
 
 ## Colours borrowed from the land itself
 
-Uttarakhand's colour system lives in two moods. The mountain palette is the land as it exists on its own: rice white, river blue-grey, deodar green, with Buransh red as the only interruption. The temple palette is the land as people have shaped it: geru saffron, worn brass, temple stone and shadow. One is geography. The other is culture.
+Uttarakhand's colour system lives in two moods. The mountain palette is the land as it exists on its own: rice white, river blue-grey, deodar green, with Buransh red as the only interruption. The temple palette is the land as people have shaped it: geru saffron, worn brass, temple stone and shadow. ==One is geography. The other is culture.==
 
 ![Mountain palette: Rice White from Aipan paste and snow, River Blue-Grey from the Ganga and Alaknanda, Buransh Red from the state flower, Deodar Green from the old forests.](17-mountain.png)
 
@@ -78,7 +79,7 @@ The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red 
 
 ![The Pahadi Face.](20-face.png)
 
-The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of where the Ganga begins. The mountain as form, not photograph. The river as line, not stock image.
+The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of where the Ganga begins. ==The mountain as form, not photograph. The river as line, not stock image.==
 
 ![The Mountain Mark, from map and photograph to mark.](21-mountain-mark.png)
 
@@ -94,7 +95,7 @@ The marks went through notebook sketches, mind maps and rounds of abstraction, i
 
 ## What this can't claim yet
 
-Uttarakhand is not one culture. Garhwal, Kumaon, Jaunsar, Bhotia, Tharu and Raji each carry distinct traditions, and one project can't represent all of them. This was shaped by one person's research and perspective. To become truly representative it needs local artists, craftspeople and cultural practitioners, field research in remote communities, and institutional support. It is a starting framework, meant to be challenged, reshaped and grown by others.
+Uttarakhand is not one culture. Garhwal, Kumaon, Jaunsar, Bhotia, Tharu and Raji each carry distinct traditions, and one project can't represent all of them. This was shaped by one person's research and perspective. To become truly representative it needs local artists, craftspeople and cultural practitioners, field research in remote communities, and institutional support. ==It is a starting framework, meant to be challenged, reshaped and grown by others.==
 
 ## Where this could go
 

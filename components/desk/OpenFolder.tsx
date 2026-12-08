@@ -5,7 +5,8 @@ import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import FolderStamp from "./FolderStamp";
 import { uiUnit } from "@/lib/viewport";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type CaseStudy, type FolderContent } from "./folderContent";
-import { CoverRow } from "./CaseStudyBody";
+import { CoverRow, accentVars } from "./CaseStudyBody";
+import cs from "./CaseStudyBody.module.css";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
@@ -428,7 +429,9 @@ function PreviewPage({ label, title, page, onRead }: { label: string; title: str
       tabIndex={0}
       aria-label={`Read the case study: ${title}`}
     >
-      <p className={styles.small}>{label}</p>
+      <p className={`${styles.small} ${cs.kicker}`} style={accentVars(page)}>
+        {label}
+      </p>
       <h3 className={styles.pageTitle}>{title}</h3>
       {page.cover?.length ? (
         <CoverRow page={page} className={styles.coverRow} />

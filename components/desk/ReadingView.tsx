@@ -2,7 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CaseStudy } from "./folderContent";
-import CaseStudyBody from "./CaseStudyBody";
+import CaseStudyBody, { accentVars } from "./CaseStudyBody";
+import cs from "./CaseStudyBody.module.css";
 import PillButton from "./PillButton";
 import { CloseButton, Settings } from "./ViewControls";
 import styles from "./ReadingView.module.css";
@@ -102,7 +103,9 @@ export default function ReadingView({
       >
         <article ref={sheet} className={styles.sheet}>
           <div key={title} className={`${styles.content} ${swapped ? styles.swapped : ""}`}>
-            <p className={styles.small}>{label}</p>
+            <p className={`${styles.small} ${cs.kicker}`} style={accentVars(page)}>
+              {label}
+            </p>
             <h1 className={styles.title}>{title}</h1>
             <CaseStudyBody page={page} c={styles} />
           </div>

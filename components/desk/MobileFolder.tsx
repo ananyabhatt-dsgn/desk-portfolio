@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FOLDERS } from "./FolderStack";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
-import CaseStudyBody from "./CaseStudyBody";
+import CaseStudyBody, { accentVars } from "./CaseStudyBody";
+import cs from "./CaseStudyBody.module.css";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import { Settings } from "./ViewControls";
@@ -185,7 +186,7 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
   if (content.kind === "index") {
     return (
       <>
-        <p className={styles.small}>
+        <p className={`${styles.small} ${cs.kicker}`} style={accentVars(content.pages[active])}>
           {content.pageLabel} {two(active)}
         </p>
         <h1 className={styles.title}>{content.items[active]}</h1>

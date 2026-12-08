@@ -3,6 +3,7 @@
   {
    "slug": "ims",
    "title": "ims, insurance made simple",
+   "accent": "#1D3BC9",
    "lede": "A guide that explains your own health policy at the moments you can still act on it.",
    "meta": "Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026",
    "cover": [
@@ -36,7 +37,7 @@
     },
     {
      "kind": "p",
-     "text": "In FY 2023-24, about ₹22 of every ₹100 claimed was cut or rejected. In one platform's analysis of about 2 lakh claims, two-thirds of rejections came down to people not knowing what their policy said: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended."
+     "text": "In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==. In one platform's analysis of about 2 lakh claims, ==two-thirds of rejections came down to people not knowing what their policy said==: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended."
     },
     {
      "kind": "image",
@@ -94,7 +95,7 @@
     },
     {
      "kind": "p",
-     "text": "In India, existing tools help at buying and at claiming, rarely in between. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay."
+     "text": "In India, ==existing tools help at buying and at claiming, rarely in between==. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay."
     },
     {
      "kind": "image",
@@ -238,7 +239,7 @@
     },
     {
      "kind": "p",
-     "text": "AI reads the policy once and you confirm each detail. After that, every answer is calculated from those details, not generated, so it can always show its clause and its arithmetic. If the policy doesn't say, Ask says so."
+     "text": "AI reads the policy once and you confirm each detail. After that, ==every answer is calculated from those details, not generated==, so it can always show its clause and its arithmetic. If the policy doesn't say, Ask says so."
     },
     {
      "kind": "phones",
@@ -319,11 +320,11 @@
     },
     {
      "kind": "p",
-     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes 7 steps across two documents and a date calculation with the policy, and 3 taps with ims. The plain version of three key clauses reads at grade 4, against grade 14.5 for the originals."
+     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes ==7 steps== across two documents and a date calculation with the policy, and ==3 taps with ims==. The plain version of three key clauses reads at grade 4, against grade 14.5 for the originals."
     },
     {
      "kind": "p",
-     "text": "These are my own self-checks, not a user test. The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
+     "text": "==These are my own self-checks, not a user test.== The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
     },
     {
      "kind": "image",
@@ -365,6 +366,7 @@
   {
    "slug": "mool-pachaan",
    "title": "Mool Pachaan",
+   "accent": "#A8361C",
    "lede": "A cultural design language for Uttarakhand, so young Pahadis can see their heritage in the places they live.",
    "meta": "Self-initiated project, M.Des Interaction Design · Solo · 2026",
    "cover": [
@@ -388,7 +390,7 @@
     },
     {
      "kind": "p",
-     "text": "But the more I talked to people my age, the more I realised this disconnect runs deep across an entire generation."
+     "text": "But the more I talked to people my age, the more I realised ==this disconnect runs deep across an entire generation==."
     },
     {
      "kind": "image",
@@ -407,7 +409,7 @@
     },
     {
      "kind": "p",
-     "text": "I surveyed 93 people, mostly 18 to 25, almost all of Uttarakhandi ancestry. 60% can't speak their own language. 97% say young people are losing touch. 86% learn about their culture only from family; social media accounts for 13%, friends for 1%."
+     "text": "I surveyed 93 people, mostly 18 to 25, almost all of Uttarakhandi ancestry. ==60% can't speak their own language==. 97% say young people are losing touch. 86% learn about their culture only from family; social media accounts for 13%, friends for 1%."
     },
     {
      "kind": "p",
@@ -454,7 +456,7 @@
     },
     {
      "kind": "p",
-     "text": "Uttarakhand's designed environment carries almost none of its cultural visual heritage. No Aipan on its websites. No Pahadi palette on its signage."
+     "text": "Uttarakhand's designed environment carries almost none of its cultural visual heritage. ==No Aipan on its websites. No Pahadi palette on its signage.=="
     },
     {
      "kind": "heading",
@@ -526,7 +528,7 @@
     },
     {
      "kind": "p",
-     "text": "Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand. Culturally sensitive: ceremonial stays non-commercial, shared stays open, and the system labels which is which. Clear across languages and literacy levels. Contemporary, not an archive. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one."
+     "text": "Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand. Culturally sensitive: ==ceremonial stays non-commercial, shared stays open==, and the system labels which is which. Clear across languages and literacy levels. Contemporary, not an archive. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one."
     },
     {
      "kind": "heading",
@@ -534,7 +536,7 @@
     },
     {
      "kind": "p",
-     "text": "Uttarakhand's colour system lives in two moods. The mountain palette is the land as it exists on its own: rice white, river blue-grey, deodar green, with Buransh red as the only interruption. The temple palette is the land as people have shaped it: geru saffron, worn brass, temple stone and shadow. One is geography. The other is culture."
+     "text": "Uttarakhand's colour system lives in two moods. The mountain palette is the land as it exists on its own: rice white, river blue-grey, deodar green, with Buransh red as the only interruption. The temple palette is the land as people have shaped it: geru saffron, worn brass, temple stone and shadow. ==One is geography. The other is culture.=="
     },
     {
      "kind": "image",
@@ -590,7 +592,7 @@
     },
     {
      "kind": "p",
-     "text": "The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of where the Ganga begins. The mountain as form, not photograph. The river as line, not stock image."
+     "text": "The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of where the Ganga begins. ==The mountain as form, not photograph. The river as line, not stock image.=="
     },
     {
      "kind": "image",
@@ -643,7 +645,7 @@
     },
     {
      "kind": "p",
-     "text": "Uttarakhand is not one culture. Garhwal, Kumaon, Jaunsar, Bhotia, Tharu and Raji each carry distinct traditions, and one project can't represent all of them. This was shaped by one person's research and perspective. To become truly representative it needs local artists, craftspeople and cultural practitioners, field research in remote communities, and institutional support. It is a starting framework, meant to be challenged, reshaped and grown by others."
+     "text": "Uttarakhand is not one culture. Garhwal, Kumaon, Jaunsar, Bhotia, Tharu and Raji each carry distinct traditions, and one project can't represent all of them. This was shaped by one person's research and perspective. To become truly representative it needs local artists, craftspeople and cultural practitioners, field research in remote communities, and institutional support. ==It is a starting framework, meant to be challenged, reshaped and grown by others.=="
     },
     {
      "kind": "heading",
