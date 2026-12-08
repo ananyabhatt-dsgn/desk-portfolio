@@ -4,7 +4,7 @@
    "slug": "ims",
    "title": "ims, insurance made simple",
    "lede": "A guide that explains your own health policy at the moments you can still act on it.",
-   "meta": "Semester project, M.Des Interaction Design · November 2026",
+   "meta": "Semester project, M.Des Interaction Design · November 2026 · Solo",
    "cover": [
     {
      "src": "/content/projects/ims/b1-home.webp",
@@ -28,15 +28,19 @@
    "blocks": [
     {
      "kind": "heading",
-     "text": "The problem"
+     "text": "Why this mattered to me"
     },
     {
      "kind": "p",
-     "text": "Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand."
+     "text": "TBD: two or three lines, in your own words, on why you chose this problem."
+    },
+    {
+     "kind": "heading",
+     "text": "It isn't just a few unlucky families"
     },
     {
      "kind": "p",
-     "text": "Most people meet them for the first time at the hospital, when it is too late to act."
+     "text": "Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand. Most people meet them for the first time at the hospital, when it is too late to act."
     },
     {
      "kind": "p",
@@ -55,7 +59,23 @@
     },
     {
      "kind": "heading",
-     "text": "Feeling sure, and being sure"
+     "text": "In their own words"
+    },
+    {
+     "kind": "p",
+     "text": "Four public Reddit posts and one interview. Separate stories, one pattern: people learned what their policy said only after it mattered."
+    },
+    {
+     "kind": "quote",
+     "text": "\"I have seen people running door to door for claim settlement. It's humiliating.\""
+    },
+    {
+     "kind": "quote",
+     "text": "\"It sounded like a scam to me.\""
+    },
+    {
+     "kind": "heading",
+     "text": "People feel sure. Far fewer are."
     },
     {
      "kind": "p",
@@ -96,22 +116,6 @@
      ]
     },
     {
-     "kind": "heading",
-     "text": "The problem, redefined"
-    },
-    {
-     "kind": "p",
-     "text": "The wording wasn't the main problem; timing was. Claims are lost on things that happen months after the policy is read, if it is read at all."
-    },
-    {
-     "kind": "quote",
-     "text": "Help today explains the policy, not the person, and arrives after the moment to act has passed."
-    },
-    {
-     "kind": "quote",
-     "text": "How might we help families understand what their health policy means for them, at the moments when they can still act on it?"
-    },
-    {
      "kind": "image",
      "caption": "An example journey: a family with a policy bought through an agent. Thoughts and feelings are illustrative, drawn from desk research and public stories.",
      "images": [
@@ -123,8 +127,20 @@
      ]
     },
     {
+     "kind": "turn",
+     "text": "The problem isn't the wording. It's the timing."
+    },
+    {
+     "kind": "p",
+     "text": "Claims are lost on things that happen months after the policy is read, if it is read at all. Help today explains the policy, not the person, and arrives after the moment to act has passed."
+    },
+    {
+     "kind": "quote",
+     "text": "How might we help families understand what their health policy means for them, at the moments when they can still act on it?"
+    },
+    {
      "kind": "heading",
-     "text": "Four moments"
+     "text": "Four moments, one policy"
     },
     {
      "kind": "p",
@@ -148,10 +164,6 @@
        "h": 760
       }
      ]
-    },
-    {
-     "kind": "heading",
-     "text": "How the app is organised"
     },
     {
      "kind": "p",
@@ -288,7 +300,30 @@
     },
     {
      "kind": "heading",
-     "text": "Before and after"
+     "text": "Eleven ideas, six kept"
+    },
+    {
+     "kind": "p",
+     "text": "Every idea had to pass the same four questions. Does it prevent a known cause of rejection? Does it already exist? Can it be prototyped? Does it stay within the advice rules?"
+    },
+    {
+     "kind": "p",
+     "text": "Two were dropped: a plain-language explainer already exists, and comparing or recommending policies breaks the advice rules. Three were parked for later: a tool for agents (they are paid at the sale, not after it), shared family access, and help after a rejection. Some of the kept ideas changed shape on the way: the room picker became hospital mode, and the chatbot became \"Am I covered if…?\"."
+    },
+    {
+     "kind": "image",
+     "caption": "Eleven ideas, judged on four questions: six kept, three parked, two dropped.",
+     "images": [
+      {
+       "src": "/content/projects/ims/19-ideation.webp",
+       "w": 1920,
+       "h": 794
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "What's proven, and what isn't"
     },
     {
      "kind": "p",
@@ -296,7 +331,7 @@
     },
     {
      "kind": "p",
-     "text": "These are my own self-checks. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
+     "text": "These are my own self-checks, not a user test. The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
     },
     {
      "kind": "image",
@@ -311,11 +346,15 @@
     },
     {
      "kind": "heading",
-     "text": "What I learned"
+     "text": "Where this could go"
     },
     {
      "kind": "p",
-     "text": "The wording wasn't the main problem; timing was."
+     "text": "Help after a rejection or a partial payout, with deadlines, escalation and a clause check. Shared family access, with alerts. Regional languages. And, in time, built into an insurer's app or Bima Sugam, so the guide reaches people where their policy already lives."
+    },
+    {
+     "kind": "heading",
+     "text": "What I'd do differently"
     },
     {
      "kind": "p",
@@ -324,6 +363,10 @@
     {
      "kind": "p",
      "text": "Stressful moments need fewer choices, larger type and the next step first. Decoration had to earn its place, so every chart here is to scale."
+    },
+    {
+     "kind": "quote",
+     "text": "From fine print to the next step."
     }
    ]
   },

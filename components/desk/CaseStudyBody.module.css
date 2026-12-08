@@ -19,6 +19,28 @@
   line-height: 1.25;
 }
 
+/* The turning point (8 Dec): the one moment each case study turns on, the problem
+   redefined. The same look in every case study, so it becomes the site's signature. */
+.turn {
+  margin: calc(44 * var(--u)) calc(-40 * var(--u));
+  padding: calc(36 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));
+  background: color-mix(in srgb, var(--ink-fixed) 7%, transparent);
+  border-radius: calc(4 * var(--u));
+}
+.turnLabel {
+  margin: 0 0 calc(14 * var(--u));
+  opacity: 0.7;
+}
+.turnText {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(36 * var(--u));
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
 /* The page's own grey placeholder box is undone: real pictures size themselves */
 .figure.figure {
   display: block;

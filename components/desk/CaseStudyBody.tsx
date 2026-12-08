@@ -38,6 +38,13 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
               {b.text}
             </blockquote>
           );
+        if (b.kind === "turn")
+          return (
+            <div key={n} className={styles.turn}>
+              <p className={`${c.small} ${styles.turnLabel}`}>Turning point</p>
+              <p className={styles.turnText}>{b.text}</p>
+            </div>
+          );
         if (b.kind === "p")
           return (
             <p key={n} className={c.body}>
