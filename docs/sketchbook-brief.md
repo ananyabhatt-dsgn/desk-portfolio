@@ -168,6 +168,7 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
   curls its outer bottom corner.
   Changed 8 Dec (Ananya: bigger and slower): the cover's peel is 72 px of page (was 44), a page
   corner 48 (was 30), and both curl in 520 ms (--dur-peel), slower than the lift's 180 ms.
+  Approved by Ananya (8 Dec): the peel's size and speed feel right, keep them.
 
 ## Still to do
 
