@@ -11,6 +11,7 @@
 //   A paragraph (blank lines between paragraphs)
 //   > A quote, set larger
 //   >> The turning point: the problem, redefined (one per case study, set largest)
+//   !! My part in a group project, in a box near the top
 //   ==words== inside any text: a highlight in the project's accent colour
 //   accent: #hex in the header: the project's own colour, from its deck
 //   ![Caption](image.png)                     one wide image
@@ -54,6 +55,7 @@ for (const [folder, key] of Object.entries(SECTIONS)) {
     for (const chunk of body.split(/\n\s*\n/).map((c) => c.trim()).filter(Boolean)) {
       const img = chunk.match(/^!\[(.*)\]\((.+)\)$/s);
       if (chunk.startsWith("## ")) page.blocks.push({ kind: "heading", text: chunk.slice(3).trim() });
+      else if (chunk.startsWith("!! ")) page.blocks.push({ kind: "part", text: chunk.slice(3).replace(/\s*\n\s*/g, " ").trim() });
       else if (chunk.startsWith(">> ")) page.blocks.push({ kind: "turn", text: chunk.slice(3).replace(/\s*\n\s*/g, " ").trim() });
       else if (chunk.startsWith("> ")) page.blocks.push({ kind: "quote", text: chunk.slice(2).trim() });
       else if (img) {

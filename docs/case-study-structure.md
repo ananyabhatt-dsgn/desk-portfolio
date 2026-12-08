@@ -39,11 +39,13 @@ batch shows.
 - **Mool Pachaan:** built 8 Dec from the deck, which already follows it almost slide for slide (Figma Slides
   XiPW69bC9MhPrFUvM4qxA7). Turning point: "The gap is not cultural absence. The gap is
   representation." Has its own limits slide and closing line.
-- **SIP pause:** group project. Add a "My part" box at the top separating Ananya's work from
-  the team's. A classmate has already published the same project, so take a different angle.
+- **SIP pause:** built 8 Dec from the team deck (class-work/SIP Pause Solution.pdf, not committed).
+  Accent: a deeper shade of the deck's Groww green, #006B52, for contrast. A `!!` "My part" box
+  sits at the top; its text is TBD until Ananya says what was hers. A classmate on the same
+  team has published this project, so her part is what makes this page hers.
 
 ## File syntax (content/projects/NN-slug/case-study.md)
 
-`## Heading`, plain paragraphs, `> quote`, `>> turning point`, `![Caption](one.png)` for one
+`## Heading`, plain paragraphs, `> quote`, `>> turning point`, `!! my part`, `==highlight==`, `![Caption](one.png)` for one
 wide image, `![Caption](a.png b.png c.png)` for phone screens side by side. Every picture
 can be clicked to zoom.

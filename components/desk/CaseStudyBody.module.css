@@ -59,6 +59,17 @@
   color: var(--cs, inherit);
 }
 
+/* "My part" in a group project (8 Dec): what was mine, kept apart from the team's work */
+.part {
+  margin: calc(8 * var(--u)) 0 calc(36 * var(--u));
+  padding: calc(20 * var(--u)) calc(24 * var(--u)) calc(6 * var(--u));
+  border: 1.5px solid color-mix(in srgb, var(--cs, var(--ink-fixed)) 55%, transparent);
+  border-radius: calc(4 * var(--u));
+}
+.partText.partText {
+  margin-bottom: calc(14 * var(--u));
+}
+
 /* The page's own grey placeholder box is undone: real pictures size themselves */
 .figure.figure {
   display: block;

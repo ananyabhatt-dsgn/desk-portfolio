@@ -56,6 +56,13 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
               {rich(b.text)}
             </blockquote>
           );
+        if (b.kind === "part")
+          return (
+            <div key={n} className={styles.part}>
+              <p className={`${c.small} ${styles.turnLabel}`}>My part</p>
+              <p className={`${c.body} ${styles.partText}`}>{rich(b.text)}</p>
+            </div>
+          );
         if (b.kind === "turn")
           return (
             <div key={n} className={styles.turn}>
