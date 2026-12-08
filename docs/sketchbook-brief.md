@@ -43,8 +43,9 @@ showcase of the portfolio: a visitor notices it, opens it and flips through her 
    - B. It opens in place.
    - C. A full-screen gallery.
 5. **Flipping pages.** Click or drag the page corner, arrow keys, swipe on the phone. Page
-   turns over the spiral (top-bound or side-bound?). (Side-bound, like most sketchbooks;
-   page turn rendered as a short film or done live in code, to be decided after a test.)
+   turns over the spiral (top-bound or side-bound?). (Side-bound, like most sketchbooks.)
+   Decided 8 Dec: the page turn is animated live in code, never a rendered film, so
+   artworks can be added after launch with no re-render (see "Adding artworks later").
 6. **What a page shows.** One artwork per page, or a spread? Title, year, medium in her
    handwriting? (One artwork per right page, a small handwritten caption on the left.)
 7. **How many artworks.** She curates them; the build should work with any number, and
