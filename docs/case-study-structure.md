@@ -36,7 +36,7 @@ batch shows.
 ## Per project
 
 - **ims:** follows the spine (8 Dec), without section 2. Solo, over 2 months.
-- **Mool Pachaan:** the deck already follows it almost slide for slide (Figma Slides
+- **Mool Pachaan:** built 8 Dec from the deck, which already follows it almost slide for slide (Figma Slides
   XiPW69bC9MhPrFUvM4qxA7). Turning point: "The gap is not cultural absence. The gap is
   representation." Has its own limits slide and closing line.
 - **SIP pause:** group project. Add a "My part" box at the top separating Ananya's work from
