@@ -176,6 +176,8 @@
   --sb-wire-hi: #e9e6df;
   --sb-wire-lo: #4a4743;
   --dur-page-turn: 0.8s;
+  --dur-peel: 520ms; /* the sketchbook's corner peels slower than the lift (8 Dec) */
+  --ease-peel: cubic-bezier(0.3, 0.1, 0.2, 1);
   --ease-page-turn: cubic-bezier(0.4, 0.05, 0.25, 1);
   /* Clearing the desk around an open folder: objects pushed aside and slid back */
   --dur-push: 0.5s;
@@ -222,6 +224,7 @@
     --dur-theme: 150ms;
     --dur-lift: 150ms;
     --dur-page-turn: 150ms; /* the sketchbook's pages swap with a fade */
+    --dur-peel: 150ms;
     --lift-move: none;
     --press-move: none;
   }

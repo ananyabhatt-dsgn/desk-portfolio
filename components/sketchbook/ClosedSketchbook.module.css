@@ -1,5 +1,6 @@
 /* The closed sketchbook on the desk: one A5 cover, 451 × 640 page px (× --u) */
 .closed {
+  --peel: calc(72 * var(--u)); /* the peeled corner's size (8 Dec: bigger, was 44) */
   position: absolute;
   width: calc(451 * var(--u));
   height: calc(640 * var(--u));
@@ -40,7 +41,7 @@
   border-radius: calc(3.6 * var(--u));
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%);
-  transition: clip-path var(--dur-lift) var(--ease-lift);
+  transition: clip-path var(--dur-peel) var(--ease-peel);
 }
 
 /* The peeled corner: the inside of the cover, curling up and back towards the middle */
@@ -48,10 +49,10 @@
   position: absolute;
   right: 0;
   top: 0;
-  width: calc(44 * var(--u));
-  height: calc(44 * var(--u));
+  width: calc(var(--peel));
+  height: calc(var(--peel));
   pointer-events: none;
-  filter: drop-shadow(-1.5px 2.5px 2px color-mix(in srgb, var(--shadow-ink) 70%, transparent));
+  filter: drop-shadow(-2px 3.5px 3px color-mix(in srgb, var(--shadow-ink) 70%, transparent));
 }
 .flap {
   position: absolute;
@@ -64,7 +65,7 @@
     color-mix(in srgb, var(--sb-cover-edge) 45%, var(--sb-paper)) 50%
   );
   clip-path: polygon(100% 0, 100% 0, 100% 0);
-  transition: clip-path var(--dur-lift) var(--ease-lift);
+  transition: clip-path var(--dur-peel) var(--ease-peel);
 }
 
 .hit {
@@ -86,7 +87,7 @@
   filter: drop-shadow(var(--shadow-hover));
 }
 .closed:has(.hit:focus-visible) .face {
-  clip-path: polygon(0 0, calc(100% - 44 * var(--u)) 0, 100% calc(44 * var(--u)), 100% 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - var(--peel)) 0, 100% calc(var(--peel)), 100% 100%, 0 100%);
 }
 .closed:has(.hit:focus-visible) .flap {
   clip-path: polygon(0 0, 100% 100%, 38% 62%);
@@ -97,7 +98,7 @@
     filter: drop-shadow(var(--shadow-hover));
   }
   .closed:has(.hit:hover) .face {
-    clip-path: polygon(0 0, calc(100% - 44 * var(--u)) 0, 100% calc(44 * var(--u)), 100% 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - var(--peel)) 0, 100% calc(var(--peel)), 100% 100%, 0 100%);
   }
   .closed:has(.hit:hover) .flap {
     clip-path: polygon(0 0, 100% 100%, 38% 62%);

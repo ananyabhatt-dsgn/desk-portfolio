@@ -166,6 +166,8 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
   under it (keyboard focus too). It takes the room render as `face` once the main chat has
   it; the curl is drawn in code over it. In the open book, hovering a page that can turn
   curls its outer bottom corner.
+  Changed 8 Dec (Ananya: bigger and slower): the cover's peel is 72 px of page (was 44), a page
+  corner 48 (was 30), and both curl in 520 ms (--dur-peel), slower than the lift's 180 ms.
 
 ## Still to do
 

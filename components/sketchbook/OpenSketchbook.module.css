@@ -15,6 +15,7 @@
   --open: translate(50vw, calc(50dvh + 34 * var(--u) * var(--fit))) rotate(0deg) scale(var(--fit));
   --away: translate(50vw, calc(50dvh + 64 * var(--u) * var(--fit))) rotate(0deg) scale(calc(var(--fit) * 0.94));
   --slide: calc((451 + 4.69) / 2 * var(--u)); /* the spiral ends in the middle of the screen */
+  --corner: calc(48 * var(--u)); /* a page corner's curl on hover (8 Dec: bigger, was 30) */
   position: absolute;
   inset: 0;
   z-index: 20;
@@ -196,31 +197,31 @@
    same points at rest, so the cut grows smoothly. */
 .page[data-side="right"] {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
-  transition: clip-path var(--dur-lift) var(--ease-lift);
+  transition: clip-path var(--dur-peel) var(--ease-peel);
 }
 .page[data-side="left"] {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 100%);
-  transition: clip-path var(--dur-lift) var(--ease-lift);
+  transition: clip-path var(--dur-peel) var(--ease-peel);
 }
 .cornerWrap {
   position: absolute;
-  left: calc((451 - 30) * var(--u));
-  top: calc((640 - 30) * var(--u));
-  width: calc(30 * var(--u));
-  height: calc(30 * var(--u));
+  left: calc((451 * var(--u) - var(--corner)));
+  top: calc((640 * var(--u) - var(--corner)));
+  width: calc(var(--corner));
+  height: calc(var(--corner));
   pointer-events: none;
-  filter: drop-shadow(-1px 2px 2px color-mix(in srgb, var(--shadow-ink) 30%, transparent));
+  filter: drop-shadow(-1.5px 3px 3px color-mix(in srgb, var(--shadow-ink) 30%, transparent));
 }
 .cornerWrap[data-side="left"] {
   left: calc((-4.69 - 451) * var(--u));
-  top: calc((-12.9 + 640 - 30) * var(--u));
+  top: calc(((-12.9 + 640) * var(--u) - var(--corner)));
 }
 .corner {
   position: absolute;
   inset: 0;
   background: linear-gradient(315deg, var(--sb-paper-edge), var(--sb-paper) 70%);
   clip-path: polygon(100% 100%, 100% 100%, 100% 100%);
-  transition: clip-path var(--dur-lift) var(--ease-lift);
+  transition: clip-path var(--dur-peel) var(--ease-peel);
 }
 .cornerWrap[data-side="left"] .corner {
   background: linear-gradient(45deg, var(--sb-paper-edge), var(--sb-paper) 70%);
@@ -228,13 +229,13 @@
 }
 @media (hover: hover) {
   .book:not([data-moving]):has(.hitRight:hover:not(:disabled)) .page[data-side="right"] {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30 * var(--u)), calc(100% - 30 * var(--u)) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corner)), calc(100% - var(--corner)) 100%, 0 100%);
   }
   .book:not([data-moving]):has(.hitRight:hover:not(:disabled)) .cornerWrap[data-side="right"] .corner {
     clip-path: polygon(0 100%, 100% 0, 38% 38%);
   }
   .book:not([data-moving]):has(.hitLeft:hover:not(:disabled)) .page[data-side="left"] {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(30 * var(--u)) 100%, 0 calc(100% - 30 * var(--u)));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--corner)) 100%, 0 calc(100% - var(--corner)));
   }
   .book:not([data-moving]):has(.hitLeft:hover:not(:disabled)) .cornerWrap[data-side="left"] .corner {
     clip-path: polygon(0 0, 100% 100%, 62% 38%);
