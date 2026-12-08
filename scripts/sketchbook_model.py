@@ -3,9 +3,14 @@
 An A5 spiral sketchbook built at real size, in metres: matte black board covers, thirty sheets
 of smooth, thick drawing paper, a steel spiral through punched holes on the left, and her four
 "made by a human" pictures as die-cut vinyl stickers on the front cover, placed as in the
-approved concept (docs/sketchbook-concept, layout C). Each drawing fills a right-hand page
-(assets-source/sketchbook-pages: placeholders until her drawings come, TBD); the backs of the
-sheets, the left pages once turned, stay blank.
+approved concept (docs/sketchbook-concept, layout C).
+
+Only the closed book is rendered for the site (decided 8 Dec, so artworks can be added after
+launch with no re-render): on the desk, and where it slides when a folder opens. The open book,
+its pages and the page turn are drawn live in code. So the model's sheets are blank and always
+thirty: the book's thickness never changes with the number of artworks. The open poses below
+are kept as the reference the code version matches (PREVIEW=open puts the site's artworks,
+public/sketchbook/artworks, on the pages for that).
 
 Parts (all children of the empty "sketchbook", whose origin is the closed book's middle, on the desk):
   sketchbook-cover        front board, leaf 0, with the four sketchbook-sticker-* on it
@@ -19,13 +24,13 @@ lagging. The book rests on its coil, so the spine sits a few millimetres up, ope
 
 Use from the room:  import sketchbook_model; root = sketchbook_model.build(collection)
 then place and scale the root (the room is 19.4 units a metre, as minimal_lamp.UNITS), and
-pose(root, ...) for each picture or film frame.
+pose(root, 0) (closed; the hover corner lift may use the cover's turn).
 
 Run on its own (builds it, saves assets-source/models/sketchbook/sketchbook.blend):
   Blender -b --disable-autoexec -P scripts/sketchbook_model.py
   PREVIEW=1     first-look stills of it closed, alone   (.../sketchbook/preview/)
-  PREVIEW=open  open stills: cover turning, open, a page turning, a later spread
-  PREVIEW=film  a short test: the cover opens, one page turns (.../preview/film/)
+  PREVIEW=open  reference stills of it open, the site's artworks on the pages
+  PREVIEW=film  a reference test: the cover opens, one page turns (.../preview/film/)
 """
 import math
 import os
@@ -38,7 +43,7 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
 STICKERS = ROOT / "assets-source" / "stickers" / "sketchbook"
-PAGES = ROOT / "assets-source" / "sketchbook-pages"
+ARTWORKS = ROOT / "public" / "sketchbook" / "artworks"   # the site's artworks (one folder each)
 OUT = ROOT / "assets-source" / "models" / "sketchbook"
 
 MM = 0.001
@@ -359,14 +364,12 @@ def pose(root, turned=0, turning=None, t=0.0):
             ob.matrix_basis = CENTRE @ ((REST_R @ m) if ob.name.startswith("sketchbook-back") else Matrix.Translation((0, 0, LIFT)) @ m)
 
 
-def build(collection=None, seed=8, pages=None):
+def build(collection=None, seed=8, pages=()):
     """Builds the sketchbook lying closed on z = 0, its middle at the origin. Returns the root
-    empty; pose(root, ...) opens it. `pages`: one picture per drawing, in order (each fills a
-    right-hand page); by default the placeholders in assets-source/sketchbook-pages (TBD)."""
+    empty; pose(root, ...) opens it. `pages`: pictures for the right-hand pages, in order, for
+    reference stills only; the site's renders leave them blank (the site draws the pages)."""
     rnd = random.Random(seed)
     scene = bpy.context.scene
-    if pages is None:
-        pages = sorted(PAGES.glob("placeholder-*.png"))
     holes = _holes_cutter()
     paper, cover_m, wire_m = mat_paper(), mat_cover(), mat_wire()
     root = bpy.data.objects.new("sketchbook", None)
@@ -527,9 +530,9 @@ def _preview(root, what):
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    root = build()
-    OUT.mkdir(parents=True, exist_ok=True)
     what = os.environ.get("PREVIEW")
+    root = build(pages=sorted(ARTWORKS.glob("*/image.*")) if what in ("open", "film") else ())
+    OUT.mkdir(parents=True, exist_ok=True)
     if what:
         _preview(root, what)
         pose(root, 0)

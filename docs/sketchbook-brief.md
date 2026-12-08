@@ -125,12 +125,24 @@ then a first look at the model, closed, on its own. No full renders yet.
 - The front cover is its own part (with the stickers on it), ready to open about the spiral.
 - For the room: sketchbook_model.build(collection) returns the "sketchbook" empty, middle of
   the book, on the desk; scale it by 19.4 (room units a metre) and place it from the layout file.
-- Open and turning (8 Dec): pose(root, turned, turning, t) lays it open at any moment. Each
-  leaf turns about the coil and rides half a loop along it (as real spiral pages do); a turning
-  sheet bends like paper, its free edge lagging. Turned pages lie blank on the left. Sheets:
-  docs/sketchbook-concept/model-open.jpg and page-turn-test.webp (a rough test at 12 frames a
-  second, the first step of deciding film or live code for the page turn, brief question 5).
-- The drawings: assets-source/sketchbook-pages/placeholder-1..5.png (TBD: her drawings, one
-  picture each, A5 portrait, 902 x 1280 or larger, go in their place).
-- Still to do: the hover corner lift, its place in the room and the room's light (main chat),
-  film or live code for the page turn, her drawings.
+- Only the closed book is rendered (8 Dec, "Adding artworks later"): its sheets are blank and
+  always thirty, so its thickness never changes with the number of artworks.
+- pose(root, turned, turning, t) can still lay it open: every leaf turns about the coil and rides
+  half a loop along it (as real spiral pages do), a turning sheet bends like paper. This is now
+  only the reference the code version matches (PREVIEW=open, docs/sketchbook-concept/model-open.jpg),
+  not a render for the site. The rendered page-turn test was dropped on 8 Dec.
+
+## The artworks (8 Dec)
+
+- public/sketchbook/artworks/, one folder per artwork: image + about.txt (title, year, medium,
+  caption). How to add one: docs/sketchbook-artworks.md.
+- Five placeholders now, marked TBD.
+- Where the text shows is still open: the left page is blank (7 Dec), so it is stored, not shown.
+
+## Still to do
+
+- The open book, pages, spiral from above and page turn, built live in code
+  (components/sketchbook/), its paper and light matched to the desk renders, day and night.
+- The hover corner lift.
+- Its place in the room and the room's light (main chat).
+- Her artworks.
