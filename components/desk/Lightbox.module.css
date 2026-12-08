@@ -1,0 +1,80 @@
+/* Zoom over everything (8 Dec): a dark ink field, the picture fitted to the screen. */
+.box {
+  --u: 1px; /* the close button at its full size on every screen */
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--ink-fixed) 88%, transparent);
+  opacity: 0;
+  transition: opacity 0.18s linear;
+  outline: none;
+}
+.box[data-shown="true"] {
+  opacity: 1;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  overscroll-behavior: contain;
+}
+
+/* One slide: fitted first, a click shows it at full size */
+.wide {
+  margin: auto;
+  display: block;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100dvh - 120px);
+  width: auto;
+  height: auto;
+  cursor: zoom-in;
+  background: var(--paper-fixed);
+}
+.box[data-full="true"] .wide {
+  max-width: none;
+  max-height: none;
+  width: 1920px;
+  cursor: zoom-out;
+}
+
+/* A row of screens: side by side at screen height, scrolling sideways when it runs out */
+.phones {
+  margin: auto;
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+}
+.phones img {
+  display: block;
+  height: min(calc(100dvh - 140px), 844px);
+  width: auto;
+  border-radius: 7%/3.3%;
+}
+
+.caption {
+  margin: 0 auto;
+  padding: 12px 24px 20px;
+  max-width: 720px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--paper-fixed);
+  opacity: 0.8;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}

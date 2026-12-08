@@ -25,7 +25,7 @@ async function image(dir, file, pub) {
   const name = file.replace(/\.(png|jpe?g)$/i, ".webp");
   const dest = `${root}public${pub}/${name}`;
   const meta = await sharp(src).metadata();
-  const width = Math.min(meta.width, 1600);
+  const width = Math.min(meta.width, 1920);
   if (!existsSync(dest) || statSync(dest).mtimeMs < statSync(src).mtimeMs) {
     await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: 86 }).toFile(dest);
   }

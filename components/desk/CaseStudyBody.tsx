@@ -1,4 +1,8 @@
-import type { CaseStudy } from "./folderContent";
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import type { CaseStudy, ContentImage } from "./folderContent";
+import Lightbox from "./Lightbox";
 import styles from "./CaseStudyBody.module.css";
 
 // One case study's words and pictures (8 Dec, from content/), shared by the full-screen
@@ -6,7 +10,17 @@ import styles from "./CaseStudyBody.module.css";
 // type scale stays theirs; this adds only what both share: quotes, images, screens.
 export type BodyClasses = { readonly [key: string]: string }; // small, heading, body, figure
 
+type Zoom = { images: ContentImage[]; caption: string; phones: boolean; from: HTMLElement };
+
 export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyClasses }) {
+  const [zoom, setZoom] = useState<Zoom | null>(null);
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
+  const close = useCallback(() => {
+    const from = zoomRef.current?.from;
+    setZoom(null);
+    from?.focus({ preventScroll: true });
+  }, []);
   return (
     <>
       {page.lede && <p className={`${c.body} ${styles.lede}`}>{page.lede}</p>}
@@ -33,16 +47,23 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
         if (!("images" in b)) return null;
         return (
           <figure key={n} className={`${c.figure} ${styles.figure} ${b.kind === "phones" ? styles.phones : styles.wide}`}>
-            <div className={styles.row} style={{ ["--n" as string]: b.images.length }}>
+            <button
+              type="button"
+              className={`${styles.row} ${styles.zoom}`}
+              style={{ ["--n" as string]: b.images.length }}
+              aria-label={`Enlarge: ${b.caption || "image"}`}
+              onClick={(e) => setZoom({ images: b.images, caption: b.caption, phones: b.kind === "phones", from: e.currentTarget })}
+            >
               {b.images.map((im) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={im.src} src={im.src} width={im.w} height={im.h} alt={b.kind === "image" ? b.caption : ""} loading="lazy" decoding="async" />
               ))}
-            </div>
+            </button>
             {b.caption && <figcaption className={`${c.small} ${styles.caption}`}>{b.caption}</figcaption>}
           </figure>
         );
       })}
+      {zoom && <Lightbox images={zoom.images} caption={zoom.caption} phones={zoom.phones} onClose={close} />}
     </>
   );
 }

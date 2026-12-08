@@ -48,8 +48,8 @@
      "images": [
       {
        "src": "/content/projects/ims/03-evidence.webp",
-       "w": 1600,
-       "h": 650
+       "w": 1920,
+       "h": 780
       }
      ]
     },
@@ -67,8 +67,8 @@
      "images": [
       {
        "src": "/content/projects/ims/06-saydo.webp",
-       "w": 1600,
-       "h": 617
+       "w": 1920,
+       "h": 740
       }
      ]
     },
@@ -90,8 +90,8 @@
      "images": [
       {
        "src": "/content/projects/ims/10-competitive.webp",
-       "w": 1600,
-       "h": 658
+       "w": 1920,
+       "h": 790
       }
      ]
     },
@@ -117,8 +117,8 @@
      "images": [
       {
        "src": "/content/projects/ims/14-journey.webp",
-       "w": 1600,
-       "h": 583
+       "w": 1920,
+       "h": 700
       }
      ]
     },
@@ -144,8 +144,8 @@
      "images": [
       {
        "src": "/content/projects/ims/21-moments.webp",
-       "w": 1600,
-       "h": 633
+       "w": 1920,
+       "h": 760
       }
      ]
     },
@@ -163,8 +163,8 @@
      "images": [
       {
        "src": "/content/projects/ims/22-ia.webp",
-       "w": 1600,
-       "h": 550
+       "w": 1920,
+       "h": 660
       }
      ]
     },
@@ -186,8 +186,8 @@
      "images": [
       {
        "src": "/content/projects/ims/27-system.webp",
-       "w": 1600,
-       "h": 675
+       "w": 1920,
+       "h": 810
       }
      ]
     },
@@ -304,8 +304,8 @@
      "images": [
       {
        "src": "/content/projects/ims/31-validation.webp",
-       "w": 1600,
-       "h": 625
+       "w": 1920,
+       "h": 750
       }
      ]
     },
