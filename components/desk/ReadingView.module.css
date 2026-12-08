@@ -112,6 +112,9 @@
 }
 
 /* Images break out of the 680px column to 800px */
+.content {
+  --bleed: calc(60 * var(--u)); /* pictures and the turning point reach 60 past the text */
+}
 .figure {
   display: grid;
   place-items: center;

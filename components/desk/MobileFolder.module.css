@@ -225,6 +225,11 @@ li:last-child .listItem {
   line-height: 1.6;
 }
 /* Images run wider than the text, to the page's edge */
+.page {
+  --bleed: calc(10 * var(--u)); /* pictures and the turning point reach 10 past the text */
+  --mat: calc(8 * var(--u)); /* thinner picture mats on a phone */
+  --phones-pad: calc(6 * var(--u)) calc(4 * var(--u));
+}
 .figure {
   display: grid;
   place-items: center;

@@ -38,8 +38,8 @@
 /* The turning point (8 Dec): the one moment each case study turns on, the problem
    redefined. The same look in every case study, so it becomes the site's signature. */
 .turn {
-  margin: calc(44 * var(--u)) calc(-40 * var(--u));
-  padding: calc(36 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));
+  margin: calc(44 * var(--u)) calc(-1 * var(--bleed, 40 * var(--u)));
+  padding: calc(36 * var(--u)) var(--bleed, calc(40 * var(--u))) calc(40 * var(--u));
   background: color-mix(in srgb, var(--cs, var(--ink-fixed)) 9%, transparent);
   border-radius: calc(4 * var(--u));
 }
@@ -64,6 +64,7 @@
   display: block;
   aspect-ratio: auto;
   background: none;
+  margin-bottom: calc(36 * var(--u));
 }
 
 .row {
@@ -73,11 +74,16 @@
   align-items: start;
 }
 /* The whole picture is a button that opens the zoom */
+/* Every picture sits on the same mat (8 Dec): a faint wash of the project's accent with even
+   space around it, so dark slides, light slides and phone screens read as one set of prints */
 .zoom {
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   border: 0;
-  background: none;
+  padding: var(--mat, calc(18 * var(--u)));
+  border-radius: calc(4 * var(--u));
+  background: color-mix(in srgb, var(--cs, var(--ink-fixed)) 8%, transparent);
   font: inherit;
   color: inherit;
   text-align: inherit;
@@ -99,7 +105,7 @@
 
 /* Phone screens: their own rounded corners and a soft lift off the paper */
 .phones .row {
-  padding: 0 calc(24 * var(--u));
+  padding: var(--phones-pad, calc(28 * var(--u)) calc(36 * var(--u)));
 }
 .phones img,
 .cover img {
@@ -110,7 +116,7 @@
 }
 
 .caption {
-  margin-top: calc(12 * var(--u));
+  margin-top: calc(10 * var(--u));
   opacity: 0.75;
 }
 
