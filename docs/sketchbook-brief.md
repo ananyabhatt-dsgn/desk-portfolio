@@ -82,3 +82,35 @@ showcase of the portfolio: a visitor notices it, opens it and flips through her 
 
 Discuss questions 1 to 6 with Ananya (show small sketches or mock-ups, not long text),
 then a first look at the model, closed, on its own. No full renders yet.
+
+## Decided with Ananya (7 Dec)
+
+1. Cover (8 Dec, final): matte black board, no shine. No label: her four "made by a human"
+   pictures as die-cut vinyl stickers, layout C (bunched low on the right). Red was tried and
+   not chosen: it fought the folders for attention. The pictures are other artists' designs:
+   check credit or permission before the site goes live.
+2. On the desk: closed, a few page edges showing.
+3. Hover: the usual lift, plus a corner of the cover peeling up. In the concept it is the
+   top right corner, because the bottom one runs off the bottom of a 1280 × 800 screen.
+4. Click: A. It slides to the middle, grows, the cover turns over the spiral and it lies open.
+5. Side-bound: spiral on the left of the closed book, pages turn sideways.
+6. Pages (changed 7 Dec): each drawing fills the whole right-hand page, edge to edge. The left
+   page (the back of the sheet before) stays blank: no notes. Whether titles show anywhere is TBD.
+6b. Paper (changed 8 Dec): smooth, thick, high gsm drawing paper. The rough bump texture was
+   tried on 7 Dec and rejected: it looked fake, like textured craft paper.
+7. Approved 8 Dec (black, layout C); modelling started on the branch "sketchbook"
+   (its own folder: desk-portfolio-sketchbook, beside the main checkout).
+
+## The model (8 Dec, first look)
+
+- Built by scripts/sketchbook_model.py in Blender (run it with --disable-autoexec). It saves
+  assets-source/models/sketchbook/sketchbook.blend (not in git, like the other models) and,
+  with PREVIEW=1, first-look stills of it alone. Sheet: docs/sketchbook-concept/model-first-look.jpg.
+- Real size, in metres: A5 (148 x 210 mm), 1.8 mm matte black boards, 30 sheets of about
+  250 gsm smooth paper, 12 mm thick in all. 24 holes, 4.5 mm, a 3:1 steel coil (one loop every
+  8.47 mm). Corners rounded 1.6 mm. The book rests on its coil, so the spine side sits 2.9 mm up.
+- The front cover is its own part (with the stickers on it), ready to open about the spiral.
+- For the room: sketchbook_model.build(collection) returns the "sketchbook" empty, middle of
+  the book, on the desk; scale it by 19.4 (room units a metre) and place it from the layout file.
+- Still to do: the open book and page turn, the hover corner lift, its place in the room (main
+  chat), the page artworks (TBD, her drawings).

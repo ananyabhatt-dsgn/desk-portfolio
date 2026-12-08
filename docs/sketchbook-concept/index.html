@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketchbook concept (7 Dec)</title>
+<link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+  /* Concept only: a quick, clickable sketch of how the sketchbook behaves.
+     The real one is a Blender model rendered with the room; this is drawn in code. */
+  @property --c { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  :root {
+    --ink: #2a2622;
+    --paper: #f7f0e4;
+    --paper-edge: #ebe2d2;
+    --cover: #252321;          /* matte black */
+    --cover-in: #2e2b29;
+    --shadow-ink: 42, 38, 34;
+    --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-open-a: cubic-bezier(0.45, 0.05, 0.25, 1);
+    --ease-open-b: cubic-bezier(0.45, 0, 0.25, 1);
+    --ease-close: cubic-bezier(0.75, 0, 0.55, 0.95);
+    --dur-lift: 180ms;
+    --dur-move: 0.54s;
+    --dur-flip: 0.62s;
+    --hand: "La Belle Aurore", cursive;
+  }
+  body.night {
+    --paper: #e8dccb;
+    --paper-edge: #d8ccb9;
+    --cover: #1c1a19;
+    --cover-in: #24211f;
+    --shadow-ink: 11, 8, 6;
+  }
+  body.red { --cover: #7a1c22; --cover-in: #6b1a1f; }          /* deep red */
+  body.red.night { --cover: #5f161b; --cover-in: #531419; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1d1a17; overflow: hidden; font-family: -apple-system, system-ui, sans-serif; }
+  #wrap { position: absolute; left: 50%; top: 0; transform-origin: 50% 0; }
+  #stage { position: relative; width: 1280px; height: 800px; overflow: hidden; }
+  .bg { position: absolute; inset: 0; width: 1280px; height: 800px; transition: opacity 0.9s ease-in-out; }
+  #bgNight { opacity: 0; }
+  body.night #bgNight { opacity: 1; }
+
+  /* Where the book sits: desk spot or the middle of the screen */
+  #pos { position: absolute; left: 0; top: 0; width: 451px; height: 640px; transform-origin: 50% 50%;
+         transition: transform var(--dur-move) var(--ease-open-a); z-index: 5; }
+  #lift { width: 100%; height: 100%; transition: transform var(--dur-lift) var(--ease-lift); }
+  #book { position: relative; width: 100%; height: 100%; cursor: pointer;
+          filter: drop-shadow(-6px 11px 18px rgba(var(--shadow-ink), 0.4));
+          transition: filter var(--dur-lift) var(--ease-lift); }
+  body.night #book { filter: brightness(0.9) drop-shadow(-6px 11px 18px rgba(var(--shadow-ink), 0.5)); }
+  #pos.hover #lift { transform: translate(3px, -3px); }
+  #pos.hover #book { filter: drop-shadow(-12px 22px 30px rgba(var(--shadow-ink), 0.34)); }
+  body.night #pos.hover #book { filter: brightness(0.9) drop-shadow(-12px 22px 30px rgba(var(--shadow-ink), 0.45)); }
+  #pos.open #book { cursor: default; filter: drop-shadow(-5px 9px 16px rgba(var(--shadow-ink), 0.35)); }
+  body.night #pos.open #book { filter: brightness(0.92) drop-shadow(-5px 9px 16px rgba(var(--shadow-ink), 0.45)); }
+
+  .board { position: absolute; left: 0; top: 0; width: 451px; height: 640px; background: var(--cover); border-radius: 2px 5px 5px 2px; }
+  /* a few page edges peek out at the right and bottom */
+  .edges { position: absolute; left: 0; top: 0; width: 451px; height: 640px; background: var(--paper);
+           box-shadow: 2px 3px 0 0 var(--paper), 2px 3px 0 0.7px rgba(42,38,34,0.18),
+                       4px 6px 0 0 var(--paper-edge), 4px 6px 0 0.7px rgba(42,38,34,0.18),
+                       6px 8px 0 0 var(--paper), 6px 8px 0 0.7px rgba(42,38,34,0.2); }
+
+  .leaf { position: absolute; left: 0; top: 0; width: 451px; height: 640px; transform-origin: 0 50%;
+          transform: perspective(2600px) rotateY(0deg); transform-style: preserve-3d;
+          transition: transform var(--dur-flip) var(--ease-open-b); }
+  .leaf.turned { transform: perspective(2600px) rotateY(-180deg); }
+  .leaf.fast { transition-duration: 0.42s; transition-timing-function: var(--ease-close); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+          background-color: var(--paper); transition: --c 0.24s var(--ease-lift); }
+  .face.front { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); border-radius: 0 2px 2px 0; }
+  .face.back { transform: rotateY(180deg); clip-path: polygon(0 0, 100% 0, 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); border-radius: 2px 0 0 2px; }
+  /* matte cover board: flat colour, only a soft fall of light from the top left, no shine */
+  .face.cover { background-color: var(--cover);
+    background-image: linear-gradient(140deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 40%, rgba(0,0,0,0.1) 100%); }
+  .face.cover-in { background-color: var(--cover-in); }
+  .shade { position: absolute; inset: 0; background: #2a2622; opacity: 0; pointer-events: none; z-index: 4; }
+  .leaf.flipping .shade { animation: shade var(--dur-flip) var(--ease-open-b); }
+  .leaf.fast.flipping .shade { animation-duration: 0.42s; }
+  @keyframes shade { 0% { opacity: 0; } 50% { opacity: 0.2; } 100% { opacity: 0; } }
+
+  /* the lifted corner: the underside of the sheet, seen as it curls up */
+  .flapwrap { position: absolute; bottom: 0; width: 140px; height: 140px; pointer-events: none; z-index: 3;
+              filter: drop-shadow(-2px 3px 3px rgba(42,38,34,0.32)); }
+  .front .flapwrap { right: 0; }
+  .back .flapwrap { left: 0; filter: drop-shadow(2px 3px 3px rgba(42,38,34,0.32)); }
+  .flap { position: absolute; inset: 0; background: var(--paper-edge); --cc: 0px; }
+  .front .flap { clip-path: polygon(calc(100% - var(--cc)) 100%, 100% calc(100% - var(--cc)), calc(100% - var(--cc) * 0.62) calc(100% - var(--cc) * 0.62)); }
+  .back .flap { clip-path: polygon(var(--cc) 100%, 0 calc(100% - var(--cc)), calc(var(--cc) * 0.62) calc(100% - var(--cc) * 0.62)); }
+  .cover .flap { background: var(--cover-in); }
+  /* on the desk the cover lifts at its top right corner, the one you can always see */
+  .face.front.top { clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); }
+  .front.top .flapwrap { top: 0; bottom: auto; }
+  .front.top .flap { clip-path: polygon(calc(100% - var(--cc)) 0, 100% var(--cc), calc(100% - var(--cc) * 0.62) calc(var(--cc) * 0.62)); }
+
+  .hole { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: rgba(42,38,34,0.75); z-index: 2; }
+  .front .hole { left: 13px; }
+  .back .hole { right: 13px; }
+
+  #wire { position: absolute; left: -24px; top: 0; width: 48px; height: 640px; z-index: 500; pointer-events: none; overflow: visible; }
+
+  /* vinyl stickers on the cover: thin, so only a hairline shadow, and a faint satin sheen */
+  .stk { position: absolute; aspect-ratio: 1; background: center / contain no-repeat; z-index: 2;
+         filter: drop-shadow(0 0.6px 0.6px rgba(0,0,0,0.45)) drop-shadow(-0.5px 1px 2px rgba(0,0,0,0.25)); }
+  .stk::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
+         background: linear-gradient(140deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 45%, rgba(0,0,0,0.06)); }
+
+  /* pages */
+  .full { position: absolute; inset: 0; }
+  .full svg { display: block; width: 100%; height: 100%; }
+
+  /* the site's round paper buttons (open view only) */
+  .rbtn { position: absolute; top: 23px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #f2ebdf;
+          box-shadow: -2px 4px 7px rgba(42,38,34,0.38); display: grid; place-items: center; cursor: pointer;
+          opacity: 0; pointer-events: none; transition: opacity 0.3s, transform var(--dur-lift) var(--ease-lift); z-index: 20; }
+  .rbtn:hover { transform: translate(3px, -3px); }
+  #stage.isopen .rbtn { opacity: 1; pointer-events: auto; }
+
+  #bar { position: absolute; left: 0; top: 800px; width: 1280px; height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 18px; color: #e8dccb; font-size: 14px; }
+  #bar button { font: inherit; background: #f2ebdf; color: #2a2622; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  #bar span { opacity: 0.75; margin-left: 8px; }
+  #bar b { font-weight: 600; margin-left: 12px; }
+  #bar button.on { background: #e3b75a; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pos, .leaf, #lift { transition-duration: 1ms !important; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <img class="bg" id="bgDay" src="../../screenshots/4dec/desktop-light-desk.png" alt="">
+    <img class="bg" id="bgNight" src="../../screenshots/4dec/desktop-dark-desk.png" alt="">
+    <button class="rbtn" style="left:23px" aria-label="Sound (not part of this concept)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a2622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+    </button>
+    <button class="rbtn" id="lampBtn" style="left:84px" aria-label="Lamp: day or night">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a2622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+    </button>
+    <button class="rbtn" id="backBtn" style="left:149px" aria-label="Close sketchbook">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a2622" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+      <filter id="wob-s"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    </svg>
+    <div id="pos">
+      <div id="lift">
+        <div id="book" role="button" tabindex="0" aria-label="Sketchbook">
+          <div class="board"></div>
+          <div class="edges" id="edges"></div>
+          <div id="leaves"></div>
+          <svg id="wire" viewBox="0 0 48 640"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="bar">
+    <button id="playBtn">Play the whole story</button>
+    <button id="nightBtn">Day / night</button>
+    <button id="resetBtn">Start again</button>
+    <b>Cover</b><button data-cover="black">Black</button><button data-cover="red">Red</button>
+    <b>Stickers</b><button data-stickers="a">A</button><button data-stickers="b">B</button><button data-stickers="c">C</button><button data-stickers="d">D</button>
+    <span>Hover, click, then click or drag pages. Esc closes.</span>
+  </div>
+</div>
+
+<script>
+const W = 451, H = 640;
+const DESK = { x: 1128, y: 596, rot: -3, s: 0.636 };   // A5 at the desk's 19.4 px per cm (main chat sets the real spot)
+const OPEN = { x: 640, y: 124 };                         // spiral at the middle of the screen
+const pos = document.getElementById('pos');
+const stage = document.getElementById('stage');
+const leavesEl = document.getElementById('leaves');
+let state = 'desk', turned = 0, busy = false;
+
+function deskTransform() { return `translate(${DESK.x - W / 2}px, ${DESK.y - H / 2}px) rotate(${DESK.rot}deg) scale(${DESK.s})`; }
+function openTransform() { return `translate(${OPEN.x}px, ${OPEN.y}px) rotate(0deg) scale(1)`; }
+pos.style.transform = deskTransform();
+
+/* ---------- spiral wire: one coil every 8.5 mm, seen from above as slanted bars ---------- */
+(function drawWire() {
+  const svg = document.getElementById('wire');
+  let s = '';
+  for (let y = 16; y < H - 6; y += 25.6) {
+    s += `<line x1="4" y1="${y + 3.2}" x2="44" y2="${y - 3.2}" stroke="#4d4a46" stroke-width="3.4" stroke-linecap="round"/>`;
+    s += `<line x1="6" y1="${y + 2.2}" x2="42" y2="${y - 3.6}" stroke="#d9d5ce" stroke-width="1" stroke-linecap="round" opacity=".8"/>`;
+  }
+  svg.innerHTML = s;
+})();
+function holes() {
+  let s = '';
+  for (let y = 16; y < H - 6; y += 25.6) s += `<div class="hole" style="top:${y - 4}px"></div>`;
+  return s;
+}
+
+/* ---------- placeholder artworks, each filling the whole right page (TBD: her drawings replace these) ---------- */
+const V = `viewBox="0 0 451 640" preserveAspectRatio="xMidYMid slice"`;
+const ART = {
+  // watercolour landscape
+  1: `<svg ${V}><g filter="url(#wob)"><rect x="-20" y="-20" width="491" height="680" fill="#f0e2c4"/>
+      <rect x="-20" y="-20" width="491" height="300" fill="#b9cde3" opacity=".75"/>
+      <circle cx="318" cy="150" r="56" fill="#e7b45a" opacity=".85"/>
+      <path d="M-20 360 Q90 250 200 330 T471 290 V660 H-20z" fill="#93afd3" opacity=".85"/>
+      <path d="M-20 430 Q120 350 250 420 T471 400 V660 H-20z" fill="#6f8fb6" opacity=".9"/>
+      <path d="M-20 500 Q150 450 300 500 T471 490 V660 H-20z" fill="#7d8a58" opacity=".8"/>
+      <path d="M-20 570 Q180 530 471 575 V660 H-20z" fill="#c99aa6" opacity=".8"/></g></svg>`,
+  // ink portrait, drawn straight on the page
+  2: `<svg ${V} fill="none" stroke="#2a2622" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#wob-s)">
+      <path d="M226 92 C150 95 128 178 145 250 C157 305 192 338 230 337 C276 335 312 290 314 233 C318 165 296 92 226 92z"/>
+      <path d="M180 205 q17 -11 34 0 M241 202 q17 -11 34 0"/><circle cx="197" cy="214" r="4" fill="#2a2622"/><circle cx="258" cy="211" r="4" fill="#2a2622"/>
+      <path d="M228 216 C222 248 214 262 231 270"/><path d="M198 292 q30 17 60 -3"/>
+      <path d="M145 250 C98 320 112 405 64 520 M314 233 C368 320 352 420 384 520"/>
+      <path d="M168 360 C182 430 270 430 288 360"/><path d="M150 120 C196 52 282 56 314 128 C334 170 330 196 314 214"/>
+      <path d="M40 640 C70 560 130 520 228 512 C320 506 390 560 420 640"/>
+      <path d="M150 140 C170 120 200 110 230 112" stroke-width="1.4" opacity=".6"/><path d="M120 560 L150 600 M330 560 L300 604" stroke-width="1.4" opacity=".6"/></g></svg>`,
+  // gouache still life
+  3: `<svg ${V}><g filter="url(#wob)"><rect x="-20" y="-20" width="491" height="700" fill="#e9dcc4"/>
+      <rect x="-20" y="430" width="491" height="240" fill="#d89c76" opacity=".8"/>
+      <path d="M168 270 h116 l-16 180 h-84z" fill="#93afd3"/>
+      <circle cx="186" cy="214" r="40" fill="#c99aa6"/><circle cx="246" cy="190" r="46" fill="#e3b75a" opacity=".95"/>
+      <circle cx="286" cy="236" r="32" fill="#c99aa6" opacity=".85"/><circle cx="220" cy="250" r="22" fill="#d06f5a" opacity=".8"/>
+      <ellipse cx="350" cy="470" rx="38" ry="30" fill="#d06f5a"/><ellipse cx="110" cy="480" rx="30" ry="24" fill="#e3b75a"/></g></svg>`,
+  // print, edge to edge
+  4: `<svg ${V}><g filter="url(#wob-s)"><rect x="-20" y="-20" width="491" height="700" fill="#f3ead9"/><g opacity=".92">
+      <rect x="-10" y="-10" width="236" height="224" fill="#93afd3"/><rect x="226" y="-10" width="235" height="224" fill="#e3b75a"/>
+      <rect x="-10" y="214" width="236" height="214" fill="#c99aa6"/><circle cx="338" cy="321" r="96" fill="#d89c76"/>
+      <rect x="-10" y="428" width="471" height="222" fill="#6f8fb6"/><circle cx="113" cy="534" r="70" fill="#f3ead9"/></g></g></svg>`,
+  // botanical on a pale wash
+  5: `<svg ${V}><g filter="url(#wob)"><rect x="-20" y="-20" width="491" height="700" fill="#ece3cf"/>
+      <rect x="-20" y="-20" width="491" height="700" fill="#cfdcc0" opacity=".55"/></g>
+      <g fill="#7d8a58" opacity=".92" filter="url(#wob-s)"><path d="M226 620 C226 470 226 320 226 60" stroke="#5b6b3c" stroke-width="4" fill="none"/>
+      <path d="M226 520 C150 505 105 445 120 400 C165 415 210 460 226 520z"/><path d="M226 440 C300 425 345 365 333 320 C285 335 240 380 226 440z"/>
+      <path d="M226 340 C158 325 128 265 143 228 C188 243 218 288 226 340z"/><path d="M226 260 C286 245 316 192 308 155 C268 170 233 208 226 260z"/>
+      <path d="M226 170 C190 160 172 125 180 100 C205 110 222 135 226 170z"/></g></svg>`,
+};
+const pages = {
+  cover: '',
+  art: n => `<div class="full">${ART[n]}</div>`,
+  blank: '',
+};
+/* each sheet: a drawing on its front (the right page); its back (the left page once turned) stays blank */
+const LEAVES = [
+  { front: pages.cover, back: pages.blank, cover: true },
+  { front: pages.art(1), back: pages.blank },
+  { front: pages.art(2), back: pages.blank },
+  { front: pages.art(3), back: pages.blank },
+  { front: pages.art(4), back: pages.blank },
+  { front: pages.art(5), back: pages.blank },          // last sheet, never turns
+];
+const leafEls = LEAVES.map((L, i) => {
+  const el = document.createElement('div');
+  el.className = 'leaf';
+  el.innerHTML = `
+    <div class="face front ${L.cover ? 'cover top' : ''}">${L.front}${holes()}<div class="flapwrap"><div class="flap"></div></div><div class="shade"></div></div>
+    <div class="face back ${L.cover ? 'cover-in' : ''}">${L.back}${holes()}<div class="flapwrap"><div class="flap"></div></div><div class="shade"></div></div>`;
+  leavesEl.appendChild(el);
+  return el;
+});
+/* ---------- cover versions: colour and sticker layout (stickers: her four pictures) ---------- */
+const STK = { human: 'proudly-made-human-intelligence', noai: 'no-ai-art', created: 'created-with-human-intelligence', brain: 'no-ai-brain-power' };
+const LAYOUTS = {   // [sticker, left, top, width, turn]
+  a: [['human', 52, 64, 196, -8], ['brain', 236, 196, 176, 7], ['created', 74, 330, 178, 4], ['noai', 262, 438, 138, -11]],   // all four, scattered
+  b: [['human', 232, 58, 172, 6], ['brain', 58, 418, 160, -7]],                                                               // two, opposite corners
+  c: [['created', 196, 352, 176, -6], ['noai', 316, 300, 112, 13], ['human', 130, 468, 142, 9], ['brain', 286, 468, 134, -4]], // a cluster low on the right
+  d: [['created', 98, 180, 262, -3], ['noai', 300, 470, 108, 10]],                                                           // one big, one small
+};
+const qs = new URLSearchParams(location.search);
+let coverColour = qs.get('cover') || 'black', layout = qs.get('stickers') || 'c';   // approved 8 Dec: black, C
+function applyCover() {
+  document.body.classList.toggle('red', coverColour === 'red');
+  const face = leafEls[0].querySelector('.front');
+  face.querySelectorAll('.stk').forEach(n => n.remove());
+  for (const [k, x, y, w, r] of LAYOUTS[layout]) {
+    const d = document.createElement('div');
+    d.className = 'stk';
+    const url = `url(stickers/${STK[k]}.png)`;
+    d.style.cssText = `left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);background-image:${url};--img:${url}`;
+    face.insertBefore(d, face.querySelector('.hole'));
+  }
+  document.querySelectorAll('[data-cover]').forEach(b => b.classList.toggle('on', b.dataset.cover === coverColour));
+  document.querySelectorAll('[data-stickers]').forEach(b => b.classList.toggle('on', b.dataset.stickers === layout));
+}
+function restack() {
+  leafEls.forEach((el, i) => { el.style.zIndex = i < turned ? 100 + i : 100 - i; });
+}
+restack();
+applyCover();
+
+/* corner lift: --c on the face, --cc on its flap */
+function setCorner(face, px) {
+  if (!face) return;
+  face.style.setProperty('--c', px + 'px');
+  face.querySelector('.flap').style.setProperty('--cc', px + 'px');
+}
+function clearCorners() { document.querySelectorAll('.face').forEach(f => setCorner(f, 0)); }
+// the flap follows the same eased --c through a registered property on the flapwrap
+document.querySelectorAll('.flap').forEach(f => { f.style.transition = 'clip-path .24s cubic-bezier(.2,.8,.2,1)'; });
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function flip(i, forward, fast = false) {
+  const el = leafEls[i];
+  el.classList.toggle('fast', fast);
+  el.style.zIndex = 300;
+  el.classList.add('flipping');
+  el.classList.toggle('turned', forward);
+  const d = fast ? 420 : 620;
+  return wait(d).then(() => { el.classList.remove('flipping', 'fast'); });
+}
+
+/* ---------- desk: hover ---------- */
+function setHover(on) {
+  if (state !== 'desk') on = false;
+  pos.classList.toggle('hover', on);
+  setCorner(leafEls[0].querySelector('.front'), on ? 54 : 0);
+}
+pos.addEventListener('mouseenter', () => setHover(true));
+pos.addEventListener('mouseleave', () => { setHover(false); if (state === 'open') clearCorners(); });
+
+/* ---------- open and close ---------- */
+async function open() {
+  if (state !== 'desk' || busy) return;
+  busy = true; state = 'opening';
+  setHover(false); clearCorners();
+  pos.style.zIndex = 30;
+  pos.style.transition = '';
+  pos.style.transform = openTransform();
+  pos.classList.add('open');
+  stage.classList.add('isopen');
+  await wait(540);
+  turned = 1; await flip(0, true); restack();
+  state = 'open'; busy = false;
+}
+async function close() {
+  if (state !== 'open' || busy) return;
+  busy = true; state = 'closing'; clearCorners();
+  for (let i = turned - 1; i >= 1; i--) { flip(i, false, true).then(restack); turned = i; await wait(90); }
+  await wait(380);
+  turned = 0; await flip(0, false); restack();
+  stage.classList.remove('isopen');
+  pos.classList.remove('open');
+  pos.style.transition = `transform 0.5s var(--ease-close)`;
+  pos.style.transform = deskTransform();
+  await wait(520);
+  pos.style.zIndex = 5;
+  state = 'desk'; busy = false;
+}
+async function next() {
+  if (state !== 'open' || busy || turned >= leafEls.length - 1) return;
+  busy = true; clearCorners();
+  const i = turned; turned++;
+  await flip(i, true); restack(); busy = false;
+}
+async function prev() {
+  if (state !== 'open' || busy || turned <= 1) return;
+  busy = true; clearCorners();
+  turned--; await flip(turned, false); restack(); busy = false;
+}
+
+/* ---------- pointer: click or drag a page; corners lift under the pointer ---------- */
+let down = null;
+function stageX(e) { const r = stage.getBoundingClientRect(); return (e.clientX - r.left) * 1280 / r.width; }
+pos.addEventListener('pointerdown', e => { down = { x: stageX(e) }; });
+pos.addEventListener('pointerup', e => {
+  if (!down) return;
+  const x = stageX(e), dx = x - down.x; down = null;
+  if (state === 'desk') return open();
+  if (state !== 'open') return;
+  if (dx < -40) return next();
+  if (dx > 40) return prev();
+  x >= OPEN.x ? next() : prev();
+});
+pos.addEventListener('pointermove', e => {
+  if (state !== 'open' || busy) return;
+  const x = stageX(e);
+  const right = leafEls[turned] && leafEls[turned].querySelector('.front');
+  const left = leafEls[turned - 1] && leafEls[turned - 1].querySelector('.back');
+  const canNext = turned < leafEls.length - 1, canPrev = turned > 1;
+  setCorner(right, x >= OPEN.x && canNext ? 30 : 0);
+  setCorner(left, x < OPEN.x && canPrev ? 30 : 0);
+  pos.querySelector('#book').style.cursor = (x >= OPEN.x ? canNext : canPrev) ? 'pointer' : 'default';
+});
+stage.addEventListener('click', e => {
+  if (state === 'open' && !pos.contains(e.target) && !e.target.closest('.rbtn')) close();
+});
+document.getElementById('backBtn').addEventListener('click', close);
+document.getElementById('lampBtn').addEventListener('click', () => document.body.classList.toggle('night'));
+document.getElementById('nightBtn').addEventListener('click', () => document.body.classList.toggle('night'));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') prev();
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement.id === 'book' && state === 'desk') { e.preventDefault(); open(); }
+});
+
+/* ---------- the whole story, played by itself ---------- */
+async function playStory() {
+  await reset();
+  await wait(900);
+  setHover(true); await wait(1300);
+  setHover(false); await wait(150);
+  await open(); await wait(1300);
+  for (let k = 0; k < 4; k++) {
+    const right = leafEls[turned].querySelector('.front');
+    setCorner(right, 30); await wait(450);
+    await next(); await wait(1500);
+  }
+  await wait(500);
+  await close(); await wait(800);
+}
+async function reset() {
+  if (state === 'open') await close();
+  while (busy) await wait(50);
+}
+window.playStory = playStory;
+window.sb = { open, close, next, prev, setHover, setCorner, leafEls, get turned() { return turned; },
+  setCover(c, l) { if (c) coverColour = c; if (l) layout = l; applyCover(); } };
+document.querySelectorAll('[data-cover]').forEach(b => b.addEventListener('click', () => sb.setCover(b.dataset.cover)));
+document.querySelectorAll('[data-stickers]').forEach(b => b.addEventListener('click', () => sb.setCover(null, b.dataset.stickers)));
+document.getElementById('playBtn').addEventListener('click', playStory);
+document.getElementById('resetBtn').addEventListener('click', reset);
+
+/* fit the 1280 x 800 desk (plus the bar) into the window */
+function fit() {
+  const k = Math.min(innerWidth / 1280, innerHeight / 864);
+  const wrap = document.getElementById('wrap');
+  wrap.style.transform = `translateX(-50%) scale(${k})`;
+}
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
