@@ -43,8 +43,9 @@ showcase of the portfolio: a visitor notices it, opens it and flips through her 
    - B. It opens in place.
    - C. A full-screen gallery.
 5. **Flipping pages.** Click or drag the page corner, arrow keys, swipe on the phone. Page
-   turns over the spiral (top-bound or side-bound?). (Side-bound, like most sketchbooks;
-   page turn rendered as a short film or done live in code, to be decided after a test.)
+   turns over the spiral (top-bound or side-bound?). (Side-bound, like most sketchbooks.)
+   Decided 8 Dec: the page turn is animated live in code, never a rendered film, so
+   artworks can be added after launch with no re-render (see "Adding artworks later").
 6. **What a page shows.** One artwork per page, or a spread? Title, year, medium in her
    handwriting? (One artwork per right page, a small handwritten caption on the left.)
 7. **How many artworks.** She curates them; the build should work with any number, and
@@ -57,6 +58,18 @@ showcase of the portfolio: a visitor notices it, opens it and flips through her 
     the one-room plan). Where to? (Off the right edge, partly hidden.)
 11. **Sound.** A paper flip sound, muted when the site's sound is off? (Yes, quiet.)
 12. **In the look-up film.** It shows on the desk as the camera tilts up to the board.
+
+## Adding artworks later (8 Dec)
+
+- Ananya will add artworks after the site is live, so the pages must be data, not pictures
+  baked into renders: one folder of artworks (image plus a short text file each: title,
+  year, medium, caption), read by the site. Adding a folder adds a page.
+- Only the closed sketchbook on the desk (and on the moved-aside desk) is rendered in
+  Blender. The open book, its pages, the spiral seen from above and the page turn are
+  built live in code, with the rendered paper texture and lighting matched to the desk.
+- The page count follows the number of artworks; the book's thickness on the desk stays
+  fixed, so a new artwork never needs a re-render.
+- Placeholder artworks marked TBD until her photos are ready.
 
 ## How the work is split between the two chats
 
