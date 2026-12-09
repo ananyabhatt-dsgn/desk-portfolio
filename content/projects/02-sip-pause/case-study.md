@@ -4,6 +4,7 @@ lede: Pause before you pause: a small change inside Groww that helps young inves
 meta: Group project, Systems design, M.Des Interaction Design, DTU · Team of 4 · November 2026
 cover: cover.png
 problem: Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.
+deck: deck.pdf
 role: Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. My role: UX research, and the UX and UI decisions it informed. The visual UI was designed by my teammates.
 outcome: Tested with 6 young investors: none found it pushy, and those who had stopped SIPs before said it could calm them down.
 

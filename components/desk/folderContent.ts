@@ -22,6 +22,7 @@ export type CaseStudy = {
   problem?: string;
   role?: string;
   outcome?: string;
+  deck?: { src: string; size: string }; // the full original deck as a PDF (9 Dec)
   blocks: CaseStudyBlock[];
 };
 

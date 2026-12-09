@@ -95,6 +95,16 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
           </figure>
         );
       })}
+      {page.deck && (
+        // The full original deck, for anyone who wants every slide (9 Dec)
+        <div className={styles.deck}>
+          <p className={`${c.body} ${styles.deckText}`}>This is the short version. The full deck has every slide.</p>
+          <a className={styles.deckPill} href={page.deck.src} download={`Ananya Bhatt, ${page.title}.pdf`}>
+            download full deck
+          </a>
+          <p className={`${c.small} ${styles.deckSize}`}>PDF, {page.deck.size}</p>
+        </div>
+      )}
       {zoom && <Lightbox images={zoom.images} caption={zoom.caption} phones={zoom.phones} onClose={close} />}
     </div>
   );

@@ -387,6 +387,10 @@
     }
    ],
    "problem": "Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.",
+   "deck": {
+    "src": "/content/projects/sip-pause/sip-pause-deck.pdf",
+    "size": "5 MB"
+   },
    "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. My role: UX research, and the UX and UI decisions it informed. The visual UI was designed by my teammates.",
    "outcome": "Tested with 6 young investors: none found it pushy, and those who had stopped SIPs before said it could calm them down.",
    "blocks": [

@@ -136,3 +136,57 @@
   padding: calc(14 * var(--u)) calc(18 * var(--u));
   background: color-mix(in srgb, var(--ink-fixed) 6%, transparent);
 }
+
+/* The full deck at the end (9 Dec): the same paper pill as the resume's "download pdf" */
+.deck {
+  margin-top: calc(48 * var(--u));
+  padding-top: calc(28 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--cs, var(--ink-fixed)) 30%, transparent);
+}
+.deckText {
+  margin-bottom: calc(16 * var(--u));
+}
+.deckPill {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  height: max(48 * var(--u), 44px);
+  padding: 0 calc(22 * var(--u));
+  border: 1.5px solid var(--edge-ink);
+  border-radius: 999px;
+  background-color: var(--paper);
+  background-image: var(--paper-face);
+  background-size: var(--paper-face-size);
+  color: var(--ink-fixed);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(24 * var(--u), 18px);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-rest);
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    box-shadow var(--dur-lift) var(--ease-lift);
+}
+.deckPill:focus-visible {
+  outline: none;
+}
+.deckPill:focus-visible,
+.deckPill:hover {
+  transform: var(--lift-move);
+  box-shadow: var(--shadow-hover);
+}
+.deckPill:active {
+  transform: var(--press-move);
+  box-shadow: var(--shadow-pressed);
+}
+.deckSize {
+  margin-top: calc(10 * var(--u));
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deckPill {
+    transition: none;
+  }
+}

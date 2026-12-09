@@ -14,10 +14,11 @@
 //   !! My part in a group project, in a box near the top
 //   ==words== inside any text: a highlight in the project's accent colour
 //   accent: #hex in the header: the project's own colour, from its deck
+//   deck: deck.pdf in the header: the full original deck, offered as a download at the end
 //   ![Caption](image.png)                     one wide image
 //   ![Caption](one.png two.png three.png)     phone screens side by side
 //   Export pictures from Figma at 2x (slides) or 3x (phone screens) so they stay sharp when zoomed.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync } from "node:fs";
 import sharp from "sharp";
 
 const root = new URL("../", import.meta.url).pathname;
@@ -64,6 +65,15 @@ for (const [folder, key] of Object.entries(SECTIONS)) {
       if (m) page[m[1]] = m[2].trim();
     }
     if (page.cover) page.cover = await Promise.all(page.cover.split(/\s+/).map((f) => image(dir, f, pub)));
+    // deck: the full original deck as a PDF in the page's folder (9 Dec), offered at the end
+    if (page.deck) {
+      const src = `${dir}/${page.deck}`;
+      if (!existsSync(src)) throw new Error(`missing deck ${src}`);
+      const dest = `${root}public${pub}/${slug}-deck.pdf`;
+      if (!existsSync(dest) || statSync(dest).mtimeMs < statSync(src).mtimeMs) copyFileSync(src, dest);
+      const mb = statSync(src).size / 1e6;
+      page.deck = { src: `${pub}/${slug}-deck.pdf`, size: `${mb < 1 ? mb.toFixed(1) : Math.round(mb)} MB` };
+    }
     page.blocks = [];
     for (const chunk of body.split(/\n\s*\n/).map((c) => c.trim()).filter(Boolean)) {
       const img = chunk.match(/^!\[(.*)\]\((.+)\)$/s);
