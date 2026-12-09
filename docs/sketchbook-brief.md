@@ -171,8 +171,22 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
   corner 48 (was 30), and both curl in 520 ms (--dur-peel), slower than the lift's 180 ms.
   Approved by Ananya (8 Dec): the peel's size and speed feel right, keep them.
 
+## Her drawings (9 Dec)
+
+- 31 drawings, from her phone photos (source-photos/sketchbook/Photos-1-001, not in git).
+  Each was flattened from its four corners (OpenCV, in a scratch folder, not part of the
+  site), cropped to A5 inside the paper's edge (the spiral and table cut away), and the
+  pencil and ink ones (flower boy, pencil portrait, owl, glasses) had their paper evened
+  to the sketchbook's paper colour. Painted ones only had a gentle levels fix: their colours
+  are hers. Full-size pages kept in source-photos/sketchbook/pages.
+- All 31 in, order mixed (Ananya, 9 Dec) so neighbouring pages differ in colour and subject;
+  it can be changed by renaming the folders. Landscape drawings (insects, triangle) are turned
+  sideways (Ananya), their top towards the spiral.
+- Titles, year and medium are TBD and not shown (9 Dec). Each about.txt has an "alt" line saying
+  what the drawing shows, for screen readers, and the photo it came from.
+- The open book now loads only the drawings near the open page, not all 6 MB at once.
+
 ## Still to do
 
 - Its place in the room, the closed book's render and the room's light (main chat).
 - Titles: not now (8 Dec, Ananya: no drawing titles for now). about.txt still stores them.
-- Her artworks.

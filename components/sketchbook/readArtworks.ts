@@ -21,7 +21,7 @@ export function readArtworks(): Artwork[] {
       const aboutFile = path.join(DIR, slug, "about.txt");
       if (fs.existsSync(aboutFile)) {
         for (const line of fs.readFileSync(aboutFile, "utf8").split(/\r?\n/)) {
-          const m = line.match(/^\s*(title|year|medium|caption)\s*:\s*(.*)$/i);
+          const m = line.match(/^\s*(title|year|medium|caption|alt)\s*:\s*(.*)$/i);
           if (m) about[m[1].toLowerCase()] = m[2].trim();
         }
       }
@@ -33,6 +33,7 @@ export function readArtworks(): Artwork[] {
           year: about.year ?? "TBD",
           medium: about.medium ?? "TBD",
           caption: about.caption ?? "TBD",
+          alt: about.alt ?? "TBD",
         },
       ];
     });

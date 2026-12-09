@@ -80,15 +80,20 @@ export default function OpenSketchbook({
   state.current = { phase, turned, n, moving };
   const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Load every artwork (and the cover as a picture) for the canvas
+  // Load the artworks near the open page for the canvas (9 Dec: 31 drawings, about 6 MB in
+  // all, so only the two either side of the page are fetched, as the visitor turns)
   useEffect(() => {
-    images.current = artworks.map((a) => {
+    images.current = [];
+  }, [artworks]);
+  useEffect(() => {
+    for (let i = turned - 3; i <= turned + 2; i++) {
+      if (i < 0 || i >= artworks.length || images.current[i]) continue;
       const img = new Image();
       img.decoding = "async";
-      img.src = a.src;
-      return img;
-    });
-  }, [artworks]);
+      img.src = artworks[i].src;
+      images.current[i] = img;
+    }
+  }, [artworks, turned]);
   useEffect(() => {
     coverPicture().then((c) => (coverPic.current = c));
   }, []);

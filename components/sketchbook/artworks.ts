@@ -10,7 +10,9 @@ export type Artwork = {
   year: string;
   medium: string;
   caption: string;
+  alt: string; // what the drawing shows, for screen readers (titles aren't shown yet, 9 Dec)
 };
 
 // The words a screen reader says for a page, from about.txt
-export const artworkAlt = (a: Artwork) => [a.title, a.medium, a.year].filter((s) => s && s !== "TBD").join(", ");
+export const artworkAlt = (a: Artwork) =>
+  [a.title, a.alt, a.medium, a.year].filter((s) => s && s !== "TBD").join(", ");
