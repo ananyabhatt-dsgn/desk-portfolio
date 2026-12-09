@@ -11,7 +11,8 @@ so start each name with a number: `01-...`, `02-...`, and so on.
 Each folder holds two files:
 
 - `image.webp` (or `.jpg`, `.png`): the artwork, A5 portrait (148 x 210, about 1 : 1.42).
-  At least 902 x 1280 pixels. It fills the whole right-hand page, edge to edge.
+  902 x 1280 pixels: the whole page, the drawing in its real shape on the paper colour
+  (#f4f1ea) with a margin, 13 mm on the spiral (left) side and 7 mm elsewhere (9 Dec).
 - `about.txt`: four short lines, plus `alt:` (what it shows, for screen readers).
 
 ```
@@ -28,7 +29,7 @@ Then the site is published again as usual (no Blender, no re-render).
 
 ## Now (9 Dec)
 
-Her 31 drawings, `01-colour-portrait` to `31-window`, in a mixed order. Title, year and medium
+Her 31 drawings, `01-octopus` to `31-window`, in a mixed order. Title, year and medium
 are TBD. Each about.txt also has `alt:` (what the drawing shows, read by screen readers) and
 `photo:` (the phone photo it came from). From a phone photo, Claude flattens and crops the
 sheet to A5 and evens the light (docs/sketchbook-brief.md, "Her drawings").

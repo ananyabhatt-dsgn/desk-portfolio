@@ -108,7 +108,7 @@ then a first look at the model, closed, on its own. No full renders yet.
    top right corner, because the bottom one runs off the bottom of a 1280 × 800 screen.
 4. Click: A. It slides to the middle, grows, the cover turns over the spiral and it lies open.
 5. Side-bound: spiral on the left of the closed book, pages turn sideways.
-6. Pages (changed 7 Dec): each drawing fills the whole right-hand page, edge to edge. The left
+6. Pages (changed 7 Dec; margins 9 Dec, see "Her drawings"): each drawing on the right-hand page. The left
    page (the back of the sheet before) stays blank: no notes. Whether titles show anywhere is TBD.
 6b. Paper (changed 8 Dec): smooth, thick, high gsm drawing paper. The rough bump texture was
    tried on 7 Dec and rejected: it looked fake, like textured craft paper.
@@ -185,6 +185,14 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
 - Titles, year and medium are TBD and not shown (9 Dec). Each about.txt has an "alt" line saying
   what the drawing shows, for screen readers, and the photo it came from.
 - The open book now loads only the drawings near the open page, not all 6 MB at once.
+- Changed 9 Dec (Ananya: "dont stretch and distort proportions", drawings too zoomed in, one
+  leaning, one overlapping the spiral): each drawing keeps its real shape (worked out from the
+  photo's perspective with a phone's usual lens; about 1 : 1.36, like her other pads, where the
+  photo is too slanted to measure) and sits on the page's paper with a margin: 13 mm on the spiral
+  side, 7 mm elsewhere, centred. So the 7 Dec "edge to edge" is replaced. Pencil and ink sketches'
+  paper is matched to the page's, so they look drawn on it. The purple portrait and curly hair are
+  framed round the face (their photos cut off a corner of the sheet). The blue man's corners were
+  redone (he leaned). The octopus is now the first page (Ananya).
 
 ## Still to do
 
