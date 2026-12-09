@@ -5,7 +5,7 @@ meta: Semester project, M.Des Interaction Design · Solo, over 2 months · Novem
 cover: b1-home.png c1-declared.png d2-answer.png
 problem: Health insurance policies in India are written in legal language that few people read or understand. Many learn what their policy excludes only at claim time. In FY 2023-24, about 22% of the amount claimed was cut or rejected.
 deck: deck.pdf
-role: Solo, over 2 months: secondary research, public Reddit posts and an interview, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.
+role: Solo, over 2 months: research across reports, articles, online interviews and forum stories, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.
 outcome: A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In self-checks, a coverage question took 3 taps instead of 7 steps.
 
 ---
@@ -20,7 +20,7 @@ In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==. In o
 
 ## In their own words
 
-Four public Reddit posts and one interview. Separate stories, one pattern: people learned what their policy said only after it mattered.
+From interviews, videos, forum posts and articles. Separate stories, one pattern: people learned what their policy said only after it mattered.
 
 > "I have seen people running door to door for claim settlement. It's humiliating."
 

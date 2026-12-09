@@ -28,7 +28,7 @@
     "src": "/content/projects/ims/ims-deck.pdf",
     "size": "9 MB"
    },
-   "role": "Solo, over 2 months: secondary research, public Reddit posts and an interview, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
+   "role": "Solo, over 2 months: research across reports, articles, online interviews and forum stories, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
    "outcome": "A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In self-checks, a coverage question took 3 taps instead of 7 steps.",
    "blocks": [
     {
@@ -61,7 +61,7 @@
     },
     {
      "kind": "p",
-     "text": "Four public Reddit posts and one interview. Separate stories, one pattern: people learned what their policy said only after it mattered."
+     "text": "From interviews, videos, forum posts and articles. Separate stories, one pattern: people learned what their policy said only after it mattered."
     },
     {
      "kind": "quote",
