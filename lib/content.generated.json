@@ -9,18 +9,18 @@
    "cover": [
     {
      "src": "/content/projects/ims/b1-home.webp",
-     "w": 390,
-     "h": 844
+     "w": 1170,
+     "h": 2532
     },
     {
      "src": "/content/projects/ims/c1-declared.webp",
-     "w": 390,
-     "h": 844
+     "w": 1170,
+     "h": 2532
     },
     {
      "src": "/content/projects/ims/d2-answer.webp",
-     "w": 390,
-     "h": 844
+     "w": 1170,
+     "h": 2532
     }
    ],
    "problem": "About ₹22 of every ₹100 claimed in Indian health insurance is cut or rejected, often over clauses people never knew were in their policy.",
@@ -46,7 +46,8 @@
       {
        "src": "/content/projects/ims/03-evidence.webp",
        "w": 1920,
-       "h": 780
+       "h": 780,
+       "zoom": "/content/projects/ims/03-evidence@2x.webp"
       }
      ]
     },
@@ -81,7 +82,8 @@
       {
        "src": "/content/projects/ims/06-saydo.webp",
        "w": 1920,
-       "h": 740
+       "h": 740,
+       "zoom": "/content/projects/ims/06-saydo@2x.webp"
       }
      ]
     },
@@ -104,7 +106,8 @@
       {
        "src": "/content/projects/ims/10-competitive.webp",
        "w": 1920,
-       "h": 790
+       "h": 790,
+       "zoom": "/content/projects/ims/10-competitive@2x.webp"
       }
      ]
     },
@@ -115,7 +118,8 @@
       {
        "src": "/content/projects/ims/14-journey.webp",
        "w": 1920,
-       "h": 700
+       "h": 700,
+       "zoom": "/content/projects/ims/14-journey@2x.webp"
       }
      ]
     },
@@ -154,7 +158,8 @@
       {
        "src": "/content/projects/ims/21-moments.webp",
        "w": 1920,
-       "h": 760
+       "h": 760,
+       "zoom": "/content/projects/ims/21-moments@2x.webp"
       }
      ]
     },
@@ -169,7 +174,8 @@
       {
        "src": "/content/projects/ims/22-ia.webp",
        "w": 1920,
-       "h": 660
+       "h": 660,
+       "zoom": "/content/projects/ims/22-ia@2x.webp"
       }
      ]
     },
@@ -192,7 +198,8 @@
       {
        "src": "/content/projects/ims/27-system.webp",
        "w": 1920,
-       "h": 810
+       "h": 810,
+       "zoom": "/content/projects/ims/27-system@2x.webp"
       }
      ]
     },
@@ -214,18 +221,18 @@
      "images": [
       {
        "src": "/content/projects/ims/b1-home.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       },
       {
        "src": "/content/projects/ims/c1-declared.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       },
       {
        "src": "/content/projects/ims/c2-correction.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       }
      ]
     },
@@ -247,18 +254,18 @@
      "images": [
       {
        "src": "/content/projects/ims/d2-answer.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       },
       {
        "src": "/content/projects/ims/d3-clause.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       },
       {
        "src": "/content/projects/ims/f2-mummy.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       }
      ]
     },
@@ -276,18 +283,18 @@
      "images": [
       {
        "src": "/content/projects/ims/g3-emergency.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       },
       {
        "src": "/content/projects/ims/g6-room.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       },
       {
        "src": "/content/projects/ims/g7-share.webp",
-       "w": 390,
-       "h": 844
+       "w": 1170,
+       "h": 2532
       }
      ]
     },
@@ -310,7 +317,8 @@
       {
        "src": "/content/projects/ims/19-ideation.webp",
        "w": 1920,
-       "h": 794
+       "h": 794,
+       "zoom": "/content/projects/ims/19-ideation@2x.webp"
       }
      ]
     },
@@ -333,7 +341,8 @@
       {
        "src": "/content/projects/ims/31-validation.webp",
        "w": 1920,
-       "h": 750
+       "h": 750,
+       "zoom": "/content/projects/ims/31-validation@2x.webp"
       }
      ]
     },
@@ -372,8 +381,9 @@
    "cover": [
     {
      "src": "/content/projects/sip-pause/cover.webp",
-     "w": 1200,
-     "h": 900
+     "w": 1920,
+     "h": 1440,
+     "zoom": "/content/projects/sip-pause/cover@2x.webp"
     }
    ],
    "problem": "Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.",
@@ -399,7 +409,8 @@
       {
        "src": "/content/projects/sip-pause/02-system.webp",
        "w": 1920,
-       "h": 730
+       "h": 730,
+       "zoom": "/content/projects/sip-pause/02-system@2x.webp"
       }
      ]
     },
@@ -422,7 +433,8 @@
       {
        "src": "/content/projects/sip-pause/03-moments.webp",
        "w": 1920,
-       "h": 770
+       "h": 770,
+       "zoom": "/content/projects/sip-pause/03-moments@2x.webp"
       }
      ]
     },
@@ -441,7 +453,8 @@
       {
        "src": "/content/projects/sip-pause/04-evidence.webp",
        "w": 1920,
-       "h": 770
+       "h": 770,
+       "zoom": "/content/projects/sip-pause/04-evidence@2x.webp"
       }
      ]
     },
@@ -460,7 +473,8 @@
       {
        "src": "/content/projects/sip-pause/06-loop.webp",
        "w": 1920,
-       "h": 980
+       "h": 980,
+       "zoom": "/content/projects/sip-pause/06-loop@2x.webp"
       }
      ]
     },
@@ -491,7 +505,8 @@
       {
        "src": "/content/projects/sip-pause/08-leverage.webp",
        "w": 1920,
-       "h": 770
+       "h": 770,
+       "zoom": "/content/projects/sip-pause/08-leverage@2x.webp"
       }
      ]
     },
@@ -510,7 +525,8 @@
       {
        "src": "/content/projects/sip-pause/09-flow.webp",
        "w": 1920,
-       "h": 770
+       "h": 770,
+       "zoom": "/content/projects/sip-pause/09-flow@2x.webp"
       }
      ]
     },
@@ -528,8 +544,9 @@
      "images": [
       {
        "src": "/content/projects/sip-pause/10-calm.webp",
-       "w": 1240,
-       "h": 900
+       "w": 1920,
+       "h": 1394,
+       "zoom": "/content/projects/sip-pause/10-calm@2x.webp"
       }
      ]
     },
@@ -547,8 +564,9 @@
      "images": [
       {
        "src": "/content/projects/sip-pause/11-fear.webp",
-       "w": 1240,
-       "h": 900
+       "w": 1920,
+       "h": 1394,
+       "zoom": "/content/projects/sip-pause/11-fear@2x.webp"
       }
      ]
     },
@@ -567,7 +585,8 @@
       {
        "src": "/content/projects/sip-pause/12-reason.webp",
        "w": 1920,
-       "h": 725
+       "h": 725,
+       "zoom": "/content/projects/sip-pause/12-reason@2x.webp"
       }
      ]
     },
@@ -594,7 +613,8 @@
       {
        "src": "/content/projects/sip-pause/13-test.webp",
        "w": 1920,
-       "h": 770
+       "h": 770,
+       "zoom": "/content/projects/sip-pause/13-test@2x.webp"
       }
      ]
     },
@@ -613,7 +633,8 @@
       {
        "src": "/content/projects/sip-pause/14-changes.webp",
        "w": 1920,
-       "h": 770
+       "h": 770,
+       "zoom": "/content/projects/sip-pause/14-changes@2x.webp"
       }
      ]
     },
@@ -636,7 +657,8 @@
       {
        "src": "/content/projects/sip-pause/16-effects.webp",
        "w": 1920,
-       "h": 725
+       "h": 725,
+       "zoom": "/content/projects/sip-pause/16-effects@2x.webp"
       }
      ]
     },
@@ -655,8 +677,9 @@
    "cover": [
     {
      "src": "/content/projects/mool-pachaan/02-personal.webp",
-     "w": 1130,
-     "h": 1080
+     "w": 1920,
+     "h": 1835,
+     "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
     }
    ],
    "problem": "60% of the young Pahadis I surveyed can't speak their own language, and Uttarakhand's public design carries almost none of its visual heritage.",
@@ -681,8 +704,9 @@
      "images": [
       {
        "src": "/content/projects/mool-pachaan/02-personal.webp",
-       "w": 1130,
-       "h": 1080
+       "w": 1920,
+       "h": 1835,
+       "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
       }
      ]
     },
@@ -705,7 +729,8 @@
       {
        "src": "/content/projects/mool-pachaan/03-stats.webp",
        "w": 1920,
-       "h": 850
+       "h": 850,
+       "zoom": "/content/projects/mool-pachaan/03-stats@2x.webp"
       }
      ]
     },
@@ -752,7 +777,8 @@
       {
        "src": "/content/projects/mool-pachaan/06-uttarakhand.webp",
        "w": 1920,
-       "h": 1080
+       "h": 1080,
+       "zoom": "/content/projects/mool-pachaan/06-uttarakhand@2x.webp"
       }
      ]
     },
@@ -763,7 +789,8 @@
       {
        "src": "/content/projects/mool-pachaan/07-states.webp",
        "w": 1920,
-       "h": 880
+       "h": 880,
+       "zoom": "/content/projects/mool-pachaan/07-states@2x.webp"
       }
      ]
     },
@@ -774,7 +801,8 @@
       {
        "src": "/content/projects/mool-pachaan/08-visuals.webp",
        "w": 1920,
-       "h": 880
+       "h": 880,
+       "zoom": "/content/projects/mool-pachaan/08-visuals@2x.webp"
       }
      ]
     },
@@ -801,7 +829,8 @@
       {
        "src": "/content/projects/mool-pachaan/11-catalogue.webp",
        "w": 1920,
-       "h": 820
+       "h": 820,
+       "zoom": "/content/projects/mool-pachaan/11-catalogue@2x.webp"
       }
      ]
     },
@@ -828,7 +857,8 @@
       {
        "src": "/content/projects/mool-pachaan/17-mountain.webp",
        "w": 1920,
-       "h": 1080
+       "h": 1080,
+       "zoom": "/content/projects/mool-pachaan/17-mountain@2x.webp"
       }
      ]
     },
@@ -839,7 +869,8 @@
       {
        "src": "/content/projects/mool-pachaan/18-temple.webp",
        "w": 1920,
-       "h": 1080
+       "h": 1080,
+       "zoom": "/content/projects/mool-pachaan/18-temple@2x.webp"
       }
      ]
     },
@@ -850,7 +881,8 @@
       {
        "src": "/content/projects/mool-pachaan/15-type.webp",
        "w": 1920,
-       "h": 1080
+       "h": 1080,
+       "zoom": "/content/projects/mool-pachaan/15-type@2x.webp"
       }
      ]
     },
@@ -869,7 +901,8 @@
       {
        "src": "/content/projects/mool-pachaan/20-face.webp",
        "w": 1920,
-       "h": 300
+       "h": 300,
+       "zoom": "/content/projects/mool-pachaan/20-face@2x.webp"
       }
      ]
     },
@@ -884,7 +917,8 @@
       {
        "src": "/content/projects/mool-pachaan/21-mountain-mark.webp",
        "w": 1920,
-       "h": 650
+       "h": 650,
+       "zoom": "/content/projects/mool-pachaan/21-mountain-mark@2x.webp"
       }
      ]
     },
@@ -899,7 +933,8 @@
       {
        "src": "/content/projects/mool-pachaan/22-emblem.webp",
        "w": 1920,
-       "h": 400
+       "h": 400,
+       "zoom": "/content/projects/mool-pachaan/22-emblem@2x.webp"
       }
      ]
     },
@@ -918,7 +953,8 @@
       {
        "src": "/content/projects/mool-pachaan/19-process.webp",
        "w": 1920,
-       "h": 1080
+       "h": 1080,
+       "zoom": "/content/projects/mool-pachaan/19-process@2x.webp"
       }
      ]
     },

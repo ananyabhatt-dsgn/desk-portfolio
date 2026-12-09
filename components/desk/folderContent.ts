@@ -8,7 +8,7 @@ import CONTENT from "@/lib/content.generated.json";
 
 // The pages themselves live in content/ (one folder each, 8 Dec), made into
 // lib/content.generated.json by scripts/build-content.mjs.
-export type ContentImage = { src: string; w: number; h: number };
+export type ContentImage = { src: string; w: number; h: number; zoom?: string };
 export type CaseStudyBlock =
   | { kind: "heading" | "p" | "quote" | "turn" | "part"; text: string }
   | { kind: "image" | "phones"; caption: string; images: ContentImage[] };

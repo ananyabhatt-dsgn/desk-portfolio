@@ -62,14 +62,14 @@ export default function Lightbox({
           <div className={styles.phones} onClick={(e) => e.target === e.currentTarget && onClose()}>
             {images.map((im) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={im.src} src={im.src} width={im.w} height={im.h} alt="" />
+              <img key={im.src} src={im.zoom ?? im.src} width={im.w} height={im.h} alt="" />
             ))}
           </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             className={styles.wide}
-            src={images[0].src}
+            src={images[0].zoom ?? images[0].src}
             width={images[0].w}
             height={images[0].h}
             alt={caption}

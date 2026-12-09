@@ -16,6 +16,7 @@
 //   accent: #hex in the header: the project's own colour, from its deck
 //   ![Caption](image.png)                     one wide image
 //   ![Caption](one.png two.png three.png)     phone screens side by side
+//   Export pictures from Figma at 2x (slides) or 3x (phone screens) so they stay sharp when zoomed.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 import sharp from "sharp";
 
@@ -30,10 +31,22 @@ async function image(dir, file, pub) {
   const dest = `${root}public${pub}/${name}`;
   const meta = await sharp(src).metadata();
   const width = Math.min(meta.width, 1920);
-  if (!existsSync(dest) || statSync(dest).mtimeMs < statSync(src).mtimeMs) {
+  const fresh = (f) => existsSync(f) && statSync(f).mtimeMs >= statSync(src).mtimeMs;
+  if (!fresh(dest)) {
     await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: 86 }).toFile(dest);
   }
-  return { src: `${pub}/${name}`, w: width, h: Math.round((meta.height * width) / meta.width) };
+  const out = { src: `${pub}/${name}`, w: width, h: Math.round((meta.height * width) / meta.width) };
+  // Sharp zoom (9 Dec): sources come from Figma at 2x (slides) or 3x (screens). A source wider
+  // than the page picture also gets a second, larger file, loaded only when the picture is zoomed.
+  if (meta.width > width) {
+    const zname = name.replace(/\.webp$/, "@2x.webp");
+    const zdest = `${root}public${pub}/${zname}`;
+    if (!fresh(zdest)) {
+      await sharp(src).resize({ width: Math.min(meta.width, width * 2), withoutEnlargement: true }).webp({ quality: 88 }).toFile(zdest);
+    }
+    out.zoom = `${pub}/${zname}`;
+  }
+  return out;
 }
 
 for (const [folder, key] of Object.entries(SECTIONS)) {

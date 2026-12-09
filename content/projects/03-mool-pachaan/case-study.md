@@ -2,7 +2,7 @@ title: Mool Pachaan
 accent: #A8361C
 lede: A cultural design language for Uttarakhand, so young Pahadis can see their heritage in the places they live.
 meta: Self-initiated project, M.Des Interaction Design · Solo · 2026
-cover: 02-personal.png
+cover: 02-personal.jpg
 problem: 60% of the young Pahadis I surveyed can't speak their own language, and Uttarakhand's public design carries almost none of its visual heritage.
 role: Solo: a survey of 93 people, interviews, a literature review, a comparison with other states, and the design system itself.
 outcome: A starting design manual for Uttarakhand: principles, two colour palettes, type, three marks and a rule for what stays sacred.
@@ -15,7 +15,7 @@ My cultural exposure to Uttarakhand was limited to occasional visits to my homet
 
 But the more I talked to people my age, the more I realised ==this disconnect runs deep across an entire generation==.
 
-![Aipan, the art form I didn't know the name of.](02-personal.png)
+![Aipan, the art form I didn't know the name of.](02-personal.jpg)
 
 ## Then I found out it wasn't just me
 
@@ -43,9 +43,9 @@ Yet Uttarakhand's designed environment, from its websites to its signage, draws 
 
 ## Uttarakhand shows photos. Other states built a look.
 
-![How Uttarakhand presents itself: its tourism logo, state emblem and official websites.](06-uttarakhand.png)
+![How Uttarakhand presents itself: its tourism logo, state emblem and official websites.](06-uttarakhand.jpg)
 
-![Meanwhile, this is how other states show up.](07-states.png)
+![Meanwhile, this is how other states show up.](07-states.jpg)
 
 ![Other states didn't just use photos. They built thoughtful visuals.](08-visuals.png)
 
@@ -57,7 +57,7 @@ Uttarakhand has no design system that gives local communities a meaningful prese
 
 So first, I went looking for what was already there: crafts, festivals, food, geography, music, colours and symbols. Every design decision in the system traces back to these pages.
 
-![Documented, categorised and discovered: my notebooks.](11-catalogue.png)
+![Documented, categorised and discovered: my notebooks.](11-catalogue.jpg)
 
 The result is the start of an Uttarakhand design manual, built on that research, my own experience and the Te Aranga Māori Design Principles. It covers a design philosophy, a logo system for state, tourism, regional and spiritual use, two colour palettes, Devanagari and Latin type, icons, a pattern library where every element is tagged with its origin, meaning and sensitivity, and guidance on what is appropriate, where, and who to ask.
 
@@ -67,9 +67,9 @@ Six principles shape it. Rooted in heritage: every element traces back to someth
 
 Uttarakhand's colour system lives in two moods. The mountain palette is the land as it exists on its own: rice white, river blue-grey, deodar green, with Buransh red as the only interruption. The temple palette is the land as people have shaped it: geru saffron, worn brass, temple stone and shadow. ==One is geography. The other is culture.==
 
-![Mountain palette: Rice White from Aipan paste and snow, River Blue-Grey from the Ganga and Alaknanda, Buransh Red from the state flower, Deodar Green from the old forests.](17-mountain.png)
+![Mountain palette: Rice White from Aipan paste and snow, River Blue-Grey from the Ganga and Alaknanda, Buransh Red from the state flower, Deodar Green from the old forests.](17-mountain.jpg)
 
-![Temple palette: Geru Saffron from Aipan clay, Worn Brass from temple bells, Temple Stone from carved walls, Shadow from sanctum interiors.](18-temple.png)
+![Temple palette: Geru Saffron from Aipan clay, Worn Brass from temple bells, Temple Stone from carved walls, Shadow from sanctum interiors.](18-temple.jpg)
 
 ![The display typeface, for headings and the wordmark.](15-type.png)
 
@@ -91,7 +91,7 @@ The current state emblem shows mountains and rivers as generic shapes, with noth
 
 The marks went through notebook sketches, mind maps and rounds of abstraction, including directions I dropped. The Mountain Mark alone took three iterations, each asking how much detail to carry and how much to abstract, to find the point where it is recognisable without being literal.
 
-![Early explorations: sketches, symbol studies and rejected directions.](19-process.png)
+![Early explorations: sketches, symbol studies and rejected directions.](19-process.jpg)
 
 ## What this can't claim yet
 
