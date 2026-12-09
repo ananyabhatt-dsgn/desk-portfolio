@@ -19,8 +19,8 @@ const OX = PHONE ? 0 : 96, OY = PHONE ? 0 : 60, DPR = PHONE ? 3 : 2;
 const PK = PHONE ? 19.4 / 14.4 : 1;
 // Heights in the room (scripts/render-objects-test.py): each folder's back panel top and
 // cover top, and the card inside its sleeve (between sleeve-back and sleeve-front)
-const BACK_Z = { Projects: 0.128, Resume: 0.068, "Half baked": 0.008 };
-const COVER_Z = { Projects: 0.154, Resume: 0.094, "Half baked": 0.034 };
+const BACK_Z = { Projects: 0.128, Resume: 0.068, "Explorations": 0.008 };
+const COVER_Z = { Projects: 0.154, Resume: 0.094, "Explorations": 0.034 };
 
 const b = await chromium.launch({ channel: "chrome" });
 const p = await b.newPage({ viewport: PHONE ? { width: 390, height: 750 } : { width: 1472, height: 920 }, deviceScaleFactor: DPR, colorScheme: "light", isMobile: PHONE, hasTouch: PHONE });
@@ -47,7 +47,7 @@ await p.evaluate(() => {
 const folders = await p.evaluate(() =>
   [...document.querySelectorAll("[class*=FolderStack-module][class*=__folder]")].map((f) =>
     [...f.querySelectorAll("text")].some((t) => t.textContent === "Projects") ? "Projects"
-      : [...f.querySelectorAll("text")].some((t) => t.textContent === "Resume") ? "Resume" : "Half baked"));
+      : [...f.querySelectorAll("text")].some((t) => t.textContent === "Resume") ? "Resume" : "Explorations"));
 const groups = [["card", 0.025, { card: true }]];
 folders.forEach((name, n) => {
   groups.push([`folder-${name}-inside`, BACK_Z[name] + 0.003, { folder: n, cover: false }]);

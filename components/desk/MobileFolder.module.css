@@ -320,3 +320,12 @@ li:last-child .listItem {
 .bar .name + .barSettings.barSettings {
   margin-left: calc(12 * var(--u));
 }
+
+/* Explorations: the folder's one line, above the page label (9 Dec) */
+.folderNote {
+  margin: 0 0 calc(18 * var(--u));
+  padding-bottom: calc(12 * var(--u));
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-fixed) 14%, transparent);
+  font-style: italic;
+  opacity: 0.8;
+}

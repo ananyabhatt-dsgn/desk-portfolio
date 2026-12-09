@@ -335,6 +335,8 @@ function LeftPanel({
       ) : (
         <>
           <h2 className={styles.indexTitle}>{name}</h2>
+          {/* One line on what the folder holds, on the first rule (Explorations, 9 Dec) */}
+          {content.kind === "index" && content.note && <p className={styles.indexNote}>{content.note}</p>}
           {(
             <ol className={styles.index}>
               {content.items.map((title, k) => (

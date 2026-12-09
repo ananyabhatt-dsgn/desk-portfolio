@@ -34,7 +34,7 @@ type Folder = { name: string; colour: string; sheets: SheetKind; count: number; 
 export const FOLDERS: Folder[] = [
   { name: "Projects", colour: "var(--folder-projects)", sheets: "case", count: 3, label: "2026 case study" },
   { name: "Resume", colour: "var(--folder-resume)", sheets: "page", count: 1, label: "Resume" },
-  { name: "Half baked", colour: "var(--folder-half-baked)", sheets: "case", count: 3, label: "Rough idea" },
+  { name: "Explorations", colour: "var(--folder-half-baked)", sheets: "case", count: 3, label: "Exploration" }, // was Half baked (9 Dec)
 ];
 
 export const W = 592;
@@ -60,7 +60,7 @@ const NUDGE_DOWN = 6; // the folders in front of a peeking folder nudge down thi
 const SLIDE_UP_PHONE = 22; // phone: a lower folder only slides this far out of the stack
 // The stack is drawn smaller on the phone (--u-stack, 0.7416 of the phone unit), so tab
 // labels are set larger in its units to read 17px, the phone's step for 18px (15 Nov); 15.5px since the typed labels (29 Nov)
-const TAB_LABEL_PHONE = 15.5 / 0.7416; // 15.5px: the typed labels are wider (29 Nov), so "Half baked" fits its tab
+const TAB_LABEL_PHONE = 15.5 / 0.7416; // 15.5px: the typed labels are wider (29 Nov), so "Explorations" fits its tab
 const SHEET_GAP = 6; // the back sheet stops this far below the opened back panel's top edge
 const FAN_STEP = 11; // each sheet in front sits this much lower, so every label shows
 

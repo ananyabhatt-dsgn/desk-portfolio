@@ -186,6 +186,8 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
   if (content.kind === "index") {
     return (
       <>
+        {/* The folder's one-line note (Explorations, 9 Dec), above every page */}
+        {content.note && <p className={`${styles.small} ${styles.folderNote}`}>{content.note}</p>}
         <p className={`${styles.small} ${cs.kicker}`} style={accentVars(content.pages[active])}>
           {content.pageLabel} {two(active)}
         </p>

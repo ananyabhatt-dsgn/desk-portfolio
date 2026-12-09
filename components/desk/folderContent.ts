@@ -27,22 +27,24 @@ export type CaseStudy = {
 };
 
 export type FolderContent =
-  | { kind: "index"; highlight: string; items: string[]; pages: CaseStudy[]; pageLabel: string }
+  | { kind: "index"; highlight: string; items: string[]; pages: CaseStudy[]; pageLabel: string; note?: string }
   | { kind: "resume"; highlight: string }; // also holds the contact details (1 Dec)
 
 const PAGES = CONTENT as { projects: CaseStudy[]; halfBaked: CaseStudy[] };
-const index = (pages: CaseStudy[], highlight: string, pageLabel: string): FolderContent => ({
+const index = (pages: CaseStudy[], highlight: string, pageLabel: string, note?: string): FolderContent => ({
   kind: "index",
   highlight,
   pages,
   items: pages.map((p) => p.title),
   pageLabel,
+  note,
 });
 
 export const FOLDER_CONTENT: Record<string, FolderContent> = {
   Projects: index(PAGES.projects, "var(--index-highlight-pink)", "Case study"),
   Resume: { kind: "resume", highlight: "var(--index-highlight-yellow)" },
-  "Half baked": index(PAGES.halfBaked, "var(--index-highlight-yellow)", "Rough idea"),
+  // Renamed from Half baked (9 Dec, Ananya): side ideas outside her main field, made for fun
+  Explorations: index(PAGES.halfBaked, "var(--index-highlight-yellow)", "Exploration", "Ideas outside my main field, made for fun."),
 };
 
 // Ananya's resume (her PDF, 8 Nov), typed out for the Resume folder's page. Her phone
