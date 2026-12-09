@@ -37,9 +37,9 @@ From the survey and interviews.
 
 ## People bond with a place through what it looks like
 
-Four sources point the same way: sense of place theory, a 2025 study on culturally adapted design, Toronto's Ogimaa Mikana project, and research on heritage and young people. When a place's visual character reflects its culture, belonging follows. When it doesn't, everything starts to look the same. In one study, adapting design to local cultural preferences raised user satisfaction by 27.3%.
+Four sources point the same way: sense of place theory, a 2025 study on culturally adapted design, Toronto's Ogimaa Mikana project, and research on heritage and young people. ==When a place's visual character reflects its culture, belonging follows.== When it doesn't, everything starts to look the same. In one study, ==adapting design to local cultural preferences raised user satisfaction by 27.3%.==
 
-Uttarakhand's designed environment carries almost none of its cultural visual heritage. ==No Aipan on its websites. No Pahadi palette on its signage.==
+Yet Uttarakhand's designed environment, from its websites to its signage, draws very little on its own cultural visual heritage.
 
 ## Uttarakhand shows photos. Other states built a look.
 
