@@ -33,7 +33,7 @@
     },
     {
      "kind": "p",
-     "text": "Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand. Most people meet them for the first time at the hospital, when it is too late to act."
+     "text": "Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand. ==Most people meet them for the first time at the hospital, when it is too late to act.=="
     },
     {
      "kind": "p",
@@ -125,7 +125,7 @@
     },
     {
      "kind": "p",
-     "text": "Claims are lost on things that happen months after the policy is read, if it is read at all. Help today explains the policy, not the person, and arrives after the moment to act has passed."
+     "text": "Claims are lost on things that happen months after the policy is read, if it is read at all. ==Help today explains the policy, not the person, and arrives after the moment to act has passed.=="
     },
     {
      "kind": "quote",
@@ -145,7 +145,7 @@
     },
     {
      "kind": "p",
-     "text": "Three guardrails shaped every screen. Explain, never recommend, because IRDAI rules don't allow advice on which policy to buy. Your data, your consent, under the DPDP Act. And mobile first: it has to work at the hospital desk."
+     "text": "Three guardrails shaped every screen. ==Explain, never recommend==, because IRDAI rules don't allow advice on which policy to buy. Your data, your consent, under the DPDP Act. And mobile first: it has to work at the hospital desk."
     },
     {
      "kind": "image",
@@ -206,7 +206,7 @@
     },
     {
      "kind": "p",
-     "text": "Rohan's asthma was left off his proposal form. The app finds the mismatch and drafts the correction while the 30-day free-look is still open."
+     "text": "Rohan's asthma was left off his proposal form. ==The app finds the mismatch and drafts the correction while the 30-day free-look is still open.=="
     },
     {
      "kind": "phones",
@@ -268,7 +268,7 @@
     },
     {
      "kind": "p",
-     "text": "Hospital mode drops the colour, enlarges the type and shows one decision at a time. In an emergency, the deadline to tell the insurer counts down in hours, with the call one tap away."
+     "text": "==Hospital mode drops the colour, enlarges the type and shows one decision at a time.== In an emergency, the deadline to tell the insurer counts down in hours, with the call one tap away."
     },
     {
      "kind": "phones",
@@ -320,7 +320,7 @@
     },
     {
      "kind": "p",
-     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes ==7 steps== across two documents and a date calculation with the policy, and ==3 taps with ims==. The plain version of three key clauses reads at grade 4, against grade 14.5 for the originals."
+     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes ==7 steps== across two documents and a date calculation with the policy, and ==3 taps with ims==. The plain version of three key clauses ==reads at grade 4, against grade 14.5 for the originals==."
     },
     {
      "kind": "p",
@@ -360,6 +360,289 @@
     {
      "kind": "quote",
      "text": "From fine print to the next step."
+    }
+   ]
+  },
+  {
+   "slug": "sip-pause",
+   "title": "SIP pause",
+   "accent": "#006B52",
+   "lede": "Pause before you pause: a small change inside Groww that helps young investors decide calmly when the market first falls.",
+   "meta": "Group project, Systems design, M.Des Interaction Design, DTU · Team of 4 · November 2026",
+   "cover": [
+    {
+     "src": "/content/projects/sip-pause/cover.webp",
+     "w": 1200,
+     "h": 900
+    }
+   ],
+   "problem": "Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.",
+   "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. My role: UX research, and the UX and UI decisions it informed. The visual UI was designed by my teammates.",
+   "outcome": "Tested with 6 young investors: none found it pushy, and those who had stopped SIPs before said it could calm them down.",
+   "blocks": [
+    {
+     "kind": "part",
+     "text": "I did not design the visual UI. My contribution was on the UX side: ==I worked on the UX research (interviews, and primary and secondary research) and used its insights to shape the UX and UI decisions: what each screen should show, and why.== For example, the team's first version showed the investor's own note every time they wanted to skip an instalment. I proposed limiting it, since a reminder at every skip would feel invasive rather than supportive. The note now appears only from the third skip in a row, and when cancelling."
+    },
+    {
+     "kind": "heading",
+     "text": "Every investing decision sits inside a system"
+    },
+    {
+     "kind": "p",
+     "text": "This was a systems design project, so we started wide: an investor's journey from research to monitoring, and the outer forces around it. Regulators, apps, fund houses, family, the news. Each one matters most at a different step."
+    },
+    {
+     "kind": "image",
+     "caption": "The investor's journey and the forces that shape it, with where each matters most.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/02-system.webp",
+       "w": 1920,
+       "h": 730
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "We picked the moment where helping hurts no one"
+    },
+    {
+     "kind": "p",
+     "text": "We found three places where the system breaks: people who open accounts and never invest, young F&O traders who keep losing small amounts, and young investors who stop their SIPs at the first market fall."
+    },
+    {
+     "kind": "p",
+     "text": "We chose the third. ==Investor, fund house and app all gain when the investor stays==, so helping here works against no one in the system, and it happens at one clear moment: the first fall."
+    },
+    {
+     "kind": "image",
+     "caption": "Three moments where the system breaks, and how much each conflicts with the system.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/03-moments.webp",
+       "w": 1920,
+       "h": 770
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Young investors are leaving earlier"
+    },
+    {
+     "kind": "p",
+     "text": "The share of SIPs closed within a year rose from 35% for accounts opened in 2020 to 48% for those opened in 2023. Only 12% of direct-plan SIPs are still running after five years, against 23% of advisor-guided ones. And 79.7% of households prefer safety of capital over higher returns."
+    },
+    {
+     "kind": "image",
+     "caption": "Early SIP closures, guidance and safety. Sources: NISM, SEBI Investor Survey 2025.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/04-evidence.webp",
+       "w": 1920,
+       "h": 770
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "A loop that feeds itself"
+    },
+    {
+     "kind": "p",
+     "text": "The market falls. The screen shows only red numbers. Fear and family pressure build (\"how much did you lose?\"), the SIP is stopped at a low point, the loss becomes real, and trust drops before the next fall. ==The investor is not the problem: the information they see at that moment is.=="
+    },
+    {
+     "kind": "image",
+     "caption": "The fear loop, and where we act: between the red numbers and the fear.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/06-loop.webp",
+       "w": 1920,
+       "h": 980
+      }
+     ]
+    },
+    {
+     "kind": "turn",
+     "text": "The leverage point is timing, not information."
+    },
+    {
+     "kind": "p",
+     "text": "==Investors usually have the information. It just does not reach them at the moment they decide.== And any change has to respect the system's rules: the market will fall again, only registered advisers may advise, apps like Groww cannot recommend funds, and dark patterns that make leaving harder are not allowed."
+    },
+    {
+     "kind": "quote",
+     "text": "How might we bring the right facts to young investors at the moment they decide, without telling them what to do?"
+    },
+    {
+     "kind": "heading",
+     "text": "Facts and their own words, never advice"
+    },
+    {
+     "kind": "p",
+     "text": "We show only facts and the investor's own words, and we chose every phrase so nothing on screen reads as advice or pressure. \"Buy the dip\" was out: it is advice to invest more. So was \"Don't cancel now, you'll lose out\", which is pressure, and \"Switch to this safer fund\", which is advice (even index funds are rated very high risk)."
+    },
+    {
+     "kind": "image",
+     "caption": "What we chose to show, and the words we chose not to use.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/08-leverage.webp",
+       "w": 1920,
+       "h": 770
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Fit into the system. Don't add a layer."
+    },
+    {
+     "kind": "p",
+     "text": "Seven of Groww's existing screens change a little, and two are new. ==One switch in Settings turns it all off, and Groww works exactly as before.=="
+    },
+    {
+     "kind": "image",
+     "caption": "The changes across starting a SIP and a market fall: changed, new and existing screens.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/09-flow.webp",
+       "w": 1920,
+       "h": 770
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Set it up while calm"
+    },
+    {
+     "kind": "p",
+     "text": "Most of the work happens before any fall. The fund page shows the worst past fall before you invest. Starting a SIP shows a goal and a plain total, with no growth guess. And an optional dip plan asks: if markets fall, what should we remind you? ==You write it while you are calm.=="
+    },
+    {
+     "kind": "image",
+     "caption": "Fund page, Start SIP and the dip plan.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/10-calm.webp",
+       "w": 1240,
+       "h": 900
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Facts in plain words when fear hits"
+    },
+    {
+     "kind": "p",
+     "text": "On a fall day the dashboard explains what happened: how far small caps have fallen, and that past recoveries took 7 to 25 months. The investor's own note comes back only when it matters, from the third skip in a row."
+    },
+    {
+     "kind": "image",
+     "caption": "The calm fall card, the dip plan on the SIP, and their own note on the skip sheet.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/11-fear.webp",
+       "w": 1240,
+       "h": 900
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "The reason decides the help"
+    },
+    {
+     "kind": "p",
+     "text": "After Groww's existing reason screen, there is at most one more screen, matched to the reason given. Not satisfied with returns: past falls and their own SIP so far. Can't invest for a while: their note, then pause, skip or lower. Fund too risky: one fact, then lower-risk funds. ==Cancel is always two taps away.=="
+    },
+    {
+     "kind": "image",
+     "caption": "Groww's reason screen, then the one screen of help for each reason.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/12-reason.webp",
+       "w": 1920,
+       "h": 725
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Tested with the people it is for"
+    },
+    {
+     "kind": "p",
+     "text": "We tested with 6 people aged 22 to 26. Four already use Groww, and three had skipped or cancelled a SIP before. What they told us, paraphrased:"
+    },
+    {
+     "kind": "quote",
+     "text": "\"The information came at the right moment, and it never felt pushy.\""
+    },
+    {
+     "kind": "quote",
+     "text": "\"Comparing this fall with past falls was the most useful part, with my own note next to it.\""
+    },
+    {
+     "kind": "image",
+     "caption": "Who we tested with, and what they said.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/13-test.webp",
+       "w": 1920,
+       "h": 770
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "What testing changed"
+    },
+    {
+     "kind": "p",
+     "text": "Seven things changed. \"Want to withdraw money\" didn't match how people think, so it became \"Can't invest for a few months\". A \"redeem some money\" option encouraged inconsistent investing, so it went. A growth projection marked \"not a promise\" felt pointless, so it became a plain total of what you will put in. The note on every skip wasn't useful, so it now shows from the third skip in a row. And fixed alert options felt limiting, so they became a 10% to 30% slider."
+    },
+    {
+     "kind": "image",
+     "caption": "What we heard, and what we changed.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/14-changes.webp",
+       "w": 1920,
+       "h": 770
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "What's proven, and what isn't"
+    },
+    {
+     "kind": "p",
+     "text": "Success is a calm, informed decision, not just fewer cancellations. Testers could tell pause, skip and cancel apart, and ==none of the six said it felt pushy==. Those who had stopped SIPs before said it could calm them down."
+    },
+    {
+     "kind": "p",
+     "text": "We did not measure the stay rate (how many keep, pause or skip instead of cancelling in a simulated fall); that is the next round. The effects across the system are expected, not proven: they need a live pilot. Fund names are real; amounts and past-fall figures in the prototype are illustrative."
+    },
+    {
+     "kind": "image",
+     "caption": "Expected effects on the investor, family, Groww, the fund house, SEBI's line and the fear loop.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/16-effects.webp",
+       "w": 1920,
+       "h": 725
+      }
+     ]
+    },
+    {
+     "kind": "quote",
+     "text": "See the whole system. Find the moment that matters. Change as little as possible. Keep the choice with the person."
     }
    ]
   },
@@ -658,289 +941,6 @@
     {
      "kind": "quote",
      "text": "Identity is not only preserved through memory. It is also preserved through design."
-    }
-   ]
-  },
-  {
-   "slug": "sip-pause",
-   "title": "SIP pause",
-   "accent": "#006B52",
-   "lede": "Pause before you pause: a small change inside Groww that helps young investors decide calmly when the market first falls.",
-   "meta": "Group project, Systems design, M.Des Interaction Design, DTU · Team of 4 · November 2026",
-   "cover": [
-    {
-     "src": "/content/projects/sip-pause/cover.webp",
-     "w": 1200,
-     "h": 900
-    }
-   ],
-   "problem": "Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.",
-   "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. My role: UX research, and the UX and UI decisions it informed. The visual UI was designed by my teammates.",
-   "outcome": "Tested with 6 young investors: none found it pushy, and those who had stopped SIPs before said it could calm them down.",
-   "blocks": [
-    {
-     "kind": "part",
-     "text": "I did not design the visual UI. My contribution was on the UX side: ==I worked on the UX research (interviews, and primary and secondary research) and used its insights to shape the UX and UI decisions: what each screen should show, and why.== For example, the team's first version showed the investor's own note every time they wanted to skip an instalment. I proposed limiting it, since a reminder at every skip would feel invasive rather than supportive. The note now appears only from the third skip in a row, and when cancelling."
-    },
-    {
-     "kind": "heading",
-     "text": "Every investing decision sits inside a system"
-    },
-    {
-     "kind": "p",
-     "text": "This was a systems design project, so we started wide: an investor's journey from research to monitoring, and the outer forces around it. Regulators, apps, fund houses, family, the news. Each one matters most at a different step."
-    },
-    {
-     "kind": "image",
-     "caption": "The investor's journey and the forces that shape it, with where each matters most.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/02-system.webp",
-       "w": 1920,
-       "h": 730
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "We picked the moment where helping hurts no one"
-    },
-    {
-     "kind": "p",
-     "text": "We found three places where the system breaks: people who open accounts and never invest, young F&O traders who keep losing small amounts, and young investors who stop their SIPs at the first market fall."
-    },
-    {
-     "kind": "p",
-     "text": "We chose the third. ==Investor, fund house and app all gain when the investor stays==, so helping here works against no one in the system, and it happens at one clear moment: the first fall."
-    },
-    {
-     "kind": "image",
-     "caption": "Three moments where the system breaks, and how much each conflicts with the system.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/03-moments.webp",
-       "w": 1920,
-       "h": 770
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Young investors are leaving earlier"
-    },
-    {
-     "kind": "p",
-     "text": "The share of SIPs closed within a year rose from 35% for accounts opened in 2020 to 48% for those opened in 2023. Only 12% of direct-plan SIPs are still running after five years, against 23% of advisor-guided ones. And 79.7% of households prefer safety of capital over higher returns."
-    },
-    {
-     "kind": "image",
-     "caption": "Early SIP closures, guidance and safety. Sources: NISM, SEBI Investor Survey 2025.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/04-evidence.webp",
-       "w": 1920,
-       "h": 770
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "A loop that feeds itself"
-    },
-    {
-     "kind": "p",
-     "text": "The market falls. The screen shows only red numbers. Fear and family pressure build (\"how much did you lose?\"), the SIP is stopped at a low point, the loss becomes real, and trust drops before the next fall. ==The investor is not the problem: the information they see at that moment is.=="
-    },
-    {
-     "kind": "image",
-     "caption": "The fear loop, and where we act: between the red numbers and the fear.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/06-loop.webp",
-       "w": 1920,
-       "h": 980
-      }
-     ]
-    },
-    {
-     "kind": "turn",
-     "text": "The leverage point is timing, not information."
-    },
-    {
-     "kind": "p",
-     "text": "==Investors usually have the information. It just does not reach them at the moment they decide.== And any change has to respect the system's rules: the market will fall again, only registered advisers may advise, apps like Groww cannot recommend funds, and dark patterns that make leaving harder are not allowed."
-    },
-    {
-     "kind": "quote",
-     "text": "How might we bring the right facts to young investors at the moment they decide, without telling them what to do?"
-    },
-    {
-     "kind": "heading",
-     "text": "Facts and their own words, never advice"
-    },
-    {
-     "kind": "p",
-     "text": "We show only facts and the investor's own words, and we chose every phrase so nothing on screen reads as advice or pressure. \"Buy the dip\" was out: it is advice to invest more. So was \"Don't cancel now, you'll lose out\", which is pressure, and \"Switch to this safer fund\", which is advice (even index funds are rated very high risk)."
-    },
-    {
-     "kind": "image",
-     "caption": "What we chose to show, and the words we chose not to use.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/08-leverage.webp",
-       "w": 1920,
-       "h": 770
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Fit into the system. Don't add a layer."
-    },
-    {
-     "kind": "p",
-     "text": "Seven of Groww's existing screens change a little, and two are new. ==One switch in Settings turns it all off, and Groww works exactly as before.=="
-    },
-    {
-     "kind": "image",
-     "caption": "The changes across starting a SIP and a market fall: changed, new and existing screens.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/09-flow.webp",
-       "w": 1920,
-       "h": 770
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Set it up while calm"
-    },
-    {
-     "kind": "p",
-     "text": "Most of the work happens before any fall. The fund page shows the worst past fall before you invest. Starting a SIP shows a goal and a plain total, with no growth guess. And an optional dip plan asks: if markets fall, what should we remind you? ==You write it while you are calm.=="
-    },
-    {
-     "kind": "image",
-     "caption": "Fund page, Start SIP and the dip plan.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/10-calm.webp",
-       "w": 1240,
-       "h": 900
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Facts in plain words when fear hits"
-    },
-    {
-     "kind": "p",
-     "text": "On a fall day the dashboard explains what happened: how far small caps have fallen, and that past recoveries took 7 to 25 months. The investor's own note comes back only when it matters, from the third skip in a row."
-    },
-    {
-     "kind": "image",
-     "caption": "The calm fall card, the dip plan on the SIP, and their own note on the skip sheet.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/11-fear.webp",
-       "w": 1240,
-       "h": 900
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "The reason decides the help"
-    },
-    {
-     "kind": "p",
-     "text": "After Groww's existing reason screen, there is at most one more screen, matched to the reason given. Not satisfied with returns: past falls and their own SIP so far. Can't invest for a while: their note, then pause, skip or lower. Fund too risky: one fact, then lower-risk funds. ==Cancel is always two taps away.=="
-    },
-    {
-     "kind": "image",
-     "caption": "Groww's reason screen, then the one screen of help for each reason.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/12-reason.webp",
-       "w": 1920,
-       "h": 725
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Tested with the people it is for"
-    },
-    {
-     "kind": "p",
-     "text": "We tested with 6 people aged 22 to 26. Four already use Groww, and three had skipped or cancelled a SIP before. What they told us, paraphrased:"
-    },
-    {
-     "kind": "quote",
-     "text": "\"The information came at the right moment, and it never felt pushy.\""
-    },
-    {
-     "kind": "quote",
-     "text": "\"Comparing this fall with past falls was the most useful part, with my own note next to it.\""
-    },
-    {
-     "kind": "image",
-     "caption": "Who we tested with, and what they said.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/13-test.webp",
-       "w": 1920,
-       "h": 770
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "What testing changed"
-    },
-    {
-     "kind": "p",
-     "text": "Seven things changed. \"Want to withdraw money\" didn't match how people think, so it became \"Can't invest for a few months\". A \"redeem some money\" option encouraged inconsistent investing, so it went. A growth projection marked \"not a promise\" felt pointless, so it became a plain total of what you will put in. The note on every skip wasn't useful, so it now shows from the third skip in a row. And fixed alert options felt limiting, so they became a 10% to 30% slider."
-    },
-    {
-     "kind": "image",
-     "caption": "What we heard, and what we changed.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/14-changes.webp",
-       "w": 1920,
-       "h": 770
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "What's proven, and what isn't"
-    },
-    {
-     "kind": "p",
-     "text": "Success is a calm, informed decision, not just fewer cancellations. Testers could tell pause, skip and cancel apart, and ==none of the six said it felt pushy==. Those who had stopped SIPs before said it could calm them down."
-    },
-    {
-     "kind": "p",
-     "text": "We did not measure the stay rate (how many keep, pause or skip instead of cancelling in a simulated fall); that is the next round. The effects across the system are expected, not proven: they need a live pilot. Fund names are real; amounts and past-fall figures in the prototype are illustrative."
-    },
-    {
-     "kind": "image",
-     "caption": "Expected effects on the investor, family, Groww, the fund house, SEBI's line and the fear loop.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/16-effects.webp",
-       "w": 1920,
-       "h": 725
-      }
-     ]
-    },
-    {
-     "kind": "quote",
-     "text": "See the whole system. Find the moment that matters. Change as little as possible. Keep the choice with the person."
     }
    ]
   }
