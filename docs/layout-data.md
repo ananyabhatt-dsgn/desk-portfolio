@@ -26,7 +26,7 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 Camera (3 Dec): the 1280 × 800 frame above sits centred inside a 1472 × 920 view, so 15% more desk shows all round and nothing is cut off. Positions stay in the 1280 × 800 frame. The open folder, the ID card big view and their buttons keep the size they had (the old 1280 × 800 unit).
 
 ## Desktop: notice board scene
-Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 208 × 125 px. Red thread (#C8442F) runs pin to pin in this order: pol1, note1, pol2, pol3, note2, pol4. These items are the starting arrangement: polaroids, sticky notes and plain sheets are reusable components that Ananya duplicates and regroups into clusters (see the master doc, Notice board scene). Stage titles name life stages and stay blank until she writes them.
+Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 208 × 125 px. Pins stay; the red thread was dropped (9 Dec, Ananya). These items are the starting arrangement: polaroids, sticky notes and plain sheets are reusable components that Ananya duplicates and regroups into clusters (see the master doc, Notice board scene). Stage titles name life stages and stay blank until she writes them.
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |

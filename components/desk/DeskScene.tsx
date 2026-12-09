@@ -19,6 +19,9 @@ import LampButton from "./LampButton";
 import LayoutEditor from "./LayoutEditor";
 import MobileFolder from "./MobileFolder";
 import OpenFolder, { type Pose } from "./OpenFolder";
+import ClosedSketchbook from "@/components/sketchbook/ClosedSketchbook";
+import OpenSketchbook, { type SketchbookPose } from "@/components/sketchbook/OpenSketchbook";
+import { sceneOffsetX, sceneOffsetY, sceneUnit, uiUnit } from "@/lib/viewport";
 import styles from "./DeskScene.module.css";
 
 // The specs render covers -45..315 x -30..200 of their 270 x 112 box (scripts/render-objects-test.py)
@@ -47,6 +50,7 @@ function Pics({ name, night, style, lazy = false }: { name: string; night: boole
   );
 }
 const FILL_IMG: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none" };
+const SB = LAYOUT.desk.sketchbook; // the closed sketchbook, lib/layout.json
 const SPECS_IMG: React.CSSProperties = { position: "absolute", left: `${(-45 / 270) * 100}%`, top: `${(-30 / 112) * 100}%`, width: `${(360 / 270) * 100}%`, height: `${(230 / 112) * 100}%`, maxWidth: "none" };
 
 // The desk: procedural wood with the cutting mat on top (master doc §1), and every
@@ -103,6 +107,25 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const refocus = useRef<number | null>(null);
   const [card, setCard] = useState<"closed" | "open" | "closing">("closed");
+  // The sketchbook (9 Dec, from the sketchbook chat): flies up from where it lies and opens
+  const [sb, setSb] = useState<SketchbookPose | null>(null);
+  const [sbClosing, setSbClosing] = useState(false);
+  const openSketchbook = useCallback(() => {
+    const u = sceneUnit();
+    const fit = Math.min(1, window.innerHeight / ((640 + 12.9 + 150) * uiUnit()));
+    setSbClosing(false);
+    setSb({
+      x: sceneOffsetX() + (SB.x + SB.w / 2) * u,
+      y: sceneOffsetY() + (SB.y + SB.h / 2) * u,
+      rot: SB.rotation,
+      scale: (SB.w * u) / (451 * uiUnit() * fit),
+    });
+  }, []);
+  const sbClosed = useCallback(() => {
+    setSb(null);
+    setSbClosing(false);
+    document.querySelector<HTMLElement>('[aria-label="Sketchbook"]')?.focus({ preventScroll: true });
+  }, []);
   const settle = useSettle();
   const cardTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(
@@ -154,7 +177,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   }, [open]);
 
   const isOpen = open !== null;
-  const cardOpen = card !== "closed"; // the desk behind is out of reach
+  const cardOpen = card !== "closed" || sb !== null; // the ID card or the sketchbook is open: the desk behind is out of reach
 
   // Scrolling up looks up at the notice board (only from the bare desk)
   useEffect(() => {
@@ -234,6 +257,18 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       </DeskObject>
 
 
+      {/* Ananya's sketchbook (9 Dec), where the highlighters were; big screen only for now.
+          The cover is drawn in code until the room render has the book. */}
+      <div className={styles.desktopOnly} inert={isOpen || cardOpen}>
+        <ClosedSketchbook
+          className={styles.sketchbook}
+          rot={SB.rotation}
+          edit="sketchbook"
+          onOpen={openSketchbook}
+          hidden={sb !== null}
+          style={{ "--x": SB.x + SB.w / 2, "--y": SB.y + SB.h / 2, zIndex: SB.layer } as React.CSSProperties}
+        />
+      </div>
       <DeskObject
         at={DESK.folders}
         edit="folders"
@@ -326,6 +361,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         ) : (
           <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />
         ))}
+      {sb && <OpenSketchbook from={sb} closing={sbClosing} onClose={() => setSbClosing(true)} onClosed={sbClosed} />}
       {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
       {editing && <LayoutEditor />}
     </main>

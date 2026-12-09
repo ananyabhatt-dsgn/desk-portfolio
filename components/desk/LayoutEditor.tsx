@@ -38,6 +38,7 @@ const NAMES: Record<string, string> = {
   earphones: "Earphones",
   lamp: "Lamp",
   specs: "Specs",
+  sketchbook: "Sketchbook",
   about: "About me",
 };
 const PX_PER_CM: Record<Layout, number> = { desk: 19.4, phone: 14.4 };

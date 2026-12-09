@@ -320,24 +320,12 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   );
 }
 
-// The red thread runs pin to pin, left to right, with a natural sag; black map pins on top
+// Black map pins on top of the cards. The red thread that ran pin to pin was dropped
+// (9 Dec, Ananya)
 function ThreadAndPins() {
-  const pins = BOARD_ITEMS.filter((i) => i.pin)
-    .map(pinPosition)
-    .sort((a, b) => a.x - b.x);
-  const path = pins
-    .map((p, k) => {
-      if (k === 0) return `M${p.x} ${p.y}`;
-      const a = pins[k - 1];
-      const slack = 0.15 * Math.hypot(p.x - a.x, p.y - a.y) + 12; // dips below the lower pin
-      const low = Math.max(a.y, p.y) + slack * 1.33;
-      const dx = p.x - a.x;
-      return `C${a.x + dx * 0.2} ${low} ${p.x - dx * 0.2} ${low} ${p.x} ${p.y}`;
-    })
-    .join("");
+  const pins = BOARD_ITEMS.filter((i) => i.pin).map(pinPosition);
   return (
     <svg className={styles.thread} viewBox="0 0 1280 800" aria-hidden="true">
-      <path d={path} className={styles.threadLine} />
       {pins.map((p, k) => (
         <g key={k} transform={`translate(${p.x} ${p.y})`}>
           <ellipse cx={-2.5} cy={3.5} rx={10.5} ry={10} className={styles.pinShadow} />

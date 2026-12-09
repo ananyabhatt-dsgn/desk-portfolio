@@ -518,3 +518,13 @@
 .renderSun {
   mix-blend-mode: soft-light;
 }
+
+/* The closed sketchbook (9 Dec): centred on its layout spot, its own unit sized so the
+   451 px cover is A5 at the desk's 19.4 px a cm */
+.sketchbook.sketchbook {
+  --u: calc(min(100vw / 1472, 100dvh / 920) * 14.8 * 19.4 / 451);
+  /* centred by left/top rather than a transform, so the layout editor finds its box */
+  left: calc(var(--ox) + var(--x) * min(100vw / 1472, 100dvh / 920) - 225.5 * var(--u));
+  top: calc(var(--oy) + var(--y) * min(100vw / 1472, 100dvh / 920) - 320 * var(--u));
+  transform: none;
+}

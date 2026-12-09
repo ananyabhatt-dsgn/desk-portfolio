@@ -3,7 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Artwork } from "./artworks";
 
-const DIR = path.join(process.cwd(), "public", "sketchbook", "artworks");
+// The project folder is usually where the server runs; the dev server is sometimes started
+// from the folder above it (9 Dec), so look there too
+const DIR =
+  [process.cwd(), path.join(process.cwd(), "desk-portfolio-starter-pack")]
+    .map((root) => path.join(root, "public", "sketchbook", "artworks"))
+    .find((d) => fs.existsSync(d)) ?? path.join(process.cwd(), "public", "sketchbook", "artworks");
 const IMAGE = /^image\.(webp|jpe?g|png|avif)$/i;
 
 // Reads every artwork folder when the site is built (server only)

@@ -20,6 +20,7 @@ export default function ClosedSketchbook({
   face,
   className = "",
   style,
+  edit,
 }: {
   rot?: number;
   onOpen: () => void;
@@ -27,10 +28,11 @@ export default function ClosedSketchbook({
   face?: ReactNode;
   className?: string;
   style?: CSSProperties;
+  edit?: string; // its name in the desk's layout editor (9 Dec)
 }) {
   const id = useId().replace(/:/g, "");
   return (
-    <div className={`${styles.closed} ${className}`} style={{ ...style, visibility: hidden ? "hidden" : undefined }}>
+    <div className={`${styles.closed} ${className}`} data-edit={edit} style={{ ...style, visibility: hidden ? "hidden" : undefined }}>
       <div className={styles.lift}>
         <div className={styles.turn} style={{ transform: `rotate(${rot}deg)` }}>
           <div className={styles.sheet} aria-hidden="true" />
