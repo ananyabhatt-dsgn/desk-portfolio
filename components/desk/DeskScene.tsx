@@ -101,6 +101,25 @@ const folderRect = (i: number) => document.querySelector(`[data-folder-button="$
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// The sketchbook's render (9 Dec, scripts/render-objects-test.py): its box plus 30 px each
+// side (for the spiral and shadow), in the book's own unturned frame; the site turns it
+const SB_IMG: React.CSSProperties = {
+  position: "absolute",
+  left: `${(-30 / SB.w) * 100}%`,
+  top: `${(-30 / SB.h) * 100}%`,
+  width: `${((SB.w + 60) / SB.w) * 100}%`,
+  height: `${((SB.h + 60) / SB.h) * 100}%`,
+  maxWidth: "none",
+};
+function sbRender(night: boolean) {
+  return (
+    <>
+      <img className="render-day" src="/render/sketchbook.webp" alt="" style={SB_IMG} />
+      {night && <img className="render-night" src="/render/sketchbook-night.webp" alt="" style={SB_IMG} />}
+    </>
+  );
+}
+
 export default function DeskScene({ active, onAboutMe }: { active: boolean; onAboutMe: () => void }) {
   const [open, setOpen] = useState<{ i: number; pose: Pose; phone: boolean } | null>(null);
   const [closing, setClosing] = useState(false);
@@ -264,6 +283,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           className={styles.sketchbook}
           rot={SB.rotation}
           edit="sketchbook"
+          face={sbRender(night)}
+          under={sbRender(night)}
           onOpen={openSketchbook}
           hidden={sb !== null}
           style={{ "--x": SB.x + SB.w / 2, "--y": SB.y + SB.h / 2, zIndex: SB.layer } as React.CSSProperties}

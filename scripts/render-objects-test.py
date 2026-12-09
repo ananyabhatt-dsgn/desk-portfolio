@@ -274,6 +274,12 @@ PLACE = {
     # 1440 x 900: centred on the desk, a little below the middle
     "spread": (37.4, 48, 1260.4, 782, 0),
 }
+# 9 Dec: the places come from the one layout file, so a move in the layout editor re-renders
+# right (the numbers above were the 3 Dec ones)
+def _pl(k):
+    p = LAYOUT["desk"][k]
+    return (p["x"], p["y"], p["w"], p["h"], p["rotation"])
+PLACE.update(folder=_pl("folders"), ipod=_pl("ipod"), badge=_pl("idcard"), specs=_pl("specs"), sketchbook=_pl("sketchbook"))
 if PHONE:
     # DESK_MOBILE.folders (-45.5, 336.5, 439 x 338, turned 90) in desk px
     PLACE["folder"] = (-45.5 * PK, 336.5 * PK, 439 * PK, 338 * PK, 90)
@@ -771,12 +777,232 @@ def cubic_chain(segs, n=40):
 # table; "no need if the strap goes over the edges"): a thin flat ribbon in one big loose loop.
 # One side leaves the clip and runs straight off the top edge; the other runs away to the
 # right in a long relaxed S and sweeps up off the top edge too. The loop turns off screen.
-STRAP_PATH = cubic_chain([
-    ((22, -112), (30, -82), (52, -62), (68, -42)),  # in from the top edge, down to the crimp
-    ((68, -42), (84, -78), (120, -84), (170, -72)),  # out again, curling right
-    ((170, -72), (240, -56), (262, -12), (330, -6)),
-    ((330, -6), (402, 0), (440, -46), (428, -112)),  # and up off the top edge
-], n=60)
+# 9 Dec (Ananya: the strap was cut off at the top once the card turned): the whole lanyard
+# lies on the desk, a loop running right from the clip and back under the card. Drawn on
+# the desk (scene px) and turned into the card's own coordinates for its layout turn.
+STRAP_PATH = [
+    (68.0, -41.7),
+    (69.1, -41.2),
+    (70.3, -40.7),
+    (71.6, -40.1),
+    (73.0, -39.5),
+    (74.5, -38.8),
+    (76.0, -38.1),
+    (77.7, -37.3),
+    (79.5, -36.5),
+    (81.4, -35.7),
+    (83.4, -34.8),
+    (85.6, -33.9),
+    (87.8, -32.9),
+    (90.2, -31.9),
+    (92.7, -31.0),
+    (95.3, -29.9),
+    (98.0, -28.9),
+    (100.9, -27.9),
+    (103.9, -26.8),
+    (107.0, -25.8),
+    (110.3, -24.7),
+    (113.8, -23.7),
+    (117.4, -22.6),
+    (121.3, -21.5),
+    (125.3, -20.4),
+    (129.5, -19.3),
+    (133.8, -18.2),
+    (138.2, -17.0),
+    (142.8, -15.8),
+    (147.5, -14.7),
+    (152.3, -13.4),
+    (157.1, -12.2),
+    (162.0, -10.9),
+    (167.0, -9.6),
+    (172.0, -8.3),
+    (177.0, -6.9),
+    (182.1, -5.5),
+    (187.1, -4.0),
+    (192.1, -2.6),
+    (197.0, -1.0),
+    (202.0, 0.5),
+    (206.9, 2.2),
+    (211.9, 3.8),
+    (217.0, 5.5),
+    (222.1, 7.2),
+    (227.3, 8.9),
+    (232.5, 10.7),
+    (237.8, 12.5),
+    (243.1, 14.4),
+    (248.4, 16.2),
+    (253.7, 18.1),
+    (259.0, 20.1),
+    (264.4, 22.0),
+    (269.7, 24.0),
+    (275.0, 26.1),
+    (280.3, 28.1),
+    (285.5, 30.2),
+    (290.7, 32.4),
+    (295.9, 34.5),
+    (301.0, 36.7),
+    (306.0, 38.9),
+    (311.0, 41.2),
+    (316.1, 43.5),
+    (321.2, 45.8),
+    (326.3, 48.2),
+    (331.4, 50.6),
+    (336.6, 53.1),
+    (341.7, 55.6),
+    (346.8, 58.1),
+    (351.8, 60.7),
+    (356.8, 63.2),
+    (361.8, 65.8),
+    (366.7, 68.5),
+    (371.5, 71.1),
+    (376.2, 73.7),
+    (380.8, 76.4),
+    (385.3, 79.1),
+    (389.7, 81.8),
+    (394.0, 84.5),
+    (398.1, 87.1),
+    (402.0, 89.8),
+    (405.9, 92.5),
+    (409.6, 95.3),
+    (413.4, 98.0),
+    (417.0, 100.8),
+    (420.6, 103.6),
+    (424.1, 106.5),
+    (427.5, 109.3),
+    (430.8, 112.2),
+    (434.0, 115.1),
+    (437.1, 117.9),
+    (440.1, 120.8),
+    (442.9, 123.7),
+    (445.7, 126.6),
+    (448.3, 129.5),
+    (450.7, 132.4),
+    (453.1, 135.2),
+    (455.2, 138.1),
+    (457.2, 140.9),
+    (459.1, 143.7),
+    (460.8, 146.5),
+    (462.3, 149.3),
+    (463.7, 152.1),
+    (464.9, 155.0),
+    (466.0, 157.9),
+    (466.9, 160.8),
+    (467.8, 163.8),
+    (468.4, 166.7),
+    (469.0, 169.6),
+    (469.4, 172.5),
+    (469.7, 175.4),
+    (469.8, 178.2),
+    (469.9, 181.0),
+    (469.8, 183.8),
+    (469.5, 186.5),
+    (469.2, 189.1),
+    (468.7, 191.7),
+    (468.1, 194.1),
+    (467.4, 196.5),
+    (466.6, 198.8),
+    (465.6, 201.0),
+    (464.6, 203.1),
+    (463.3, 205.2),
+    (462.0, 207.3),
+    (460.5, 209.3),
+    (458.8, 211.3),
+    (457.0, 213.3),
+    (455.1, 215.2),
+    (453.1, 217.0),
+    (451.0, 218.7),
+    (448.7, 220.4),
+    (446.3, 222.0),
+    (443.8, 223.6),
+    (441.3, 225.0),
+    (438.6, 226.3),
+    (435.8, 227.5),
+    (432.9, 228.6),
+    (430.0, 229.5),
+    (426.9, 230.4),
+    (423.8, 231.1),
+    (420.6, 231.6),
+    (417.2, 232.1),
+    (413.7, 232.4),
+    (410.0, 232.5),
+    (406.2, 232.6),
+    (402.2, 232.5),
+    (398.0, 232.3),
+    (393.8, 232.1),
+    (389.5, 231.7),
+    (385.1, 231.2),
+    (380.6, 230.6),
+    (376.1, 230.0),
+    (371.5, 229.2),
+    (367.0, 228.3),
+    (362.4, 227.4),
+    (357.9, 226.4),
+    (353.4, 225.3),
+    (348.9, 224.2),
+    (344.5, 222.9),
+    (340.2, 221.7),
+    (336.0, 220.3),
+    (331.8, 218.9),
+    (327.5, 217.3),
+    (323.3, 215.5),
+    (319.0, 213.7),
+    (314.7, 211.7),
+    (310.4, 209.6),
+    (306.2, 207.5),
+    (301.9, 205.3),
+    (297.6, 203.0),
+    (293.4, 200.6),
+    (289.2, 198.2),
+    (285.0, 195.8),
+    (280.8, 193.3),
+    (276.8, 190.9),
+    (272.7, 188.4),
+    (268.8, 186.0),
+    (264.9, 183.6),
+    (261.0, 181.3),
+    (257.3, 178.9),
+    (253.7, 176.7),
+    (250.1, 174.5),
+    (246.7, 172.2),
+    (243.3, 170.0),
+    (240.1, 167.7),
+    (236.9, 165.4),
+    (233.7, 163.1),
+    (230.7, 160.8),
+    (227.6, 158.5),
+    (224.7, 156.2),
+    (221.7, 153.9),
+    (218.8, 151.6),
+    (215.9, 149.3),
+    (213.0, 147.1),
+    (210.1, 144.8),
+    (207.2, 142.6),
+    (204.3, 140.4),
+    (201.3, 138.2),
+    (198.3, 136.0),
+    (195.3, 133.8),
+    (192.2, 131.7),
+    (189.0, 129.6),
+    (185.7, 127.4),
+    (182.3, 125.1),
+    (178.7, 122.9),
+    (175.1, 120.6),
+    (171.5, 118.3),
+    (167.8, 116.0),
+    (164.2, 113.8),
+    (160.5, 111.5),
+    (157.0, 109.3),
+    (153.5, 107.2),
+    (150.1, 105.1),
+    (146.8, 103.1),
+    (143.7, 101.3),
+    (140.7, 99.5),
+    (138.0, 97.8),
+    (135.4, 96.3),
+    (133.1, 94.9),
+    (131.1, 93.6),
+    (129.4, 92.6),
+]
 STRAP_W = 17  # px across: about 7 mm at the 1.25x size, a thin ribbon
 STRAP_T = 0.007  # paper thin
 TWISTS = [(0.62, 0.1)]  # one soft half-turn, the lighter back showing for a moment
@@ -852,7 +1078,7 @@ def strap_mesh():
 
 strap = strap_mesh()
 ALL.append(strap)
-jobs.append(("badge-strap", [strap], (30, -100, 470, 100), 0, 6, 2))
+jobs.append(("badge-strap", [strap], (28, -82, 510, 273), 0, PLACE["badge"][4], 2))
 
 # ----- the sleeve: clear rigid plastic, 143 x 220, the card inside it 6 px in from each edge
 
@@ -901,7 +1127,7 @@ card_stand_in = slab("card-shadow", rounded_rect(6, 6, 131, 208, 4), 0.022, 0.00
 card_stand_in.visible_camera = False
 back.append(card_stand_in)
 ALL += back
-jobs.append(("badge-case", back, (-20, -50, 170, 250), 0, 6, 3))
+jobs.append(("badge-case", back, (-20, -50, 170, 250), 0, PLACE["badge"][4], 3))
 
 front = [slab("sleeve-front", rounded_rect(3.5, 3.5, 136, 213, 4.5), SLEEVE_TOP + 0.001, 0.004, sheet)]
 front[0].visible_shadow = False  # it lies over the card: no shadow of its own on it
@@ -917,7 +1143,7 @@ front += [
     slab("clasp-gate", rounded_rect(76.2, -15, 2.2, 7, 1), 0.066, 0.02, metal_dark, bevel=0.004),
 ]
 ALL += front
-jobs.append(("badge-sleeve", front, (-20, -60, 170, 250), 0, 6, 3))
+jobs.append(("badge-sleeve", front, (-20, -60, 170, 250), 0, PLACE["badge"][4], 3))
 
 # ---------- specs (3 Dec, remade the same day after Ananya's photos of her own pair: Vogue
 # VO 5556, 53□18 140). Lying lenses up, arms folded behind. Box 270 x 112 at 19.4 px a cm:
@@ -1058,6 +1284,23 @@ if not NIGHT:
     glint_plane("glint-window", P(135 + 520, 55, 1.4), (1.6, 7.0, 1), (0, math.radians(-90), 0))
 ALL += specs
 jobs.append(("specs", specs, (-45, -30, 315, 200), 0, PLACE["specs"][4], 3))  # room for the night shadow
+
+# ---------- the sketchbook (9 Dec, from the sketchbook chat): the closed A5 book, built by
+# scripts/sketchbook_model.py at real size (metres; 19.4 units a metre here), its middle at
+# the middle of its layout box. Spiral included (the site's drawn coil steps aside for a
+# render); the picture runs 30 px past the box on each side for the coil and the shadow.
+# The corner peel stays drawn in code ----------
+import sketchbook_model  # noqa: E402
+_sb = sketchbook_model.build()
+_sbw, _sbh = PLACE["sketchbook"][2], PLACE["sketchbook"][3]
+_sb.scale = (19.4, 19.4, 19.4)
+_sb.location = P(_sbw / 2, _sbh / 2, 0)
+bpy.context.view_layer.update()
+sb_objs = [o for o in _sb.children_recursive if o.type in ("MESH", "CURVE")]  # the spiral is a curve
+for o in _sb.children_recursive:
+    o.hide_render = True
+ALL += sb_objs
+jobs.append(("sketchbook", sb_objs, (-30, -30, _sbw + 30, _sbh + 30), 0, PLACE["sketchbook"][4], 3))
 
 # ---------- the open folder's light (3 Dec): plain paper the size of the open spread, lit
 # where it lies; the site multiplies this over the spread in the folder's own colour ----------

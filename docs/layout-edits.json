@@ -1,66 +1,81 @@
 {
-  "saved": "2026-12-03T14:25:31.854Z",
-  "desk": {},
-  "phone": {
-    "ipod": {
+  "saved": "2026-12-09T15:09:46.012Z",
+  "desk": {
+    "specs": {
       "moved_cm": {
-        "right": -0.7,
-        "down": 45.9
+        "right": -12.3,
+        "down": -16
       },
-      "turned_deg": 0,
+      "turned_deg": 17,
       "size_percent": 100,
       "new_place": {
-        "x": 10.8,
-        "y": 769.4,
-        "w": 70.4,
-        "h": 106.7,
-        "rotation": 12
-      }
-    },
-    "idcard": {
-      "moved_cm": {
-        "right": -7.7,
-        "down": -4
-      },
-      "turned_deg": 0,
-      "size_percent": 100,
-      "new_place": {
-        "x": 7,
-        "y": 54,
-        "w": 106.1,
-        "h": 163.3,
-        "rotation": -5
-      }
-    },
-    "lamp": {
-      "moved_cm": {
-        "right": 4.6,
-        "down": -3.6
-      },
-      "turned_deg": 41,
-      "size_percent": 100,
-      "new_place": {
-        "x": 193.3,
-        "y": -176,
-        "w": 315,
-        "h": 308.6,
-        "rotation": 41
+        "x": 825.2,
+        "y": -25,
+        "w": 245.7,
+        "h": 101.9,
+        "rotation": 3
       }
     },
     "about": {
       "moved_cm": {
-        "right": 9.7,
-        "down": -1.6
+        "right": 0.2,
+        "down": -3.6
       },
       "turned_deg": 0,
       "size_percent": 100,
       "new_place": {
-        "x": 156,
-        "y": -3,
+        "x": 595,
+        "y": -49,
         "w": 48,
         "h": 48,
         "rotation": 0
       }
+    },
+    "sketchbook": {
+      "moved_cm": {
+        "right": 7.3,
+        "down": 0.6
+      },
+      "turned_deg": 14,
+      "size_percent": 100,
+      "new_place": {
+        "x": 1028.5,
+        "y": 408.5,
+        "w": 287,
+        "h": 407,
+        "rotation": 6
+      }
+    },
+    "folders": {
+      "moved_cm": {
+        "right": 1.2,
+        "down": 0
+      },
+      "turned_deg": 0,
+      "size_percent": 101,
+      "new_place": {
+        "x": 278,
+        "y": 293.7,
+        "w": 597.9,
+        "h": 460.6,
+        "rotation": -3
+      }
+    },
+    "idcard": {
+      "moved_cm": {
+        "right": -0.2,
+        "down": -0.5
+      },
+      "turned_deg": -19,
+      "size_percent": 100,
+      "new_place": {
+        "x": -24,
+        "y": -18,
+        "w": 143,
+        "h": 220,
+        "rotation": -13
+      }
     }
-  }
+  },
+  "phone": {}
 }

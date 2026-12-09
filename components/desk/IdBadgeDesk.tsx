@@ -27,13 +27,13 @@ export default function IdBadgeDesk({ back, night = false, away = false }: { bac
       <svg className={styles.art} viewBox={`0 0 ${BADGE.w} ${BADGE.h}`} aria-hidden="true">
         {/* Rendered-images test (29 Nov): the strap rendered in Blender, by day */}
         <g className="pic-rest">
-          <image className="render-day" href="/render/badge-strap.webp" x={30} y={-100} width={440} height={200} />
-          {night && <image className="render-night" href="/render/badge-strap-night.webp" x={30} y={-100} width={440} height={200} />}
+          <image className="render-day" href="/render/badge-strap.webp" x={28} y={-82} width={482} height={355} />
+          {night && <image className="render-night" href="/render/badge-strap-night.webp" x={28} y={-82} width={482} height={355} />}
         </g>
         {away && (
           <g className="pic-away">
-            <image className="render-day" href="/render/badge-strap-away.webp" x={30} y={-100} width={440} height={200} />
-            {night && <image className="render-night" href="/render/badge-strap-away-night.webp" x={30} y={-100} width={440} height={200} />}
+            <image className="render-day" href="/render/badge-strap-away.webp" x={28} y={-82} width={482} height={355} />
+            {night && <image className="render-night" href="/render/badge-strap-away-night.webp" x={28} y={-82} width={482} height={355} />}
           </g>
         )}
         {/* Strap: an ink edge, the woven fabric, and a stitched seam down each side */}

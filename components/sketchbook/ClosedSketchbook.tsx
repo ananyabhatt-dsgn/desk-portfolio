@@ -18,6 +18,7 @@ export default function ClosedSketchbook({
   onOpen,
   hidden,
   face,
+  under,
   className = "",
   style,
   edit,
@@ -26,6 +27,7 @@ export default function ClosedSketchbook({
   onOpen: () => void;
   hidden?: boolean;
   face?: ReactNode;
+  under?: ReactNode; // the render's spiral and shadow, past the cover's edge (9 Dec): not clipped, under the page
   className?: string;
   style?: CSSProperties;
   edit?: string; // its name in the desk's layout editor (9 Dec)
@@ -35,6 +37,7 @@ export default function ClosedSketchbook({
     <div className={`${styles.closed} ${className}`} data-edit={edit} style={{ ...style, visibility: hidden ? "hidden" : undefined }}>
       <div className={styles.lift}>
         <div className={styles.turn} style={{ transform: `rotate(${rot}deg)` }}>
+          {under && <div className={styles.under} aria-hidden="true">{under}</div>}
           <div className={styles.sheet} aria-hidden="true" />
           <div className={styles.face} aria-hidden="true">
             {face ?? <Cover />}
