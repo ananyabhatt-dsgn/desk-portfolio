@@ -1003,20 +1003,104 @@
   },
   {
    "slug": "pickle-picker",
-   "title": "Pickle picker spoon",
-   "lede": "TBD. One or two sentences that say what this project is and why it matters.",
-   "meta": "TBD",
-   "problem": "TBD. A sentence or two on the problem.",
-   "role": "TBD.",
-   "outcome": "TBD, in one line.",
+   "title": "Pikl pick",
+   "accent": "#8F4420",
+   "lede": "A sieve-spoon for Indian pickle jars that scoops, strains and spears, so you can take only the pickle, only the oil, or a mix.",
+   "meta": "Design Thinking final assignment, M.Des Interaction Design · Solo",
+   "cover": [
+    {
+     "src": "/content/half-baked/pickle-picker/cover.webp",
+     "w": 790,
+     "h": 800
+    }
+   ],
+   "problem": "Indian pickles sit in oil. Oil drips off a picked piece, and chunks slide out when you pour the oil.",
+   "role": "Solo: research, SCAMPER, sketches and rough form models.",
+   "outcome": "A one-piece concept that fits any jar and has no moving parts. It stopped at sketches and form models.",
    "blocks": [
     {
      "kind": "heading",
-     "text": "Overview"
+     "text": "Pickle or oil, rarely cleanly"
     },
     {
      "kind": "p",
-     "text": "TBD. This page is waiting for its content."
+     "text": "Indian pickles are oil based and heavily spiced. On most days you want either a piece of pickle or a spoon of its flavoured oil. ==Getting either one out of the jar is messy.== Oil drips off a picked piece, and chunks fall out when you pour the oil."
+    },
+    {
+     "kind": "heading",
+     "text": "What already exists"
+    },
+    {
+     "kind": "p",
+     "text": "Strainer inserts and lift-out baskets have tried to solve this. But ==most fit only one jar size==, feel plasticky, or are sold as storage jars rather than as a utensil for the hand."
+    },
+    {
+     "kind": "image",
+     "caption": "Existing pickle accessories: strainer inserts, lift-out baskets and serving sets.",
+     "images": [
+      {
+       "src": "/content/half-baked/pickle-picker/03-existing.webp",
+       "w": 1920,
+       "h": 2116,
+       "zoom": "/content/half-baked/pickle-picker/03-existing@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Five things make it hard. Jars vary, from home-made bharanis to wide jars and narrow shop jars. Hidden crevices trap oil and are hard to clean. Metal and plastic can react with acidic brine. People already use spoons, forks and toothpicks, so a new tool has to be faster than those. And it has to stay cheap to make."
+    },
+    {
+     "kind": "heading",
+     "text": "Five goals, from SCAMPER"
+    },
+    {
+     "kind": "p",
+     "text": "One tool for every jar shape. Open surfaces and no moving parts, so it rinses clean. Silicone or food-grade plastic that won't react with the brine. Scoop, drain and spear in one. A single material, or two parts, that is cheap to mould."
+    },
+    {
+     "kind": "image",
+     "caption": "Inspiration from small scoops and serving spoons, and the first sketches combining a scoop, a strainer and a fork.",
+     "images": [
+      {
+       "src": "/content/half-baked/pickle-picker/06-sketches.webp",
+       "w": 1920,
+       "h": 860,
+       "zoom": "/content/half-baked/pickle-picker/06-sketches@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "turn",
+     "text": "A cupped hand already does this. It holds the pieces and lets the oil run out between the fingers."
+    },
+    {
+     "kind": "heading",
+     "text": "Shaped like a cupped hand"
+    },
+    {
+     "kind": "p",
+     "text": "The form follows that gesture. ==A deeper rear basin holds the pieces, and a flexible slotted edge drains the oil when pressed against the jar wall.== The rim tapers so it bends to the jar's curve, and the edge thickens toward the handle for a firm hold."
+    },
+    {
+     "kind": "image",
+     "caption": "Hand cusp biomimicry: the gesture, and rough form models of the basin and the slotted edge.",
+     "images": [
+      {
+       "src": "/content/half-baked/pickle-picker/07-hand.webp",
+       "w": 1920,
+       "h": 1080,
+       "zoom": "/content/half-baked/pickle-picker/07-hand@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Why it's half baked"
+    },
+    {
+     "kind": "p",
+     "text": "It stopped at sketches and rough form models. Next would be a silicone prototype, tried in real jars of different sizes."
     }
    ]
   }
