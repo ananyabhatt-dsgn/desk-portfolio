@@ -675,12 +675,12 @@
     }
    ],
    "problem": "Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.",
-   "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. Mine: the UX research and the UX and UI decisions, what goes where and why. I didn't make the UI screens.",
+   "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. My role: UX research, and the UX and UI decisions it informed. The visual UI was designed by my teammates.",
    "outcome": "Tested with 6 young investors: none found it pushy, and those who had stopped SIPs before said it could calm them down.",
    "blocks": [
     {
      "kind": "part",
-     "text": "I didn't make the UI screens. My part was ==the UX research, and the UX and UI decisions: what goes where, and why.== One example: the team first put the investor's own note on every screen. It was my idea to drop it from most of them, because seeing it everywhere would have felt invasive. It now appears only from the third skip in a row, and when cancelling."
+     "text": "I did not design the visual UI. My contribution was on the UX side: ==I worked on the UX research (interviews, and primary and secondary research) and used its insights to shape the UX and UI decisions: what each screen should show, and why.== For example, the team's first version showed the investor's own note every time they wanted to skip an instalment. I proposed limiting it, since a reminder at every skip would feel invasive rather than supportive. The note now appears only from the third skip in a row, and when cancelling."
     },
     {
      "kind": "heading",
