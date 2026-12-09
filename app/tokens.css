@@ -166,6 +166,20 @@
   --dur-open-b: 0.52s;
   --dur-close-b: 0.5s;
   --dur-close-a: 0.44s;
+  /* The sketchbook (8 Dec): matte black cover, smooth thick white paper, a steel spiral.
+     The light on the open book comes from the desk renders, multiplied over these. */
+  --sb-cover: #1f1d1b;
+  --sb-cover-edge: #34302c;
+  --sb-paper: #f4f1ea;
+  --sb-paper-edge: #d9d3c7;
+  --sb-hole: #141210;
+  --sb-wire: #8d8a85;
+  --sb-wire-hi: #e9e6df;
+  --sb-wire-lo: #4a4743;
+  --dur-page-turn: 0.8s;
+  --dur-peel: 520ms; /* the sketchbook's corner peels slower than the lift (8 Dec) */
+  --ease-peel: cubic-bezier(0.3, 0.1, 0.2, 1);
+  --ease-page-turn: cubic-bezier(0.4, 0.05, 0.25, 1);
   /* Clearing the desk around an open folder: objects pushed aside and slid back */
   --dur-push: 0.5s;
   --dur-return: 0.48s;
@@ -210,6 +224,8 @@
   :root {
     --dur-theme: 150ms;
     --dur-lift: 150ms;
+    --dur-page-turn: 150ms; /* the sketchbook's pages swap with a fade */
+    --dur-peel: 150ms;
     --lift-move: none;
     --press-move: none;
   }
