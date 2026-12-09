@@ -12,7 +12,8 @@ Each folder holds two files:
 
 - `image.webp` (or `.jpg`, `.png`): the artwork, A5 portrait (148 x 210, about 1 : 1.42).
   902 x 1280 pixels: the whole page, the drawing in its real shape on the paper colour
-  (#f4f1ea) with a margin, 13 mm on the spiral (left) side and 7 mm elsewhere (9 Dec).
+  (#f4f1ea), reaching the spiral holes (8.8 mm from the left edge) and 4 mm from the
+  other edges, its edge fading softly into the paper (9 Dec).
 - `about.txt`: four short lines, plus `alt:` (what it shows, for screen readers).
 
 ```

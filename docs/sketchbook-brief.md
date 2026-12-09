@@ -189,10 +189,15 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
   leaning, one overlapping the spiral): each drawing keeps its real shape (worked out from the
   photo's perspective with a phone's usual lens; about 1 : 1.36, like her other pads, where the
   photo is too slanted to measure) and sits on the page's paper with a margin: 13 mm on the spiral
-  side, 7 mm elsewhere, centred. So the 7 Dec "edge to edge" is replaced. Pencil and ink sketches'
+  side, 7 mm elsewhere (since made bigger, below), centred. So the 7 Dec "edge to edge" is replaced. Pencil and ink sketches'
   paper is matched to the page's, so they look drawn on it. The purple portrait and curly hair are
   framed round the face (their photos cut off a corner of the sheet). The blue man's corners were
   redone (he leaned). The octopus is now the first page (Ananya).
+- Changed again 9 Dec (Ananya: "they look like drawing print cut outs pasted on that
+  sketchbook"): no sharp boundary. Each drawing's edge fades into the paper over about 5 mm,
+  broken up finely like pastel or ink thinning on paper, and the drawing is tinted very slightly
+  by the paper so it sits in it. Bigger: the drawing reaches the spiral holes (8.8 mm from the
+  spiral edge, never under them) and 4 mm from the other edges.
 
 ## Still to do
 
