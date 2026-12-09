@@ -1,11 +1,11 @@
 title: BRU coffee rebranding
 accent: #2E5F32
 lede: A rebrand of BRU, a pioneer of instant coffee in India, that keeps its green and its bold wordmark but clears the clutter from the pack.
-meta: Branding class project
+meta: Class assignment, first semester, M.Des Interaction Design · Solo, a few weeks
 cover: cover.jpg
 problem: The BRU pack is seen as cluttered and dated, and the everyday and premium ranges don't look like one family.
 role: The identity and where it goes: logo, type, colour, pattern, packaging, a website, a poster and a café concept.
-outcome: A new mark, a red and green palette and a bean pattern, carried across packs, web and a café. It stopped at mockups.
+outcome: A new mark, a red and green palette and a bean pattern, carried across packs, a website, a poster and a café concept.
 
 ---
 
@@ -48,7 +48,3 @@ Each pack has the bean pattern above and ==a clean cream label below, listing fl
 ## Before and after
 
 ![The current BRU Gold and BRU Instant packs, beside the new ones.](13-compare.jpg)
-
-## Why it's half baked
-
-It stopped at mockups and renders. Next would be printing the packs and putting them on a real shelf next to the current ones.

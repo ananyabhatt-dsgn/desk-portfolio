@@ -5,7 +5,7 @@ meta: Design Thinking final assignment, M.Des Interaction Design · Solo
 cover: cover.jpg
 problem: Indian pickles sit in oil. Oil drips off a picked piece, and chunks slide out when you pour the oil.
 role: Solo: research, SCAMPER, sketches and rough form models.
-outcome: A one-piece concept that fits any jar and has no moving parts. It stopped at sketches and form models.
+outcome: A one-piece concept that fits any jar and has no moving parts, explored through sketches and rough form models.
 
 ---
 
@@ -34,7 +34,3 @@ One tool for every jar shape. Open surfaces and no moving parts, so it rinses cl
 The form follows that gesture. ==A deeper rear basin holds the pieces, and a flexible slotted edge drains the oil when pressed against the jar wall.== The rim tapers so it bends to the jar's curve, and the edge thickens toward the handle for a firm hold.
 
 ![Hand cusp biomimicry: the gesture, and rough form models of the basin and the slotted edge.](07-hand.jpg)
-
-## Why it's half baked
-
-It stopped at sketches and rough form models. Next would be a silicone prototype, tried in real jars of different sizes.

@@ -995,7 +995,7 @@
    "title": "BRU coffee rebranding",
    "accent": "#2E5F32",
    "lede": "A rebrand of BRU, a pioneer of instant coffee in India, that keeps its green and its bold wordmark but clears the clutter from the pack.",
-   "meta": "Branding class project",
+   "meta": "Class assignment, first semester, M.Des Interaction Design · Solo, a few weeks",
    "cover": [
     {
      "src": "/content/half-baked/brew/cover.webp",
@@ -1005,7 +1005,7 @@
    ],
    "problem": "The BRU pack is seen as cluttered and dated, and the everyday and premium ranges don't look like one family.",
    "role": "The identity and where it goes: logo, type, colour, pattern, packaging, a website, a poster and a café concept.",
-   "outcome": "A new mark, a red and green palette and a bean pattern, carried across packs, web and a café. It stopped at mockups.",
+   "outcome": "A new mark, a red and green palette and a bean pattern, carried across packs, a website, a poster and a café concept.",
    "blocks": [
     {
      "kind": "heading",
@@ -1158,14 +1158,6 @@
        "zoom": "/content/half-baked/brew/13-compare@2x.webp"
       }
      ]
-    },
-    {
-     "kind": "heading",
-     "text": "Why it's half baked"
-    },
-    {
-     "kind": "p",
-     "text": "It stopped at mockups and renders. Next would be printing the packs and putting them on a real shelf next to the current ones."
     }
    ]
   },
@@ -1184,7 +1176,7 @@
    ],
    "problem": "Indian pickles sit in oil. Oil drips off a picked piece, and chunks slide out when you pour the oil.",
    "role": "Solo: research, SCAMPER, sketches and rough form models.",
-   "outcome": "A one-piece concept that fits any jar and has no moving parts. It stopped at sketches and form models.",
+   "outcome": "A one-piece concept that fits any jar and has no moving parts, explored through sketches and rough form models.",
    "blocks": [
     {
      "kind": "heading",
@@ -1261,14 +1253,6 @@
        "zoom": "/content/half-baked/pickle-picker/07-hand@2x.webp"
       }
      ]
-    },
-    {
-     "kind": "heading",
-     "text": "Why it's half baked"
-    },
-    {
-     "kind": "p",
-     "text": "It stopped at sketches and rough form models. Next would be a silicone prototype, tried in real jars of different sizes."
     }
    ]
   }
