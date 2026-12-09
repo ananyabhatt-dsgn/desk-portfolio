@@ -198,6 +198,19 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
   broken up finely like pastel or ink thinning on paper, and the drawing is tinted very slightly
   by the paper so it sits in it. Bigger: the drawing reaches the spiral holes (8.8 mm from the
   spiral edge, never under them) and 4 mm from the other edges.
+- Glasses (p19), 9 Dec (Ananya: "looks faded compared to the original"): more contrast and
+  deeper colour, only on the coloured parts, so the white paper and skin stay clean.
+
+## The page turn, made to curl like paper (9 Dec)
+
+Ananya: "looks too robotic. curl the page a bit more like its turning in reality". Replaces
+the 8 Dec bend (one even curve, the same all the way down the page).
+- The page is now a mesh of small patches, so it bends differently along its height.
+- First the bottom outer corner lifts and curls ahead, on a slant, the way you pick a page up
+  by its corner; you see its back as it rolls. Past halfway the free edge falls behind and
+  lands last, like paper settling on air.
+- Turning back, the same happens from the other side. A drag keeps the curl it started with.
+- The cover stays flat (it is a board). Speed is unchanged (0.8 s), light and shadow as before.
 
 ## Still to do
 

@@ -36,14 +36,14 @@ export default function SketchbookPreview({ artworks }: { artworks: Artwork[] })
     setClosing(false);
   }, []);
 
-  // For screenshots: window.sb.open(), .close(), .next(), .prev(), .hold(0.4)
+  // For screenshots: window.sb.open(), .close(), .next(), .prev(), .hold(0.4), .hold(0.6, -1)
   useEffect(() => {
     (window as unknown as { sb: object }).sb = {
       open: doOpen,
       close: doClose,
       next: () => controls.current?.next(),
       prev: () => controls.current?.prev(),
-      hold: (p: number) => controls.current?.hold(p),
+      hold: (p: number, dir?: 1 | -1) => controls.current?.hold(p, dir),
     };
   }, [doOpen, doClose]);
 

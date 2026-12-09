@@ -26,11 +26,11 @@ export type SketchbookPose = { x: number; y: number; rot: number; scale: number 
 export type SketchbookControls = {
   next: () => void;
   prev: () => void;
-  hold: (p: number) => void; // freeze the next page mid turn (for screenshots)
+  hold: (p: number, dir?: 1 | -1) => void; // freeze a page mid turn, forward or back (for screenshots)
 };
 
 type Phase = "start" | "fly" | "opening" | "open" | "closing" | "flyback";
-type Turn = { leaf: number; stack?: boolean; from: number; to: number; t0: number; dur: number; ease: (x: number) => number };
+type Turn = { leaf: number; stack?: boolean; from: number; to: number; t0: number; dur: number; ease: (x: number) => number; dir?: 1 | -1 };
 
 const PHONE_KEYS = ["ArrowRight", "ArrowLeft"];
 
@@ -112,6 +112,7 @@ export default function OpenSketchbook({
 
   // The canvas: sized to its box, redrawn on every frame of a turn
   const colours = useRef<Colours | null>(null);
+  const held = useRef<1 | -1>(1); // the preview page's frozen frames: which way they turn
   const draw = useCallback(() => {
     const c = canvas.current;
     const m = state.current.moving;
@@ -144,8 +145,11 @@ export default function OpenSketchbook({
         : m.leaf === 0
           ? { front: coverPic.current, back: cssVar("--sb-cover"), stiff: true }
           : { front: images.current[m.leaf - 1]?.complete ? images.current[m.leaf - 1] : null, back: colours.current.paper, stiff: false };
-    drawLeaf(ctx, c.width / BOX.w, p, look, colours.current);
-    const r = leafRect(p, look.stiff);
+    // which way it is going: a turn's own direction, or the way the finger set off
+    const a = turn.current;
+    const dir: 1 | -1 = a ? (a.dir ?? (a.to >= a.from ? 1 : -1)) : (drag.current?.dir ?? held.current);
+    drawLeaf(ctx, c.width / BOX.w, p, look, colours.current, dir);
+    const r = leafRect(p, look.stiff, dir);
     const clip = leafClip.current;
     if (clip) {
       clip.setAttribute("x", String(r.x));
@@ -275,13 +279,14 @@ export default function OpenSketchbook({
     controls.current = {
       next: () => go(1),
       prev: () => go(-1),
-      hold: (p: number) => {
+      hold: (p: number, dir: 1 | -1 = 1) => {
         const s = state.current;
-        if (s.turned >= s.n) return;
+        if (dir > 0 ? s.turned >= s.n : s.turned <= 1) return;
         cancelAnimationFrame(frame.current);
         turn.current = null;
+        held.current = dir;
         progress.current = p;
-        setMoving({ leaf: s.turned });
+        setMoving({ leaf: dir > 0 ? s.turned : s.turned - 1 });
         requestAnimationFrame(() => draw());
       },
     };
@@ -348,7 +353,7 @@ export default function OpenSketchbook({
     const ease = (x: number) => 1 - (1 - x) ** 2;
     const dur = full * Math.max(0.25, Math.abs(fling - d.p));
     const done = d.dir > 0 ? fling === 1 : fling === 0;
-    run({ leaf: d.leaf, from: d.p, to: fling, dur, ease }, () => done && setTurned(s.turned + d.dir));
+    run({ leaf: d.leaf, from: d.p, to: fling, dur, ease, dir: d.dir }, () => done && setTurned(s.turned + d.dir));
   };
 
   // What lies still on each side (the turning leaf is drawn on the canvas)
