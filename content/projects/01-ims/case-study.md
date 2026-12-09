@@ -4,6 +4,7 @@ lede: A guide that explains your own health policy at the moments you can still 
 meta: Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026
 cover: b1-home.png c1-declared.png d2-answer.png
 problem: About ₹22 of every ₹100 claimed in Indian health insurance is cut or rejected, often over clauses people never knew were in their policy.
+deck: deck.pdf
 role: Solo: research, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.
 outcome: A coverage question answered in 3 taps instead of 7 steps, in plain words at a grade 4 reading level.
 

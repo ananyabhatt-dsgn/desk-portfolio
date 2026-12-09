@@ -24,6 +24,10 @@
     }
    ],
    "problem": "About ₹22 of every ₹100 claimed in Indian health insurance is cut or rejected, often over clauses people never knew were in their policy.",
+   "deck": {
+    "src": "/content/projects/ims/ims-deck.pdf",
+    "size": "9 MB"
+   },
    "role": "Solo: research, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
    "outcome": "A coverage question answered in 3 taps instead of 7 steps, in plain words at a grade 4 reading level.",
    "blocks": [
@@ -988,20 +992,180 @@
  "halfBaked": [
   {
    "slug": "brew",
-   "title": "Brew coffee rebranding",
-   "lede": "TBD. One or two sentences that say what this project is and why it matters.",
-   "meta": "TBD",
-   "problem": "TBD. A sentence or two on the problem.",
-   "role": "TBD.",
-   "outcome": "TBD, in one line.",
+   "title": "BRU coffee rebranding",
+   "accent": "#2E5F32",
+   "lede": "A rebrand of BRU, a pioneer of instant coffee in India, that keeps its green and its bold wordmark but clears the clutter from the pack.",
+   "meta": "Branding class project",
+   "cover": [
+    {
+     "src": "/content/half-baked/brew/cover.webp",
+     "w": 1800,
+     "h": 1560
+    }
+   ],
+   "problem": "The BRU pack is seen as cluttered and dated, and the everyday and premium ranges don't look like one family.",
+   "role": "The identity and where it goes: logo, type, colour, pattern, packaging, a website, a poster and a café concept.",
+   "outcome": "A new mark, a red and green palette and a bean pattern, carried across packs, web and a café. It stopped at mockups.",
    "blocks": [
     {
      "kind": "heading",
-     "text": "Overview"
+     "text": "A trusted name in a cluttered pack"
     },
     {
      "kind": "p",
-     "text": "TBD. This page is waiting for its content."
+     "text": "BRU was launched by Hindustan Unilever in the 1960s and was one of the first instant coffees in India. People trust it, and they recognise its long-running green, its gold accents and its bold wordmark. But ==the pack around them is seen as cluttered and dated==, it adds to the noise on the shelf, and the everyday and premium ranges don't feel like one family."
+    },
+    {
+     "kind": "p",
+     "text": "The goal: ==modernise the identity while keeping what people already recognise==, and let the pack show clearly whether a jar is everyday or premium."
+    },
+    {
+     "kind": "heading",
+     "text": "Sketching the mark"
+    },
+    {
+     "kind": "image",
+     "caption": "Logo explorations: cups, steam, beans and homes, sketched by hand.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/05-sketches.webp",
+       "w": 1920,
+       "h": 768,
+       "zoom": "/content/half-baked/brew/05-sketches@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "The final mark is a cup with steam rising as dots, set beside a bold BRU wordmark."
+    },
+    {
+     "kind": "image",
+     "caption": "The final logo, in red and in green.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/06-logo.webp",
+       "w": 1920,
+       "h": 650,
+       "zoom": "/content/half-baked/brew/06-logo@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Type and colour"
+    },
+    {
+     "kind": "p",
+     "text": "A serif for text and labels sits beside the bold wordmark. The palette is two reds, two greens and a warm cream."
+    },
+    {
+     "kind": "image",
+     "caption": "The typeface and a sample text style.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/07-type.webp",
+       "w": 1920,
+       "h": 1079,
+       "zoom": "/content/half-baked/brew/07-type@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "caption": "Brand colours: #6B1E1E, #7D4040, #1F3B2C and #366E3A on #F5EBD0.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/08-colours.webp",
+       "w": 1920,
+       "h": 760,
+       "zoom": "/content/half-baked/brew/08-colours@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "A pattern of beans"
+    },
+    {
+     "kind": "image",
+     "caption": "Visual elements: a coffee-bean pattern in red and in green, with the mark.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/09-pattern.webp",
+       "w": 1920,
+       "h": 1055,
+       "zoom": "/content/half-baked/brew/09-pattern@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "On the shelf and beyond"
+    },
+    {
+     "kind": "p",
+     "text": "Each pack has the bean pattern above and ==a clean cream label below, listing flavour, body, process, roast level and weight.=="
+    },
+    {
+     "kind": "image",
+     "caption": "Packaging mockups: pouches and jars in red and green.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/10-packaging.webp",
+       "w": 1920,
+       "h": 800,
+       "zoom": "/content/half-baked/brew/10-packaging@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "caption": "A website home page and a \"Morning ritual\" poster.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/11-web.webp",
+       "w": 1920,
+       "h": 992,
+       "zoom": "/content/half-baked/brew/11-web@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "caption": "A café concept that carries the brand into a space.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/12-cafe.webp",
+       "w": 1920,
+       "h": 980,
+       "zoom": "/content/half-baked/brew/12-cafe@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Before and after"
+    },
+    {
+     "kind": "image",
+     "caption": "The current BRU Gold and BRU Instant packs, beside the new ones.",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/13-compare.webp",
+       "w": 1920,
+       "h": 800,
+       "zoom": "/content/half-baked/brew/13-compare@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Why it's half baked"
+    },
+    {
+     "kind": "p",
+     "text": "It stopped at mockups and renders. Next would be printing the packs and putting them on a real shelf next to the current ones."
     }
    ]
   },
