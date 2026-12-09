@@ -214,6 +214,44 @@ the 8 Dec bend (one even curve, the same all the way down the page).
 - Turning back, the same happens from the other side. A drag keeps the curl it started with.
 - The cover stays flat (it is a board). Speed is unchanged (0.8 s), light and shadow as before.
 
+## Handover to the main chat (9 Dec)
+
+Approved by Ananya and handed over (9 Dec: "Hand it over"). Everything is on the branch
+`sketchbook` (worktree desk-portfolio-sketchbook), started from test/rendered at 4e534e6.
+A trial merge into test/rendered is clean (no conflicts). Not merged yet: merging, and
+anything on main, needs Ananya's yes.
+
+- **Model:** assets-source/models/sketchbook/sketchbook.blend in the sketchbook worktree.
+  It is not in git (assets-source/models/ is ignored), so copy it across, or rebuild it with
+  scripts/sketchbook_model.py. Open it only with --disable-autoexec.
+- **Size:** A5, 14.8 × 21 cm, about 287 × 407 px at the desk's 19.4 px per cm. 30 blank sheets,
+  so the closed book's thickness never changes when artworks are added.
+- **Components (components/sketchbook/):**
+  - ClosedSketchbook: the book on the desk, with the usual lift and the cover corner peel.
+    Give it the room render as `face`.
+  - OpenSketchbook: use it like OpenFolder. `from` is the closed book's centre on screen,
+    its turn and its size; set `closing` after onClose; unmount on onClosed.
+  - leaf.ts (the page turn), Coil.tsx (the spiral), Cover.tsx (the stickers, layout C),
+    geometry.ts (all the measurements), artworks.ts and readArtworks.ts (the pages as data).
+  - Routes: app/sketchbook/artworks.json (the page list) and /sketchbook-preview (try it
+    while developing; take it out before launch).
+- **Tokens added to app/tokens.css:** --sb-cover, --sb-cover-edge, --sb-paper,
+  --sb-paper-edge, --sb-hole, --sb-wire, --sb-wire-hi, --sb-wire-lo, --dur-page-turn,
+  --dur-peel, --ease-peel, --ease-page-turn, with reduced-motion values. These are additions
+  only.
+- **Artworks:** all 31 are in public/sketchbook/artworks/NN-slug/ (image.webp and about.txt).
+  To add one later, add a folder. The spec is in docs/sketchbook-artworks.md.
+- **For the main chat to do:**
+  - Place it in lib/layout.json (the spot where the highlighters were).
+  - Render the closed book in the room with the new light, including on the moved-aside desk
+    and in the look-up film.
+  - Pass the render to ClosedSketchbook as `face`, and wire both components into DeskScene.
+- **Still open with Ananya:**
+  - The four sticker designs belong to other artists: credit or permission before launch.
+  - Titles, year and medium are TBD and not shown for now.
+  - Optional: better photos of the five sheets the photos cut off (purple portrait, curly
+    hair, pencil portrait, faces, galaxy).
+
 ## Still to do
 
 - Its place in the room, the closed book's render and the room's light (main chat).
