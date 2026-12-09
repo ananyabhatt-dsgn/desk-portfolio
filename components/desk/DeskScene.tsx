@@ -360,14 +360,14 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         <LampTop className={styles.dayHidden} />
       </DeskObject>
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
-      {/* About me steps away while a folder is open: a click on the desk already goes back */}
+      {/* About me steps away while a folder or the sketchbook is open: a click on the desk already goes back */}
       <DeskObject
         at={DESK.about}
         edit="about"
         atMobile={DESK_MOBILE.about}
         inert={isOpen || cardOpen}
         settle={settle.phase.about}
-        className={swept ? styles.away : styles.here}
+        className={swept || sb !== null ? styles.away : styles.here} /* and while the sketchbook is open (9 Dec) */
       >
         <AboutMeButton onClick={onAboutMe} cue={settle.aboutCue} />
       </DeskObject>
