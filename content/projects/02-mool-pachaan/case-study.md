@@ -21,7 +21,7 @@ But the more I talked to people my age, the more I realised ==this disconnect ru
 
 I surveyed 93 people, mostly 18 to 25, almost all of Uttarakhandi ancestry. ==60% can't speak their own language==. 97% say young people are losing touch. 86% learn about their culture only from family; social media accounts for 13%, friends for 1%.
 
-We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable.
+We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. ==UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable==.
 
 ![What 93 survey respondents said.](03-stats.png)
 
