@@ -203,6 +203,8 @@ Approved by Ananya (8 Dec): the page turn's bend and speed look right, keep them
 
 ## The page turn, made to curl like paper (9 Dec)
 
+Approved by Ananya (9 Dec): "Feels right". Keep it.
+
 Ananya: "looks too robotic. curl the page a bit more like its turning in reality". Replaces
 the 8 Dec bend (one even curve, the same all the way down the page).
 - The page is now a mesh of small patches, so it bends differently along its height.
