@@ -3,9 +3,9 @@ accent: #8F4420
 lede: A sieve-spoon for Indian pickle jars that scoops, strains and spears, so you can take only the pickle, only the oil, or a mix.
 meta: Design Thinking final assignment, M.Des Interaction Design · Solo
 cover: cover.jpg
-problem: Indian pickles sit in oil. Oil drips off a picked piece, and chunks slide out when you pour the oil.
-role: Solo: research, SCAMPER, sketches and rough form models.
-outcome: A one-piece concept that fits any jar and has no moving parts, explored through sketches and rough form models.
+problem: Indian pickles are kept in oil. Taking out only the pieces or only the oil is messy: oil drips off the pieces, and pieces slide out with the oil.
+role: Solo: studied existing pickle accessories, then took the everyday spoon and redesigned it, using SCAMPER to decide what to change. Sketches and rough form models.
+outcome: A one-piece sieve-spoon shaped like a cupped hand, that scoops, strains and spears. It fits any jar size and has no moving parts.
 
 ---
 
@@ -21,9 +21,9 @@ Strainer inserts and lift-out baskets have tried to solve this. But ==most fit o
 
 Five things make it hard. Jars vary, from home-made bharanis to wide jars and narrow shop jars. Hidden crevices trap oil and are hard to clean. Metal and plastic can react with acidic brine. People already use spoons, forks and toothpicks, so a new tool has to be faster than those. And it has to stay cheap to make.
 
-## Five goals, from SCAMPER
+## Reworking the spoon
 
-One tool for every jar shape. Open surfaces and no moving parts, so it rinses clean. Silicone or food-grade plastic that won't react with the brine. Scoop, drain and spear in one. A single material, or two parts, that is cheap to mould.
+I started from the spoon people already use, and used SCAMPER, a checklist of ways to change an existing object, to set five goals. One tool for every jar shape. Open surfaces and no moving parts, so it rinses clean. Silicone or food-grade plastic that won't react with the brine. Scoop, drain and spear in one. A single material, or two parts, that is cheap to mould.
 
 ![Inspiration from small scoops and serving spoons, and the first sketches combining a scoop, a strainer and a fork.](06-sketches.jpg)
 

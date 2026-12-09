@@ -3,10 +3,10 @@ accent: #1D3BC9
 lede: A guide that explains your own health policy at the moments you can still act on it.
 meta: Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026
 cover: b1-home.png c1-declared.png d2-answer.png
-problem: About ₹22 of every ₹100 claimed in Indian health insurance is cut or rejected, often over clauses people never knew were in their policy.
+problem: Health insurance policies in India are written in legal language that few people read or understand. Many learn what their policy excludes only at claim time. In FY 2023-24, about 22% of the amount claimed was cut or rejected.
 deck: deck.pdf
-role: Solo: research, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.
-outcome: A coverage question answered in 3 taps instead of 7 steps, in plain words at a grade 4 reading level.
+role: Solo, over 2 months: secondary research, public Reddit posts and an interview, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.
+outcome: A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In self-checks, a coverage question took 3 taps instead of 7 steps.
 
 ---
 

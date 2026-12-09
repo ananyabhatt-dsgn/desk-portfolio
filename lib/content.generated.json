@@ -23,13 +23,13 @@
      "h": 2532
     }
    ],
-   "problem": "About ₹22 of every ₹100 claimed in Indian health insurance is cut or rejected, often over clauses people never knew were in their policy.",
+   "problem": "Health insurance policies in India are written in legal language that few people read or understand. Many learn what their policy excludes only at claim time. In FY 2023-24, about 22% of the amount claimed was cut or rejected.",
    "deck": {
     "src": "/content/projects/ims/ims-deck.pdf",
     "size": "9 MB"
    },
-   "role": "Solo: research, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
-   "outcome": "A coverage question answered in 3 taps instead of 7 steps, in plain words at a grade 4 reading level.",
+   "role": "Solo, over 2 months: secondary research, public Reddit posts and an interview, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
+   "outcome": "A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In self-checks, a coverage question took 3 taps instead of 7 steps.",
    "blocks": [
     {
      "kind": "heading",
@@ -690,9 +690,9 @@
      "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
     }
    ],
-   "problem": "60% of the young Pahadis I surveyed can't speak their own language, and Uttarakhand's public design carries almost none of its visual heritage.",
-   "role": "Solo: a survey of 93 people, interviews, a literature review, a comparison with other states, and the design system itself.",
-   "outcome": "A starting design manual for Uttarakhand: principles, two colour palettes, type, three marks and a rule for what stays sacred.",
+   "problem": "Uttarakhand's public design, from government websites to signage and the state emblem, draws very little on its own visual heritage. Meanwhile young Pahadis are losing touch with their culture: 60% of the 93 people I surveyed can't speak their own language.",
+   "role": "Solo: a survey of 93 people, interviews, a literature review, a visual comparison with other Indian states, and the design system.",
+   "outcome": "The start of a design manual for Uttarakhand: design principles, a logo system, two colour palettes, Devanagari and Latin type, icons and a pattern library, with guidance on which motifs stay sacred.",
    "blocks": [
     {
      "kind": "heading",
@@ -1170,13 +1170,14 @@
    "cover": [
     {
      "src": "/content/half-baked/pickle-picker/cover.webp",
-     "w": 790,
-     "h": 800
+     "w": 1920,
+     "h": 1966,
+     "zoom": "/content/half-baked/pickle-picker/cover@2x.webp"
     }
    ],
-   "problem": "Indian pickles sit in oil. Oil drips off a picked piece, and chunks slide out when you pour the oil.",
-   "role": "Solo: research, SCAMPER, sketches and rough form models.",
-   "outcome": "A one-piece concept that fits any jar and has no moving parts, explored through sketches and rough form models.",
+   "problem": "Indian pickles are kept in oil. Taking out only the pieces or only the oil is messy: oil drips off the pieces, and pieces slide out with the oil.",
+   "role": "Solo: studied existing pickle accessories, then took the everyday spoon and redesigned it, using SCAMPER to decide what to change. Sketches and rough form models.",
+   "outcome": "A one-piece sieve-spoon shaped like a cupped hand, that scoops, strains and spears. It fits any jar size and has no moving parts.",
    "blocks": [
     {
      "kind": "heading",
@@ -1212,11 +1213,11 @@
     },
     {
      "kind": "heading",
-     "text": "Five goals, from SCAMPER"
+     "text": "Reworking the spoon"
     },
     {
      "kind": "p",
-     "text": "One tool for every jar shape. Open surfaces and no moving parts, so it rinses clean. Silicone or food-grade plastic that won't react with the brine. Scoop, drain and spear in one. A single material, or two parts, that is cheap to mould."
+     "text": "I started from the spoon people already use, and used SCAMPER, a checklist of ways to change an existing object, to set five goals. One tool for every jar shape. Open surfaces and no moving parts, so it rinses clean. Silicone or food-grade plastic that won't react with the brine. Scoop, drain and spear in one. A single material, or two parts, that is cheap to mould."
     },
     {
      "kind": "image",
