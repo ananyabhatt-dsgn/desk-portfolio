@@ -14,7 +14,7 @@ Ananya is an interaction designer, not a developer. She steers by describing wha
 ## Sources of truth (all in this folder)
 
 1. `docs/guardrails.md`: hard rules with exact values. These always win.
-2. `docs/layout-data.md`: exact positions (x, y, rotation, layer) and sizes of every object. These win over sizes in the master doc.
+2. `lib/layout.json`: the one layout file (4 Dec). Exact positions and sizes of every desk object, read by the site and the render scripts; Ananya changes them with the layout editor (?edit=1). `docs/layout-data.md` mirrors it with notes on each object and holds the board and phone tables. These win over sizes in the master doc.
 3. `docs/master-doc.md`: every design decision, behaviour, animation and copy. Read the section relevant to the current step before building it. The decision log lists rejected ideas: never bring them back.
 4. `references/`: screenshots of the approved layout boards. Match them.
 5. `public/assets/`: photo cut-outs of real objects. If one is missing, use a simple flat placeholder shape of the right size and tell Ananya which file is still needed.
@@ -28,8 +28,8 @@ Ananya is an interaction designer, not a developer. She steers by describing wha
 
 ## How every step works
 
-Ananya pastes one step at a time from `PROMPTS.md`. For each step:
-1. Build only what the step asks. Don't start the next step.
+The build steps (1 to 11, once in PROMPTS.md) are done; the last one left is putting the site online. Ananya now gives notes and changes in her own words, and they are collected in `docs/change-list.md` until she says go. For each change:
+1. Build only what she asked. Don't start the next thing.
 2. Run the site and take screenshots with Playwright at 1280 × 800 and 390 × 844, in light and dark themes.
 3. Check the screenshots against `docs/guardrails.md`, `docs/layout-data.md` and `references/`. Fix what doesn't match.
 4. Reply with: the link to view it, the screenshots, a 3 to 5 line plain-language summary, and anything still wrong or missing.

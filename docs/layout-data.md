@@ -10,18 +10,22 @@ Ananya's approved object positions, exported from the Desk Layout Board and Mobi
 Sources: [Desk Layout Board](https://claude.ai/artifact/SqvgFU4qu2m5BZ9G4PNQt4), [Mobile Layout Board](https://claude.ai/artifact/Mxdk5aKTXqVr3EPLYPf5tP), full specs in the [Desk Portfolio Master Doc](https://claude.ai/artifact/RdaC9c4Qhf1Dwau6JGeTmd)
 
 ## Desktop: desk scene
-Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 592 × 456 px, ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov). The highlighters left the desk on 3 Dec; their spot waits for the sketchbook.
+
+The live values are in `lib/layout.json` (the one layout file, read by the site and the render scripts); this table mirrors it as of 10 Dec. If they ever differ, `lib/layout.json` wins.
+
+Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Folder stack 598 × 461 px (9 Dec), ID card badge case 143 × 220 px (the portrait card at 1.25× plus a 6px rim; its clip and coiled lanyard lie outside the box, up and right, 8 Nov). The highlighters left the desk on 3 Dec; the sketchbook took their spot (9 Dec).
 
 | Object (id) | x px | y px | x cm | y cm | Rotation | Layer |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cutting mat (`mat`) | -70 | 96 | -3.6 | 4.9 | 0° | 1 |
-| Earphones (`earphones`), one 459 × 694 render box: the model's own layout, not mirrored, plugged into the player and turned with it (23° counter-clockwise), at 71% (buds about 1.6 cm), the cable running off the left edge; Ananya's layout editor, 3 Dec | -200 | 244 | -10.3 | 12.6 | 0° | 2 |
-| Folder stack (`folders`), layout editor 3 Dec | 258 | 296 | 13.3 | 15.3 | -3° | 3 |
-| ID card badge (`idcard`), layout editor 3 Dec | -21 | -9 | -1.1 | -0.5 | 6° | 4 |
+| Earphones (`earphones`), one 630 × 714 render box: the model's own layout, not mirrored, plugged into the player and turned with it (23° counter-clockwise), the cable running off the left edge; layout editor, 9 Dec | -361 | 234 | -18.6 | 12.1 | 0° | 2 |
+| Folder stack (`folders`), 598 × 461, layout editor 9 Dec | 278 | 293.7 | 14.3 | 15.1 | -3° | 3 |
+| ID card badge (`idcard`), 143 × 220, the lanyard running off the top edge (9 Dec); layout editor 9 Dec | -24 | -18 | -1.2 | -0.9 | -13° | 4 |
 | MP3 player (`ipod`), 95 × 144 (4.9 × 7.4 cm, true size), screen up, layout editor 3 Dec | -51.4 | 528.1 | -2.6 | 27.2 | -23° | 5 |
 | Minimal black lamp (`lamp`), 122% of real size (Ananya's layout editor, 3 Dec: 43 cm tall), turned 24° clockwise, mostly off the top right; moved 12 cm right on 3 Dec so it overlaps the notice board less; shade at 1299, 101. The renders carry the turn and size | 1167.1 | -333.1 | 48.1 | -17.2 | 24° | 6 |
-| About me (`about`) | 592 | 21 | 30.5 | 1.1 | 0° | 7 |
-| Specs (`specs`), 246 × 102 (91%, Vogue VO 5556), up beside the lamp, layout editor 3 Dec | 1063.2 | 285 | 54.8 | 14.7 | -14° | 2 |
+| About me (`about`), 48 × 48, layout editor 9 Dec; steps away while a folder or the sketchbook is open | 595 | -49 | 30.7 | -2.5 | 0° | 7 |
+| Specs (`specs`), 246 × 102 (91%, Vogue VO 5556), layout editor 9 Dec | 825.2 | -25 | 42.5 | -1.3 | 3° | 2 |
+| Sketchbook (`sketchbook`), 287 × 407 (A5 spiral sketchbook, rendered with its stickers), layout editor 9 Dec | 1028.5 | 408.5 | 53.0 | 21.1 | 6° | 2 |
 
 Camera (3 Dec): the 1280 × 800 frame above sits centred inside a 1472 × 920 view, so 15% more desk shows all round and nothing is cut off. Positions stay in the 1280 × 800 frame. The open folder, the ID card big view and their buttons keep the size they had (the old 1280 × 800 unit).
 
