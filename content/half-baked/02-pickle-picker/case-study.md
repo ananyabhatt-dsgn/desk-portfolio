@@ -3,9 +3,9 @@ accent: #8F4420
 lede: A sieve-spoon for Indian pickle jars that scoops, strains and spears, so you can take only the pickle, only the oil, or a mix.
 meta: Design Thinking final assignment, M.Des Interaction Design · Solo
 cover: cover.jpg
-problem: Indian pickles are kept in oil. Taking out only the pieces or only the oil is messy: oil drips off the pieces, and pieces slide out with the oil.
-role: Solo: studied existing pickle accessories, then took the everyday spoon and redesigned it, using SCAMPER to decide what to change. Sketches and rough form models.
-outcome: A one-piece sieve-spoon shaped like a cupped hand, that scoops, strains and spears. It fits any jar size and has no moving parts.
+problem: Indian pickles sit in oil. ==Taking out only the pieces, or only the oil, is messy==: oil drips off the pieces, and pieces slide out with the oil.
+role: Solo. I studied existing pickle accessories, then reworked the everyday spoon, using SCAMPER to decide what to change. Sketches and rough form models.
+outcome: ==A one-piece sieve-spoon shaped like a cupped hand== that scoops, strains and spears. It fits any jar size and has no moving parts.
 
 ---
 

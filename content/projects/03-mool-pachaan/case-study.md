@@ -3,9 +3,9 @@ accent: #A8361C
 lede: A cultural design language for Uttarakhand, so young Pahadis can see their heritage in the places they live.
 meta: Self-initiated project, M.Des Interaction Design · Solo · 2026
 cover: 02-personal.jpg
-problem: Uttarakhand's public design, from government websites to signage and the state emblem, draws very little on its own visual heritage. Meanwhile young Pahadis are losing touch with their culture: 60% of the 93 people I surveyed can't speak their own language.
-role: Solo: a survey of 93 people, interviews, a literature review, a visual comparison with other Indian states, and the design system.
-outcome: The start of a design manual for Uttarakhand: design principles, a logo system, two colour palettes, Devanagari and Latin type, icons and a pattern library, with guidance on which motifs stay sacred.
+problem: Uttarakhand's public design, from government websites to the state emblem, draws very little on its own visual heritage. Meanwhile young Pahadis are losing touch with their culture: ==60% of the 93 people I surveyed can't speak their own language==.
+role: Solo. A survey of 93 people, interviews, a literature review and a visual comparison with other Indian states, then ==the design system itself==.
+outcome: The start of a design manual for Uttarakhand: principles, a logo system, two colour palettes, Devanagari and Latin type, icons and a pattern library, ==with guidance on which motifs stay sacred==.
 
 ---
 

@@ -5,7 +5,7 @@ import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import FolderStamp from "./FolderStamp";
 import { uiUnit } from "@/lib/viewport";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type CaseStudy, type FolderContent } from "./folderContent";
-import { CoverRow, accentVars } from "./CaseStudyBody";
+import { CoverRow, accentVars, rich } from "./CaseStudyBody";
 import cs from "./CaseStudyBody.module.css";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
@@ -405,6 +405,8 @@ function RightPanel({ content, active, onRead }: { content: FolderContent; activ
 // The case study intro at reduced size; scrolls inside the page. A click (or Enter)
 // opens it full screen.
 function PreviewPage({ label, title, page, onRead }: { label: string; title: string; page: CaseStudy; onRead: () => void }) {
+  const turnBlock = page.blocks.find((b) => b.kind === "turn");
+  const turn = turnBlock && "text" in turnBlock ? turnBlock.text : undefined;
   const [scrolling, setScrolling] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -417,6 +419,7 @@ function PreviewPage({ label, title, page, onRead }: { label: string; title: str
   return (
     <article
       className={`${styles.page} ${styles.topPage}`}
+      style={accentVars(page)}
       data-preview-page
       data-scrolling={scrolling}
       onScroll={onScroll}
@@ -431,10 +434,12 @@ function PreviewPage({ label, title, page, onRead }: { label: string; title: str
       tabIndex={0}
       aria-label={`Read the case study: ${title}`}
     >
-      <p className={`${styles.small} ${cs.kicker}`} style={accentVars(page)}>
-        {label}
-      </p>
+      <p className={`${styles.small} ${cs.kicker}`}>{label}</p>
       <h3 className={styles.pageTitle}>{title}</h3>
+      {/* 13 Dec (Ananya): the preview opens the way the full case study does (lede, meta,
+          accent highlights, the turning point), so clicking in feels like reading on */}
+      {page.lede && <p className={`${styles.body} ${cs.lede} ${styles.lede}`}>{page.lede}</p>}
+      {page.meta && <p className={`${styles.small} ${cs.meta} ${styles.meta}`}>{page.meta}</p>}
       {page.cover?.length ? (
         <CoverRow page={page} className={styles.coverRow} />
       ) : (
@@ -442,13 +447,19 @@ function PreviewPage({ label, title, page, onRead }: { label: string; title: str
           <span className={styles.small}>Cover image TBD</span>
         </div>
       )}
-      <h4 className={styles.section}>Problem</h4>
-      <p className={styles.body}>{page.problem ?? "TBD."}</p>
+      <h4 className={styles.section}>The problem</h4>
+      <p className={styles.body}>{rich(page.problem ?? "TBD.")}</p>
+      {turn && (
+        <div className={`${cs.turn} ${styles.turn}`}>
+          <p className={`${styles.small} ${cs.turnLabel}`}>Turning point</p>
+          <p className={`${cs.turnText} ${styles.turnText}`}>{rich(turn)}</p>
+        </div>
+      )}
       <h4 className={styles.section}>My role</h4>
-      <p className={styles.body}>{page.role ?? "TBD."}</p>
-      <h4 className={styles.section}>Outcome</h4>
-      <p className={styles.body}>{page.outcome ?? "TBD."}</p>
-      <p className={styles.readOn}>Read the case study</p>
+      <p className={styles.body}>{rich(page.role ?? "TBD.")}</p>
+      <h4 className={styles.section}>The outcome</h4>
+      <p className={styles.body}>{rich(page.outcome ?? "TBD.")}</p>
+      <p className={`${styles.readOn} ${cs.kicker}`}>Read the full case study</p>
     </article>
   );
 }

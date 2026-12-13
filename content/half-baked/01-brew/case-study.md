@@ -3,9 +3,9 @@ accent: #2E5F32
 lede: A rebrand of BRU, a pioneer of instant coffee in India, that keeps its green and its bold wordmark but clears the clutter from the pack.
 meta: Class assignment, first semester, M.Des Interaction Design · Solo, a few weeks
 cover: cover.jpg
-problem: The BRU pack is seen as cluttered and dated, and the everyday and premium ranges don't look like one family.
-role: The identity and where it goes: logo, type, colour, pattern, packaging, a website, a poster and a café concept.
-outcome: A new mark, a red and green palette and a bean pattern, carried across packs, a website, a poster and a café concept.
+problem: People trust BRU's green and its bold wordmark, but ==the pack around them reads as cluttered and dated==, and the everyday and premium ranges don't look like one family.
+role: Solo, over a few weeks: the identity and everything it touches. Logo, type, colour, pattern, packaging, a website, a poster and a café concept.
+outcome: ==A new mark, a red and green palette and a bean pattern==, carried across packs, a website, a poster and a café concept.
 
 ---
 

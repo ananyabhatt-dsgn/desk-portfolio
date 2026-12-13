@@ -23,13 +23,13 @@
      "h": 2532
     }
    ],
-   "problem": "Health insurance policies in India are written in legal language that few people read or understand. Many learn what their policy excludes only at claim time. In FY 2023-24, about 22% of the amount claimed was cut or rejected.",
+   "problem": "Health policies in India are written in legal language few people read. ==Most families meet their exclusions for the first time at the hospital==, when it is too late to act. In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==.",
    "deck": {
     "src": "/content/projects/ims/ims-deck.pdf",
     "size": "9 MB"
    },
-   "role": "Solo, over 2 months: research across reports, articles, online interviews and forum stories, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.",
-   "outcome": "A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In self-checks, a coverage question took 3 taps instead of 7 steps.",
+   "role": "Solo, over 2 months. Research across reports, articles, online interviews and forum stories, then the concept, information architecture, design system, ==37 high-fidelity screens== and a clickable prototype.",
+   "outcome": "A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In my self-checks, a coverage question took ==3 taps instead of 7 steps==.",
    "blocks": [
     {
      "kind": "heading",
@@ -390,13 +390,13 @@
      "zoom": "/content/projects/sip-pause/cover@2x.webp"
     }
    ],
-   "problem": "Young investors stop their SIPs at the first market fall, locking in a loss and missing the recovery that usually follows.",
+   "problem": "Young investors stop their SIPs at the first market fall, ==locking in the loss and missing the recovery== that usually follows. Of SIPs opened in 2023, 48% closed within a year, up from 35% for those opened in 2020.",
    "deck": {
     "src": "/content/projects/sip-pause/sip-pause-deck.pdf",
     "size": "5 MB"
    },
-   "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. My role: UX research, and the UX and UI decisions it informed. The visual UI was designed by my teammates.",
-   "outcome": "Tested with 6 young investors: none found it pushy, and those who had stopped SIPs before said it could calm them down.",
+   "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. ==My part: the UX research==, and the UX and UI decisions it shaped. The visual UI was designed by my teammates.",
+   "outcome": "Seven of Groww's screens change a little and two are new, all switched off with one toggle. Tested with 6 young investors: ==none found it pushy==, and those who had stopped SIPs before said it could calm them down.",
    "blocks": [
     {
      "kind": "part",
@@ -690,9 +690,9 @@
      "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
     }
    ],
-   "problem": "Uttarakhand's public design, from government websites to signage and the state emblem, draws very little on its own visual heritage. Meanwhile young Pahadis are losing touch with their culture: 60% of the 93 people I surveyed can't speak their own language.",
-   "role": "Solo: a survey of 93 people, interviews, a literature review, a visual comparison with other Indian states, and the design system.",
-   "outcome": "The start of a design manual for Uttarakhand: design principles, a logo system, two colour palettes, Devanagari and Latin type, icons and a pattern library, with guidance on which motifs stay sacred.",
+   "problem": "Uttarakhand's public design, from government websites to the state emblem, draws very little on its own visual heritage. Meanwhile young Pahadis are losing touch with their culture: ==60% of the 93 people I surveyed can't speak their own language==.",
+   "role": "Solo. A survey of 93 people, interviews, a literature review and a visual comparison with other Indian states, then ==the design system itself==.",
+   "outcome": "The start of a design manual for Uttarakhand: principles, a logo system, two colour palettes, Devanagari and Latin type, icons and a pattern library, ==with guidance on which motifs stay sacred==.",
    "blocks": [
     {
      "kind": "heading",
@@ -1003,9 +1003,9 @@
      "h": 1560
     }
    ],
-   "problem": "The BRU pack is seen as cluttered and dated, and the everyday and premium ranges don't look like one family.",
-   "role": "The identity and where it goes: logo, type, colour, pattern, packaging, a website, a poster and a café concept.",
-   "outcome": "A new mark, a red and green palette and a bean pattern, carried across packs, a website, a poster and a café concept.",
+   "problem": "People trust BRU's green and its bold wordmark, but ==the pack around them reads as cluttered and dated==, and the everyday and premium ranges don't look like one family.",
+   "role": "Solo, over a few weeks: the identity and everything it touches. Logo, type, colour, pattern, packaging, a website, a poster and a café concept.",
+   "outcome": "==A new mark, a red and green palette and a bean pattern==, carried across packs, a website, a poster and a café concept.",
    "blocks": [
     {
      "kind": "heading",
@@ -1175,9 +1175,9 @@
      "zoom": "/content/half-baked/pickle-picker/cover@2x.webp"
     }
    ],
-   "problem": "Indian pickles are kept in oil. Taking out only the pieces or only the oil is messy: oil drips off the pieces, and pieces slide out with the oil.",
-   "role": "Solo: studied existing pickle accessories, then took the everyday spoon and redesigned it, using SCAMPER to decide what to change. Sketches and rough form models.",
-   "outcome": "A one-piece sieve-spoon shaped like a cupped hand, that scoops, strains and spears. It fits any jar size and has no moving parts.",
+   "problem": "Indian pickles sit in oil. ==Taking out only the pieces, or only the oil, is messy==: oil drips off the pieces, and pieces slide out with the oil.",
+   "role": "Solo. I studied existing pickle accessories, then reworked the everyday spoon, using SCAMPER to decide what to change. Sketches and rough form models.",
+   "outcome": "==A one-piece sieve-spoon shaped like a cupped hand== that scoops, strains and spears. It fits any jar size and has no moving parts.",
    "blocks": [
     {
      "kind": "heading",

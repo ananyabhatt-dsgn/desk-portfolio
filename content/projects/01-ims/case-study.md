@@ -3,10 +3,10 @@ accent: #1D3BC9
 lede: A guide that explains your own health policy at the moments you can still act on it.
 meta: Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026
 cover: b1-home.png c1-declared.png d2-answer.png
-problem: Health insurance policies in India are written in legal language that few people read or understand. Many learn what their policy excludes only at claim time. In FY 2023-24, about 22% of the amount claimed was cut or rejected.
+problem: Health policies in India are written in legal language few people read. ==Most families meet their exclusions for the first time at the hospital==, when it is too late to act. In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==.
 deck: deck.pdf
-role: Solo, over 2 months: research across reports, articles, online interviews and forum stories, concept, information architecture, design system, 37 high-fidelity screens and a clickable prototype.
-outcome: A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In self-checks, a coverage question took 3 taps instead of 7 steps.
+role: Solo, over 2 months. Research across reports, articles, online interviews and forum stories, then the concept, information architecture, design system, ==37 high-fidelity screens== and a clickable prototype.
+outcome: A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In my self-checks, a coverage question took ==3 taps instead of 7 steps==.
 
 ---
 

@@ -14,7 +14,7 @@ export const accentVars = (page: CaseStudy) =>
   (page.accent ? { ["--cs" as string]: page.accent } : {}) as React.CSSProperties;
 
 // ==words== in the text become a highlight in the accent colour
-function rich(text: string) {
+export function rich(text: string) {
   return text.split(/==(.+?)==/g).map((part, i) =>
     i % 2 ? (
       <strong key={i} className={styles.hl}>
