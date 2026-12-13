@@ -3,6 +3,7 @@ accent: #A8361C
 lede: A research-led case for giving Uttarakhand a design language of its own, so young Pahadis can see their heritage in the places they live.
 meta: Self-initiated project, M.Des Interaction Design · Solo, over 2 months · Concept, 2026
 cover: 02-personal.jpg
+deck: deck.pdf
 problem: Uttarakhand's public design, from its tourism logo to the state emblem, draws almost nothing from its own heritage. Meanwhile young Pahadis are losing touch with their culture: ==60% of the 18 to 25 year olds I surveyed can't speak their regional language fluently==.
 role: Solo, over 2 months: a survey of 93 people, 6 interviews, a literature review, an archive study and ==a visual audit of 7 states==, then the framework and three test cases.
 outcome: A framework for an Uttarakhand design manual, ==a 4-step method any designer can follow==, and three test cases that put it to work. A concept, still to be tested with people.
