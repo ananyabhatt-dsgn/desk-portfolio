@@ -680,19 +680,19 @@
    "slug": "mool-pachaan",
    "title": "Mool Pachaan",
    "accent": "#A8361C",
-   "lede": "A cultural design language for Uttarakhand, so young Pahadis can see their heritage in the places they live.",
-   "meta": "Self-initiated project, M.Des Interaction Design · Solo · 2026",
+   "lede": "A research-led case for giving Uttarakhand a design language of its own, so young Pahadis can see their heritage in the places they live.",
+   "meta": "Self-initiated project, M.Des Interaction Design · Solo, over 2 months · Concept, 2026",
    "cover": [
     {
      "src": "/content/projects/mool-pachaan/02-personal.webp",
      "w": 1920,
-     "h": 1835,
+     "h": 1413,
      "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
     }
    ],
-   "problem": "Uttarakhand's public design, from government websites to the state emblem, draws very little on its own visual heritage. Meanwhile young Pahadis are losing touch with their culture: ==60% of the 93 people I surveyed can't speak their own language==.",
-   "role": "Solo. A survey of 93 people, interviews, a literature review and a visual comparison with other Indian states, then ==the design system itself==.",
-   "outcome": "The start of a design manual for Uttarakhand: principles, a logo system, two colour palettes, Devanagari and Latin type, icons and a pattern library, ==with guidance on which motifs stay sacred==.",
+   "problem": "Uttarakhand's public design, from its tourism logo to the state emblem, draws almost nothing from its own heritage. Meanwhile young Pahadis are losing touch with their culture: ==60% of the 18 to 25 year olds I surveyed can't speak their regional language fluently==.",
+   "role": "Solo, over 2 months: a survey of 93 people, 6 interviews, a literature review, an archive study and ==a visual audit of 7 states==, then the framework and three test cases.",
+   "outcome": "A framework for an Uttarakhand design manual, ==a 4-step method any designer can follow==, and three test cases that put it to work. A concept, still to be tested with people.",
    "blocks": [
     {
      "kind": "heading",
@@ -708,12 +708,12 @@
     },
     {
      "kind": "image",
-     "caption": "Aipan, the art form I didn't know the name of.",
+     "caption": "Aipan, the art form I didn't know the name of. Illustration made from my own photo.",
      "images": [
       {
        "src": "/content/projects/mool-pachaan/02-personal.webp",
        "w": 1920,
-       "h": 1835,
+       "h": 1413,
        "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
       }
      ]
@@ -724,11 +724,11 @@
     },
     {
      "kind": "p",
-     "text": "I surveyed 93 people, mostly 18 to 25, almost all of Uttarakhandi ancestry. ==60% can't speak their own language==. 97% say young people are losing touch. 86% learn about their culture only from family; social media accounts for 13%, friends for 1%."
+     "text": "I ran a survey: 96 responses, 3 blank, 93 analysed. 59% were 18 to 25, and 99% had Uttarakhandi ancestry. ==60% of the 18 to 25 year olds can't speak their regional language fluently==. 97% say young people are losing touch. 86% learn about their culture mostly from family; social media accounts for 13%, friends for 1%. They feel connected, 4.2 out of 5, yet 74% seldom or never take part."
     },
     {
      "kind": "p",
-     "text": "We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. ==UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable==."
+     "text": "We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. ==UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable==. When the words a culture speaks are at risk, everything carried by those words is at risk too."
     },
     {
      "kind": "image",
@@ -737,7 +737,7 @@
       {
        "src": "/content/projects/mool-pachaan/03-stats.webp",
        "w": 1920,
-       "h": 850,
+       "h": 550,
        "zoom": "/content/projects/mool-pachaan/03-stats@2x.webp"
       }
      ]
@@ -748,7 +748,7 @@
     },
     {
      "kind": "p",
-     "text": "From the survey and interviews."
+     "text": "From the survey and 6 interviews."
     },
     {
      "kind": "quote",
@@ -763,30 +763,69 @@
      "text": "\"Jo gaon ni jaan, vek baat ke puchain.\" There is no point asking directions to a village you do not intend to go to."
     },
     {
+     "kind": "image",
+     "caption": "Photo: Ananya Bhatt.",
+     "images": [
+      {
+       "src": "/content/projects/mool-pachaan/04-village.webp",
+       "w": 1006,
+       "h": 1634
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "I started designing an app. Then I stopped."
+    },
+    {
+     "kind": "p",
+     "text": "My first idea was a social app to connect Pahadis. The survey seemed to back it: 68% said \"yes, definitely\" to a digital platform for Uttarakhand's culture."
+    },
+    {
+     "kind": "p",
+     "text": "But an app had no reason to exist. Pahadi communities already live on Instagram, Facebook and YouTube. Why would anyone download one more app, and how would it spread? ==Only 13% blamed missing digital presence. 85% blamed migration and urban life.=="
+    },
+    {
+     "kind": "p",
+     "text": "And 86% learn their culture mostly at home; public spaces carry none of it. Sense of place research (Jorgensen and Stedman, 2001) shows that our bond with a place is built from what we believe, feel and commit to it. Auckland already acts on this: its Te Aranga principles, developed with Māori communities and adopted by Auckland Council in 2016, build Māori identity into streets and buildings."
+    },
+    {
+     "kind": "p",
+     "text": "==Not one more app. A way for Uttarakhand's own spaces to look like home again.=="
+    },
+    {
      "kind": "heading",
      "text": "People bond with a place through what it looks like"
     },
     {
      "kind": "p",
-     "text": "Four sources point the same way: sense of place theory, a 2025 study on culturally adapted design, Toronto's Ogimaa Mikana project, and research on heritage and young people. ==When a place's visual character reflects its culture, belonging follows.== When it doesn't, everything starts to look the same. In one study, ==adapting design to local cultural preferences raised user satisfaction by 27.3%.=="
+     "text": "Visual character is how people bond with a place. ==When it reflects culture, belonging follows. When it doesn't, homogenisation does== (Edward Relph, Place and Placelessness, 1976)."
     },
     {
      "kind": "p",
-     "text": "Yet Uttarakhand's designed environment, from its websites to its signage, draws very little on its own cultural visual heritage."
+     "text": "Four sources point the same way. A place's physical features shape the meanings people give it and how attached they feel (Stedman, 2003). The languages on road signs, street names and shopfronts mark which communities hold status in a place (Landry and Bourhis, 1997). Toronto's Ogimaa Mikana project put Indigenous language back into the city through renamed streets and visual interventions. And for young people to feel attached to their heritage, a sense of place has to be created through lived heritage experiences (Tan and others, 2025)."
+    },
+    {
+     "kind": "p",
+     "text": "Yet Uttarakhand's designed environment carries none of its cultural visual heritage. ==No Aipan on its websites. No Pahadi palette on its signage.=="
     },
     {
      "kind": "heading",
      "text": "Uttarakhand shows photos. Other states built a look."
     },
     {
+     "kind": "p",
+     "text": "I audited how 7 states present themselves: their logos, emblems and tourism websites."
+    },
+    {
      "kind": "image",
      "caption": "How Uttarakhand presents itself: its tourism logo, state emblem and official websites.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/06-uttarakhand.webp",
+       "src": "/content/projects/mool-pachaan/07-uttarakhand.webp",
        "w": 1920,
        "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/06-uttarakhand@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/07-uttarakhand@2x.webp"
       }
      ]
     },
@@ -795,10 +834,10 @@
      "caption": "Meanwhile, this is how other states show up.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/07-states.webp",
+       "src": "/content/projects/mool-pachaan/08-states.webp",
        "w": 1920,
        "h": 880,
-       "zoom": "/content/projects/mool-pachaan/07-states@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/08-states@2x.webp"
       }
      ]
     },
@@ -807,12 +846,24 @@
      "caption": "Other states didn't just use photos. They built thoughtful visuals.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/08-visuals.webp",
+       "src": "/content/projects/mool-pachaan/09-visuals.webp",
        "w": 1920,
        "h": 880,
-       "zoom": "/content/projects/mool-pachaan/08-visuals@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/09-visuals@2x.webp"
       }
      ]
+    },
+    {
+     "kind": "p",
+     "text": "In Uttarakhand, photos do all the work: remove them and it could be any mountain state. The tourism logo's swooshes reference nothing local, no peaks, temples or rivers. Where Aipan does appear, on shop banners, it's crowded and the art gets lost."
+    },
+    {
+     "kind": "p",
+     "text": "Other states start every mark from a real local symbol: Bihar's Bodhi tree, Maharashtra's Trimurti, Punjab's turban. Their palette and type come from the land, like Rajasthan's sandstone cream and Kerala's backwater green. And their language is visible: Bihar greets visitors in four languages before anything else."
+    },
+    {
+     "kind": "p",
+     "text": "The state's own 2007 tourism master plan already found the logo ==“not recognizable as representing Uttarakhand”==. Nearly two decades later, my audit found the same gap."
     },
     {
      "kind": "turn",
@@ -824,31 +875,55 @@
     },
     {
      "kind": "heading",
-     "text": "Everything starts from one dot"
+     "text": "Everything starts from what's already there"
     },
     {
      "kind": "p",
-     "text": "So first, I went looking for what was already there: crafts, festivals, food, geography, music, colours and symbols. Every design decision in the system traces back to these pages."
+     "text": "Before designing anything, I went looking for what Uttarakhand's visual heritage actually contains: crafts, festivals, food, geography, music, colours and symbols."
+    },
+    {
+     "kind": "image",
+     "caption": "Images collected online during research.",
+     "images": [
+      {
+       "src": "/content/projects/mool-pachaan/12-found.webp",
+       "w": 1920,
+       "h": 760,
+       "zoom": "/content/projects/mool-pachaan/12-found@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Then I documented and categorised it in my notebooks. Every design decision traces back to these pages."
     },
     {
      "kind": "image",
      "caption": "Documented, categorised and discovered: my notebooks.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/11-catalogue.webp",
+       "src": "/content/projects/mool-pachaan/13-catalogue.webp",
        "w": 1920,
        "h": 820,
-       "zoom": "/content/projects/mool-pachaan/11-catalogue@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/13-catalogue@2x.webp"
       }
      ]
     },
     {
-     "kind": "p",
-     "text": "The result is the start of an Uttarakhand design manual, built on that research, my own experience and the Te Aranga Māori Design Principles. It covers a design philosophy, a logo system for state, tourism, regional and spiritual use, two colour palettes, Devanagari and Latin type, icons, a pattern library where every element is tagged with its origin, meaning and sensitivity, and guidance on what is appropriate, where, and who to ask."
+     "kind": "heading",
+     "text": "A framework, built with communities"
     },
     {
      "kind": "p",
-     "text": "Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand. Culturally sensitive: ==ceremonial stays non-commercial, shared stays open==, and the system labels which is which. Clear across languages and literacy levels. Contemporary, not an archive. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one."
+     "text": "Rapid urbanisation is homogenising Uttarakhand's spaces and erasing their cultural identity. A place-based design system gives communities a structured way to see their heritage in public space. Mine builds on the literature, my own experience and the Te Aranga Māori Design Principles."
+    },
+    {
+     "kind": "p",
+     "text": "An Uttarakhand design manual would hold seven sections: a design philosophy; a logo system for state, tourism, regional and spiritual use; a cold landscape palette and a warm festival palette; Devanagari and Latin type for headings, body and signage; icons for maps, signage and digital use; a visual and pattern library where every element is tagged with its origin, meaning and sensitivity; and guidance on what is appropriate, where, and who to ask. ==It is a proposed structure: each section is meant to be filled in with communities, not by one designer.=="
+    },
+    {
+     "kind": "p",
+     "text": "Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand, with nothing borrowed from another state. Culturally sensitive: ==ceremonial elements are used only in matching contexts, shared ones stay open==, and the system labels every element. Clear across languages, literacy levels and contexts. Contemporary, not an archive: proof that Pahadi heritage works today. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one."
     },
     {
      "kind": "heading",
@@ -863,36 +938,60 @@
      "caption": "Mountain palette: Rice White from Aipan paste and snow, River Blue-Grey from the Ganga and Alaknanda, Buransh Red from the state flower, Deodar Green from the old forests.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/17-mountain.webp",
+       "src": "/content/projects/mool-pachaan/19-mountain.webp",
        "w": 1920,
        "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/17-mountain@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/19-mountain@2x.webp"
       }
      ]
     },
     {
      "kind": "image",
-     "caption": "Temple palette: Geru Saffron from Aipan clay, Worn Brass from temple bells, Temple Stone from carved walls, Shadow from sanctum interiors.",
+     "caption": "Temple palette: Geru Saffron from Aipan clay and temple cloth, Worn Brass from temple bells, Temple Stone from carved walls, Shadow from sanctum interiors.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/18-temple.webp",
+       "src": "/content/projects/mool-pachaan/20-temple.webp",
        "w": 1920,
        "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/18-temple@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/20-temple@2x.webp"
       }
      ]
     },
     {
      "kind": "image",
-     "caption": "The display typeface, for headings and the wordmark.",
+     "caption": "Type, option A: Rozha One for display, Hind for text. Both cover Devanagari and Latin.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/15-type.webp",
+       "src": "/content/projects/mool-pachaan/17-type.webp",
        "w": 1920,
        "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/15-type@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/17-type@2x.webp"
       }
      ]
+    },
+    {
+     "kind": "heading",
+     "text": "Four steps any designer can follow"
+    },
+    {
+     "kind": "p",
+     "text": "I turned the principles into a method that any designer, in any state, can follow."
+    },
+    {
+     "kind": "p",
+     "text": "Step 1, start from the archive. Pick a real element: a motif, material, place or word. Nothing invented."
+    },
+    {
+     "kind": "p",
+     "text": "Step 2, check its sensitivity. Ceremonial, shared or open. Ceremonial elements are used only where the context matches their meaning."
+    },
+    {
+     "kind": "p",
+     "text": "Step 3, abstract, don't copy. Simplify until it is recognisable but not literal."
+    },
+    {
+     "kind": "p",
+     "text": "Step 4, remove the text. Can you still tell it is Uttarakhand? If not, go back to step 1. ==This step is still to be tested with people.=="
     },
     {
      "kind": "heading",
@@ -900,49 +999,51 @@
     },
     {
      "kind": "p",
-     "text": "The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red that colours every sacred surface, the nath that marks a Pahadi woman's face, and the Brahma Kamal, the sacred flower that blooms once a year above 4,500 metres."
+     "text": "I tested the framework on three cases, each following the four steps."
+    },
+    {
+     "kind": "p",
+     "text": "The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red that colours every sacred surface, the nath that marks a Pahadi woman's face, and the Brahma Kamal, the sacred flower that blooms once a year above 4,500 metres. The obvious way was a temple or an Aipan pattern, but temples read as generic and religious, and Aipan is ceremonial. So I built a face from everyday markers found only here, and the petals went from red to white to match the real Brahma Kamal. The trade-off: no single face or skin tone represents everyone. Sensitivity: ceremonial, so yes for Char Dham wayfinding, temple and festival signage, ==no for food packaging, sports flags or general merchandise==."
     },
     {
      "kind": "image",
-     "caption": "The Pahadi Face.",
+     "caption": "The Pahadi Face: two iterations and the final mark.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/20-face.webp",
-       "w": 1920,
-       "h": 300,
-       "zoom": "/content/projects/mool-pachaan/20-face@2x.webp"
+       "src": "/content/projects/mool-pachaan/23-face.webp",
+       "w": 1740,
+       "h": 820
       }
      ]
     },
     {
      "kind": "p",
-     "text": "The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of where the Ganga begins. ==The mountain as form, not photograph. The river as line, not stock image.=="
+     "text": "The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of Devprayag, where the Bhagirathi and Alaknanda meet and become the Ganga. ==The mountain as form, not photograph. The river as line, not stock image.== A generic peak could be any mountain state. I chose shape over height: Nanda Devi is taller, but Trishul is more recognisable. Fine contours vanish at small sizes, so I tried three levels of detail. Sensitivity: shared. A mountain silhouette is geography, fit for tourism, government and wayfinding."
     },
     {
      "kind": "image",
-     "caption": "The Mountain Mark, from map and photograph to mark.",
+     "caption": "The Mountain Mark: map, contours and photograph, three iterations, and the final mark.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/21-mountain-mark.webp",
+       "src": "/content/projects/mool-pachaan/24-mountain-mark.webp",
        "w": 1920,
-       "h": 650,
-       "zoom": "/content/projects/mool-pachaan/21-mountain-mark@2x.webp"
+       "h": 469,
+       "zoom": "/content/projects/mool-pachaan/24-mountain-mark@2x.webp"
       }
      ]
     },
     {
      "kind": "p",
-     "text": "The current state emblem shows mountains and rivers as generic shapes, with nothing that belongs to this state alone. The reimagined emblem fills the state's map with geru red, the colour that has covered the walls and floors of Uttarakhandi homes for generations through Aipan."
+     "text": "The current state emblem shows mountains and rivers as generic geometric shapes, with nothing that belongs to this state alone. I kept its structure and changed only the colour: the state's map filled with geru red, the colour that has covered the walls and floors of Uttarakhandi homes for generations through Aipan. ==A provocation, not a proposal==: the national emblem can only be used by a state with Central Government permission (State Emblem of India Act, 2005)."
     },
     {
      "kind": "image",
      "caption": "The state emblem, reimagined in geru red.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/22-emblem.webp",
-       "w": 1920,
-       "h": 400,
-       "zoom": "/content/projects/mool-pachaan/22-emblem@2x.webp"
+       "src": "/content/projects/mool-pachaan/25-emblem.webp",
+       "w": 1880,
+       "h": 820
       }
      ]
     },
@@ -952,27 +1053,43 @@
     },
     {
      "kind": "p",
-     "text": "The marks went through notebook sketches, mind maps and rounds of abstraction, including directions I dropped. The Mountain Mark alone took three iterations, each asking how much detail to carry and how much to abstract, to find the point where it is recognisable without being literal."
+     "text": "The marks went through notebook sketches, mind maps and rounds of abstraction, including directions I dropped, to find the point where each is recognisable without being literal."
     },
     {
      "kind": "image",
      "caption": "Early explorations: sketches, symbol studies and rejected directions.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/19-process.webp",
+       "src": "/content/projects/mool-pachaan/21-process.webp",
        "w": 1920,
        "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/19-process@2x.webp"
+       "zoom": "/content/projects/mool-pachaan/21-process@2x.webp"
       }
      ]
     },
     {
      "kind": "heading",
-     "text": "What this can't claim yet"
+     "text": "Who builds this"
     },
     {
      "kind": "p",
-     "text": "Uttarakhand is not one culture. Garhwal, Kumaon, Jaunsar, Bhotia, Tharu and Raji each carry distinct traditions, and one project can't represent all of them. This was shaped by one person's research and perspective. To become truly representative it needs local artists, craftspeople and cultural practitioners, field research in remote communities, and institutional support. ==It is a starting framework, meant to be challenged, reshaped and grown by others.=="
+     "text": "Uttarakhand is not one culture, and a design system cannot be one designer's work. Communities who hold the knowledge would co-create it: Aipan artists and women's craft groups, Garhwali, Kumaoni and Jaunsari speakers and writers, folk artists, and the Garhwal, Kumaon, Jaunsar, Bhotia, Tharu and Raji communities. Bodies like the Department of Culture, the Uttarakhand Tourism Development Board, the Bhasha Sansthan and the Badrinath-Kedarnath Temple Committee would approve and protect it. Himadri, self-help groups, municipal bodies, vendors and design schools would put it into the world. And young Pahadis, residents and pilgrims (about 65 lakh visited the Char Dham in one season) would live with it."
+    },
+    {
+     "kind": "p",
+     "text": "==Start here: Himadri already sells Aipan products and has worked with NID, and the temple committee installs new signage every season.== The path is the one Te Aranga took in Auckland: co-develop with communities, test on one real project, then adopt as official guidance."
+    },
+    {
+     "kind": "heading",
+     "text": "What's proven, and what isn't"
+    },
+    {
+     "kind": "p",
+     "text": "This is a concept. Phase 1, done in this project, made the case: the survey of 93 people and 6 interviews, the 7-state audit, a framework and a 4-step method, three test cases and who builds it. ==Nothing has been tested with people yet.== The survey was written to scope a social app, before the project pivoted, and this was shaped by one person's research and perspective."
+    },
+    {
+     "kind": "p",
+     "text": "Phase 2 is to validate it with people: a 5-second recognition test to check step 4 of the method, a governance card for one Aipan motif written with an Aipan practitioner, and co-design sessions with the communities who hold the knowledge."
     },
     {
      "kind": "heading",
@@ -980,11 +1097,11 @@
     },
     {
      "kind": "p",
-     "text": "Festival identity kits for Phool Dei, Harela and the Nanda Devi Jat Yatra. Wayfinding along all four Char Dham routes. Government digital touchpoints rebuilt on this design language. Packaging for local products like Bal Mithai and Buransh juice. Garhwali and Kumaoni in designed spaces. A visual archive that communities add to themselves. And kits that teach children their own visual heritage."
+     "text": "Phase 3 would apply it: Char Dham wayfinding with the temple committee, a packaging pilot with Himadri for products like Bal Mithai and Buransh juice, and the Uttarakhand Tourism homepage rebuilt on this design language. Then festival identity kits for Phool Dei, Harela and the Nanda Devi Jat Yatra, Garhwali and Kumaoni in designed spaces, a visual archive communities add to themselves, and kits that teach children their own visual heritage. ==The method transfers to other states. The motifs don't.=="
     },
     {
      "kind": "quote",
-     "text": "Identity is not only preserved through memory. It is also preserved through design."
+     "text": "Identity lives in memory. Can it find a home in design too?"
     }
    ]
   }
