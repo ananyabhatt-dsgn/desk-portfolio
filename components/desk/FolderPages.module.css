@@ -91,8 +91,13 @@
 
 /* ---------- Contact ---------- */
 
+.credit {
+  margin-top: calc(-10 * var(--u)); /* on the desk page it sits just under Education, inside the paper */
+  opacity: 0.7;
+}
+
 .education {
-  margin-top: calc(-8 * var(--u));
+  margin-top: calc(-18 * var(--u));
 }
 
 .links {
@@ -118,6 +123,9 @@
   margin: 0;
   min-width: 0;
   font-family: var(--font-body);
+}
+.credit[data-phone="true"] {
+  margin-top: calc(18 * var(--u));
 }
 .links[data-phone="true"] {
   margin-top: calc(24 * var(--u)); /* room for "Copied!" above the email */

@@ -7,7 +7,7 @@ import { uiUnit } from "@/lib/viewport";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type CaseStudy, type FolderContent } from "./folderContent";
 import { CoverRow, accentVars, metaLines, rich } from "./CaseStudyBody";
 import cs from "./CaseStudyBody.module.css";
-import { ContactLinks, EducationList, ResumePage } from "./FolderPages";
+import { ContactLinks, Credits, EducationList, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
 import { Settings } from "./ViewControls";
@@ -335,6 +335,7 @@ function LeftPanel({
           <p className={styles.note}>{CONTACT_NOTE}</p>
           <ContactLinks />
           <EducationList />
+          <Credits />
         </div>
       ) : (
         <>
