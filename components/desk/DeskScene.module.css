@@ -13,7 +13,10 @@
   --u-ui: min(100vw / 1280, 100dvh / 800);
   --ox: calc((100vw - 1280 * var(--u)) / 2); /* the scene's shift to the right, so it sits centred */
   --oy: calc((100dvh - 800 * var(--u)) / 2); /* and down */
-  --u-stack: var(--u); /* the folder stack's own unit (smaller on the phone) */
+  /* the folder stack's own unit (smaller on the phone). 16 Dec, the folder test: the stack is
+     drawn 592 wide, and fills the layout's box (--stack-k = its width / 592, set on main), as
+     the room render has it; it was drawn 1% small since 9 Dec, so it shrank on landing */
+  --u-stack: calc(var(--u) * var(--stack-k, 1));
   --lamp-k: 1; /* the lamp photo's scale (smaller on the phone) */
   --ipod-k: 1;
   --wood-tile-w: calc(1280 * var(--u));

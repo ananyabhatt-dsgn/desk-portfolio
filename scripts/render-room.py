@@ -142,6 +142,7 @@ def add_decals(listing):
             uv.data[li].uv = (u, v)
         me.materials.append(m)
         o = bpy.data.objects.new("decal-" + d["name"], me)
+        o.visible_shadow = False  # 16 Dec, folder test: printed ink has no thickness; its letters' shadows doubled the live labels
         scene.collection.objects.link(o)
         made.append(o)
     return made
@@ -340,6 +341,106 @@ if MODE in ("preview", "film"):
         scene.render.filepath = str(folder / f"{f:04d}.png")
         bpy.ops.render.render(write_still=True)
         print("frame", f)
+
+if MODE == "pieces":
+    # The desk's moving objects in the room's own light (16 Dec, Ananya: everything from the one
+    # render, so touching an object changes nothing until it moves). From the film's desk camera
+    # (its first frame, the desk the site lands on), sharp (PCT, default 267: 2 image px a scene
+    # px), cropped to REGION (scene px x, y, w, h). Each piece is seen alone, the rest of the room
+    # still there, unseen, casting its shadows and light on it, so the piece is exactly the
+    # frame's pixels:
+    #   pieces/full.png     everything, as the frame
+    #   pieces/under.png    the room without the pieces (their shadows stay on the mat)
+    #   pieces/<name>.png   each piece alone, see-through around it
+    # PIECES: object names (regex), default the folders' backs and covers. The live printed parts
+    # (decals) are left out of the pieces: the site draws them live.
+    import re
+    scene.render.resolution_percentage = int(os.environ.get("PCT", "267"))
+    set_camera(0.0)
+    bpy.context.view_layer.update()
+    rx, ry, rw, rh = (float(v) for v in os.environ.get("REGION", "190,70,760,760").split(","))
+    scene.render.use_border = True
+    scene.render.use_crop_to_border = True
+    scene.render.border_min_x = (rx - dx) / dw
+    scene.render.border_max_x = (rx + rw - dx) / dw
+    scene.render.border_min_y = 1 - (ry + rh - dy) / dh
+    scene.render.border_max_y = 1 - (ry - dy) / dh
+    pat = re.compile(os.environ.get("PIECES", r"^(back|cover)-\d+$"))
+    pieces = [o for o in things if pat.match(o.name)]
+    folder_decals = [o for o in decals if "folder-" in o.name]
+    print("PIECES", [o.name for o in pieces])
+    side_wall = [o for o in window_parts if o.name.startswith(("wall-", "mullion", "transom"))]
+    seen_always = [o for o in everything + side_wall if o.visible_camera]
+    folder = OUT / "room" / ("pieces" + TAG)
+    folder.mkdir(parents=True, exist_ok=True)
+    ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]
+
+    def shot(name, visible, transparent):
+        if ONLY and name not in ONLY:
+            return
+        for o in seen_always:
+            o.visible_camera = o in visible
+        scene.render.film_transparent = transparent
+        scene.render.filepath = str(folder / f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+        print("rendered", name)
+
+    shot("full", seen_always, False)
+    shot("under", [o for o in seen_always if o not in pieces and o not in folder_decals], False)
+    for o in pieces:
+        shot(o.name, [o], True)
+    # each piece again "-lit": as it shows when what covers it moves away (16 Dec: a back
+    # panel under its own flap is in the flap's shade, black when the flap tilts open on a
+    # peek). Its own flap and the folders above it are taken out of the room; rest-folders.mjs uses this where the piece is hidden
+    # in the frame and the exact shot where it shows.
+    def level(o):
+        return int(o.name.split("-")[-1])
+    for o in pieces:
+        gone = [p for p in pieces if level(p) < level(o) or (o.name.startswith("back") and p.name == "cover-" + str(level(o)))]
+        for p in gone:
+            p.hide_render = True
+        shot(o.name + "-lit", [o], True)
+        for p in gone:
+            p.hide_render = False
+    for o in seen_always:
+        o.visible_camera = True
+    scene.render.use_border = False
+    # Where the site's own folder pictures lie (RENDER_BOX in FolderStack.tsx: drawing px
+    # -40, -182, 672 x 678, the drawing turned and nudged as render-objects-test.py's EXPORT
+    # places it), seen through this camera at each piece's top: three corners in this
+    # picture's px, so scripts/rest-folders.mjs can lay each piece into the site's box
+    from bpy_extras.object_utils import world_to_camera_view
+    lay = json.loads((ROOT / "lib" / "layout.json").read_text())["desk"]["folders"]
+    geo = json.loads((SRC / "geometry.json").read_text())["folders"]
+    order = {"Projects": 0, "Resume": 1, "Half baked": 2, "Explorations": 2}
+
+    def Bx(x, y):
+        return Vector((x / 100, -y / 100, 0))
+    px_, py_, pw_, ph_, pr_ = lay["x"], lay["y"], lay["w"], lay["h"], lay["rotation"]
+    site = (Matrix.Translation(Bx(px_ + pw_ / 2, py_ + ph_ / 2)) @ Matrix.Rotation(math.radians(-pr_), 4, "Z")
+            @ Matrix.Translation(-Bx(pw_ / 2, ph_ / 2)) @ Matrix.Scale(pw_ / 592, 4))
+    W = scene.render.resolution_x * scene.render.resolution_percentage / 100
+    H = scene.render.resolution_y * scene.render.resolution_percentage / 100
+    corners = {}
+    for f in geo:
+        i = order[f["name"]]
+        t = f["transform"]
+        ddx = float(t.split("translate(")[1].split()[0])
+        a_, cx_, cy_ = (float(v) for v in t.split("rotate(")[1].rstrip(")").split())
+        M = site @ (Matrix.Translation(Bx(ddx, 0)) @ Matrix.Translation(Bx(cx_, cy_))
+                    @ Matrix.Rotation(math.radians(-a_), 4, "Z") @ Matrix.Translation(-Bx(cx_, cy_)))
+        for o in pieces:
+            if not o.name.endswith(f"-{i}"):
+                continue
+            top = max((o.matrix_world @ Vector(c)).z for c in o.bound_box)
+            pts = []
+            for (x, y) in ((-40, -182), (632, -182), (-40, 496)):
+                w = M @ Bx(x, y)
+                w.z = top
+                v = world_to_camera_view(scene, cam, w)
+                pts.append([v.x * W - scene.render.border_min_x * W, (1 - v.y) * H - (1 - scene.render.border_max_y) * H])
+            corners[o.name] = pts
+    (folder / "pieces.json").write_text(json.dumps({"region": [rx, ry, rw, rh], "frame": list(DESK_R), "pct": scene.render.resolution_percentage, "px": PX, "corners": corners}))
 
 if MODE == "board":
     # The board view's layers, from the film's last camera, so the film lands on them; sharper

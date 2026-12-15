@@ -423,3 +423,20 @@ complete.
     content/board/notes-for-claude.md (app/api/board-words, only while the site runs locally),
     then the board rebuilds. Removing a pile's top photo makes the next one the top (and the
     one in the films), so the board is rendered after her edits.
+
+33. **Folder test** (16 Dec, by day, big screen): the folders rendered in the room itself
+    (render-room.py MODE=pieces: the film's desk camera, sharp, each piece alone with the
+    room around it) and laid into the site's folder boxes (scripts/rest-folders.mjs). Result:
+    rendered alike, the touched folders match the landing frame exactly (colour, light, edges).
+    Found and fixed on the way:
+    - the site drew the folder stack 1% small since 9 Dec (592 wide in a 597.9 box); it now
+      fills its layout box as the room has it (--stack-k)
+    - a back panel under its own flap is in the flap's shade, black when a peek tilts the flap
+      open: each piece is rendered again uncovered ("-lit") for its hidden parts
+    - the printed labels' ink cast tiny letter shadows in the room, doubling the live labels:
+      printed parts cast no shadows now
+    - today's landing frame is colour-matched to the old desk pictures (film-match.mjs), so the
+      new pieces can't be shown until the last render: today's pictures stay on the site.
+    For the last render: frame, film and pieces all from the one room run, no film-match on
+    the desk end; MODE=pieces for every moving object (night and phone too), then
+    rest-folders.mjs without MATCH.

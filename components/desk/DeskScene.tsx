@@ -265,7 +265,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const settling = Object.values(settle.phase).some(Boolean) || settle.ipodCue || settle.peek;
   const restOff = isOpen || cardOpen || editing || settling;
   return (
-    <main className={styles.desk}>
+    <main className={styles.desk} style={{ "--stack-k": DESK.folders.w / 592 } as React.CSSProperties}>
       {/* For screen readers: who this is, the same words as the stamp on the Projects
           folder, which is a picture to them (accessibility pass, 16 Nov) */}
       <h1 className="sr-only">Ananya Bhatt</h1>
