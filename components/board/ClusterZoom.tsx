@@ -7,6 +7,7 @@ import PillButton from "../desk/PillButton";
 import { CloseButton } from "../desk/ViewControls";
 import { BoardPiece } from "./BoardPieces";
 import styles from "./ClusterZoom.module.css";
+import { WordsBar, WordsOverlay, type WordsDraft } from "./WordsEditor";
 
 // The spread view (15 Dec, Ananya: "when you click on a specific cluster, all of them would
 // pan out and spread like a grid on the screen"). On the board a pile's pieces overlap; a
@@ -66,6 +67,7 @@ export default function ClusterZoom({
   closing,
   onClose,
   phone = false,
+  words,
 }: {
   clusters: Cluster[];
   index: number;
@@ -73,6 +75,7 @@ export default function ClusterZoom({
   closing: boolean;
   onClose: () => void;
   phone?: boolean;
+  words?: { draft: WordsDraft; onDraft: (d: WordsDraft) => void }; // the words editor (?words=1)
 }) {
   const [state, setState] = useState<"start" | "open" | "closing">("start");
   const [came, setCame] = useState<"next" | "previous" | null>(null); // which way the last step went
@@ -100,6 +103,7 @@ export default function ClusterZoom({
   // ← and → step from pile to pile (Esc is the board's: it closes this first)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest?.("input, textarea")) return; // typing a title
       if (e.key === "ArrowLeft") prev?.();
       if (e.key === "ArrowRight") next?.();
     };
@@ -184,12 +188,14 @@ export default function ClusterZoom({
                 }
               >
                 <BoardPiece item={item} live />
+                {words && <WordsOverlay item={item} draft={words.draft} onDraft={words.onDraft} />}
               </div>
             );
           })}
         </div>
       </div>
 
+      {words && <WordsBar draft={words.draft} onDraft={words.onDraft} />}
       <CloseButton className={styles.controls} onClick={onClose} />
       {prev && (
         <div className={`${styles.controls} ${styles.side} ${styles.prev}`}>

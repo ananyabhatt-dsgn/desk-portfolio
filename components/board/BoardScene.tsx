@@ -13,6 +13,7 @@ import deskStyles from "../desk/DeskScene.module.css";
 import BoardEditor from "./BoardEditor";
 import { BoardPiece } from "./BoardPieces";
 import ClusterZoom, { CLUSTER_CLOSE_MS } from "./ClusterZoom";
+import { emptyDraft, type WordsDraft } from "./WordsEditor";
 import styles from "./BoardScene.module.css";
 
 // The notice board (master doc, Notice board scene; items 18 to 20). Front view of the
@@ -35,6 +36,10 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   // The board editor (?edit=1, 15 Dec): Ananya drags the pieces into place
   const [editing, setEditing] = useState(false);
   useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
+  // The words editor (?words=1, 16 Dec): titles, removals and notes over the spread view
+  const [wordsMode, setWordsMode] = useState(false);
+  useEffect(() => setWordsMode(process.env.NODE_ENV === "development" && new URLSearchParams(window.location.search).has("words")), []);
+  const [draft, setDraft] = useState<WordsDraft>(emptyDraft);
   const [places, setPlaces] = useState(BOARD_PLACES);
   const items = useMemo(() => boardItems(places), [places]);
   const clusters = useMemo(() => boardClusters(items), [items]);
@@ -316,7 +321,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
         </div>
 
         {zoom && (
-          <ClusterZoom clusters={clusters} index={zoom.i} onIndex={(i) => setZoom({ i, closing: false })} closing={zoom.closing} onClose={closeZoom} phone={phone} />
+          <ClusterZoom clusters={clusters} index={zoom.i} onIndex={(i) => setZoom({ i, closing: false })} closing={zoom.closing} onClose={closeZoom} phone={phone} words={wordsMode && !phone ? { draft, onDraft: setDraft } : undefined} />
         )}
 
         <div ref={bar} className={styles.progress} aria-hidden="true">

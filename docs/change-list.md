@@ -414,3 +414,12 @@ complete.
     rest-pictures.mjs (FRAME=...); the films' desk end no longer gets the colour match
     (film-match.mjs runs only for the night board end), so film and rest picture stay one
     render.
+
+32. **Edit the board's titles herself** (Ananya, 16 Dec: click a pile, it spreads, choose each
+    photo's title or remove it, or pin a comment). Built as the words editor: open
+    http://localhost:3000/?words=1, look up, click a pile. Type a title on the polaroid's
+    border, × marks a photo to come off (↺ keeps it), ✎ leaves a note for Claude. Save writes
+    titles and removals into content/board/board.md and notes into
+    content/board/notes-for-claude.md (app/api/board-words, only while the site runs locally),
+    then the board rebuilds. Removing a pile's top photo makes the next one the top (and the
+    one in the films), so the board is rendered after her edits.

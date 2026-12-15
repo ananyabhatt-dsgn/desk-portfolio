@@ -1,0 +1,131 @@
+/* The board's words editor (?words=1, 16 Dec). A working tool for Ananya, not part of the
+   site's look: plain and clear over each photo in the spread. Measures in --zu, the spread's
+   own unit, so it sits on the polaroid at any size. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* typed straight onto the polaroid's bottom border, in the board's handwriting */
+.caption {
+  position: absolute;
+  left: calc(6 * var(--zu));
+  right: calc(6 * var(--zu));
+  bottom: calc(5 * var(--zu));
+  height: calc(26 * var(--zu));
+  padding: 0 calc(4 * var(--zu));
+  border: 1.5px dashed color-mix(in srgb, var(--ink-fixed) 35%, transparent);
+  border-radius: 3px;
+  background: var(--paper-bright);
+  color: var(--ink-fixed);
+  font-family: var(--font-hand);
+  font-size: calc(14 * var(--zu));
+  text-align: center;
+  outline: none;
+}
+.caption:focus {
+  border-style: solid;
+  border-color: var(--ink-fixed);
+}
+.caption::placeholder {
+  color: color-mix(in srgb, var(--ink-fixed) 40%, transparent);
+}
+
+.remove,
+.noteButton {
+  position: absolute;
+  top: calc(-10 * var(--zu));
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--zu));
+  height: calc(24 * var(--zu));
+  min-width: 26px;
+  min-height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink-fixed);
+  color: var(--paper-bright);
+  font: 600 16px/1 var(--font-body);
+  cursor: pointer;
+  box-shadow: var(--shadow-rest);
+}
+.remove {
+  right: calc(-10 * var(--zu));
+}
+.noteButton {
+  left: calc(-10 * var(--zu));
+  font-size: 14px;
+}
+.noteButton[data-has] {
+  background: var(--accent);
+}
+
+/* a photo marked to come off: faded, until Save */
+.overlay[data-removed]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--shadow-ink) 60%, transparent);
+}
+.removedLabel {
+  position: absolute;
+  inset: 40% 0 auto;
+  color: var(--paper-fixed);
+  font: 600 15px/1.2 var(--font-body);
+  text-align: center;
+}
+
+.note {
+  position: absolute;
+  left: calc(6 * var(--zu));
+  right: calc(6 * var(--zu));
+  top: calc(12 * var(--zu));
+  height: calc(70 * var(--zu));
+  min-height: 60px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--sticky-note);
+  color: var(--ink-fixed);
+  font: 14px/1.35 var(--font-body);
+  resize: none;
+  box-shadow: var(--shadow-hover);
+  outline: none;
+}
+
+.bar {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  top: 14px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+  background: var(--ink-fixed);
+  color: var(--paper-fixed);
+  font: 14px/1.2 var(--font-body);
+  box-shadow: var(--shadow-hover);
+  pointer-events: auto;
+}
+.bar button {
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--paper-fixed) 35%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bar .save {
+  border-color: var(--paper-fixed);
+  background: var(--paper-fixed);
+  color: var(--ink-fixed);
+  font-weight: 600;
+}
+.bar button:disabled {
+  opacity: 0.5;
+}
