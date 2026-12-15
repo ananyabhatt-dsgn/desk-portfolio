@@ -33,7 +33,7 @@
         color-mix(in srgb, var(--shadow-ink) 60%, transparent)
     )
     drop-shadow(
-      calc(-10 * var(--u)) calc(11 * var(--u)) calc(3 * var(--u))
+      calc(-18 * var(--u)) calc(17 * var(--u)) calc(3 * var(--u))
         color-mix(in srgb, var(--shadow-ink) 65%, transparent)
     );
 }
