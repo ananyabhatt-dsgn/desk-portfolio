@@ -25,6 +25,18 @@
       color-mix(in srgb, var(--shadow-ink) calc(var(--shadow-soft-opacity) * 180%), transparent)
   );
 }
+:global(:root[data-theme="dark"]) .folder {
+  /* At night the lamp stands at the top right: the night film's stack throws a firm, dark
+     shadow down and to the left, hard at the edge, none on the right (measured 16 Dec) */
+  filter: drop-shadow(
+      calc(-2 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u))
+        color-mix(in srgb, var(--shadow-ink) 60%, transparent)
+    )
+    drop-shadow(
+      calc(-10 * var(--u)) calc(11 * var(--u)) calc(3 * var(--u))
+        color-mix(in srgb, var(--shadow-ink) 65%, transparent)
+    );
+}
 .folder[data-moved="true"] {
   transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
