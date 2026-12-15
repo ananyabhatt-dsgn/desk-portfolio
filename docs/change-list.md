@@ -388,3 +388,11 @@ complete.
     Decided 16 Dec: the green hat photo (d3) tops the dps pile and takes "DPS RK Puram days";
     the flowers stay under it with "hunting for nature". The 8 piles left are spread to fill
     the board evenly, shown to Ananya before the render.
+
+30. **The folder shadow drops when the film lands on the desk** (Ananya, 16 Dec). The folders
+    were 3 mm thin sheets in the room: from straight above their shadow is a thin rim, and in
+    the film's last frames (camera still tilting) it shows bigger, then shrinks on landing.
+    Each folder is now a solid 6 mm block (FOLDER_STEP 0.12, render-objects-test.py and
+    room-decals.mjs), so the stack throws a proper shadow from above and reads thick from the
+    side. In the last render; then the desk's live shadow (FolderStack.module.css) is
+    measured again from the new film's first frame and matched.

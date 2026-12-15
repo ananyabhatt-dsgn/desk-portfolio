@@ -19,8 +19,10 @@ const OX = PHONE ? 0 : 96, OY = PHONE ? 0 : 60, DPR = PHONE ? 3 : 2;
 const PK = PHONE ? 19.4 / 14.4 : 1;
 // Heights in the room (scripts/render-objects-test.py): each folder's back panel top and
 // cover top, and the card inside its sleeve (between sleeve-back and sleeve-front)
-const BACK_Z = { Projects: 0.128, Resume: 0.068, "Explorations": 0.008 };
-const COVER_Z = { Projects: 0.154, Resume: 0.094, "Explorations": 0.034 };
+// Each folder's height in the room, as render-objects-test.py stacks them (FOLDER_STEP, 16 Dec)
+const STEP = Number(process.env.FOLDER_STEP || 0.12);
+const BACK_Z = { Projects: 2 * STEP + 0.008, Resume: STEP + 0.008, "Explorations": 0.008 };
+const COVER_Z = { Projects: 2 * STEP + 0.034, Resume: STEP + 0.034, "Explorations": 0.034 };
 
 const b = await chromium.launch({ channel: "chrome" });
 const p = await b.newPage({ viewport: PHONE ? { width: 390, height: 750 } : { width: 1472, height: 920 }, deviceScaleFactor: DPR, colorScheme: "light", isMobile: PHONE, hasTouch: PHONE });

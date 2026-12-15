@@ -398,6 +398,7 @@ ORDER = {"Projects": 0, "Resume": 1, "Half baked": 2}
 STACK_TURN = 90 if PHONE else -3
 
 # ---------- the folders: back panel with tab, and front flap, each its own image ----------
+FOLDER_STEP = float(os.environ.get("FOLDER_STEP", "0.12"))  # Blender units a folder (1 = 5.15 cm)
 FOLDER_REGION = (-40, -182, 632, 496)  # top raised from -138 on 1 Dec: the lower folders stand higher (STEP 64)
 jobs = []
 FOLDER_BASE = {}
@@ -409,8 +410,13 @@ for f in GEO["folders"]:
     base = tuple(min(0.95, c * g) for c, g in zip(base, gain))  # calibrated to show its true colour
     paper = material(f"paper-{i}", base, rough=0.82, texture=fibre)
     FOLDER_BASE[i] = base
-    height = (len(ORDER) - 1 - i) * 0.06  # the last folder lies lowest; each folder sits on the next
-    back = slab(f"back-{i}", f["back"], height + 0.008, 0.008, paper, bevel=0.002)
+    # the last folder lies lowest; each folder sits on the next. 16 Dec (Ananya): each folder
+    # 0.06 (3 mm) read as paper printed on the mat from straight above, its shadow a thin rim
+    # that shrank as the film landed on the desk; a folder with its pages is thicker
+    height = (len(ORDER) - 1 - i) * FOLDER_STEP
+    # solid down to the folder under it (16 Dec): with thicker folders a thin back left a
+    # hollow gap that let light through and showed as floating sheets from the side
+    back = slab(f"back-{i}", f["back"], height + 0.008, height + 0.008, paper, bevel=0.002)
     cover = slab(f"cover-{i}", f["cover"], height + 0.034, 0.008, paper, bevel=0.002)
     ALL += [back, cover]
     jobs.append((f"folder-{i}-back", [back], FOLDER_REGION, height - 0.02, STACK_TURN + nudge, 2))
