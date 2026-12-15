@@ -385,4 +385,6 @@ complete.
     - dogs, the whole pile: z1 dogs-terrace, z2 dogs-big-dog, z3 naps-sofa-asleep,
       z4 naps-sofa-book, z5 naps-sofa
     Two tops go (dps and dogs), so the board and the films are rendered again.
-    Open: what tops the dps pile now, and what fills the dogs pile's place.
+    Decided 16 Dec: the green hat photo (d3) tops the dps pile and takes "DPS RK Puram days";
+    the flowers stay under it with "hunting for nature". The 8 piles left are spread to fill
+    the board evenly, shown to Ananya before the render.
