@@ -1421,20 +1421,20 @@
     "text": "me, version 0.1"
    },
    {
-    "id": "c1",
-    "kind": "polaroid",
-    "stage": "convent",
-    "pin": true,
-    "photo": "/content/board/convent-prefect-badge.webp",
-    "text": "prefect badge broke"
-   },
-   {
     "id": "c3",
     "kind": "polaroid",
     "stage": "convent",
-    "pin": false,
+    "pin": true,
     "photo": "/content/board/convent-blue-tunic.webp",
-    "text": ""
+    "text": "convent school days"
+   },
+   {
+    "id": "c1",
+    "kind": "polaroid",
+    "stage": "convent",
+    "pin": false,
+    "photo": "/content/board/convent-prefect-badge.webp",
+    "text": "prefect badge broke"
    },
    {
     "id": "c5",
@@ -1449,7 +1449,7 @@
     "kind": "polaroid",
     "stage": "convent",
     "pin": false,
-    "photo": "/content/board/convent-moving-bridge.webp",
+    "photo": "/content/board/convent-moving-bridge-50-38.webp",
     "text": ""
    },
    {
@@ -1458,7 +1458,7 @@
     "stage": "dps",
     "pin": true,
     "photo": "/content/board/dps-friends.webp",
-    "text": ""
+    "text": "DPS RK Puram days"
    },
    {
     "id": "d2",
@@ -1481,7 +1481,7 @@
     "kind": "polaroid",
     "stage": "dps",
     "pin": false,
-    "photo": "/content/board/dps-flowers.webp",
+    "photo": "/content/board/dps-flowers-50-40.webp",
     "text": "hunting for nature"
    },
    {
@@ -1490,7 +1490,7 @@
     "stage": "gbpiet",
     "pin": true,
     "photo": "/content/board/gbpiet-wall.webp",
-    "text": "I painted this wall"
+    "text": "engineering college days"
    },
    {
     "id": "g2",
@@ -1499,7 +1499,7 @@
     "pin": false,
     "video": "/content/board/gbpiet-wall-painting.mp4",
     "photo": "/content/board/gbpiet-wall-painting.webp",
-    "text": ""
+    "text": "I painted this wall"
    },
    {
     "id": "g3",
@@ -1550,27 +1550,27 @@
     "text": ""
    },
    {
-    "id": "u1",
-    "kind": "polaroid",
-    "stage": "dtu",
-    "pin": true,
-    "photo": "/content/board/dtu-iitd-modules.webp",
-    "text": "IIT Delhi intern"
-   },
-   {
     "id": "u2",
     "kind": "polaroid",
     "stage": "dtu",
+    "pin": true,
+    "photo": "/content/board/dtu-presenting-75-50-50.webp",
+    "text": "M.Des at DTU"
+   },
+   {
+    "id": "u1",
+    "kind": "polaroid",
+    "stage": "dtu",
     "pin": false,
-    "photo": "/content/board/dtu-presenting.webp",
-    "text": ""
+    "photo": "/content/board/dtu-iitd-modules.webp",
+    "text": "interned at an IIT Delhi lab"
    },
    {
     "id": "u3",
     "kind": "polaroid",
     "stage": "dtu",
     "pin": false,
-    "photo": "/content/board/dtu-class-of-2027.webp",
+    "photo": "/content/board/dtu-class-of-2027-58-50.webp",
     "text": ""
    },
    {
@@ -1594,7 +1594,7 @@
     "kind": "polaroid",
     "stage": "outdoors",
     "pin": true,
-    "photo": "/content/board/out-river-helmet.webp",
+    "photo": "/content/board/out-river-helmet-50-62.webp",
     "text": ""
    },
    {
@@ -1627,7 +1627,7 @@
     "kind": "polaroid",
     "stage": "outdoors",
     "pin": false,
-    "photo": "/content/board/out-swing.webp",
+    "photo": "/content/board/out-swing-50-45.webp",
     "text": ""
    },
    {
@@ -1635,7 +1635,7 @@
     "kind": "polaroid",
     "stage": "outdoors",
     "pin": false,
-    "photo": "/content/board/out-hills.webp",
+    "photo": "/content/board/out-hills-52-55-60.webp",
     "text": ""
    },
    {
@@ -1643,7 +1643,7 @@
     "kind": "polaroid",
     "stage": "outdoors",
     "pin": false,
-    "photo": "/content/board/out-pines.webp",
+    "photo": "/content/board/out-pines-50-60.webp",
     "text": ""
    },
    {
@@ -1660,14 +1660,14 @@
     "stage": "outdoors",
     "pin": false,
     "photo": "/content/board/out-skate-rink.webp",
-    "text": "I helped build this"
+    "text": "helped build a skating rink in this park"
    },
    {
     "id": "m1",
     "kind": "polaroid",
     "stage": "making",
     "pin": true,
-    "photo": "/content/board/make-sandwich-tower.webp",
+    "photo": "/content/board/make-sandwich-tower-50-66.webp",
     "text": ""
    },
    {
@@ -1675,8 +1675,8 @@
     "kind": "polaroid",
     "stage": "making",
     "pin": false,
-    "photo": "/content/board/make-furniture.webp",
-    "text": "went viral on insta"
+    "photo": "/content/board/make-furniture-50-70.webp",
+    "text": "I renovated this furniture"
    },
    {
     "id": "m3",
@@ -1724,7 +1724,7 @@
     "kind": "polaroid",
     "stage": "making",
     "pin": false,
-    "photo": "/content/board/make-homies-waiting.webp",
+    "photo": "/content/board/make-homies-waiting-50-70.webp",
     "text": ""
    },
    {
@@ -1772,7 +1772,7 @@
     "kind": "polaroid",
     "stage": "dogs",
     "pin": true,
-    "photo": "/content/board/dogs-terrace.webp",
+    "photo": "/content/board/dogs-terrace-50-41.webp",
     "text": ""
    },
    {
@@ -1789,7 +1789,7 @@
     "stage": "dogs",
     "pin": false,
     "photo": "/content/board/naps-sofa-asleep.webp",
-    "text": "asleep, as usual"
+    "text": "just resting my eyes, I swear"
    },
    {
     "id": "z4",

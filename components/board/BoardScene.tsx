@@ -173,7 +173,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   });
 
   return (
-    <section ref={scene} className={styles.scene} aria-label="Notice board" tabIndex={-1} data-board-scene data-warm={warm || undefined} onScroll={onScroll}>
+    <section ref={scene} className={styles.scene} aria-label="Notice board" tabIndex={-1} data-board-scene data-warm={warm || undefined} data-spread={(zoom && !zoom.closing) || undefined} onScroll={onScroll}>
       <div className={styles.spacer} aria-hidden="true" />
       <div className={styles.stage}>
         <div ref={world} className={styles.world}>
@@ -322,7 +322,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
         <div ref={bar} className={styles.progress} aria-hidden="true">
           <span />
         </div>
-        <DeskObject at={BOARD.back} atMobile={BOARD.backPhone}>
+        <DeskObject at={BOARD.back} atMobile={BOARD.backPhone} className={styles.back}>
           <PillButton label="back to my desk" name="Back to my desk" arrow="down" anchorPhone="start" onClick={back} />
         </DeskObject>
 

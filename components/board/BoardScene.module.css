@@ -22,6 +22,19 @@
 .spacer {
   display: none;
 }
+/* A pile spread out (15 Dec, Ananya): the board behind goes far out of focus, so something is
+   plainly there but nothing of it competes with the photos. Comes back as they fly home. */
+.world {
+  transition: filter 0.45s var(--ease-read);
+}
+.scene[data-spread] .world {
+  filter: blur(calc(26 * var(--u)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .world {
+    transition: filter 150ms linear;
+  }
+}
 
 /* The slim position bar (phone only) */
 .progress {
@@ -377,4 +390,18 @@
   position: absolute;
   inset: 0;
   z-index: 3;
+}
+
+/* Phone: an open pile covers the whole screen with its own × and arrows, so the board's
+   corner buttons step aside until it closes */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .back,
+  .settings {
+    transition: opacity 0.2s linear;
+  }
+  .scene[data-spread] .back,
+  .scene[data-spread] .settings {
+    opacity: 0;
+    pointer-events: none;
+  }
 }

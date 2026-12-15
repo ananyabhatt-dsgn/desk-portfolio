@@ -18,7 +18,7 @@
 //   ![Caption](image.png)                     one wide image
 //   ![Caption](one.png two.png three.png)     phone screens side by side
 //   Export pictures from Figma at 2x (slides) or 3x (phone screens) so they stay sharp when zoomed.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 
@@ -102,12 +102,21 @@ for (const [folder, key] of Object.entries(SECTIONS)) {
 const BOARD_KINDS = { polaroid: "polaroid", note: "index", sticky: "sticky", a6: "a6", video: "polaroid" };
 const BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender";
 const fresh = (dest, src) => existsSync(dest) && statSync(dest).mtimeMs >= statSync(src).mtimeMs;
-async function boardPhoto(file) {
+// A photo is cut to the polaroid's square around what matters in it (15 Dec, Ananya: "the
+// hero element of the picture"): "photo.jpg @ 40 25" centres the square 40% across and 25%
+// down; a third number, "@ 40 25 80", makes the square 80% of the photo's short side (closer
+// in). Without one, sharp picks the busiest part (faces, mostly).
+const boardMade = new Set();
+async function boardPhoto(spec) {
+  const [file, focus] = spec.split("@").map((t) => t.trim());
   const dir = `${root}content/board/photos`;
   let src = `${dir}/${file}`;
   if (!existsSync(src)) throw new Error(`board.md names a photo that isn't in content/board/photos: ${file}`);
-  const name = file.replace(/\.(png|jpe?g|heic)$/i, ".webp");
+  const f = focus ? focus.split(/[\s,]+/).map(Number) : null;
+  if (f && (f.length < 2 || f.some((n) => !Number.isFinite(n)))) throw new Error(`board.md: can't read the focus "@ ${focus}" for ${file}`);
+  const name = file.replace(/\.(png|jpe?g|heic)$/i, "") + (f ? `-${f.join("-")}` : "") + ".webp";
   const dest = `${root}public/content/board/${name}`;
+  boardMade.add(name);
   if (fresh(dest, src)) return `/content/board/${name}`;
   // Photos straight from an iPhone (HEIC): turned into a JPEG first by the Mac's own sips
   if (/\.heic$/i.test(file)) {
@@ -116,8 +125,17 @@ async function boardPhoto(file) {
     execFileSync("sips", ["-s", "format", "jpeg", src, "--out", tmp], { stdio: "ignore" });
     src = tmp;
   }
-  // Big enough to stay sharp in the spread view on a sharp screen
-  await sharp(src).rotate().resize({ width: 900, height: 900, fit: "inside", withoutEnlargement: true }).webp({ quality: 84 }).toFile(dest);
+  // Square, big enough to stay sharp in the spread view on a sharp screen
+  const upright = await sharp(src).rotate().toBuffer();
+  const { width: W, height: H } = await sharp(upright).metadata();
+  let img = sharp(upright);
+  if (f) {
+    const side = Math.round(Math.min(W, H) * Math.min(1, (f[2] ?? 100) / 100));
+    const left = Math.round(Math.max(0, Math.min(W - side, (f[0] / 100) * W - side / 2)));
+    const top = Math.round(Math.max(0, Math.min(H - side, (f[1] / 100) * H - side / 2)));
+    img = img.extract({ left, top, width: side, height: side }).resize(900, 900, { withoutEnlargement: true });
+  } else img = img.resize(900, 900, { fit: "cover", position: sharp.strategy.attention, withoutEnlargement: true });
+  await img.webp({ quality: 84 }).toFile(dest);
   return `/content/board/${name}`;
 }
 // A clip: made square and small, without sound, by Blender (scripts/board-video.py), with a
@@ -135,6 +153,7 @@ async function boardVideo(file) {
     execFileSync(BLENDER, ["-b", "--factory-startup", "-P", `${root}scripts/board-video.py`, "--", src, clip, png, "720"], { stdio: "ignore" });
     await sharp(png).resize(720).webp({ quality: 84 }).toFile(still);
   }
+  boardMade.add(`${base}.mp4`).add(`${base}.webp`);
   return { video: `/content/board/${base}.mp4`, photo: `/content/board/${base}.webp` };
 }
 const boardFile = `${root}content/board/board.md`;
@@ -169,6 +188,8 @@ if (existsSync(boardFile)) {
     board.pieces.push(piece);
   }
   out.board = board;
+  // Clear away pictures made for an earlier crop or a photo no longer on the board
+  for (const old of readdirSync(`${root}public/content/board`)) if (!boardMade.has(old)) unlinkSync(`${root}public/content/board/${old}`);
 
   // Starting places for anything new, written into the one layout file
   const layoutFile = `${root}lib/layout.json`;

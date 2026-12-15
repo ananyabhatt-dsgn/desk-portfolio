@@ -10,7 +10,8 @@ import styles from "./ClusterZoom.module.css";
 
 // The spread view (15 Dec, Ananya: "when you click on a specific cluster, all of them would
 // pan out and spread like a grid on the screen"). On the board a pile's pieces overlap; a
-// click lifts them off and deals them out side by side over the blurred board, each flying
+// click lifts them off and deals them out side by side over the board, which goes far out
+// of focus (15 Dec: so nothing behind competes with the photos), each flying
 // from its place in the pile (0.45s, a little after the one before). Clips play there,
 // silent, on a loop. No label or counter. The arrows step from pile to pile in story order
 // (board.md), no loop: the first pile has no previous arrow and the last none for next,
@@ -170,7 +171,7 @@ export default function ClusterZoom({
                 className={styles.item}
                 style={
                   {
-                    left: u(cx - (w * s) / 2),
+                    left: `calc(var(--ox, 0px) + ${cx - (w * s) / 2} * var(--u))`,
                     top: u(cy - (h * s) / 2),
                     width: u(w * s),
                     height: u(h * s),

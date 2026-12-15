@@ -27,7 +27,10 @@ export function Polaroid({ caption, photo, video, live = false }: { caption: str
         )}
         {video && !live && <span className={styles.play} aria-hidden="true" />}
       </div>
-      <p className={styles.caption}>{caption}</p>
+      {/* a longer caption (over 20 letters) goes smaller, on two lines (15 Dec, Ananya) */}
+      <p className={styles.caption} data-long={caption.length > 20 || undefined}>
+        {caption}
+      </p>
     </div>
   );
 }
