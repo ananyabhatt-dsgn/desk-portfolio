@@ -373,3 +373,16 @@ complete.
     (the desk's own: lamp spread 150, bounce 60, fill 0.10). The darker night of change 26 is
     not rendered into the desk; nothing at night may differ between the desk, the film and
     the board.
+
+29. **Fewer, less personal photos on the board** (Ananya, 16 Dec: cyber security, too
+    personal, and the board looked cluttered). Remove 17 photos:
+    - convent: c1 convent-prefect-badge, c5 convent-red-jacket
+    - dps: d1 dps-friends (the pile's top, "DPS RK Puram days"), d2 dps-football-ground
+      ("hostel = home")
+    - gbpiet: g3 gbpiet-fresher, g5 gbpiet-auditorium
+    - outdoors: o4 out-river, o5 out-swing, o9 out-skate-rink
+    - making: m9 make-rangoli, m13 make-face-doodle
+    - dogs, the whole pile: z1 dogs-terrace, z2 dogs-big-dog, z3 naps-sofa-asleep,
+      z4 naps-sofa-book, z5 naps-sofa
+    Two tops go (dps and dogs), so the board and the films are rendered again.
+    Open: what tops the dps pile now, and what fills the dogs pile's place.
