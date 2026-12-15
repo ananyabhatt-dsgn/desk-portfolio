@@ -1,4 +1,5 @@
 title: BRU coffee rebranding
+tag: Packaging redesign
 accent: #2E5F32
 lede: A rebrand of BRU, a pioneer of instant coffee in India, that keeps its green and its bold wordmark but clears the clutter from the pack.
 meta: Class assignment, first semester, M.Des Interaction Design · Solo, a few weeks

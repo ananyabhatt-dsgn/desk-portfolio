@@ -1,4 +1,5 @@
 title: Pikl pick
+tag: Kitchen product design
 accent: #8F4420
 lede: A sieve-spoon for Indian pickle jars that scoops, strains and spears, so you can take only the pickle, only the oil, or a mix.
 meta: Design Thinking final assignment, M.Des Interaction Design · Solo

@@ -231,14 +231,17 @@
   list-style: none;
 }
 
-/* One index row: 44px tall, sitting on its rule */
+/* One index entry: two 44px rows on the rules, the title on the first and what kind of
+   project it is on the second (15 Dec) */
 .indexItem {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: calc(34 * var(--u)) 1fr;
+  grid-template-rows: repeat(2, calc(44 * var(--u)));
   align-items: center;
+  justify-items: start;
   width: 100%;
-  height: calc(44 * var(--u));
-  padding: calc(6 * var(--u)) 0 0;
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
@@ -246,6 +249,12 @@
   font-size: calc(18 * var(--u));
   text-align: left;
   cursor: pointer;
+}
+.indexItem > * {
+  padding-top: calc(6 * var(--u));
+}
+.indexItem > .tick {
+  padding-top: 0;
 }
 .indexItem:focus-visible {
   outline: none; /* no focus ring: the highlighter stroke shows focus */
@@ -255,7 +264,7 @@
 .tick {
   position: absolute;
   left: calc(-26 * var(--u));
-  top: 50%;
+  top: calc(25 * var(--u)); /* the middle of the title's row */
   width: calc(18 * var(--u));
   height: calc(18 * var(--u));
   translate: 0 -40%;
@@ -271,13 +280,22 @@
 }
 
 .num {
-  flex: none;
-  width: calc(34 * var(--u));
+  grid-column: 1;
+  grid-row: 1;
   font-size: calc(13 * var(--u));
 }
 
 .titleWrap {
   position: relative;
+  grid-column: 2;
+  grid-row: 1;
+}
+/* What kind of project it is: smaller and quieter, on the rule under the title */
+.tag {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: calc(14 * var(--u));
+  opacity: 0.72;
 }
 .titleText {
   position: relative;

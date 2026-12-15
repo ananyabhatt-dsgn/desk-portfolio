@@ -362,6 +362,8 @@ function LeftPanel({
                       </svg>
                       <span className={styles.titleText}>{title}</span>
                     </span>
+                    {/* What kind of project it is, on the next rule (15 Dec) */}
+                    {content.kind === "index" && content.tags[k] && <span className={styles.tag}>{content.tags[k]}</span>}
                   </button>
                 </li>
               ))}

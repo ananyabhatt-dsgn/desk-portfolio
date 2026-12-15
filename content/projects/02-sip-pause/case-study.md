@@ -1,4 +1,5 @@
 title: SIP pause
+tag: Investing app feature, designed for Groww
 accent: #006B52
 lede: Pause before you pause: a small change inside Groww that helps young investors decide calmly when the market first falls.
 meta: Group project, Systems design, M.Des Interaction Design, DTU · Team of 4 · November 2026

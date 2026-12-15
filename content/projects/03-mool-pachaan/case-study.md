@@ -1,4 +1,5 @@
 title: Mool Pachaan
+tag: Visual identity system for Uttarakhand
 accent: #A8361C
 lede: A research-led case for giving Uttarakhand a design language of its own, so young Pahadis can see their heritage in the places they live.
 meta: Self-initiated project, M.Des Interaction Design · Solo, over 2 months · Concept, 2026

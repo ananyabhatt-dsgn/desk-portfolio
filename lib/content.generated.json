@@ -3,6 +3,7 @@
   {
    "slug": "ims",
    "title": "ims, insurance made simple",
+   "tag": "Mobile app that explains your health insurance",
    "accent": "#1D3BC9",
    "lede": "A guide that explains your own health policy at the moments you can still act on it.",
    "meta": "Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026",
@@ -379,6 +380,7 @@
   {
    "slug": "sip-pause",
    "title": "SIP pause",
+   "tag": "Investing app feature, designed for Groww",
    "accent": "#006B52",
    "lede": "Pause before you pause: a small change inside Groww that helps young investors decide calmly when the market first falls.",
    "meta": "Group project, Systems design, M.Des Interaction Design, DTU · Team of 4 · November 2026",
@@ -679,6 +681,7 @@
   {
    "slug": "mool-pachaan",
    "title": "Mool Pachaan",
+   "tag": "Visual identity system for Uttarakhand",
    "accent": "#A8361C",
    "lede": "A research-led case for giving Uttarakhand a design language of its own, so young Pahadis can see their heritage in the places they live.",
    "meta": "Self-initiated project, M.Des Interaction Design · Solo, over 2 months · Concept, 2026",
@@ -1114,6 +1117,7 @@
   {
    "slug": "brew",
    "title": "BRU coffee rebranding",
+   "tag": "Packaging redesign",
    "accent": "#2E5F32",
    "lede": "A rebrand of BRU, a pioneer of instant coffee in India, that keeps its green and its bold wordmark but clears the clutter from the pack.",
    "meta": "Class assignment, first semester, M.Des Interaction Design · Solo, a few weeks",
@@ -1285,6 +1289,7 @@
   {
    "slug": "pickle-picker",
    "title": "Pikl pick",
+   "tag": "Kitchen product design",
    "accent": "#8F4420",
    "lede": "A sieve-spoon for Indian pickle jars that scoops, strains and spears, so you can take only the pickle, only the oil, or a mix.",
    "meta": "Design Thinking final assignment, M.Des Interaction Design · Solo",

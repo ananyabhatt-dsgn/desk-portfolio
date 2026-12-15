@@ -166,13 +166,23 @@
   text-align: left;
   cursor: pointer;
 }
+/* Title, then what kind of project it is in smaller type (15 Dec) */
+.listText {
+  display: flex;
+  flex-direction: column;
+  padding: calc(6 * var(--u)) 0;
+}
+.listTag {
+  font-size: calc(13 * var(--u));
+  opacity: 0.72;
+}
 li:last-child .listItem {
   border-bottom: 0;
 }
 .listItem:focus-visible {
   outline: none; /* no focus rings: the highlighter shows focus */
 }
-.listItem:focus-visible span:last-child {
+.listItem:focus-visible .listText > span:first-child {
   background: var(--hl);
   mix-blend-mode: multiply;
 }

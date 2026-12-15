@@ -96,7 +96,7 @@ export default function MobileFolder({
             <Settings className={styles.barSettings} />
           </header>
 
-          {items && <IndexPicker items={items} active={active} onPick={pick} numbered={content.kind === "index"} folder={folder.name} />}
+          {items && <IndexPicker items={items} tags={content.kind === "index" ? content.tags : []} active={active} onPick={pick} numbered={content.kind === "index"} folder={folder.name} />}
 
           <div ref={scroller} className={styles.scroller}>
             <article className={styles.page} key={active}>
@@ -127,6 +127,7 @@ export default function MobileFolder({
 // ruled paper
 function IndexPicker({
   items,
+  tags,
   active,
   onPick,
   numbered,
@@ -134,6 +135,7 @@ function IndexPicker({
 }: {
   folder: string;
   items: string[];
+  tags: string[];
   active: number;
   onPick: (k: number) => void;
   numbered: boolean;
@@ -171,7 +173,10 @@ function IndexPicker({
                 }}
               >
                 {numbered && <span className={styles.num}>{two(k)}</span>}
-                <span className={k === active ? styles.mark : undefined}>{title}</span>
+                <span className={styles.listText}>
+                  <span className={k === active ? styles.mark : undefined}>{title}</span>
+                  {tags[k] && <span className={styles.listTag}>{tags[k]}</span>}
+                </span>
               </button>
             </li>
           ))}

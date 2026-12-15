@@ -23,11 +23,12 @@ export type CaseStudy = {
   role?: string;
   outcome?: string;
   deck?: { src: string; size: string }; // the full original deck as a PDF (9 Dec)
+  tag?: string; // a short phrase under the title in the index: what kind of project it is (15 Dec)
   blocks: CaseStudyBlock[];
 };
 
 export type FolderContent =
-  | { kind: "index"; highlight: string; items: string[]; pages: CaseStudy[]; pageLabel: string; note?: string }
+  | { kind: "index"; highlight: string; items: string[]; tags: string[]; pages: CaseStudy[]; pageLabel: string; note?: string }
   | { kind: "resume"; highlight: string }; // also holds the contact details (1 Dec)
 
 const PAGES = CONTENT as { projects: CaseStudy[]; halfBaked: CaseStudy[] };
@@ -36,6 +37,7 @@ const index = (pages: CaseStudy[], highlight: string, pageLabel: string, note?: 
   highlight,
   pages,
   items: pages.map((p) => p.title),
+  tags: pages.map((p) => p.tag ?? ""),
   pageLabel,
   note,
 });

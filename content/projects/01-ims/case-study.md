@@ -1,4 +1,5 @@
 title: ims, insurance made simple
+tag: Mobile app that explains your health insurance
 accent: #1D3BC9
 lede: A guide that explains your own health policy at the moments you can still act on it.
 meta: Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026
