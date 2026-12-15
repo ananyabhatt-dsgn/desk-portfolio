@@ -51,7 +51,7 @@ export default function IdCardSpread({ closing, onClose }: { closing: boolean; o
         className={styles.hang}
         role="dialog"
         aria-modal="true"
-        aria-label="ID card: Ananya Bhatt, No Idea Creative Club. Nationality Indian; expertise Interaction and Digital Product Design"
+        aria-label="ID card: Ananya Bhatt, No Idea Creative Club. Nationality Indian; expertise Interaction and Digital Product Design; open to digital product and interaction design roles"
         tabIndex={-1}
       >
         <IdBadge flipped={flipped} kick={kick} onFlip={flip} />

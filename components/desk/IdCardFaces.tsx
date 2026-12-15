@@ -7,8 +7,8 @@ import styles from "./IdCardFaces.module.css";
 // The membership ID card's two faces (settled 8 Nov, Ananya's design: idea 1 of her three
 // sketches). A portrait card, 216 × 342 card units (ID-1 turned upright), printed and
 // written in the ID card blue with capital labels (the card's own exception to the
-// palette and the no-uppercase rule). Front: club name, Name, Nationality, Expertise, a
-// field still TBD, photo and signature. Back: Skills and Software (from her resume, 15 Nov)
+// palette and the no-uppercase rule). Front: club name, Name, Nationality, Expertise, Open to
+// (15 Dec), photo and signature. Back: Skills and Software (from her resume, 15 Nov)
 // and Contact.
 // Both are drawn to fill their box; pass x, y, width, height to place one inside another
 // SVG. The contact rows are HTML laid over the back (ContactRows), in card units --cu.
@@ -83,7 +83,7 @@ export function IdCardFront(box: Box) {
       <Field x={14} y={166} w={100} label="NATIONALITY" lines={["Indian"]} size={15} />
       <Field x={14} y={204} w={100} label="EXPERTISE" lines={["Interaction &", "Digital Product", "Design"]} size={13} />
 
-      <Field x={14} y={298} w={88} label="TBD" lines={["TBD"]} size={13} />
+      <Field x={14} y={268} w={98} label="OPEN TO" lines={["Digital product/", "interaction", "design roles"]} size={13} />
 
       <text x={120} y={274} fontSize={9} style={LABEL}>
         SIGN
