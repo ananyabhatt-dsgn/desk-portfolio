@@ -553,10 +553,12 @@
   height: 100%;
   max-width: none;
 }
-/* An object being touched shows through its hole: hovered, focused, peeking or playing. The
-   folder stack and the ID card are close enough that a peeking folder or the card's sliding
-   back reaches into the other's patch, so those two open together */
-.desk:has([data-edit="folders"]:hover, [data-edit="folders"]:focus-within, [data-peek="true"], [data-moved="true"], [data-edit="idcard"]:hover, [data-edit="idcard"]:focus-within) :is([data-rest="folders"], [data-rest="idcard"]),
+/* An object shows through its hole only while it changes: a folder peeking (not a pointer
+   merely passing over the stack), the ID card showing its back, the iPod lit or playing, the
+   sketchbook lifting. Each hole is that object's own shape (scripts/rest-footprints.mjs), so
+   nothing else on the desk changes (16 Dec, Ananya) */
+.desk:has([data-peek="true"], [data-moved="true"], [data-edit="folders"]:focus-within) [data-rest="folders"],
+.desk:has([data-edit="idcard"]:hover, [data-edit="idcard"]:focus-within) [data-rest="idcard"],
 .desk:has([data-edit="ipod"]:hover, [data-edit="ipod"]:focus-within, [data-playing="true"]) [data-rest="ipod"],
 .desk:has([data-edit="sketchbook"]:hover, [data-edit="sketchbook"]:focus-within) [data-rest="sketchbook"] {
   opacity: 0;
