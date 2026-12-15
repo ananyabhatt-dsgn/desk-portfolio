@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { BOARD, BOARD_ITEMS, BOARD_LAMP_SHADE, BOARD_LAMP_SHADE_PHONE, boardClusters, pinPosition, sizeOf } from "@/lib/board-layout";
+import { BOARD, BOARD_LAMP_SHADE, BOARD_LAMP_SHADE_PHONE, BOARD_PLACES, boardClusters, boardItems, pinPosition, sizeOf, stageTitles, type BoardItem } from "@/lib/board-layout";
 import { BOARD_LAMP_SHAPE, BOARD_LAMP_SHAPE_PHONE } from "@/lib/board-lamp-shape";
 import { switchTheme, useTheme } from "@/lib/useTheme";
 import { isPhone, usePhone } from "@/lib/viewport";
@@ -10,6 +10,7 @@ import DeskObject from "../desk/DeskObject";
 import PillButton from "../desk/PillButton";
 import { Settings } from "../desk/ViewControls";
 import deskStyles from "../desk/DeskScene.module.css";
+import BoardEditor from "./BoardEditor";
 import { BoardPiece } from "./BoardPieces";
 import ClusterZoom, { CLUSTER_CLOSE_MS } from "./ClusterZoom";
 import styles from "./BoardScene.module.css";
@@ -31,7 +32,13 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   const world = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const phone = usePhone();
-  const clusters = useMemo(() => boardClusters(), []);
+  // The board editor (?edit=1, 15 Dec): Ananya drags the pieces and titles into place
+  const [editing, setEditing] = useState(false);
+  useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
+  const [places, setPlaces] = useState(BOARD_PLACES);
+  const items = useMemo(() => boardItems(places), [places]);
+  const titles = useMemo(() => stageTitles(places), [places]);
+  const clusters = useMemo(() => boardClusters(items), [items]);
   const [zoom, setZoom] = useState<{ i: number; closing: boolean } | null>(null);
   const zoomTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(zoomTimer.current), []);
@@ -94,6 +101,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
     const can =
       active &&
       !zooming &&
+      !editing &&
       window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const target = { x: 0, y: 0 };
@@ -130,7 +138,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [active, zooming]);
+  }, [active, zooming, editing]);
 
   // Esc or (on desktop) a scroll down goes back to the desk
   useEffect(() => {
@@ -139,7 +147,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
     let total = 0;
     let reset: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (e: WheelEvent) => {
-      if (isPhone() || zooming) return; // on the phone scrolling pans the board
+      if (isPhone() || zooming || editing) return; // on the phone scrolling pans the board
       total += e.deltaY;
       clearTimeout(reset);
       reset = setTimeout(() => (total = 0), 250);
@@ -152,7 +160,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("wheel", onWheel);
     };
-  }, [active, onBack, zooming, closeZoom]);
+  }, [active, onBack, zooming, closeZoom, editing]);
 
   const { board, deskStrip } = BOARD;
   // the room's board view: the phone has its own, rendered from where its film ends
@@ -247,10 +255,27 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
             aria-hidden="true"
           />
 
-          {/* Stage titles (STAGE_TITLES) stay blank: nothing is drawn until Ananya writes them */}
+          {/* Stage titles: chalk in Ananya's handwriting (content/board/board.md). A title still
+              TBD draws nothing, except a faint space in the board editor so it can be placed */}
+          {titles.map((t) =>
+            t.text || editing ? (
+              <p
+                key={t.id}
+                className={`${styles.stageTitle} ${t.text ? "" : styles.blankTitle}`}
+                data-stage-title={t.id}
+                style={{ left: `calc(var(--ox, 0px) + ${t.x} * var(--u))`, top: `calc(${t.y} * var(--u))`, rotate: `${t.rotation}deg` }}
+                aria-hidden={!t.text || undefined}
+              >
+                {t.text || "stage title"}
+              </p>
+            ) : null,
+          )}
 
           {/* Groups in thread order; each lifts as one on hover and zooms on click. Only
               the first piece's button is in the tab order, so a group is one stop. */}
+          {/* All the pieces share one layer of the board (under the light laid over them), so
+              however many there are and whatever their stacking order, they stay lit */}
+          <div className={styles.pieces}>
           {clusters.map((cluster, c) => (
             <div key={cluster.id} className={styles.cluster} data-zoomed={zoom?.i === c}>
               {cluster.items.map((item, k) => {
@@ -262,11 +287,12 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
                     elevation="soft"
                     className={`${styles.clusterItem} ${warm ? deskStyles.rendered : ""}`}
                     control={
-                      !phone && (
+                      !phone &&
+                      !editing && (
                         <button
                           type="button"
                           className={deskStyles.hit}
-                          aria-label={k === 0 ? `Zoom in on group ${c + 1} of ${clusters.length}` : undefined}
+                          aria-label={k === 0 ? `Zoom in on ${titles.find((t) => t.id === cluster.id)?.text || `group ${c + 1} of ${clusters.length}`}` : undefined}
                           aria-hidden={k > 0 || undefined}
                           tabIndex={k === 0 ? 0 : -1}
                           data-tooltip="Zoom in"
@@ -283,6 +309,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
               })}
             </div>
           ))}
+          </div>
 
           {/* the light falling on the pinned cards, laid over them */}
           {warm && (
@@ -292,7 +319,9 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
             </>
           )}
 
-          <ThreadAndPins />
+          <ThreadAndPins items={items} />
+
+          {editing && active && !phone && <BoardEditor items={items} titles={titles} places={places} onChange={setPlaces} place={place} />}
 
           <BoardLamp warm={warm} night={night} phone={phone} />
           <svg width="0" height="0" className={styles.defs} aria-hidden="true">
@@ -322,8 +351,8 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
 
 // Black map pins on top of the cards. The red thread that ran pin to pin was dropped
 // (9 Dec, Ananya)
-function ThreadAndPins() {
-  const pins = BOARD_ITEMS.filter((i) => i.pin).map(pinPosition);
+function ThreadAndPins({ items }: { items: BoardItem[] }) {
+  const pins = items.filter((i) => i.pin).map(pinPosition);
   return (
     <svg className={styles.thread} viewBox="0 0 1280 800" aria-hidden="true">
       {pins.map((p, k) => (

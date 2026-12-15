@@ -19,6 +19,7 @@
 //   ![Caption](one.png two.png three.png)     phone screens side by side
 //   Export pictures from Figma at 2x (slides) or 3x (phone screens) so they stay sharp when zoomed.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 
 const root = new URL("../", import.meta.url).pathname;
@@ -89,6 +90,100 @@ for (const [folder, key] of Object.entries(SECTIONS)) {
     }
     out[key].push(page);
   }
+}
+
+// The notice board (15 Dec): content/board/board.md holds the stages and the pieces pinned on
+// each, in Ananya's words; content/board/photos holds the photos. Places are kept in the one
+// layout file (lib/layout.json, board section) under the same ids; a piece or title that has
+// no place yet is given a starting one there, next to its stage's title, to be arranged with
+// the board editor. See board.md's own notes for how it reads.
+const BOARD_KINDS = { polaroid: "polaroid", note: "index", sticky: "sticky", a6: "a6" };
+async function boardPhoto(file) {
+  const dir = `${root}content/board/photos`;
+  let src = `${dir}/${file}`;
+  if (!existsSync(src)) throw new Error(`board.md names a photo that isn't in content/board/photos: ${file}`);
+  const name = file.replace(/\.(png|jpe?g|heic)$/i, ".webp");
+  const dest = `${root}public/content/board/${name}`;
+  if (existsSync(dest) && statSync(dest).mtimeMs >= statSync(src).mtimeMs) return `/content/board/${name}`;
+  // Photos straight from an iPhone (HEIC): turned into a JPEG first by the Mac's own sips
+  if (/\.heic$/i.test(file)) {
+    const tmp = `${root}.next/board-${file.replace(/\.heic$/i, ".jpg")}`;
+    mkdirSync(`${root}.next`, { recursive: true });
+    execFileSync("sips", ["-s", "format", "jpeg", src, "--out", tmp], { stdio: "ignore" });
+    src = tmp;
+  }
+  // Big enough to stay sharp in the group zoom (up to 2.4x) on a sharp screen
+  await sharp(src).rotate().resize({ width: 900, height: 900, fit: "inside", withoutEnlargement: true }).webp({ quality: 84 }).toFile(dest);
+  return `/content/board/${name}`;
+}
+const boardFile = `${root}content/board/board.md`;
+if (existsSync(boardFile)) {
+  mkdirSync(`${root}public/content/board`, { recursive: true });
+  const body = readFileSync(boardFile, "utf8").split(/^---$/m).slice(1).join("---");
+  const board = { stages: [], pieces: [] };
+  const seen = new Set();
+  for (const raw of body.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const stage = line.match(/^##\s*(\w+):\s*(.*)$/);
+    if (stage) {
+      board.stages.push({ id: stage[1], title: /^tbd$/i.test(stage[2].trim()) ? "" : stage[2].trim() });
+      continue;
+    }
+    const m = line.match(/^(polaroid|note|sticky|a6)\s+(\w+):\s*(.*)$/);
+    if (!m) throw new Error(`board.md: can't read this line: ${line}`);
+    const [, kind, id, rest] = m;
+    if (seen.has(id)) throw new Error(`board.md: the id ${id} is used twice`);
+    seen.add(id);
+    if (!board.stages.length) throw new Error(`board.md: ${id} comes before any stage (## t1: Title)`);
+    const piece = { id, kind: BOARD_KINDS[kind], stage: board.stages.at(-1).id };
+    if (kind === "polaroid" || kind === "a6") {
+      const [photo, words = ""] = rest.includes("|") ? rest.split("|").map((s) => s.trim()) : [/\.\w{3,4}$/.test(rest) ? rest : "", /\.\w{3,4}$/.test(rest) ? "" : rest];
+      if (photo) piece.photo = await boardPhoto(photo);
+      piece.text = words;
+    } else piece.text = rest.trim();
+    board.pieces.push(piece);
+  }
+  out.board = board;
+
+  // Starting places for anything new, written into the one layout file
+  const layoutFile = `${root}lib/layout.json`;
+  const layout = JSON.parse(readFileSync(layoutFile, "utf8"));
+  layout.board ??= { titles: {}, pieces: {} };
+  const { titles, pieces } = layout.board;
+  const tilt = (id) => ([...id].reduce((a, c) => a + c.charCodeAt(0), 0) % 9) - 4; // -4 to 4, the same every time
+  let added = 0;
+  for (const s of board.stages) {
+    if (titles[s.id]) continue;
+    const right = Math.max(-200, ...Object.values(titles).map((t) => t.x));
+    titles[s.id] = { x: right + 260 > 980 ? 116 : right + 260, y: right + 260 > 980 ? 440 : 178, rotation: tilt(s.id) > 0 ? -2 : -3 };
+    added++;
+  }
+  for (const s of board.stages) {
+    const t = titles[s.id];
+    board.pieces
+      .filter((p) => p.stage === s.id && !pieces[p.id])
+      .forEach((p, k) => {
+        const n = board.pieces.filter((q) => q.stage === s.id && pieces[q.id]).length + k;
+        // in rows to the right of the title, inside the board's cloth and clear of the lamp
+        // (x 78 to 1010, y 68 to 719); when the board is full they stack a little offset
+        const x0 = Math.min(t.x + 15, 1010 - 144);
+        const cols = Math.max(1, Math.floor((1010 - 144 - x0) / 165) + 1);
+        const rows = Math.max(1, Math.floor((719 - 175 - (t.y + 45)) / 200) + 1);
+        const slot = n % (cols * rows);
+        const round = Math.floor(n / (cols * rows));
+        pieces[p.id] = {
+          x: x0 + (slot % cols) * 165 + round * 22,
+          y: Math.min(t.y + 45, 719 - 175) + Math.floor(slot / cols) * 200 + round * 22,
+          rotation: tilt(p.id),
+          layer: 3 + (n % 2) + round,
+        };
+        added++;
+      });
+  }
+  if (added) writeFileSync(layoutFile, JSON.stringify(layout, null, 2) + "\n");
+  const gone = Object.keys(pieces).filter((id) => !seen.has(id));
+  console.log(`board: ${board.stages.length} stages, ${board.pieces.length} pieces${added ? `, ${added} given a starting place` : ""}${gone.length ? ` (places kept for removed pieces: ${gone.join(", ")})` : ""}`);
 }
 
 writeFileSync(`${root}lib/content.generated.json`, JSON.stringify(out, null, 1) + "\n");

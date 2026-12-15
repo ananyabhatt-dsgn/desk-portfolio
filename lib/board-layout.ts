@@ -2,11 +2,15 @@
 // 1280 × 800 frame at 13.11 px/cm. x, y = top-left corner before rotation; rotation is
 // around the centre, positive = clockwise; layer = stacking order.
 //
-// The items are reusable pieces (master doc, Notice board scene). To add one, copy a line
-// and change its place, turn and words. Any item can carry a pin; the red thread runs
-// through every pinned item from left to right, recalculated from the pins.
-// Clusters: items that share a `cluster` name are one group, which lifts and zooms as one
-// (one item of it carries the pin). An item without a cluster name is a group of its own.
+// Since 15 Dec the pieces come from two places, joined here by id:
+//   content/board/board.md   the stages and what is pinned on each, in Ananya's words, with
+//                            photos in content/board/photos (read by scripts/build-content.mjs)
+//   lib/layout.json, board   where each stage title and piece sits (the one layout file),
+//                            arranged with the board editor (?edit=1 on the board)
+// Each stage is one cluster: its pieces lift and zoom as one group.
+
+import CONTENT from "./content.generated.json";
+import LAYOUT from "./layout.json";
 
 export type BoardItem = {
   id: string;
@@ -15,9 +19,9 @@ export type BoardItem = {
   rotation: number; // keep within ±5°
   layer: number;
   pin?: boolean;
-  cluster?: string; // items with the same name form one group
+  cluster?: string; // items with the same name form one group (since 15 Dec: the stage)
 } & (
-  | { kind: "polaroid"; caption: string; photo?: string } // photo: a file in public/, e.g. "/board/me.jpg"
+  | { kind: "polaroid"; caption: string; photo?: string } // photo: a file in public/, e.g. "/content/board/me.webp"
   | { kind: "sticky"; text: string }
   | { kind: "sheet"; size: "index" | "a6"; text?: string; image?: string }
 );
@@ -33,23 +37,44 @@ export const PIECE_SIZE = {
 export const sizeOf = (item: BoardItem) =>
   item.kind === "sheet" ? PIECE_SIZE[item.size] : PIECE_SIZE[item.kind];
 
-// Starting arrangement from the layout data. Words are placeholders until Ananya writes them.
-export const BOARD_ITEMS: BoardItem[] = [
-  { id: "pol1", kind: "polaroid", caption: "caption TBD", x: 131, y: 217, rotation: -4, layer: 3, pin: true },
-  { id: "note1", kind: "sheet", size: "index", text: "note TBD", x: 179, y: 514, rotation: 3, layer: 3, pin: true },
-  { id: "pol2", kind: "polaroid", caption: "caption TBD", x: 385, y: 280, rotation: 3, layer: 3, pin: true },
-  { id: "pol3", kind: "polaroid", caption: "caption TBD", x: 577, y: 461, rotation: -5, layer: 4, pin: true },
-  { id: "note2", kind: "sheet", size: "index", text: "note TBD", x: 804, y: 242, rotation: -3, layer: 3, pin: true },
-  { id: "pol4", kind: "polaroid", caption: "caption TBD", x: 940, y: 503, rotation: 4, layer: 3, pin: true },
-];
+export type PiecePlace = { x: number; y: number; rotation: number; layer: number };
+export type TitlePlace = { x: number; y: number; rotation: number };
+export type BoardPlaces = { titles: Record<string, TitlePlace>; pieces: Record<string, PiecePlace> };
 
-// Stage titles: where Ananya's handwritten titles will go (never thematic titles). Blank,
-// so nothing is drawn yet.
-export const STAGE_TITLES = [
-  { id: "t1", x: 116, y: 178, rotation: -3 },
-  { id: "t2", x: 572, y: 417, rotation: -2 },
-  { id: "t3", x: 796, y: 199, rotation: -2 },
-];
+type Piece = { id: string; kind: "polaroid" | "index" | "sticky" | "a6"; stage: string; text: string; photo?: string };
+const BOARD_CONTENT = (CONTENT as unknown as { board?: { stages: { id: string; title: string }[]; pieces: Piece[] } }).board ?? {
+  stages: [],
+  pieces: [],
+};
+export const BOARD_PLACES: BoardPlaces = {
+  titles: LAYOUT.board?.titles ?? {},
+  pieces: LAYOUT.board?.pieces ?? {},
+};
+
+// The pieces at their places (a piece without one is left out until the content build gives
+// it a starting place). Sticky notes stick without a pin; everything else carries one.
+export function boardItems(places: BoardPlaces = BOARD_PLACES): BoardItem[] {
+  return BOARD_CONTENT.pieces.flatMap((p): BoardItem[] => {
+    const at = places.pieces[p.id];
+    if (!at) return [];
+    const base = { id: p.id, ...at, cluster: p.stage, pin: p.kind !== "sticky" };
+    if (p.kind === "polaroid") return [{ ...base, kind: "polaroid", caption: p.text, photo: p.photo }];
+    if (p.kind === "sticky") return [{ ...base, kind: "sticky", text: p.text }];
+    return [{ ...base, kind: "sheet", size: p.kind, text: p.text || undefined, image: p.photo }];
+  });
+}
+export const BOARD_ITEMS = boardItems();
+
+// Stage titles: chalk in Ananya's handwriting, naming a life stage (a place or a time, never a
+// theme). A stage whose title is still TBD draws nothing.
+export type StageTitle = TitlePlace & { id: string; text: string };
+export function stageTitles(places: BoardPlaces = BOARD_PLACES): StageTitle[] {
+  return BOARD_CONTENT.stages.flatMap((s) => {
+    const at = places.titles[s.id];
+    return at ? [{ id: s.id, text: s.title, ...at }] : [];
+  });
+}
+export const STAGE_TITLES = stageTitles();
 
 export const BOARD = {
   // About 88 × 57 cm since 4 Dec: inside the screen with wall to its left, its right edge
@@ -85,7 +110,7 @@ export function pinPosition(item: BoardItem) {
 // around them on the board (rotation included)
 export type Cluster = { id: string; items: BoardItem[]; box: { x: number; y: number; w: number; h: number } };
 
-export function boardClusters(items = BOARD_ITEMS): Cluster[] {
+export function boardClusters(items: BoardItem[] = BOARD_ITEMS): Cluster[] {
   const groups = new Map<string, BoardItem[]>();
   for (const item of items) {
     const id = item.cluster ?? item.id;

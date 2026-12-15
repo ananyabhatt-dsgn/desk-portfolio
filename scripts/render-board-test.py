@@ -220,15 +220,18 @@ def desk_y_at(depth_px):
 
 
 # ---------- the cards and pins: they cast shadows; the site draws the cards themselves ----------
-board_ts = (ROOT / "lib" / "board-layout.ts").read_text()
+# Since 15 Dec the pieces are in content/board/board.md (built into lib/content.generated.json)
+# and their places in the one layout file, lib/layout.json (board section), joined by id
 SIZES = {"polaroid": (144, 175), "sticky": (125, 125), "index": (208, 125), "a6": (172, 243)}
+_content = json.loads((ROOT / "lib" / "content.generated.json").read_text()).get("board", {"pieces": []})
+_places = json.loads((ROOT / "lib" / "layout.json").read_text()).get("board", {}).get("pieces", {})
 items = []
-for m in re.finditer(r"\{ id: \"(\w+)\", kind: \"(\w+)\",(.*?)\}", board_ts):
-    _id, kind, rest = m.groups()
-    get = lambda k: float(re.search(k + r": (-?[\d.]+)", rest).group(1))
-    size = re.search(r'size: "(\w+)"', rest)
-    w, h = SIZES[size.group(1) if size else kind]
-    items.append({"id": _id, "x": get("x"), "y": get("y"), "r": get("rotation"), "w": w, "h": h, "pin": "pin: true" in rest})
+for _p in _content["pieces"]:
+    at = _places.get(_p["id"])
+    if not at:
+        continue
+    w, h = SIZES[_p["kind"]]
+    items.append({"id": _p["id"], "x": at["x"], "y": at["y"], "r": at["rotation"], "w": w, "h": h, "pin": _p["kind"] != "sticky"})
 card_white = material("card-white", (0.92, 0.92, 0.92), rough=0.85)
 cards, pins = [], []
 pin_mat = material("pin", srgb("#1b1917"), rough=0.25, coat=0.6)

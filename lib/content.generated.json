@@ -1383,5 +1383,59 @@
     }
    ]
   }
- ]
+ ],
+ "board": {
+  "stages": [
+   {
+    "id": "t1",
+    "title": ""
+   },
+   {
+    "id": "t2",
+    "title": ""
+   },
+   {
+    "id": "t3",
+    "title": ""
+   }
+  ],
+  "pieces": [
+   {
+    "id": "pol1",
+    "kind": "polaroid",
+    "stage": "t1",
+    "text": "caption TBD"
+   },
+   {
+    "id": "note1",
+    "kind": "index",
+    "stage": "t1",
+    "text": "note TBD"
+   },
+   {
+    "id": "pol2",
+    "kind": "polaroid",
+    "stage": "t1",
+    "text": "caption TBD"
+   },
+   {
+    "id": "pol3",
+    "kind": "polaroid",
+    "stage": "t2",
+    "text": "caption TBD"
+   },
+   {
+    "id": "note2",
+    "kind": "index",
+    "stage": "t3",
+    "text": "note TBD"
+   },
+   {
+    "id": "pol4",
+    "kind": "polaroid",
+    "stage": "t3",
+    "text": "caption TBD"
+   }
+  ]
+ }
 }

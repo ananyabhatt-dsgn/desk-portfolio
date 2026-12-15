@@ -109,7 +109,7 @@ Each component exists because it has a job. Behaviour below is decided; visual s
 | Component | What it does |
 | --- | --- |
 | Board (`nb2`) | Framed green board, 90 × 57 cm, covering most of the cubicle wall in front of the desk |
-| Stage titles (`t1`, `t2`, `t3`) | Chalk titles in Ananya's handwriting, each naming a life stage (a place or a time). Blank chalk spaces in the prototype until she writes them. Never thematic titles |
+| Stage titles (`t1`, `t2`, `t3`, ...) | Chalk titles in Ananya's handwriting (La Belle Aurore, 34px, paper-coloured chalk), each naming a life stage (a place or a time). One per stage, from content/board/board.md; a stage still TBD draws nothing. Never thematic titles. Each stage is one cluster (15 Dec) |
 | Polaroid (reusable) | 144 × 175px (8.8 × 10.7 cm at 1.25×). Frame paper-bright #FBF8F2, square image 129 × 129px with an 8px border at top and sides, handwritten caption (16px) in the deep bottom border. Takes any photo: work, paintings, Ananya herself. Duplicate freely |
 | Sticky note (reusable) | 125 × 125px (7.6 cm square at 1.25×). Fill #F7E9A0, dark theme #D9CB86. Handwriting 18px, up to about 20 words. Sticks without a pin |
 | Plain sheet (reusable) | Paper #F7F0E4 in two sizes: index card 208 × 125px (as `note1`, `note2`) and A6 sheet 172 × 243px. Holds handwriting or a printed image (a painting, a sketch) |
@@ -387,6 +387,7 @@ What changed along the way, so no tool brings back an idea that was already reje
 | Added | Guardrail colour list | 1 Nov. Desk highlighters, cubicle wall and sticky note colours added to guardrails Do 3 |
 | Dropped | Mat corner label ("Ananya Bhatt, self-healing designer") | 1 Nov. Left out by Ananya; the mat carries only grid, ruler and angle lines |
 | Kept | First screen with no written guidance | 15 Dec (Ananya, after a design review with the taste skill). The review suggested a visible title, a one-time "open a folder" hint and a word on the About me arrow. Kept as is: the name stamp is the title (a hidden h1 serves screen readers), written instructions were dropped 29 Oct, and the arrow-only About me with its first-visit cue stands (16 Nov). The cost is that some visitors may miss the notice board, never the work. Don't raise these again; a 5-second test with real people would be the reason to revisit |
+| Changed | Notice board filled from a folder, arranged by hand | 15 Dec (Ananya: "i need to upload pictures, make titles for each"; "i will need more than 4 polaroid"). The words and photos live in content/board/board.md and content/board/photos (any number of pieces), turned into the site by the content build like the case studies. Each stage (a place or a time, chalk title in her handwriting) is one cluster: its pieces lift and zoom as one group. Places live in the one layout file, lib/layout.json, board section; a new piece starts next to its stage's title and Ananya arranges the board with the board editor (?edit=1, "Look up at the board", drag, tilt within 5°, bring to front, Save). The rendered shadows under the cards follow after the board is rendered again (scripts/render-board-test.py now reads the same two files). Sticky notes carry no pin, everything else one |
 
 ## Visual design system
 

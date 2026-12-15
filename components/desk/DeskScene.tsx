@@ -384,7 +384,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         ))}
       {sb && <OpenSketchbook from={sb} closing={sbClosing} onClose={() => setSbClosing(true)} onClosed={sbClosed} />}
       {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
-      {editing && <LayoutEditor />}
+      {editing && active && <LayoutEditor onBoard={onAboutMe} />}
     </main>
   );
 }

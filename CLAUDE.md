@@ -40,6 +40,8 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 
 ## Open items: use placeholders marked TBD
 
+Notice board (15 Dec): words and photos in `content/board/board.md` and `content/board/photos`, places in `lib/layout.json` (board section), arranged by Ananya with the board editor (?edit=1, then "Look up at the board"). Write her stages, captions and notes into board.md from what she says; she never edits it. Moving pieces leaves the rendered card shadows behind until the board is rendered again.
+
 The ID card's fourth front field, case study and Explorations pages, notice board photos (including hobbies, since Side ventures was dropped 16 Nov), notes and stage titles (blank chalk spaces). Content comes last: the basic site gets published first (15 Nov).
 
 Settled 1 Nov: folder names Projects, Resume, Explorations are final (Half baked renamed Explorations 9 Dec, with the line "Ideas outside my main field, made for fun." and pages labelled "Exploration 01"; Side ventures dropped 16 Nov, hobbies go on the notice board; Contact folded into Resume 1 Dec). Resume left panel: "Download PDF", then the contact note and links (1 Dec). Pill labels stay lowercase ("about me", "back to my desk"). Mat is 60 × 45 cm (1164 × 873px).

@@ -1,0 +1,19 @@
+/* The board editor (?edit=1 on the board): a working tool over the board, not part of the
+   site. Shares its look with the desk's layout editor (LayoutEditor.module.css). */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 60; /* above the pieces, pins and lamp */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* The boxes live in the board's coordinates, so they are placed like the pieces */
+.layer .box {
+  position: absolute;
+}
+.order {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+}

@@ -67,7 +67,7 @@ type Box = {
   layer: number;
 };
 
-export default function LayoutEditor() {
+export default function LayoutEditor({ onBoard }: { onBoard?: () => void }) {
   const [layout, setLayout] = useState<Layout>("desk");
   const [edits, setEdits] = useState<Edits>({ desk: {}, phone: {} });
   const [history, setHistory] = useState<Edits[]>([]);
@@ -498,6 +498,11 @@ export default function LayoutEditor() {
               <button type="button" className={styles.primary} onClick={save}>
                 Save for Claude
               </button>
+              {onBoard && (
+                <button type="button" onClick={onBoard}>
+                  Look up at the board
+                </button>
+              )}
             </div>
           </>
         )}
