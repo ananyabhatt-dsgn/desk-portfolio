@@ -367,3 +367,9 @@ complete.
     film and the board view the folder stack throws a soft shadow onto the mat; in the desk
     view it sits flat with none. Give the desk folders the same shadow, so the switch
     doesn't change it. Live on the site (FolderStack's sheet shadow), so no film render.
+
+28. **Night light: keep continuity** (Ananya, 16 Dec: "maintain continuity please"). The desk
+    pictures, the board pictures and the films all keep the one night light they share now
+    (the desk's own: lamp spread 150, bounce 60, fill 0.10). The darker night of change 26 is
+    not rendered into the desk; nothing at night may differ between the desk, the film and
+    the board.
