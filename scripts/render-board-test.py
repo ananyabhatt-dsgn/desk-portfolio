@@ -231,7 +231,7 @@ for _p in _content["pieces"]:
     if not at:
         continue
     w, h = SIZES[_p["kind"]]
-    items.append({"id": _p["id"], "x": at["x"], "y": at["y"], "r": at["rotation"], "w": w, "h": h, "pin": _p["kind"] != "sticky"})
+    items.append({"id": _p["id"], "x": at["x"], "y": at["y"], "r": at["rotation"], "w": w, "h": h, "pin": _p.get("pin", _p["kind"] != "sticky")})
 card_white = material("card-white", (0.92, 0.92, 0.92), rough=0.85)
 cards, pins = [], []
 pin_mat = material("pin", srgb("#1b1917"), rough=0.25, coat=0.6)

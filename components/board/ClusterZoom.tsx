@@ -1,29 +1,62 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { pinPosition, sizeOf, type Cluster } from "@/lib/board-layout";
+import { createPortal } from "react-dom";
+import { sizeOf, type BoardItem, type Cluster } from "@/lib/board-layout";
 import PillButton from "../desk/PillButton";
 import { CloseButton } from "../desk/ViewControls";
 import { BoardPiece } from "./BoardPieces";
 import styles from "./ClusterZoom.module.css";
 
-// Cluster zoom (master doc, Animation inventory; storyboard 12 and 13): a click on a group
-// on the board brings it up close over the blurred board, flying from its place (0.45s).
-// No label or counter. Arrows walk along the red thread, no loop: the first group has no
-// previous arrow and the last none for next, where "back to my desk" (bottom centre, drawn
-// by the board) is the way on. × top right, Esc or a click outside closes.
-// Desktop only: the phone pans the board instead (decided 30 Oct).
+// The spread view (15 Dec, Ananya: "when you click on a specific cluster, all of them would
+// pan out and spread like a grid on the screen"). On the board a pile's pieces overlap; a
+// click lifts them off and deals them out side by side over the blurred board, each flying
+// from its place in the pile (0.45s, a little after the one before). Clips play there,
+// silent, on a loop. No label or counter. The arrows step from pile to pile in story order
+// (board.md), no loop: the first pile has no previous arrow and the last none for next,
+// where "back to my desk" (bottom centre, drawn by the board) is the way on. × top right,
+// Esc or a click outside closes.
+// Phone (built 15 Dec, not switched on: the phone's zoom was dropped 30 Oct; Ananya to say):
+// the same, as a column of two photos a row that scrolls, arrows at the bottom.
 
-// The zoomed group fits this area of the 1280 × 800 frame, clear of the arrows and pills
-const FIT = { w: 1000, h: 560, maxScale: 2.4 };
+// The spread fills this area of the 1280 × 800 frame, clear of the arrows, × and pills
+const FIT = { x: 110, y: 66, w: 1060, h: 650, maxScale: 2.2, gap: 30 };
 const CLOSE_MS = 360;
 
-function placement(cluster: Cluster) {
-  const { box } = cluster;
-  const scale = Math.min(FIT.maxScale, FIT.w / box.w, FIT.h / box.h);
-  const left = 640 - (box.w * scale) / 2;
-  const top = 390 - (box.h * scale) / 2;
-  return { scale, left, top };
+const hash = (id: string) => [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
+
+type Spot = { item: BoardItem; cx: number; cy: number; w: number; h: number; rotation: number };
+
+// Deal the pile out in rows, as big as fits: every column count is tried and the biggest wins
+function spread(cluster: Cluster): { s: number; spots: Spot[] } {
+  const sizes = cluster.items.map(sizeOf);
+  const cw = Math.max(...sizes.map((z) => z.w));
+  const ch = Math.max(...sizes.map((z) => z.h));
+  const n = cluster.items.length;
+  let best = { s: 0, cols: 1 };
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols);
+    const s = Math.min(FIT.maxScale, FIT.w / (cols * cw + (cols - 1) * FIT.gap), FIT.h / (rows * ch + (rows - 1) * FIT.gap));
+    if (s > best.s + 0.001) best = { s, cols };
+  }
+  const { s, cols } = best;
+  const rows = Math.ceil(n / cols);
+  const top = FIT.y + FIT.h / 2 - ((rows * ch + (rows - 1) * FIT.gap) * s) / 2;
+  const spots = cluster.items.map((item, k) => {
+    const row = Math.floor(k / cols);
+    const inRow = Math.min(cols, n - row * cols);
+    const left = FIT.x + FIT.w / 2 - ((inRow * cw + (inRow - 1) * FIT.gap) * s) / 2;
+    const col = k - row * cols;
+    return {
+      item,
+      cx: left + (col * (cw + FIT.gap) + cw / 2) * s,
+      cy: top + (row * (ch + FIT.gap) + ch / 2) * s,
+      w: sizes[k].w,
+      h: sizes[k].h,
+      rotation: ((hash(item.id) % 5) - 2) * 0.7, // dealt by hand, not ruled
+    };
+  });
+  return { s, spots };
 }
 
 export default function ClusterZoom({
@@ -32,18 +65,19 @@ export default function ClusterZoom({
   onIndex,
   closing,
   onClose,
+  phone = false,
 }: {
   clusters: Cluster[];
   index: number;
   onIndex: (i: number) => void;
   closing: boolean;
   onClose: () => void;
+  phone?: boolean;
 }) {
   const [state, setState] = useState<"start" | "open" | "closing">("start");
   const [came, setCame] = useState<"next" | "previous" | null>(null); // which way the last step went
   const dialog = useRef<HTMLDivElement>(null);
   const cluster = clusters[index];
-  const { scale, left, top } = placement(cluster);
   const prev = index > 0 ? () => (setCame("previous"), onIndex(index - 1)) : undefined;
   const next = index < clusters.length - 1 ? () => (setCame("next"), onIndex(index + 1)) : undefined;
 
@@ -63,7 +97,7 @@ export default function ClusterZoom({
     if (closing) setState("closing");
   }, [closing]);
 
-  // ← and → walk the thread (Esc is the board's: it closes this first)
+  // ← and → step from pile to pile (Esc is the board's: it closes this first)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") prev?.();
@@ -73,75 +107,98 @@ export default function ClusterZoom({
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // A new pile on the phone starts at the top
+  useEffect(() => {
+    if (phone) dialog.current?.scrollTo({ top: 0 });
+  }, [index, phone]);
+
+  const label = `Notice board, pile ${index + 1} of ${clusters.length}`;
+
+  if (phone) {
+    return createPortal(
+      <div className={`${styles.layer} ${styles.phone}`} data-state={state}>
+        <div className={styles.scrim} onClick={onClose} aria-hidden="true" />
+        <div ref={dialog} className={styles.phoneView} role="dialog" aria-label={label} tabIndex={-1} onClick={(e) => e.target === e.currentTarget && onClose()}>
+          <div key={cluster.id} className={styles.phoneGrid} data-came={came ?? undefined}>
+            {cluster.items.map((item, k) => {
+              const { w, h } = sizeOf(item);
+              const wide = w > 160; // a note takes the whole row
+              return (
+                <div
+                  key={item.id}
+                  className={styles.phoneItem}
+                  data-wide={wide || undefined}
+                  style={
+                    {
+                      aspectRatio: `${w} / ${h}`,
+                      "--u": wide ? `calc((100vw - 32px) / ${w})` : `calc((100vw - 48px) / 2 / ${w})`,
+                      rotate: `${((hash(item.id) % 5) - 2) * 0.7}deg`,
+                      transitionDelay: `${Math.min(k, 8) * 30}ms`,
+                    } as CSSProperties
+                  }
+                >
+                  <BoardPiece item={item} live />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <CloseButton className={`${styles.controls} ${styles.phoneClose}`} onClick={onClose} />
+        <div className={`${styles.controls} ${styles.phoneArrows}`}>
+          {prev ? <PillButton label="previous" name="Previous pile on the board" arrow="left" anchor="start" onClick={prev} /> : <span />}
+          {next && <PillButton label="next" name="Next pile on the board" arrow="right" anchor="end" onClick={next} />}
+        </div>
+      </div>,
+      document.body,
+    );
+  }
+
+  const { s, spots } = spread(cluster);
   const u = (n: number) => `calc(${n} * var(--u))`;
-  // Flying in and out: from the group's place on the board, at board size
-  const from = `translate(${u(cluster.box.x - left)}, ${u(cluster.box.y - top)}) scale(${1 / scale})`;
 
   return (
     <div className={styles.layer} data-state={state}>
       <div className={styles.scrim} onClick={onClose} aria-hidden="true" />
-      <div ref={dialog} className={styles.view} role="dialog" aria-label={`Notice board, group ${index + 1} of ${clusters.length}`} tabIndex={-1}>
-        <div
-          key={cluster.id}
-          className={styles.cluster}
-          data-came={came ?? undefined}
-          style={
-            {
-              left: u(left),
-              top: u(top),
-              width: u(cluster.box.w * scale),
-              height: u(cluster.box.h * scale),
-              "--zu": `calc(var(--u) * ${scale})`,
-              "--from": from,
-            } as CSSProperties
-          }
-        >
-          {cluster.items.map((item) => {
-            const { w, h } = sizeOf(item);
+      <div ref={dialog} className={styles.view} role="dialog" aria-label={label} tabIndex={-1}>
+        <div key={cluster.id} className={styles.cluster} data-came={came ?? undefined}>
+          {spots.map(({ item, cx, cy, w, h, rotation }, k) => {
+            // Flying in and out: from its place in the pile, at board size
+            const bx = item.x + w / 2;
+            const by = item.y + h / 2;
             return (
               <div
                 key={item.id}
                 className={styles.item}
-                style={{
-                  left: `calc(${item.x - cluster.box.x} * var(--u))`,
-                  top: `calc(${item.y - cluster.box.y} * var(--u))`,
-                  width: `calc(${w} * var(--u))`,
-                  height: `calc(${h} * var(--u))`,
-                  rotate: `${item.rotation}deg`,
-                  zIndex: item.layer,
-                }}
+                style={
+                  {
+                    left: u(cx - (w * s) / 2),
+                    top: u(cy - (h * s) / 2),
+                    width: u(w * s),
+                    height: u(h * s),
+                    zIndex: spots.length - k,
+                    "--zu": `calc(var(--u) * ${s})`,
+                    "--to": `rotate(${rotation}deg)`,
+                    "--from": `translate(${u(bx - cx)}, ${u(by - cy)}) scale(${1 / s}) rotate(${item.rotation}deg)`,
+                    "--delay": `${Math.min(k, 12) * 22}ms`,
+                  } as CSSProperties
+                }
               >
-                <BoardPiece item={item} />
+                <BoardPiece item={item} live />
               </div>
             );
           })}
-          {/* The pins come along, so the group still reads as pinned to the board */}
-          <svg className={styles.pins} viewBox={`${cluster.box.x} ${cluster.box.y} ${cluster.box.w} ${cluster.box.h}`} aria-hidden="true">
-            {cluster.items
-              .filter((i) => i.pin)
-              .map((i) => {
-                const p = pinPosition(i);
-                return (
-                  <g key={i.id} transform={`translate(${p.x} ${p.y})`}>
-                    <ellipse cx={-2.5} cy={3.5} rx={10.5} ry={10} className={styles.pinShadow} />
-                    <circle r={11.5} className={styles.pinHead} />
-                    <ellipse cx={-3.6} cy={-4.2} rx={3.6} ry={2.4} transform="rotate(-30 -3.6 -4.2)" className={styles.pinShine} />
-                  </g>
-                );
-              })}
-          </svg>
         </div>
       </div>
 
       <CloseButton className={styles.controls} onClick={onClose} />
       {prev && (
         <div className={`${styles.controls} ${styles.side} ${styles.prev}`}>
-          <PillButton label="previous" name="Previous group on the board" arrow="left" anchor="start" onClick={prev} />
+          <PillButton label="previous" name="Previous pile on the board" arrow="left" anchor="start" onClick={prev} />
         </div>
       )}
       {next && (
         <div className={`${styles.controls} ${styles.side} ${styles.next}`}>
-          <PillButton label="next" name="Next group on the board" arrow="right" anchor="end" onClick={next} />
+          <PillButton label="next" name="Next pile on the board" arrow="right" anchor="end" onClick={next} />
         </div>
       )}
     </div>

@@ -155,43 +155,307 @@
     }
   },
   "board": {
-    "_about": "The notice board (15 Dec): where each piece sits, board px on the 1280 x 800 board scene (13.11 px a cm). x, y = top-left before turning; rotation clockwise about the middle, within 5 degrees; layer = stacking order. The words and photos are in content/board/board.md under the same ids. Ananya arranges them with the board editor (?edit=1, then look up), which saves here.",
+    "_about": "The notice board (15 Dec): where each piece sits, board px on the 1280 x 800 board scene (13.11 px a cm). x, y = top-left before turning; rotation clockwise about the middle, within 5 degrees; layer = stacking order. The photos and words are in content/board/board.md under the same ids, in piles: a pile's pieces overlap, its first on top. Ananya arranges them with the board editor (?edit=1, then look up), which saves here.",
     "pieces": {
-      "pol1": {
+      "b1": {
         "x": 131,
-        "y": 217,
-        "rotation": -4,
-        "layer": 3
-      },
-      "note1": {
-        "x": 179,
-        "y": 514,
-        "rotation": 3,
-        "layer": 3
-      },
-      "pol2": {
-        "x": 385,
-        "y": 280,
-        "rotation": 3,
-        "layer": 3
-      },
-      "pol3": {
-        "x": 577,
-        "y": 461,
-        "rotation": -5,
+        "y": 128,
+        "rotation": -2,
         "layer": 4
       },
-      "note2": {
-        "x": 804,
-        "y": 242,
-        "rotation": -3,
-        "layer": 3
+      "c1": {
+        "x": 353,
+        "y": 143,
+        "rotation": 2,
+        "layer": 9
       },
-      "pol4": {
-        "x": 940,
-        "y": 503,
+      "c2": {
+        "x": 259,
+        "y": 213,
+        "rotation": -4,
+        "layer": 8
+      },
+      "c3": {
+        "x": 357,
+        "y": 106,
+        "rotation": -3,
+        "layer": 7
+      },
+      "c5": {
+        "x": 320,
+        "y": 138,
+        "rotation": -1,
+        "layer": 5
+      },
+      "c6": {
+        "x": 392,
+        "y": 123,
+        "rotation": 3,
+        "layer": 4
+      },
+      "d1": {
+        "x": 586,
+        "y": 129,
+        "rotation": -2,
+        "layer": 7
+      },
+      "d2": {
+        "x": 561,
+        "y": 147,
+        "rotation": 3,
+        "layer": 6
+      },
+      "d3": {
+        "x": 590,
+        "y": 92,
+        "rotation": 1,
+        "layer": 5
+      },
+      "d4": {
+        "x": 599,
+        "y": 142,
+        "rotation": 2,
+        "layer": 4
+      },
+      "g1": {
+        "x": 826,
+        "y": 128,
+        "rotation": 2,
+        "layer": 11
+      },
+      "g2": {
+        "x": 801,
+        "y": 146,
+        "rotation": 3,
+        "layer": 10
+      },
+      "g3": {
+        "x": 830,
+        "y": 91,
         "rotation": 4,
-        "layer": 3
+        "layer": 9
+      },
+      "g4": {
+        "x": 839,
+        "y": 141,
+        "rotation": -4,
+        "layer": 8
+      },
+      "g5": {
+        "x": 793,
+        "y": 123,
+        "rotation": -4,
+        "layer": 7
+      },
+      "g6": {
+        "x": 865,
+        "y": 108,
+        "rotation": -3,
+        "layer": 6
+      },
+      "g7": {
+        "x": 820,
+        "y": 145,
+        "rotation": -2,
+        "layer": 5
+      },
+      "g8": {
+        "x": 810,
+        "y": 103,
+        "rotation": -1,
+        "layer": 4
+      },
+      "u1": {
+        "x": 124,
+        "y": 453,
+        "rotation": 2,
+        "layer": 8
+      },
+      "u2": {
+        "x": 99,
+        "y": 471,
+        "rotation": 4,
+        "layer": 7
+      },
+      "u3": {
+        "x": 128,
+        "y": 416,
+        "rotation": -4,
+        "layer": 6
+      },
+      "u4": {
+        "x": 137,
+        "y": 466,
+        "rotation": -3,
+        "layer": 5
+      },
+      "u5": {
+        "x": 91,
+        "y": 448,
+        "rotation": -2,
+        "layer": 4
+      },
+      "o1": {
+        "x": 369,
+        "y": 441,
+        "rotation": -2,
+        "layer": 12
+      },
+      "o2": {
+        "x": 344,
+        "y": 459,
+        "rotation": -2,
+        "layer": 11
+      },
+      "o3": {
+        "x": 373,
+        "y": 404,
+        "rotation": -1,
+        "layer": 10
+      },
+      "o4": {
+        "x": 382,
+        "y": 454,
+        "rotation": 3,
+        "layer": 9
+      },
+      "o5": {
+        "x": 336,
+        "y": 436,
+        "rotation": 1,
+        "layer": 8
+      },
+      "o6": {
+        "x": 408,
+        "y": 421,
+        "rotation": 2,
+        "layer": 7
+      },
+      "o7": {
+        "x": 363,
+        "y": 458,
+        "rotation": 3,
+        "layer": 6
+      },
+      "o8": {
+        "x": 353,
+        "y": 416,
+        "rotation": 4,
+        "layer": 5
+      },
+      "o9": {
+        "x": 412,
+        "y": 453,
+        "rotation": -4,
+        "layer": 4
+      },
+      "m1": {
+        "x": 586,
+        "y": 444,
+        "rotation": -2,
+        "layer": 16
+      },
+      "m2": {
+        "x": 561,
+        "y": 462,
+        "rotation": -1,
+        "layer": 15
+      },
+      "m3": {
+        "x": 590,
+        "y": 407,
+        "rotation": 3,
+        "layer": 14
+      },
+      "m4": {
+        "x": 599,
+        "y": 457,
+        "rotation": 1,
+        "layer": 13
+      },
+      "m5": {
+        "x": 553,
+        "y": 439,
+        "rotation": 2,
+        "layer": 12
+      },
+      "m6": {
+        "x": 625,
+        "y": 424,
+        "rotation": 3,
+        "layer": 11
+      },
+      "m7": {
+        "x": 580,
+        "y": 461,
+        "rotation": 4,
+        "layer": 10
+      },
+      "m8": {
+        "x": 570,
+        "y": 419,
+        "rotation": -4,
+        "layer": 9
+      },
+      "m9": {
+        "x": 629,
+        "y": 456,
+        "rotation": -3,
+        "layer": 8
+      },
+      "m10": {
+        "x": 566,
+        "y": 450,
+        "rotation": -2,
+        "layer": 7
+      },
+      "m11": {
+        "x": 600,
+        "y": 419,
+        "rotation": -1,
+        "layer": 6
+      },
+      "m12": {
+        "x": 600,
+        "y": 479,
+        "rotation": 3,
+        "layer": 5
+      },
+      "m13": {
+        "x": 567,
+        "y": 435,
+        "rotation": 1,
+        "layer": 4
+      },
+      "z1": {
+        "x": 822,
+        "y": 460,
+        "rotation": -2,
+        "layer": 8
+      },
+      "z2": {
+        "x": 797,
+        "y": 478,
+        "rotation": -3,
+        "layer": 7
+      },
+      "z3": {
+        "x": 826,
+        "y": 423,
+        "rotation": -2,
+        "layer": 6
+      },
+      "z4": {
+        "x": 835,
+        "y": 473,
+        "rotation": -1,
+        "layer": 5
+      },
+      "z5": {
+        "x": 789,
+        "y": 455,
+        "rotation": 3,
+        "layer": 4
       }
     }
   }

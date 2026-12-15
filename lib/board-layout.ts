@@ -7,7 +7,8 @@
 //                            photos in content/board/photos (read by scripts/build-content.mjs)
 //   lib/layout.json, board   where each piece sits (the one layout file),
 //                            arranged with the board editor (?edit=1 on the board)
-// Each stage is one cluster: its pieces lift and zoom as one group.
+// Each pile is one cluster: its pieces overlap on the board, lift as one, and spread over the
+// screen when clicked (ClusterZoom), in the order the piles come in board.md.
 
 import CONTENT from "./content.generated.json";
 import LAYOUT from "./layout.json";
@@ -21,7 +22,7 @@ export type BoardItem = {
   pin?: boolean;
   cluster?: string; // items with the same name form one group (since 15 Dec: the stage)
 } & (
-  | { kind: "polaroid"; caption: string; photo?: string } // photo: a file in public/, e.g. "/content/board/me.webp"
+  | { kind: "polaroid"; caption: string; photo?: string; video?: string } // photo: a file in public/, e.g. "/content/board/me.webp"; video: a clip that plays in the spread view (photo is its still)
   | { kind: "sticky"; text: string }
   | { kind: "sheet"; size: "index" | "a6"; text?: string; image?: string }
 );
@@ -40,7 +41,7 @@ export const sizeOf = (item: BoardItem) =>
 export type PiecePlace = { x: number; y: number; rotation: number; layer: number };
 export type BoardPlaces = { pieces: Record<string, PiecePlace> };
 
-type Piece = { id: string; kind: "polaroid" | "index" | "sticky" | "a6"; stage: string; text: string; photo?: string };
+type Piece = { id: string; kind: "polaroid" | "index" | "sticky" | "a6"; stage: string; text: string; pin?: boolean; photo?: string; video?: string };
 const BOARD_CONTENT = (CONTENT as unknown as { board?: { stages: { id: string }[]; pieces: Piece[] } }).board ?? {
   stages: [],
   pieces: [],
@@ -50,13 +51,13 @@ export const BOARD_PLACES: BoardPlaces = {
 };
 
 // The pieces at their places (a piece without one is left out until the content build gives
-// it a starting place). Sticky notes stick without a pin; everything else carries one.
+// it a starting place). Only the top piece of a pile carries a pin, and a note its own.
 export function boardItems(places: BoardPlaces = BOARD_PLACES): BoardItem[] {
   return BOARD_CONTENT.pieces.flatMap((p): BoardItem[] => {
     const at = places.pieces[p.id];
     if (!at) return [];
-    const base = { id: p.id, ...at, cluster: p.stage, pin: p.kind !== "sticky" };
-    if (p.kind === "polaroid") return [{ ...base, kind: "polaroid", caption: p.text, photo: p.photo }];
+    const base = { id: p.id, ...at, cluster: p.stage, pin: p.pin ?? p.kind !== "sticky" };
+    if (p.kind === "polaroid") return [{ ...base, kind: "polaroid", caption: p.text, photo: p.photo, video: p.video }];
     if (p.kind === "sticky") return [{ ...base, kind: "sticky", text: p.text }];
     return [{ ...base, kind: "sheet", size: p.kind, text: p.text || undefined, image: p.photo }];
   });
@@ -93,7 +94,8 @@ export function pinPosition(item: BoardItem) {
   return { x: item.x + w / 2 - dy * Math.sin(a), y: item.y + h / 2 + dy * Math.cos(a) };
 }
 
-// The clusters in thread order (left to right by pin), each with its items and the box
+// The clusters in story order (as the piles come in board.md), each with its items in their
+// order there (the top one first), and the box
 // around them on the board (rotation included)
 export type Cluster = { id: string; items: BoardItem[]; box: { x: number; y: number; w: number; h: number } };
 
@@ -121,5 +123,12 @@ export function boardClusters(items: BoardItem[] = BOARD_ITEMS): Cluster[] {
     const order = pinned ? pinPosition(pinned).x : (x0 + x1) / 2;
     return { id, items: members, box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, order };
   });
-  return clusters.sort((a, b) => a.order - b.order).map(({ id, items, box }) => ({ id, items, box }));
+  const story = (id: string) => {
+    const i = BOARD_CONTENT.stages.findIndex((s) => s.id === id);
+    return i < 0 ? Infinity : i;
+  };
+  const inPile = (id: string) => BOARD_CONTENT.pieces.findIndex((p) => p.id === id);
+  return clusters
+    .sort((a, b) => story(a.id) - story(b.id) || a.order - b.order)
+    .map(({ id, items, box }) => ({ id, items: [...items].sort((a, b) => inPile(a.id) - inPile(b.id)), box }));
 }

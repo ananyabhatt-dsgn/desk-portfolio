@@ -1387,51 +1387,432 @@
  "board": {
   "stages": [
    {
-    "id": "t1"
+    "id": "baby"
    },
    {
-    "id": "t2"
+    "id": "convent"
    },
    {
-    "id": "t3"
+    "id": "dps"
+   },
+   {
+    "id": "gbpiet"
+   },
+   {
+    "id": "dtu"
+   },
+   {
+    "id": "outdoors"
+   },
+   {
+    "id": "making"
+   },
+   {
+    "id": "dogs"
    }
   ],
   "pieces": [
    {
-    "id": "pol1",
+    "id": "b1",
     "kind": "polaroid",
-    "stage": "t1",
-    "text": "caption TBD"
+    "stage": "baby",
+    "pin": true,
+    "photo": "/content/board/baby.webp",
+    "text": "me, version 0.1"
    },
    {
-    "id": "note1",
+    "id": "c1",
+    "kind": "polaroid",
+    "stage": "convent",
+    "pin": true,
+    "photo": "/content/board/convent-prefect-badge.webp",
+    "text": "prefect badge broke"
+   },
+   {
+    "id": "c2",
     "kind": "index",
-    "stage": "t1",
-    "text": "note TBD"
+    "stage": "convent",
+    "pin": true,
+    "text": "4th in Uttarakhand, state drawing competition. No practice, no drawing teacher."
    },
    {
-    "id": "pol2",
+    "id": "c3",
     "kind": "polaroid",
-    "stage": "t1",
-    "text": "caption TBD"
+    "stage": "convent",
+    "pin": false,
+    "photo": "/content/board/convent-blue-tunic.webp",
+    "text": ""
    },
    {
-    "id": "pol3",
+    "id": "c5",
     "kind": "polaroid",
-    "stage": "t2",
-    "text": "caption TBD"
+    "stage": "convent",
+    "pin": false,
+    "photo": "/content/board/convent-red-jacket.webp",
+    "text": ""
    },
    {
-    "id": "note2",
-    "kind": "index",
-    "stage": "t3",
-    "text": "note TBD"
-   },
-   {
-    "id": "pol4",
+    "id": "c6",
     "kind": "polaroid",
-    "stage": "t3",
-    "text": "caption TBD"
+    "stage": "convent",
+    "pin": false,
+    "photo": "/content/board/convent-moving-bridge.webp",
+    "text": ""
+   },
+   {
+    "id": "d1",
+    "kind": "polaroid",
+    "stage": "dps",
+    "pin": true,
+    "photo": "/content/board/dps-friends.webp",
+    "text": ""
+   },
+   {
+    "id": "d2",
+    "kind": "polaroid",
+    "stage": "dps",
+    "pin": false,
+    "photo": "/content/board/dps-football-ground.webp",
+    "text": "hostel = home"
+   },
+   {
+    "id": "d3",
+    "kind": "polaroid",
+    "stage": "dps",
+    "pin": false,
+    "photo": "/content/board/dps-green-hat.webp",
+    "text": ""
+   },
+   {
+    "id": "d4",
+    "kind": "polaroid",
+    "stage": "dps",
+    "pin": false,
+    "photo": "/content/board/dps-flowers.webp",
+    "text": "hunting for nature"
+   },
+   {
+    "id": "g1",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": true,
+    "photo": "/content/board/gbpiet-wall.webp",
+    "text": "I painted this wall"
+   },
+   {
+    "id": "g2",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": false,
+    "video": "/content/board/gbpiet-wall-painting.mp4",
+    "photo": "/content/board/gbpiet-wall-painting.webp",
+    "text": ""
+   },
+   {
+    "id": "g3",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": false,
+    "photo": "/content/board/gbpiet-fresher.webp",
+    "text": ""
+   },
+   {
+    "id": "g4",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": false,
+    "photo": "/content/board/gbpiet-department.webp",
+    "text": ""
+   },
+   {
+    "id": "g5",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": false,
+    "photo": "/content/board/gbpiet-auditorium.webp",
+    "text": ""
+   },
+   {
+    "id": "g6",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": false,
+    "photo": "/content/board/gbpiet-jcb.webp",
+    "text": ""
+   },
+   {
+    "id": "g7",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": false,
+    "photo": "/content/board/gbpiet-road-roller.webp",
+    "text": ""
+   },
+   {
+    "id": "g8",
+    "kind": "polaroid",
+    "stage": "gbpiet",
+    "pin": false,
+    "photo": "/content/board/gbpiet-workshop-hand.webp",
+    "text": ""
+   },
+   {
+    "id": "u1",
+    "kind": "polaroid",
+    "stage": "dtu",
+    "pin": true,
+    "photo": "/content/board/dtu-iitd-modules.webp",
+    "text": "IIT Delhi intern"
+   },
+   {
+    "id": "u2",
+    "kind": "polaroid",
+    "stage": "dtu",
+    "pin": false,
+    "photo": "/content/board/dtu-presenting.webp",
+    "text": ""
+   },
+   {
+    "id": "u3",
+    "kind": "polaroid",
+    "stage": "dtu",
+    "pin": false,
+    "photo": "/content/board/dtu-class-of-2027.webp",
+    "text": ""
+   },
+   {
+    "id": "u4",
+    "kind": "polaroid",
+    "stage": "dtu",
+    "pin": false,
+    "photo": "/content/board/dtu-balloon-dog.webp",
+    "text": ""
+   },
+   {
+    "id": "u5",
+    "kind": "polaroid",
+    "stage": "dtu",
+    "pin": false,
+    "photo": "/content/board/dtu-first-year-work.webp",
+    "text": ""
+   },
+   {
+    "id": "o1",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": true,
+    "photo": "/content/board/out-river-helmet.webp",
+    "text": ""
+   },
+   {
+    "id": "o2",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "photo": "/content/board/out-trek.webp",
+    "text": ""
+   },
+   {
+    "id": "o3",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "video": "/content/board/out-skateboarding.mp4",
+    "photo": "/content/board/out-skateboarding.webp",
+    "text": ""
+   },
+   {
+    "id": "o4",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "photo": "/content/board/out-river.webp",
+    "text": ""
+   },
+   {
+    "id": "o5",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "photo": "/content/board/out-swing.webp",
+    "text": ""
+   },
+   {
+    "id": "o6",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "photo": "/content/board/out-hills.webp",
+    "text": ""
+   },
+   {
+    "id": "o7",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "photo": "/content/board/out-pines.webp",
+    "text": ""
+   },
+   {
+    "id": "o8",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "photo": "/content/board/out-skateboard.webp",
+    "text": ""
+   },
+   {
+    "id": "o9",
+    "kind": "polaroid",
+    "stage": "outdoors",
+    "pin": false,
+    "photo": "/content/board/out-skate-rink.webp",
+    "text": "I helped build this"
+   },
+   {
+    "id": "m1",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": true,
+    "photo": "/content/board/make-sandwich-tower.webp",
+    "text": ""
+   },
+   {
+    "id": "m2",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-furniture.webp",
+    "text": "went viral on insta"
+   },
+   {
+    "id": "m3",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-egg.webp",
+    "text": ""
+   },
+   {
+    "id": "m4",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "video": "/content/board/make-painted-jeans.mp4",
+    "photo": "/content/board/make-painted-jeans.webp",
+    "text": ""
+   },
+   {
+    "id": "m5",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-cheesecake.webp",
+    "text": ""
+   },
+   {
+    "id": "m6",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-peppers.webp",
+    "text": ""
+   },
+   {
+    "id": "m7",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-hand-doodle.webp",
+    "text": ""
+   },
+   {
+    "id": "m8",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-homies-waiting.webp",
+    "text": ""
+   },
+   {
+    "id": "m9",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-rangoli.webp",
+    "text": ""
+   },
+   {
+    "id": "m10",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-painting.webp",
+    "text": ""
+   },
+   {
+    "id": "m11",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-felt-pebble.webp",
+    "text": ""
+   },
+   {
+    "id": "m12",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-doodle-night.webp",
+    "text": ""
+   },
+   {
+    "id": "m13",
+    "kind": "polaroid",
+    "stage": "making",
+    "pin": false,
+    "photo": "/content/board/make-face-doodle.webp",
+    "text": ""
+   },
+   {
+    "id": "z1",
+    "kind": "polaroid",
+    "stage": "dogs",
+    "pin": true,
+    "photo": "/content/board/dogs-terrace.webp",
+    "text": ""
+   },
+   {
+    "id": "z2",
+    "kind": "polaroid",
+    "stage": "dogs",
+    "pin": false,
+    "photo": "/content/board/dogs-big-dog.webp",
+    "text": ""
+   },
+   {
+    "id": "z3",
+    "kind": "polaroid",
+    "stage": "dogs",
+    "pin": false,
+    "photo": "/content/board/naps-sofa-asleep.webp",
+    "text": "asleep, as usual"
+   },
+   {
+    "id": "z4",
+    "kind": "polaroid",
+    "stage": "dogs",
+    "pin": false,
+    "photo": "/content/board/naps-sofa-book.webp",
+    "text": ""
+   },
+   {
+    "id": "z5",
+    "kind": "polaroid",
+    "stage": "dogs",
+    "pin": false,
+    "photo": "/content/board/naps-sofa.webp",
+    "text": ""
    }
   ]
  }

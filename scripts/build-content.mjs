@@ -92,20 +92,23 @@ for (const [folder, key] of Object.entries(SECTIONS)) {
   }
 }
 
-// The notice board (15 Dec): content/board/board.md holds the groups and the pieces pinned in
-// each, in Ananya's words; content/board/photos holds the photos. Places are kept in the one
+// The notice board (15 Dec): content/board/board.md holds the piles and the pieces in each, in
+// Ananya's words; content/board/photos holds the photos and clips. Places are kept in the one
 // layout file (lib/layout.json, board section) under the same ids; a piece that has no place
-// yet is given a starting one there, next to its group, to be arranged with the board editor.
-// No chalk titles (dropped 15 Dec): a group is only a cluster of photos, maybe a note.
+// yet is tucked under its pile there, to be arranged with the board editor.
+// Piles, not titles (15 Dec): the pieces of a pile overlap on the board, the first on top and
+// the only one pinned (a note gets its own pin), and spread over the screen when clicked.
 // See board.md's own notes for how it reads.
-const BOARD_KINDS = { polaroid: "polaroid", note: "index", sticky: "sticky", a6: "a6" };
+const BOARD_KINDS = { polaroid: "polaroid", note: "index", sticky: "sticky", a6: "a6", video: "polaroid" };
+const BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender";
+const fresh = (dest, src) => existsSync(dest) && statSync(dest).mtimeMs >= statSync(src).mtimeMs;
 async function boardPhoto(file) {
   const dir = `${root}content/board/photos`;
   let src = `${dir}/${file}`;
   if (!existsSync(src)) throw new Error(`board.md names a photo that isn't in content/board/photos: ${file}`);
   const name = file.replace(/\.(png|jpe?g|heic)$/i, ".webp");
   const dest = `${root}public/content/board/${name}`;
-  if (existsSync(dest) && statSync(dest).mtimeMs >= statSync(src).mtimeMs) return `/content/board/${name}`;
+  if (fresh(dest, src)) return `/content/board/${name}`;
   // Photos straight from an iPhone (HEIC): turned into a JPEG first by the Mac's own sips
   if (/\.heic$/i.test(file)) {
     const tmp = `${root}.next/board-${file.replace(/\.heic$/i, ".jpg")}`;
@@ -113,9 +116,26 @@ async function boardPhoto(file) {
     execFileSync("sips", ["-s", "format", "jpeg", src, "--out", tmp], { stdio: "ignore" });
     src = tmp;
   }
-  // Big enough to stay sharp in the group zoom (up to 2.4x) on a sharp screen
+  // Big enough to stay sharp in the spread view on a sharp screen
   await sharp(src).rotate().resize({ width: 900, height: 900, fit: "inside", withoutEnlargement: true }).webp({ quality: 84 }).toFile(dest);
   return `/content/board/${name}`;
+}
+// A clip: made square and small, without sound, by Blender (scripts/board-video.py), with a
+// still for the board. Only when the clip is new or changed (it takes a little while).
+async function boardVideo(file) {
+  const src = `${root}content/board/photos/${file}`;
+  if (!existsSync(src)) throw new Error(`board.md names a clip that isn't in content/board/photos: ${file}`);
+  const base = file.replace(/\.(mp4|mov|m4v)$/i, "");
+  const clip = `${root}public/content/board/${base}.mp4`;
+  const still = `${root}public/content/board/${base}.webp`;
+  if (!fresh(clip, src) || !fresh(still, src)) {
+    if (!existsSync(BLENDER)) throw new Error(`board.md: the clip ${file} needs Blender to be made small`);
+    const png = `${root}.next/board-${base}.png`;
+    mkdirSync(`${root}.next`, { recursive: true });
+    execFileSync(BLENDER, ["-b", "--factory-startup", "-P", `${root}scripts/board-video.py`, "--", src, clip, png, "720"], { stdio: "ignore" });
+    await sharp(png).resize(720).webp({ quality: 84 }).toFile(still);
+  }
+  return { video: `/content/board/${base}.mp4`, photo: `/content/board/${base}.webp` };
 }
 const boardFile = `${root}content/board/board.md`;
 if (existsSync(boardFile)) {
@@ -131,16 +151,19 @@ if (existsSync(boardFile)) {
       board.stages.push({ id: stage[1] });
       continue;
     }
-    const m = line.match(/^(polaroid|note|sticky|a6)\s+(\w+):\s*(.*)$/);
+    const m = line.match(/^(polaroid|note|sticky|a6|video)\s+(\w+):\s*(.*)$/);
     if (!m) throw new Error(`board.md: can't read this line: ${line}`);
     const [, kind, id, rest] = m;
     if (seen.has(id)) throw new Error(`board.md: the id ${id} is used twice`);
     seen.add(id);
-    if (!board.stages.length) throw new Error(`board.md: ${id} comes before any group (## g1)`);
-    const piece = { id, kind: BOARD_KINDS[kind], stage: board.stages.at(-1).id };
-    if (kind === "polaroid" || kind === "a6") {
-      const [photo, words = ""] = rest.includes("|") ? rest.split("|").map((s) => s.trim()) : [/\.\w{3,4}$/.test(rest) ? rest : "", /\.\w{3,4}$/.test(rest) ? "" : rest];
-      if (photo) piece.photo = await boardPhoto(photo);
+    if (!board.stages.length) throw new Error(`board.md: ${id} comes before any pile (## baby)`);
+    const pile = board.stages.at(-1).id;
+    const first = !board.pieces.some((q) => q.stage === pile);
+    const piece = { id, kind: BOARD_KINDS[kind], stage: pile, pin: first || kind === "note" };
+    if (kind === "polaroid" || kind === "a6" || kind === "video") {
+      const [file, words = ""] = rest.includes("|") ? rest.split("|").map((t) => t.trim()) : [/\.\w{3,4}$/.test(rest) ? rest : "", /\.\w{3,4}$/.test(rest) ? "" : rest];
+      if (file && kind === "video") Object.assign(piece, await boardVideo(file));
+      else if (file) piece.photo = await boardPhoto(file);
       piece.text = words;
     } else piece.text = rest.trim();
     board.pieces.push(piece);
@@ -154,44 +177,45 @@ if (existsSync(boardFile)) {
   const dropped = "titles" in layout.board; // the old chalk title places, no longer used
   delete layout.board.titles;
   const { pieces } = layout.board;
-  const tilt = (id) => ([...id].reduce((a, c) => a + c.charCodeAt(0), 0) % 9) - 4; // -4 to 4, the same every time
+  const SIZE = { polaroid: [144, 175], index: [208, 125], sticky: [125, 125], a6: [172, 243] };
+  const hash = (id) => [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
+  const tilt = (id) => (hash(id) % 9) - 4; // -4 to 4, the same every time
   let added = 0;
-  for (const s of board.stages) {
-    const placed = board.pieces.filter((q) => q.stage === s.id && pieces[q.id]).map((q) => pieces[q.id]);
-    // where the group starts: its first placed piece, or for a new group, right of everything
-    let ax, ay;
-    if (placed.length) {
-      ax = Math.min(...placed.map((q) => q.x));
-      ay = Math.min(...placed.map((q) => q.y));
+  board.stages.forEach((s, i) => {
+    const members = board.pieces.filter((p) => p.stage === s.id);
+    // Where the pile sits: its top piece's place, or for a new pile a spot in four columns
+    // and two rows over the board's cloth (x 78 to 1010, y 68 to 719, clear of the lamp),
+    // in story order, a little off the grid so it doesn't look ruled
+    const top = members.find((p) => pieces[p.id]);
+    let cx, cy;
+    if (top) {
+      const [w, h] = SIZE[top.kind];
+      cx = pieces[top.id].x + w / 2;
+      cy = pieces[top.id].y + h / 2;
     } else {
-      const right = Math.max(-80, ...Object.values(pieces).map((q) => q.x));
-      ax = right + 180 > 1010 - 144 ? 116 : right + 180;
-      ay = right + 180 > 1010 - 144 ? 440 : 217;
+      const col = i % 4, row = Math.floor(i / 4) % 2, round = Math.floor(i / 8);
+      cx = 196 + col * 232 + ((hash(s.id) % 31) - 15) + round * 40;
+      cy = 222 + row * 318 + ((hash(s.id + "y") % 25) - 12) + round * 30;
     }
-    board.pieces
-      .filter((p) => p.stage === s.id && !pieces[p.id])
-      .forEach((p, k) => {
-        const n = placed.length + k;
-        // in rows from the group's start, inside the board's cloth and clear of the lamp
-        // (x 78 to 1010, y 68 to 719); when the board is full they stack a little offset
-        const x0 = Math.min(ax, 1010 - 144);
-        const y0 = Math.min(ay, 719 - 175);
-        const cols = Math.max(1, Math.floor((1010 - 144 - x0) / 165) + 1);
-        const rows = Math.max(1, Math.floor((719 - 175 - y0) / 200) + 1);
-        const slot = n % (cols * rows);
-        const round = Math.floor(n / (cols * rows));
-        pieces[p.id] = {
-          x: x0 + (slot % cols) * 165 + round * 22,
-          y: y0 + Math.floor(slot / cols) * 200 + round * 22,
-          rotation: tilt(p.id),
-          layer: 3 + (n % 2) + round,
-        };
-        added++;
-      });
-  }
+    const n = members.length;
+    members.forEach((p, k) => {
+      if (pieces[p.id]) return;
+      const [w, h] = SIZE[p.kind];
+      // Tucked under the top one, fanned a little around it (a note sticks out further)
+      const a = (k * 137.5 * Math.PI) / 180;
+      const r = k === 0 ? 0 : p.kind === "index" ? 84 : 22 + (k % 3) * 12;
+      pieces[p.id] = {
+        x: Math.round(cx + r * Math.cos(a) - w / 2),
+        y: Math.round(cy + r * Math.sin(a) * 0.8 - h / 2),
+        rotation: k === 0 ? Math.sign(tilt(p.id)) * 2 || -2 : tilt(p.id) || 3,
+        layer: p.kind === "index" ? 3 + n - 1 : 3 + n - k, // a note just under the top one
+      };
+      added++;
+    });
+  });
   if (added || dropped) writeFileSync(layoutFile, JSON.stringify(layout, null, 2) + "\n");
   const gone = Object.keys(pieces).filter((id) => !seen.has(id));
-  console.log(`board: ${board.stages.length} groups, ${board.pieces.length} pieces${added ? `, ${added} given a starting place` : ""}${gone.length ? ` (places kept for removed pieces: ${gone.join(", ")})` : ""}`);
+  console.log(`board: ${board.stages.length} piles, ${board.pieces.length} pieces${added ? `, ${added} given a starting place` : ""}${gone.length ? ` (places kept for removed pieces: ${gone.join(", ")})` : ""}`);
 }
 
 writeFileSync(`${root}lib/content.generated.json`, JSON.stringify(out, null, 1) + "\n");

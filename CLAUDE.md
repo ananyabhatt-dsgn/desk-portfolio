@@ -40,7 +40,7 @@ When Ananya gives feedback in plain words ("the shadow looks too heavy", "move t
 
 ## Open items: use placeholders marked TBD
 
-Notice board (15 Dec): words and photos in `content/board/board.md` and `content/board/photos`, places in `lib/layout.json` (board section), arranged by Ananya with the board editor (?edit=1, then "Look up at the board"). No titles on the board (dropped 15 Dec): it is clusters of photos, maybe a note in between. Write her groups, captions and notes into board.md from what she says; she never edits it. Moving pieces leaves the rendered card shadows behind until the board is rendered again.
+Notice board (15 Dec): words and photos in `content/board/board.md` and `content/board/photos`, places in `lib/layout.json` (board section), arranged by Ananya with the board editor (?edit=1, then "Look up at the board"). No titles on the board (dropped 15 Dec): it is piles of photos (overlapping, the top one pinned), maybe a note in between; a click spreads a pile over the screen. Clips go in as `video` lines (made small by Blender). Write her groups, captions and notes into board.md from what she says; she never edits it. Moving pieces leaves the rendered card shadows behind until the board is rendered again.
 
 Case study and Explorations pages, notice board photos (including hobbies, since Side ventures was dropped 16 Nov) and notes. Content comes last: the basic site gets published first (15 Nov).
 

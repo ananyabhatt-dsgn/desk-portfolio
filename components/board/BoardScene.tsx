@@ -254,7 +254,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
             aria-hidden="true"
           />
 
-          {/* Groups in thread order; each lifts as one on hover and zooms on click. Only
+          {/* Piles in story order; each lifts as one on hover and spreads out on click. Only
               the first piece's button is in the tab order, so a group is one stop. */}
           {/* All the pieces share one layer of the board (under the light laid over them), so
               however many there are and whatever their stacking order, they stay lit */}
@@ -270,15 +270,16 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
                     elevation="soft"
                     className={`${styles.clusterItem} ${warm ? deskStyles.rendered : ""}`}
                     control={
+                      // the phone has no spread view (dropped 30 Oct; asked again 15 Dec)
                       !phone &&
                       !editing && (
                         <button
                           type="button"
                           className={deskStyles.hit}
-                          aria-label={k === 0 ? `Zoom in on group ${c + 1} of ${clusters.length}` : undefined}
+                          aria-label={k === 0 ? `Spread out pile ${c + 1} of ${clusters.length}` : undefined}
                           aria-hidden={k > 0 || undefined}
                           tabIndex={k === 0 ? 0 : -1}
-                          data-tooltip="Zoom in"
+                          data-tooltip="Spread out"
                           data-hit
                           data-cluster-hit={k === 0 ? c : undefined}
                           onClick={() => setZoom({ i: c, closing: false })}
@@ -302,7 +303,8 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
             </>
           )}
 
-          <ThreadAndPins items={items} />
+          {/* a spread pile's pin goes with it */}
+          <ThreadAndPins items={zoom ? items.filter((i) => i.cluster !== clusters[zoom.i]?.id) : items} />
 
           {editing && active && !phone && <BoardEditor items={items} places={places} onChange={setPlaces} place={place} />}
 
@@ -316,7 +318,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
         </div>
 
         {zoom && !phone && (
-          <ClusterZoom clusters={clusters} index={zoom.i} onIndex={(i) => setZoom({ i, closing: false })} closing={zoom.closing} onClose={closeZoom} />
+          <ClusterZoom clusters={clusters} index={zoom.i} onIndex={(i) => setZoom({ i, closing: false })} closing={zoom.closing} onClose={closeZoom} phone={phone} />
         )}
 
         <div ref={bar} className={styles.progress} aria-hidden="true">

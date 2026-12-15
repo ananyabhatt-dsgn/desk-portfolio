@@ -4,19 +4,28 @@ import styles from "./BoardPieces.module.css";
 // The reusable notice board pieces (master doc, Notice board scene components). Each fills
 // the box its DeskObject gives it. Words are in the handwriting font (La Belle Aurore).
 
-export function BoardPiece({ item }: { item: BoardItem }) {
-  if (item.kind === "polaroid") return <Polaroid caption={item.caption} photo={item.photo} />;
+// live: in the spread view, where a clip plays (on the board it shows its still)
+export function BoardPiece({ item, live = false }: { item: BoardItem; live?: boolean }) {
+  if (item.kind === "polaroid") return <Polaroid caption={item.caption} photo={item.photo} video={item.video} live={live} />;
   if (item.kind === "sticky") return <StickyNote text={item.text} />;
   return <PlainSheet text={item.text} image={item.image} lines={item.size === "a6" ? 9 : 4} />;
 }
 
 // 144 × 175: paper-bright frame, square photo with an 8px border at top and sides,
-// handwritten caption (16px) in the deep bottom border
-export function Polaroid({ caption, photo }: { caption: string; photo?: string }) {
+// handwritten caption (16px) in the deep bottom border, or none. A clip (15 Dec) shows its
+// still with a small play mark on the board, and plays silently on a loop in the spread view.
+export function Polaroid({ caption, photo, video, live = false }: { caption: string; photo?: string; video?: string; live?: boolean }) {
   return (
     <div className={styles.polaroid}>
       <div className={styles.photo}>
-        {photo ? <img src={photo} alt={caption} /> : <span className={styles.small}>photo TBD</span>}
+        {video && live ? (
+          <video src={video} poster={photo} autoPlay muted loop playsInline preload="auto" aria-label={caption || "A short clip"} />
+        ) : photo ? (
+          <img src={photo} alt={caption} loading="lazy" />
+        ) : (
+          <span className={styles.small}>photo TBD</span>
+        )}
+        {video && !live && <span className={styles.play} aria-hidden="true" />}
       </div>
       <p className={styles.caption}>{caption}</p>
     </div>
