@@ -360,3 +360,10 @@ complete.
     room light 0.03 (was 0.10), bounce 30 (was 60). Day is now about 40% brighter than
     night. Rendered with the sketchbook in one full run (docs/sketchbook-brief.md), then
     checked and locked.
+
+## From 16 Dec (before the last render)
+
+27. **Folders cast no shadow on the desk** (Ananya, 16 Dec, with two screenshots). In the
+    film and the board view the folder stack throws a soft shadow onto the mat; in the desk
+    view it sits flat with none. Give the desk folders the same shadow, so the switch
+    doesn't change it. Live on the site (FolderStack's sheet shadow), so no film render.
