@@ -968,6 +968,39 @@ STRAP_T = 0.007  # paper thin
 TWISTS = [(0.62, 0.1)]  # one soft half-turn, the lighter back showing for a moment
 
 
+# 15 Dec (Ananya: in the look-up film the lanyard's two cut ends came into view once the
+# camera rose past the top of the desk view; on the desk it runs off the top edge, but in the
+# film the whole lanyard must show). The two strands now join beyond the desk view's top
+# edge, in one relaxed curve lying on the desk well short of the wall (WALL_Y -283), so the
+# strap is one whole loop. The visible part on the desk is unchanged, and the twist keeps
+# its place along the strap.
+def _strap_len(pts):
+    return sum(math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]) for k in range(1, len(pts)))
+
+
+def _close_strap(pts):
+    ctrl = [pts[-2], pts[-1], (428.0, -98.0), (432.0, -140.0), (404.0, -182.0), (342.0, -212.0),
+            (258.0, -226.0), (170.0, -224.0), (96.0, -212.0), (50.0, -188.0), pts[0], pts[1]]
+    out = []
+    for i in range(1, len(ctrl) - 2):
+        p0, p1, p2, p3 = ctrl[i - 1], ctrl[i], ctrl[i + 1], ctrl[i + 2]
+        steps = max(2, int(math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 2.5))
+        for k in range(1, steps + 1):
+            t = k / steps
+            if i == len(ctrl) - 3 and k == steps:
+                break  # stop just short of the first point: the ends meet there
+            t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2
+                                    + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3) for c in (0, 1)))
+    return pts + out
+
+
+_L0 = _strap_len(STRAP_PATH)
+STRAP_PATH = _close_strap(STRAP_PATH)
+_k = _L0 / _strap_len(STRAP_PATH)
+TWISTS = [(at * _k, span * _k) for at, span in TWISTS]
+
+
 def strap_mesh():
     pts = STRAP_PATH
     n = len(pts)

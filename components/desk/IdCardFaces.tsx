@@ -8,7 +8,7 @@ import styles from "./IdCardFaces.module.css";
 // sketches). A portrait card, 216 × 342 card units (ID-1 turned upright), printed and
 // written in the ID card blue with capital labels (the card's own exception to the
 // palette and the no-uppercase rule). Front: club name, Name, Nationality, Expertise, Open to
-// (15 Dec), photo and signature. Back: Skills and Software (from her resume, 15 Nov)
+// across the foot (15 Dec; the signature was dropped), photo. Back: Skills and Software (from her resume, 15 Nov)
 // and Contact.
 // Both are drawn to fill their box; pass x, y, width, height to place one inside another
 // SVG. The contact rows are HTML laid over the back (ContactRows), in card units --cu.
@@ -83,15 +83,8 @@ export function IdCardFront(box: Box) {
       <Field x={14} y={166} w={100} label="NATIONALITY" lines={["Indian"]} size={15} />
       <Field x={14} y={204} w={100} label="EXPERTISE" lines={["Interaction &", "Digital Product", "Design"]} size={13} />
 
-      <Field x={14} y={268} w={98} label="OPEN TO" lines={["Digital product/", "interaction", "design roles"]} size={13} />
-
-      <text x={120} y={274} fontSize={9} style={LABEL}>
-        SIGN
-      </text>
-      <text x={130} y={308} fontSize={26} transform="rotate(-6 160 300)" style={HAND}>
-        Ananya
-      </text>
-      <line x1={120} x2={202} y1={318} y2={318} strokeWidth={0.8} vectorEffect="non-scaling-stroke" style={RULE} />
+      {/* 15 Dec (Ananya): the signature is gone; Open to runs across the card's foot */}
+      <Field x={14} y={276} w={188} label="OPEN TO" lines={["Digital product/interaction", "design roles"]} size={15} />
     </svg>
   );
 }

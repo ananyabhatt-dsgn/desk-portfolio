@@ -5,7 +5,7 @@ import { FOLDERS } from "./FolderStack";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
 import CaseStudyBody, { accentVars } from "./CaseStudyBody";
 import cs from "./CaseStudyBody.module.css";
-import { ContactLinks, Credits, ResumePage } from "./FolderPages";
+import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import { Settings } from "./ViewControls";
 import styles from "./MobileFolder.module.css";
@@ -213,7 +213,6 @@ function Page({ content, active }: { content: FolderContent; active: number }) {
         {/* contact details at the end of the resume (1 Dec: the Contact folder folded in) */}
         <p className={styles.body}>{CONTACT_NOTE}</p>
         <ContactLinks phone />
-        <Credits phone />
       </>
     );
   }

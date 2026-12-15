@@ -128,10 +128,13 @@ def add_decals(listing):
         bsdf.inputs["Roughness"].default_value = 0.85
         tex = nt.nodes.new("ShaderNodeTexImage")
         tex.image = img
+        img.alpha_mode = "STRAIGHT"  # 15 Dec: the see-through parts must stay see-through
         tex.interpolation = "Cubic"
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
         nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
         x0, y0, x1, y1, z = d["x"] / 100, -d["y"] / 100, (d["x"] + d["w"]) / 100, -(d["y"] + d["h"]) / 100, d["z"]
+        if d["name"].endswith("-cover"):
+            z += float(os.environ.get("COVER_LIFT", "0.004"))
         me = bpy.data.meshes.new("decal-" + d["name"])
         me.from_pydata([(x0, y1, z), (x1, y1, z), (x1, y0, z), (x0, y0, z)], [], [(0, 1, 2, 3)])
         uv = me.uv_layers.new()

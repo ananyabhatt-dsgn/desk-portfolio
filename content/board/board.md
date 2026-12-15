@@ -66,7 +66,7 @@ polaroid o9: out-skate-rink.jpg | helped build a skating rink in this park
 ## making
 polaroid m1: make-sandwich-tower.jpg @ 50 66 |
 polaroid m2: make-furniture.jpg @ 50 70 | I renovated this furniture
-polaroid m3: make-egg.jpg |
+polaroid m3: make-egg.jpg @ 41 55 92 |
 video m4: make-painted-jeans.mp4 |
 polaroid m5: make-cheesecake.jpg |
 polaroid m6: make-peppers.jpg |
@@ -74,9 +74,9 @@ polaroid m7: make-hand-doodle.jpg |
 polaroid m8: make-homies-waiting.jpg @ 50 70 |
 polaroid m9: make-rangoli.jpg |
 polaroid m10: make-painting.jpg |
-polaroid m11: make-felt-pebble.jpg |
+polaroid m11: make-felt-pebble.jpg @ 55 50 100 |
 polaroid m12: make-doodle-night.jpg |
-polaroid m13: make-face-doodle.jpg |
+polaroid m13: make-face-doodle.jpg @ 50 55 100 |
 
 ## dogs
 polaroid z1: dogs-terrace.jpg @ 50 41 |

@@ -88,12 +88,6 @@ export function EducationList() {
   );
 }
 
-// The one required credit (15 Dec): the MP3 player on the desk is a CC BY model, and its
-// licence asks for a visible credit. Shown small at the end of the Resume, desk and phone.
-export function Credits({ phone = false }: { phone?: boolean }) {
-  return <p className={`${styles.small} ${styles.credit}`} data-phone={phone}>MP3 player model by Guy in a Poncho, CC BY</p>;
-}
-
 export function ContactLinks({ phone = false }: { phone?: boolean }) {
   const { copied, copy } = useCopy(EMAIL);
   return (
