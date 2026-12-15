@@ -15,9 +15,9 @@ const root = new URL("../", import.meta.url).pathname;
 const check = root + "screenshots/check/";
 const room = root + "assets-source/render/out/room/";
 
-async function curves(t) {
+async function curves(t, end = "desk") {
   const load = (f) => sharp(check + f).removeAlpha().resize(400, 225).blur(1.5).raw().toBuffer();
-  const [site, film] = await Promise.all([load(`desk${t}-site.png`), load(`desk${t}-film.png`)]);
+  const [site, film] = await Promise.all([load(`${end}${t}-site.png`), load(`${end}${t}-film.png`)]);
   const luts = [];
   for (let c = 0; c < 3; c++) {
     const sum = new Float64Array(256), n = new Float64Array(256);
@@ -48,12 +48,12 @@ async function curves(t) {
   return luts;
 }
 
-async function apply(folder, luts, reverse) {
+async function apply(folder, luts, reverse, end = "desk") {
   const files = readdirSync(folder).filter((f) => f.endsWith(".png")).sort();
   const last = files.length - 1;
   for (let i = 0; i < files.length; i++) {
     const at = reverse ? last - i : i; // place along the look up: 0 desk, last board
-    const w = 0.5 * (1 + Math.cos((Math.PI * at) / last));
+    const w = end === "board" ? 0.5 * (1 - Math.cos((Math.PI * at) / last)) : 0.5 * (1 + Math.cos((Math.PI * at) / last));
     if (w < 0.002) continue;
     const { data, info } = await sharp(folder + files[i]).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     for (let p = 0; p < data.length; p += 3)
@@ -65,14 +65,19 @@ async function apply(folder, luts, reverse) {
   for (const f of readdirSync(folder)) if (f.endsWith(".tmp.png")) rmSync(folder + f);
 }
 
-for (const t of ["", "-night"]) {
-  const luts = await curves(t);
+// END=board: the same for the board end (15 Dec: the night board's cards came out a little
+// darker in the film than on the site), all of it on the board frame, none on the desk frame
+const END = process.env.END || "desk";
+// ONLY=day or ONLY=night matches just those films (each film is matched once, after its render)
+const only = process.env.ONLY;
+for (const t of only === "day" ? [""] : only === "night" ? ["-night"] : ["", "-night"]) {
+  const luts = await curves(t, END);
   const show = (v) => luts.map((l) => Math.round(l[v])).join("/");
-  console.log(`desk${t}: 40 -> ${show(40)}, 100 -> ${show(100)}, 180 -> ${show(180)}`);
+  console.log(`${END}${t}: 40 -> ${show(40)}, 100 -> ${show(100)}, 180 -> ${show(180)}`);
   for (const phone of ["", "-phone"]) {
     const name = `look${phone}${t}`;
-    await apply(`${room}${name}-up/`, luts, false);
-    await apply(`${room}${name}-down/`, luts, true);
+    await apply(`${room}${name}-up/`, luts, false, END);
+    await apply(`${room}${name}-down/`, luts, true, END);
     console.log("matched", name);
   }
 }

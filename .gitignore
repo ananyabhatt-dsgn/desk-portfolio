@@ -17,3 +17,5 @@ assets-source/models/
 assets-source/render/room/*.blend
 assets-source/render/room/decals*/
 scripts/__pycache__/
+.vercel
+.env*
