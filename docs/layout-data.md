@@ -30,14 +30,11 @@ Viewport 1280 × 800. Scale 19.4 px/cm (small objects with text at 1.25×). Fold
 Camera (3 Dec): the 1280 × 800 frame above sits centred inside a 1472 × 920 view, so 15% more desk shows all round and nothing is cut off. Positions stay in the 1280 × 800 frame. The open folder, the ID card big view and their buttons keep the size they had (the old 1280 × 800 unit).
 
 ## Desktop: notice board scene
-Since 15 Dec the places of the stage titles and pieces live in `lib/layout.json` (board section), set with the board editor; their words and photos in `content/board/board.md`. The table below is the starting arrangement. Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 208 × 125 px. Pins stay; the red thread was dropped (9 Dec, Ananya). These items are the starting arrangement: polaroids, sticky notes and plain sheets are reusable components that Ananya duplicates and regroups into clusters (see the master doc, Notice board scene). Stage titles name life stages and stay blank until she writes them.
+Since 15 Dec the places of the pieces live in `lib/layout.json` (board section), set with the board editor; their words and photos in `content/board/board.md`. The table below is the starting arrangement. Viewport 1280 × 800. Scale 13.11 px/cm. Polaroids 144 × 175 px, index notes 208 × 125 px. Pins stay; the red thread was dropped (9 Dec, Ananya). These items are the starting arrangement: polaroids, sticky notes and plain sheets are reusable components that Ananya duplicates and regroups into clusters (see the master doc, Notice board scene). No titles on the board (chalk titles dropped 15 Dec).
 
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
 | Green board (`nb2`), about 88 × 57 cm since 4 Dec (1150 × 747; 120 cm from x -343 on 3 Dec ran off the screen) | 30 | 20 | 0° | 1 |
-| Stage title 1, blank chalk space (`t1`) | 116 | 178 | -3° | 2 |
-| Stage title 2, blank chalk space (`t2`) | 572 | 417 | -2° | 2 |
-| Stage title 3, blank chalk space (`t3`) | 796 | 199 | -2° | 2 |
 | Polaroid 1 (`pol1`) | 131 | 217 | -4° | 3 |
 | Note 1 (`note1`) | 179 | 514 | 3° | 3 |
 | Polaroid 2 (`pol2`) | 385 | 280 | 3° | 3 |
@@ -65,9 +62,6 @@ Same landscape board as desktop (1280 × 800 scene) scaled to the phone height a
 | Object (id) | x px | y px | Rotation | Layer |
 | --- | --- | --- | --- | --- |
 | Green board (`nb2`), about 88 × 57 cm since 4 Dec (1150 × 747; 120 cm from x -343 on 3 Dec ran off the screen) | 30 | 20 | 0° | 1 |
-| Stage title 1, blank chalk space (`t1`) | 116 | 178 | -3° | 2 |
-| Stage title 2, blank chalk space (`t2`) | 572 | 417 | -2° | 2 |
-| Stage title 3, blank chalk space (`t3`) | 796 | 199 | -2° | 2 |
 | Polaroid 1 (`pol1`) | 131 | 217 | -4° | 3 |
 | Note 1 (`note1`) | 179 | 514 | 3° | 3 |
 | Polaroid 2 (`pol2`) | 385 | 280 | 3° | 3 |

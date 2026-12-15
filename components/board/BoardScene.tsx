@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { BOARD, BOARD_LAMP_SHADE, BOARD_LAMP_SHADE_PHONE, BOARD_PLACES, boardClusters, boardItems, pinPosition, sizeOf, stageTitles, type BoardItem } from "@/lib/board-layout";
+import { BOARD, BOARD_LAMP_SHADE, BOARD_LAMP_SHADE_PHONE, BOARD_PLACES, boardClusters, boardItems, pinPosition, sizeOf, type BoardItem } from "@/lib/board-layout";
 import { BOARD_LAMP_SHAPE, BOARD_LAMP_SHAPE_PHONE } from "@/lib/board-lamp-shape";
 import { switchTheme, useTheme } from "@/lib/useTheme";
 import { isPhone, usePhone } from "@/lib/viewport";
@@ -32,12 +32,11 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
   const world = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const phone = usePhone();
-  // The board editor (?edit=1, 15 Dec): Ananya drags the pieces and titles into place
+  // The board editor (?edit=1, 15 Dec): Ananya drags the pieces into place
   const [editing, setEditing] = useState(false);
   useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
   const [places, setPlaces] = useState(BOARD_PLACES);
   const items = useMemo(() => boardItems(places), [places]);
-  const titles = useMemo(() => stageTitles(places), [places]);
   const clusters = useMemo(() => boardClusters(items), [items]);
   const [zoom, setZoom] = useState<{ i: number; closing: boolean } | null>(null);
   const zoomTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -255,22 +254,6 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
             aria-hidden="true"
           />
 
-          {/* Stage titles: chalk in Ananya's handwriting (content/board/board.md). A title still
-              TBD draws nothing, except a faint space in the board editor so it can be placed */}
-          {titles.map((t) =>
-            t.text || editing ? (
-              <p
-                key={t.id}
-                className={`${styles.stageTitle} ${t.text ? "" : styles.blankTitle}`}
-                data-stage-title={t.id}
-                style={{ left: `calc(var(--ox, 0px) + ${t.x} * var(--u))`, top: `calc(${t.y} * var(--u))`, rotate: `${t.rotation}deg` }}
-                aria-hidden={!t.text || undefined}
-              >
-                {t.text || "stage title"}
-              </p>
-            ) : null,
-          )}
-
           {/* Groups in thread order; each lifts as one on hover and zooms on click. Only
               the first piece's button is in the tab order, so a group is one stop. */}
           {/* All the pieces share one layer of the board (under the light laid over them), so
@@ -292,7 +275,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
                         <button
                           type="button"
                           className={deskStyles.hit}
-                          aria-label={k === 0 ? `Zoom in on ${titles.find((t) => t.id === cluster.id)?.text || `group ${c + 1} of ${clusters.length}`}` : undefined}
+                          aria-label={k === 0 ? `Zoom in on group ${c + 1} of ${clusters.length}` : undefined}
                           aria-hidden={k > 0 || undefined}
                           tabIndex={k === 0 ? 0 : -1}
                           data-tooltip="Zoom in"
@@ -321,7 +304,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
 
           <ThreadAndPins items={items} />
 
-          {editing && active && !phone && <BoardEditor items={items} titles={titles} places={places} onChange={setPlaces} place={place} />}
+          {editing && active && !phone && <BoardEditor items={items} places={places} onChange={setPlaces} place={place} />}
 
           <BoardLamp warm={warm} night={night} phone={phone} />
           <svg width="0" height="0" className={styles.defs} aria-hidden="true">

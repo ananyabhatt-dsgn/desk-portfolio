@@ -155,24 +155,7 @@
     }
   },
   "board": {
-    "_about": "The notice board (15 Dec): where each stage's chalk title and each piece sits, board px on the 1280 x 800 board scene (13.11 px a cm). x, y = top-left before turning; rotation clockwise about the middle, within 5 degrees; layer = stacking order. The words and photos are in content/board/board.md under the same ids. Ananya arranges them with the board editor (?edit=1, then look up), which saves here.",
-    "titles": {
-      "t1": {
-        "x": 116,
-        "y": 178,
-        "rotation": -3
-      },
-      "t2": {
-        "x": 572,
-        "y": 417,
-        "rotation": -2
-      },
-      "t3": {
-        "x": 796,
-        "y": 199,
-        "rotation": -2
-      }
-    },
+    "_about": "The notice board (15 Dec): where each piece sits, board px on the 1280 x 800 board scene (13.11 px a cm). x, y = top-left before turning; rotation clockwise about the middle, within 5 degrees; layer = stacking order. The words and photos are in content/board/board.md under the same ids. Ananya arranges them with the board editor (?edit=1, then look up), which saves here.",
     "pieces": {
       "pol1": {
         "x": 131,

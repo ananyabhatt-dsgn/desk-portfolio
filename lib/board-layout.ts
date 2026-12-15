@@ -5,7 +5,7 @@
 // Since 15 Dec the pieces come from two places, joined here by id:
 //   content/board/board.md   the stages and what is pinned on each, in Ananya's words, with
 //                            photos in content/board/photos (read by scripts/build-content.mjs)
-//   lib/layout.json, board   where each stage title and piece sits (the one layout file),
+//   lib/layout.json, board   where each piece sits (the one layout file),
 //                            arranged with the board editor (?edit=1 on the board)
 // Each stage is one cluster: its pieces lift and zoom as one group.
 
@@ -38,16 +38,14 @@ export const sizeOf = (item: BoardItem) =>
   item.kind === "sheet" ? PIECE_SIZE[item.size] : PIECE_SIZE[item.kind];
 
 export type PiecePlace = { x: number; y: number; rotation: number; layer: number };
-export type TitlePlace = { x: number; y: number; rotation: number };
-export type BoardPlaces = { titles: Record<string, TitlePlace>; pieces: Record<string, PiecePlace> };
+export type BoardPlaces = { pieces: Record<string, PiecePlace> };
 
 type Piece = { id: string; kind: "polaroid" | "index" | "sticky" | "a6"; stage: string; text: string; photo?: string };
-const BOARD_CONTENT = (CONTENT as unknown as { board?: { stages: { id: string; title: string }[]; pieces: Piece[] } }).board ?? {
+const BOARD_CONTENT = (CONTENT as unknown as { board?: { stages: { id: string }[]; pieces: Piece[] } }).board ?? {
   stages: [],
   pieces: [],
 };
 export const BOARD_PLACES: BoardPlaces = {
-  titles: LAYOUT.board?.titles ?? {},
   pieces: LAYOUT.board?.pieces ?? {},
 };
 
@@ -64,17 +62,6 @@ export function boardItems(places: BoardPlaces = BOARD_PLACES): BoardItem[] {
   });
 }
 export const BOARD_ITEMS = boardItems();
-
-// Stage titles: chalk in Ananya's handwriting, naming a life stage (a place or a time, never a
-// theme). A stage whose title is still TBD draws nothing.
-export type StageTitle = TitlePlace & { id: string; text: string };
-export function stageTitles(places: BoardPlaces = BOARD_PLACES): StageTitle[] {
-  return BOARD_CONTENT.stages.flatMap((s) => {
-    const at = places.titles[s.id];
-    return at ? [{ id: s.id, text: s.title, ...at }] : [];
-  });
-}
-export const STAGE_TITLES = stageTitles();
 
 export const BOARD = {
   // About 88 × 57 cm since 4 Dec: inside the screen with wall to its left, its right edge

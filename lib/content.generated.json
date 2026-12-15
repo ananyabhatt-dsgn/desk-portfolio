@@ -1387,16 +1387,13 @@
  "board": {
   "stages": [
    {
-    "id": "t1",
-    "title": ""
+    "id": "t1"
    },
    {
-    "id": "t2",
-    "title": ""
+    "id": "t2"
    },
    {
-    "id": "t3",
-    "title": ""
+    "id": "t3"
    }
   ],
   "pieces": [
