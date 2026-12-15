@@ -21,21 +21,20 @@ A new piece with no place yet is tucked under its pile.
 ---
 
 ## baby
-polaroid b1: baby.jpg | me, version 0.1
+polaroid b1: baby.jpg | yep, that's me.
 
 ## convent
 polaroid c3: convent-blue-tunic.jpg | convent school days
-polaroid c6: convent-moving-bridge.jpg @ 50 38 |
 
 ## dps
-polaroid d3: dps-green-hat.jpg | DPS RK Puram days
-polaroid d4: dps-flowers.jpg @ 50 40 | hunting for nature
+polaroid d3: dps-green-hat.jpg | passing out of rkp
+polaroid d4: dps-flowers.jpg @ 50 40 | u doubt i touch grass
 
 ## gbpiet
-polaroid g1: gbpiet-wall.jpg | engineering college days
-video g2: gbpiet-wall-painting.mp4 | I painted this wall
-polaroid g4: gbpiet-department.jpg |
-polaroid g6: gbpiet-jcb.jpg |
+polaroid g1: gbpiet-wall.jpg | rookie days
+video g2: gbpiet-wall-painting.mp4 | painted workshop
+polaroid g4: gbpiet-department.jpg | Mech
+polaroid g6: gbpiet-jcb.jpg | college intern
 polaroid g7: gbpiet-road-roller.jpg |
 polaroid g8: gbpiet-workshop-hand.jpg |
 
@@ -44,26 +43,22 @@ polaroid u2: dtu-presenting.jpg @ 75 50 50 | M.Des at DTU
 polaroid u1: dtu-iitd-modules.jpg | interned at an IIT Delhi lab
 polaroid u3: dtu-class-of-2027.jpg @ 58 50 |
 polaroid u4: dtu-balloon-dog.jpg |
-polaroid u5: dtu-first-year-work.jpg |
 
 ## outdoors
-polaroid o1: out-river-helmet.jpg @ 50 62 |
-polaroid o2: out-trek.jpg |
-video o3: out-skateboarding.mp4 |
+polaroid o1: out-river-helmet.jpg @ 50 62 | safe to say i like nature
+polaroid o2: out-trek.jpg | first big hike
+video o3: out-skateboarding.mp4 | skateboarding
 polaroid o6: out-hills.jpg @ 52 55 60 |
 polaroid o7: out-pines.jpg @ 50 60 |
 polaroid o8: out-skateboard.jpg |
 
 ## making
 polaroid m1: make-sandwich-tower.jpg @ 50 66 |
-polaroid m2: make-furniture.jpg @ 50 70 | I renovated this furniture
-polaroid m3: make-egg.jpg @ 41 55 92 |
-video m4: make-painted-jeans.mp4 |
+polaroid m2: make-furniture.jpg @ 50 70 | renovating furniture
+polaroid m3: make-egg.jpg @ 41 55 92 | doodles
+video m4: make-painted-jeans.mp4 | painted my jeans
 polaroid m5: make-cheesecake.jpg |
 polaroid m6: make-peppers.jpg |
-polaroid m7: make-hand-doodle.jpg |
-polaroid m8: make-homies-waiting.jpg @ 50 70 |
 polaroid m10: make-painting.jpg |
-polaroid m11: make-felt-pebble.jpg @ 55 50 100 |
 polaroid m12: make-doodle-night.jpg |
 
