@@ -396,3 +396,21 @@ complete.
     room-decals.mjs), so the stack throws a proper shadow from above and reads thick from the
     side. In the last render; then the desk's live shadow (FolderStack.module.css) is
     measured again from the new film's first frame and matched.
+
+31. **The whole picture shifts as the film lands on the desk** (Ananya, 16 Dec: "the entire
+    photo should be exact except the viewing angles, nothing should be changing"; asked for
+    day and night). The desk at rest was a collage of separately lit renders (mat, each
+    folder, notebook, ID card, lamp) with live shadows, while the film is one render of the
+    whole room, so light, shadows and the notebook's shine shifted on landing. Decided 16 Dec
+    (Ananya: "Yes, do that"): the desk at rest *is* the film's landing frame, day and night,
+    big screen and phone (scripts/rest-pictures.mjs makes public/render/rest*.webp from it,
+    DeskScene's RestFrame lays it over the desk). The separate pieces stay underneath and show
+    only while their object is hovered, focused or moving (the folder stack and ID card open
+    together, being neighbours); the frame steps aside while a folder, the card or the
+    sketchbook is open, and during the first-visit settle. Measured: desk vs the film's frame
+    now differs by 0.5 on average (was 4.1). Live on the site now from the current films.
+    In the last render: render frame 0 again as a sharp still (render-room.py MODE=preview
+    FRAMES=0 PCT=267, 2 px a scene px, each variant), graded like the film frames, and fed to
+    rest-pictures.mjs (FRAME=...); the films' desk end no longer gets the colour match
+    (film-match.mjs runs only for the night board end), so film and rest picture stay one
+    render.

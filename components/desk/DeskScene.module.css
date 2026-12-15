@@ -528,3 +528,42 @@
   top: calc(var(--oy) + var(--y) * min(100vw / 1472, 100dvh / 920) - 320 * var(--u));
   transform: none;
 }
+
+/* The desk at rest is the film's landing frame (16 Dec, RestFrame in DeskScene.tsx): over
+   every object and the lamp (layer 6), under "about me" (layer 7, later in the page) and all
+   that opens. Never takes a click: the objects underneath still do. */
+.rest {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  transition: opacity 0.15s linear;
+}
+.restOff {
+  opacity: 0;
+}
+.restPiece {
+  position: absolute;
+  transition: opacity 0.12s linear;
+}
+.restPiece > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+/* An object being touched shows through its hole: hovered, focused, peeking or playing. The
+   folder stack and the ID card are close enough that a peeking folder or the card's sliding
+   back reaches into the other's patch, so those two open together */
+.desk:has([data-edit="folders"]:hover, [data-edit="folders"]:focus-within, [data-peek="true"], [data-moved="true"], [data-edit="idcard"]:hover, [data-edit="idcard"]:focus-within) :is([data-rest="folders"], [data-rest="idcard"]),
+.desk:has([data-edit="ipod"]:hover, [data-edit="ipod"]:focus-within, [data-playing="true"]) [data-rest="ipod"],
+.desk:has([data-edit="sketchbook"]:hover, [data-edit="sketchbook"]:focus-within) [data-rest="sketchbook"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rest,
+  .restPiece {
+    transition: none;
+  }
+}

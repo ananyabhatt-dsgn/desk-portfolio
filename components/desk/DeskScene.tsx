@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DESK, DESK_MOBILE, type Placement } from "@/lib/desk-layout";
 import LAYOUT from "@/lib/layout.json";
+import REST from "@/lib/rest.json";
 import { useSettle } from "@/lib/useSettle";
 import { isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
@@ -120,6 +121,39 @@ function sbRender(night: boolean) {
   );
 }
 
+// The desk at rest is the film's own landing frame (16 Dec, Ananya: landing from the board,
+// nothing but the viewing angle may change). scripts/rest-pictures.mjs cuts it from the film's
+// desk frame: the frame, with soft holes where an object can move, and a patch over each hole.
+// It lies over every desk object, under "about me" and everything that opens; the pieces
+// underneath show through a hole only while its object is hovered, focused or moving, and the
+// whole frame steps aside while something is open or the desk is settling (DeskScene.module.css).
+type Box = number[];
+const boxStyle = ([x, y, w, h]: Box): React.CSSProperties => ({
+  left: `calc(var(--ox, 0px) + ${x} * var(--u))`,
+  top: `calc(var(--oy, 0px) + ${y} * var(--u))`,
+  width: `calc(${w} * var(--u))`,
+  height: `calc(${h} * var(--u))`,
+});
+function RestFrame({ phone, night, off }: { phone: boolean; night: boolean; off: boolean }) {
+  const { frame, ...patches } = (phone ? REST.phone : REST.desk) as Record<string, Box>;
+  const t = phone ? "-phone" : "";
+  const load = phone ? "lazy" : undefined;
+  return (
+    <div className={`${styles.rest} ${off ? styles.restOff : ""} ${phone ? styles.mobileOnly : styles.desktopOnly}`} aria-hidden="true">
+      <span className={styles.restPiece} style={boxStyle(frame)}>
+        <img className="render-day" src={`/render/rest${t}.webp`} alt="" loading={load} />
+        {night && <img className="render-night" src={`/render/rest${t}-night.webp`} alt="" loading={load} />}
+      </span>
+      {Object.entries(patches).map(([name, box]) => (
+        <span key={name} className={styles.restPiece} data-rest={name} style={boxStyle(box)}>
+          <img className="render-day" src={`/render/rest-${name}${t}.webp`} alt="" loading={load} />
+          {night && <img className="render-night" src={`/render/rest-${name}${t}-night.webp`} alt="" loading={load} />}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function DeskScene({ active, onAboutMe }: { active: boolean; onAboutMe: () => void }) {
   const [open, setOpen] = useState<{ i: number; pose: Pose; phone: boolean } | null>(null);
   const [closing, setClosing] = useState(false);
@@ -228,6 +262,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   // The layout editor, for Ananya to place things by hand: open the desk with ?edit=1
   const [editing, setEditing] = useState(false);
   useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
+  const settling = Object.values(settle.phase).some(Boolean) || settle.ipodCue || settle.peek;
+  const restOff = isOpen || cardOpen || editing || settling;
   return (
     <main className={styles.desk}>
       {/* For screen readers: who this is, the same words as the stamp on the Projects
@@ -359,6 +395,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       >
         <LampTop className={styles.dayHidden} />
       </DeskObject>
+      <RestFrame phone={false} night={night} off={restOff} />
+      <RestFrame phone night={night} off={restOff} />
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
       {/* About me steps away while a folder or the sketchbook is open: a click on the desk already goes back */}
       <DeskObject
