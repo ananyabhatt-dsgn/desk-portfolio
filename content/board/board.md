@@ -25,22 +25,16 @@ polaroid b1: baby.jpg | me, version 0.1
 
 ## convent
 polaroid c3: convent-blue-tunic.jpg | convent school days
-polaroid c1: convent-prefect-badge.jpg | prefect badge broke
-polaroid c5: convent-red-jacket.jpg |
 polaroid c6: convent-moving-bridge.jpg @ 50 38 |
 
 ## dps
-polaroid d1: dps-friends.jpg | DPS RK Puram days
-polaroid d2: dps-football-ground.jpg | hostel = home
-polaroid d3: dps-green-hat.jpg |
+polaroid d3: dps-green-hat.jpg | DPS RK Puram days
 polaroid d4: dps-flowers.jpg @ 50 40 | hunting for nature
 
 ## gbpiet
 polaroid g1: gbpiet-wall.jpg | engineering college days
 video g2: gbpiet-wall-painting.mp4 | I painted this wall
-polaroid g3: gbpiet-fresher.jpg |
 polaroid g4: gbpiet-department.jpg |
-polaroid g5: gbpiet-auditorium.jpg |
 polaroid g6: gbpiet-jcb.jpg |
 polaroid g7: gbpiet-road-roller.jpg |
 polaroid g8: gbpiet-workshop-hand.jpg |
@@ -56,12 +50,9 @@ polaroid u5: dtu-first-year-work.jpg |
 polaroid o1: out-river-helmet.jpg @ 50 62 |
 polaroid o2: out-trek.jpg |
 video o3: out-skateboarding.mp4 |
-polaroid o4: out-river.jpg |
-polaroid o5: out-swing.jpg @ 50 45 |
 polaroid o6: out-hills.jpg @ 52 55 60 |
 polaroid o7: out-pines.jpg @ 50 60 |
 polaroid o8: out-skateboard.jpg |
-polaroid o9: out-skate-rink.jpg | helped build a skating rink in this park
 
 ## making
 polaroid m1: make-sandwich-tower.jpg @ 50 66 |
@@ -72,15 +63,7 @@ polaroid m5: make-cheesecake.jpg |
 polaroid m6: make-peppers.jpg |
 polaroid m7: make-hand-doodle.jpg |
 polaroid m8: make-homies-waiting.jpg @ 50 70 |
-polaroid m9: make-rangoli.jpg |
 polaroid m10: make-painting.jpg |
 polaroid m11: make-felt-pebble.jpg @ 55 50 100 |
 polaroid m12: make-doodle-night.jpg |
-polaroid m13: make-face-doodle.jpg @ 50 55 100 |
 
-## dogs
-polaroid z1: dogs-terrace.jpg @ 50 41 |
-polaroid z2: dogs-big-dog.jpg |
-polaroid z3: naps-sofa-asleep.jpg | just resting my eyes, I swear
-polaroid z4: naps-sofa-book.jpg |
-polaroid z5: naps-sofa.jpg |

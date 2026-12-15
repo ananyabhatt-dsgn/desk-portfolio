@@ -1406,9 +1406,6 @@
    },
    {
     "id": "making"
-   },
-   {
-    "id": "dogs"
    }
   ],
   "pieces": [
@@ -1429,22 +1426,6 @@
     "text": "convent school days"
    },
    {
-    "id": "c1",
-    "kind": "polaroid",
-    "stage": "convent",
-    "pin": false,
-    "photo": "/content/board/convent-prefect-badge.webp",
-    "text": "prefect badge broke"
-   },
-   {
-    "id": "c5",
-    "kind": "polaroid",
-    "stage": "convent",
-    "pin": false,
-    "photo": "/content/board/convent-red-jacket.webp",
-    "text": ""
-   },
-   {
     "id": "c6",
     "kind": "polaroid",
     "stage": "convent",
@@ -1453,28 +1434,12 @@
     "text": ""
    },
    {
-    "id": "d1",
-    "kind": "polaroid",
-    "stage": "dps",
-    "pin": true,
-    "photo": "/content/board/dps-friends.webp",
-    "text": "DPS RK Puram days"
-   },
-   {
-    "id": "d2",
-    "kind": "polaroid",
-    "stage": "dps",
-    "pin": false,
-    "photo": "/content/board/dps-football-ground.webp",
-    "text": "hostel = home"
-   },
-   {
     "id": "d3",
     "kind": "polaroid",
     "stage": "dps",
-    "pin": false,
+    "pin": true,
     "photo": "/content/board/dps-green-hat.webp",
-    "text": ""
+    "text": "DPS RK Puram days"
    },
    {
     "id": "d4",
@@ -1502,27 +1467,11 @@
     "text": "I painted this wall"
    },
    {
-    "id": "g3",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": false,
-    "photo": "/content/board/gbpiet-fresher.webp",
-    "text": ""
-   },
-   {
     "id": "g4",
     "kind": "polaroid",
     "stage": "gbpiet",
     "pin": false,
     "photo": "/content/board/gbpiet-department.webp",
-    "text": ""
-   },
-   {
-    "id": "g5",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": false,
-    "photo": "/content/board/gbpiet-auditorium.webp",
     "text": ""
    },
    {
@@ -1615,22 +1564,6 @@
     "text": ""
    },
    {
-    "id": "o4",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "photo": "/content/board/out-river.webp",
-    "text": ""
-   },
-   {
-    "id": "o5",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "photo": "/content/board/out-swing-50-45.webp",
-    "text": ""
-   },
-   {
     "id": "o6",
     "kind": "polaroid",
     "stage": "outdoors",
@@ -1653,14 +1586,6 @@
     "pin": false,
     "photo": "/content/board/out-skateboard.webp",
     "text": ""
-   },
-   {
-    "id": "o9",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "photo": "/content/board/out-skate-rink.webp",
-    "text": "helped build a skating rink in this park"
    },
    {
     "id": "m1",
@@ -1728,14 +1653,6 @@
     "text": ""
    },
    {
-    "id": "m9",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-rangoli.webp",
-    "text": ""
-   },
-   {
     "id": "m10",
     "kind": "polaroid",
     "stage": "making",
@@ -1757,54 +1674,6 @@
     "stage": "making",
     "pin": false,
     "photo": "/content/board/make-doodle-night.webp",
-    "text": ""
-   },
-   {
-    "id": "m13",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-face-doodle-50-55-100.webp",
-    "text": ""
-   },
-   {
-    "id": "z1",
-    "kind": "polaroid",
-    "stage": "dogs",
-    "pin": true,
-    "photo": "/content/board/dogs-terrace-50-41.webp",
-    "text": ""
-   },
-   {
-    "id": "z2",
-    "kind": "polaroid",
-    "stage": "dogs",
-    "pin": false,
-    "photo": "/content/board/dogs-big-dog.webp",
-    "text": ""
-   },
-   {
-    "id": "z3",
-    "kind": "polaroid",
-    "stage": "dogs",
-    "pin": false,
-    "photo": "/content/board/naps-sofa-asleep.webp",
-    "text": "just resting my eyes, I swear"
-   },
-   {
-    "id": "z4",
-    "kind": "polaroid",
-    "stage": "dogs",
-    "pin": false,
-    "photo": "/content/board/naps-sofa-book.webp",
-    "text": ""
-   },
-   {
-    "id": "z5",
-    "kind": "polaroid",
-    "stage": "dogs",
-    "pin": false,
-    "photo": "/content/board/naps-sofa.webp",
     "text": ""
    }
   ]

@@ -16,6 +16,12 @@
   pointer-events: none; /* the buttons below take the pointer */
   translate: 0 calc(var(--move, 0) * var(--u));
   transition: translate 0.32s cubic-bezier(0.3, 0, 0.2, 1) 0.14s;
+  /* 16 Dec (Ananya, change 27): the stack throws a soft shadow on the mat, as it does in
+     the film and the board view; down and to the right, where the film's falls */
+  filter: drop-shadow(
+    calc(5 * var(--u)) calc(7 * var(--u)) calc(9 * var(--u))
+      color-mix(in srgb, var(--shadow-ink) calc(var(--shadow-soft-opacity) * 110%), transparent)
+  );
 }
 .folder[data-moved="true"] {
   transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
