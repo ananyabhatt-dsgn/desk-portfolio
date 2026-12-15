@@ -5,9 +5,9 @@ import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import FolderStamp from "./FolderStamp";
 import { uiUnit } from "@/lib/viewport";
 import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type CaseStudy, type FolderContent } from "./folderContent";
-import { CoverRow, accentVars, rich } from "./CaseStudyBody";
+import { CoverRow, accentVars, metaLines, rich } from "./CaseStudyBody";
 import cs from "./CaseStudyBody.module.css";
-import { ContactLinks, ResumePage } from "./FolderPages";
+import { ContactLinks, EducationList, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import ReadingView from "./ReadingView";
 import { Settings } from "./ViewControls";
@@ -314,12 +314,15 @@ function LeftPanel({
   onPick: (k: number) => void;
 }) {
   return (
-    <div className={`${styles.paper} ${styles.ruled}`}>
-      <div className={styles.rules} aria-hidden="true">
-        {Array.from({ length: 11 }, (_, n) => (
-          <span key={n} style={{ top: `calc(${76 + n * 44} * var(--u))` }} />
-        ))}
-      </div>
+    <div className={`${styles.paper} ${content.kind === "resume" ? "" : styles.ruled}`}>
+      {/* Ruled index paper; the Resume page is plain (15 Dec, Ananya) */}
+      {content.kind !== "resume" && (
+        <div className={styles.rules} aria-hidden="true">
+          {Array.from({ length: 11 }, (_, n) => (
+            <span key={n} style={{ top: `calc(${76 + n * 44} * var(--u))` }} />
+          ))}
+        </div>
+      )}
       {content.kind !== "resume" && <p className={`${styles.small} ${styles.paperFoot}`}>Index</p>}
 
       {content.kind === "resume" ? (
@@ -331,6 +334,7 @@ function LeftPanel({
           </a>
           <p className={styles.note}>{CONTACT_NOTE}</p>
           <ContactLinks />
+          <EducationList />
         </div>
       ) : (
         <>
@@ -441,7 +445,7 @@ function PreviewPage({ label, title, page, onRead }: { label: string; title: str
       {/* 13 Dec (Ananya): the preview opens the way the full case study does (lede, meta,
           accent highlights, the turning point), so clicking in feels like reading on */}
       {page.lede && <p className={`${styles.body} ${cs.lede} ${styles.lede}`}>{page.lede}</p>}
-      {page.meta && <p className={`${styles.small} ${cs.meta} ${styles.meta}`}>{page.meta}</p>}
+      {page.meta && <p className={`${styles.small} ${cs.meta} ${styles.meta}`}>{metaLines(page.meta)}</p>}
       {page.cover?.length ? (
         <CoverRow page={page} className={styles.coverRow} />
       ) : (

@@ -52,7 +52,9 @@
   margin: calc(40 * var(--u)) auto 0;
   padding: calc(72 * var(--u)) calc(80 * var(--u)) calc(160 * var(--u));
   border-radius: 1px 1px 0 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* the folder pages' grain, so reading stays on the same paper (15 Dec) */
+  background-size: var(--paper-face-size);
   color: var(--ink-fixed);
   clip-path: var(--from);
   transition: clip-path var(--dur-read) var(--ease-read) 0.08s;

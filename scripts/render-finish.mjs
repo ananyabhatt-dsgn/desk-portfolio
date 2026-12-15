@@ -106,11 +106,12 @@ for (const t of ["", "-night", "-phone", "-phone-night"]) { // the phone's own b
 
 // The open folder's light (3 Dec): the window by day and the lamp at night, falling on
 // plain paper where the spread lies open. The site multiplies it over the spread, so it is
-// softened here: the darkest shade keeps about 78% of the light by day and 55% at night, so
-// the pages stay easy to read.
+// softened here: the darkest shade keeps about 78% of the light by day and 86% at night, so
+// the pages stay easy to read (night raised from 55%, 15 Dec design review: the paper went
+// muddy khaki away from the lamp; guardrails Do 11 keep paper light in the dark theme).
 if (has(src + "spread-lit.png")) {
   await sharp(src + "spread-lit.png").removeAlpha().linear([0.375, 0.375, 0.375], [165.75, 165.75, 165.75]).webp({ quality: 82 }).toFile(out + "spread-light.webp");
 }
 if (has(src + "spread-night.png")) {
-  await sharp(src + "spread-night.png").removeAlpha().linear([0.55, 0.55, 0.55], [114.75, 114.75, 114.75]).webp({ quality: 82 }).toFile(out + "spread-light-night.webp");
+  await sharp(src + "spread-night.png").removeAlpha().linear([0.14, 0.14, 0.14], [219.3, 219.3, 219.3]).webp({ quality: 82 }).toFile(out + "spread-light-night.webp");
 }

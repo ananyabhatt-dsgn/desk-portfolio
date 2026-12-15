@@ -23,7 +23,7 @@ But the more I talked to people my age, the more I realised ==this disconnect ru
 
 I ran a survey: 96 responses, 3 blank, 93 analysed. 59% were 18 to 25, and 99% had Uttarakhandi ancestry. ==60% of the 18 to 25 year olds can't speak their regional language fluently==. 97% say young people are losing touch. 86% learn about their culture mostly from family; social media accounts for 13%, friends for 1%. They feel connected, 4.2 out of 5, yet 74% seldom or never take part.
 
-We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. ==UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable==. When the words a culture speaks are at risk, everything carried by those words is at risk too.
+We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable. When the words a culture speaks are at risk, everything carried by those words is at risk too.
 
 ![What 93 survey respondents said.](03-stats.png)
 
@@ -43,7 +43,7 @@ From the survey and 6 interviews.
 
 My first idea was a social app to connect Pahadis. The survey seemed to back it: 68% said "yes, definitely" to a digital platform for Uttarakhand's culture.
 
-But an app had no reason to exist. Pahadi communities already live on Instagram, Facebook and YouTube. Why would anyone download one more app, and how would it spread? ==Only 13% blamed missing digital presence. 85% blamed migration and urban life.==
+But an app had no reason to exist. Pahadi communities already live on Instagram, Facebook and YouTube. Why would anyone download one more app, and how would it spread? Only 13% blamed missing digital presence. 85% blamed migration and urban life.
 
 And 86% learn their culture mostly at home; public spaces carry none of it. Sense of place research (Jorgensen and Stedman, 2001) shows that our bond with a place is built from what we believe, feel and commit to it. Auckland already acts on this: its Te Aranga principles, developed with Māori communities and adopted by Auckland Council in 2016, build Māori identity into streets and buildings.
 
@@ -55,7 +55,7 @@ Visual character is how people bond with a place. ==When it reflects culture, be
 
 Four sources point the same way. A place's physical features shape the meanings people give it and how attached they feel (Stedman, 2003). The languages on road signs, street names and shopfronts mark which communities hold status in a place (Landry and Bourhis, 1997). Toronto's Ogimaa Mikana project put Indigenous language back into the city through renamed streets and visual interventions. And for young people to feel attached to their heritage, a sense of place has to be created through lived heritage experiences (Tan and others, 2025).
 
-Yet Uttarakhand's designed environment carries none of its cultural visual heritage. ==No Aipan on its websites. No Pahadi palette on its signage.==
+Yet Uttarakhand's designed environment carries none of its cultural visual heritage. No Aipan on its websites. No Pahadi palette on its signage.
 
 ## Uttarakhand shows photos. Other states built a look.
 
@@ -93,7 +93,7 @@ Rapid urbanisation is homogenising Uttarakhand's spaces and erasing their cultur
 
 An Uttarakhand design manual would hold seven sections: a design philosophy; a logo system for state, tourism, regional and spiritual use; a cold landscape palette and a warm festival palette; Devanagari and Latin type for headings, body and signage; icons for maps, signage and digital use; a visual and pattern library where every element is tagged with its origin, meaning and sensitivity; and guidance on what is appropriate, where, and who to ask. ==It is a proposed structure: each section is meant to be filled in with communities, not by one designer.==
 
-Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand, with nothing borrowed from another state. Culturally sensitive: ==ceremonial elements are used only in matching contexts, shared ones stay open==, and the system labels every element. Clear across languages, literacy levels and contexts. Contemporary, not an archive: proof that Pahadi heritage works today. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one.
+Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand, with nothing borrowed from another state. Culturally sensitive: ceremonial elements are used only in matching contexts, shared ones stay open, and the system labels every element. Clear across languages, literacy levels and contexts. Contemporary, not an archive: proof that Pahadi heritage works today. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one.
 
 ## Colours borrowed from the land itself
 
@@ -121,11 +121,11 @@ Step 4, remove the text. Can you still tell it is Uttarakhand? If not, go back t
 
 I tested the framework on three cases, each following the four steps.
 
-The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red that colours every sacred surface, the nath that marks a Pahadi woman's face, and the Brahma Kamal, the sacred flower that blooms once a year above 4,500 metres. The obvious way was a temple or an Aipan pattern, but temples read as generic and religious, and Aipan is ceremonial. So I built a face from everyday markers found only here, and the petals went from red to white to match the real Brahma Kamal. The trade-off: no single face or skin tone represents everyone. Sensitivity: ceremonial, so yes for Char Dham wayfinding, temple and festival signage, ==no for food packaging, sports flags or general merchandise==.
+The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red that colours every sacred surface, the nath that marks a Pahadi woman's face, and the Brahma Kamal, the sacred flower that blooms once a year above 4,500 metres. The obvious way was a temple or an Aipan pattern, but temples read as generic and religious, and Aipan is ceremonial. So I built a face from everyday markers found only here, and the petals went from red to white to match the real Brahma Kamal. The trade-off: no single face or skin tone represents everyone. Sensitivity: ceremonial, so yes for Char Dham wayfinding, temple and festival signage, no for food packaging, sports flags or general merchandise.
 
 ![The Pahadi Face: two iterations and the final mark.](23-face.png)
 
-The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of Devprayag, where the Bhagirathi and Alaknanda meet and become the Ganga. ==The mountain as form, not photograph. The river as line, not stock image.== A generic peak could be any mountain state. I chose shape over height: Nanda Devi is taller, but Trishul is more recognisable. Fine contours vanish at small sizes, so I tried three levels of detail. Sensitivity: shared. A mountain silhouette is geography, fit for tourism, government and wayfinding.
+The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of Devprayag, where the Bhagirathi and Alaknanda meet and become the Ganga. The mountain as form, not photograph. The river as line, not stock image. A generic peak could be any mountain state. I chose shape over height: Nanda Devi is taller, but Trishul is more recognisable. Fine contours vanish at small sizes, so I tried three levels of detail. Sensitivity: shared. A mountain silhouette is geography, fit for tourism, government and wayfinding.
 
 ![The Mountain Mark: map, contours and photograph, three iterations, and the final mark.](24-mountain-mark.png)
 

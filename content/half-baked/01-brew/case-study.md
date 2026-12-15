@@ -14,7 +14,7 @@ outcome: ==A new mark, a red and green palette and a bean pattern==, carried acr
 
 BRU was launched by Hindustan Unilever in the 1960s and was one of the first instant coffees in India. People trust it, and they recognise its long-running green, its gold accents and its bold wordmark. But ==the pack around them is seen as cluttered and dated==, it adds to the noise on the shelf, and the everyday and premium ranges don't feel like one family.
 
-The goal: ==modernise the identity while keeping what people already recognise==, and let the pack show clearly whether a jar is everyday or premium.
+The goal: modernise the identity while keeping what people already recognise, and let the pack show clearly whether a jar is everyday or premium.
 
 ## Sketching the mark
 

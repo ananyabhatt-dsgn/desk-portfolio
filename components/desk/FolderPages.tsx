@@ -70,6 +70,24 @@ export function ResumePage({ phone = false }: { phone?: boolean }) {
 }
 
 // Contact: email (click to copy, "Copied!" for 2s), then LinkedIn and Instagram
+// Education alone, for the Resume folder's left page under the contact details (15 Dec,
+// Ananya: that page lost its ruled lines and simply states education; skills live on the ID card)
+export function EducationList() {
+  return (
+    <div className={`${styles.resume} ${styles.education}`}>
+      <h2 className={styles.heading}>Education</h2>
+      {RESUME.education.map((e) => (
+        <div key={e.where} className={styles.entry}>
+          <p className={styles.where}>{e.where}</p>
+          <p className={styles.small}>
+            {e.what}, {e.when}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ContactLinks({ phone = false }: { phone?: boolean }) {
   const { copied, copy } = useCopy(EMAIL);
   return (

@@ -35,7 +35,7 @@ The share of SIPs closed within a year rose from 35% for accounts opened in 2020
 
 ## A loop that feeds itself
 
-The market falls. The screen shows only red numbers. Fear and family pressure build ("how much did you lose?"), the SIP is stopped at a low point, the loss becomes real, and trust drops before the next fall. ==The investor is not the problem: the information they see at that moment is.==
+The market falls. The screen shows only red numbers. Fear and family pressure build ("how much did you lose?"), the SIP is stopped at a low point, the loss becomes real, and trust drops before the next fall. The investor is not the problem: the information they see at that moment is.
 
 ![The fear loop, and where we act: between the red numbers and the fear.](06-loop.png)
 

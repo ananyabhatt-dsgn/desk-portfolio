@@ -26,6 +26,16 @@ export function rich(text: string) {
   );
 }
 
+// The meta line ("Semester project · Solo · 2026") as one fact per line: no middle dots in
+// copy (decision log, 30 Oct; 15 Dec design review)
+export function metaLines(text: string) {
+  return text.split(/\s*·\s*/).map((part, i) => (
+    <span key={i} className={styles.metaLine}>
+      {part}
+    </span>
+  ));
+}
+
 export type BodyClasses = { readonly [key: string]: string }; // small, heading, body, figure
 
 type Zoom = { images: ContentImage[]; caption: string; phones: boolean; from: HTMLElement };
@@ -42,7 +52,7 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
   return (
     <div className={styles.body} style={accentVars(page)}>
       {page.lede && <p className={`${c.body} ${styles.lede}`}>{page.lede}</p>}
-      {page.meta && <p className={`${c.small} ${styles.meta}`}>{page.meta}</p>}
+      {page.meta && <p className={`${c.small} ${styles.meta}`}>{metaLines(page.meta)}</p>}
       {page.blocks.map((b, n) => {
         if (b.kind === "heading")
           return (

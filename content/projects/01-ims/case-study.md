@@ -15,7 +15,7 @@ outcome: A mobile guide that explains a family's own policy at four moments: whe
 
 Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand. ==Most people meet them for the first time at the hospital, when it is too late to act.==
 
-In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==. In one platform's analysis of about 2 lakh claims, ==two-thirds of rejections came down to people not knowing what their policy said==: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended.
+In FY 2023-24, about ₹22 of every ₹100 claimed was cut or rejected. In one platform's analysis of about 2 lakh claims, two-thirds of rejections came down to people not knowing what their policy said: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended.
 
 ![Where ₹1.17 lakh crore of health claims went in FY 2023-24. Sources: IRDAI Annual Report 2023-24, Lok Sabha reply (Feb 2025), Council for Insurance Ombudsmen.](03-evidence.png)
 
@@ -37,7 +37,7 @@ People often feel they understand their policy. When tested, far fewer do. These
 
 India, the US, the EU and the UK all require a simplified summary of the policy. People still misread their cover.
 
-In India, ==existing tools help at buying and at claiming, rarely in between==. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay.
+In India, existing tools help at buying and at claiming, rarely in between. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay.
 
 ![Who helps at each stage, mapped from each company's public pages (24 Nov 2026).](10-competitive.png)
 
@@ -103,9 +103,9 @@ Two were dropped: a plain-language explainer already exists, and comparing or re
 
 ## What's proven, and what isn't
 
-I compared answering the same coverage question with the real policy wording and with the prototype. "Is Mummy's cataract surgery covered next month?" takes ==7 steps== across two documents and a date calculation with the policy, and ==3 taps with ims==. The plain version of three key clauses ==reads at grade 4, against grade 14.5 for the originals==.
+I compared answering the same coverage question with the real policy wording and with the prototype. "Is Mummy's cataract surgery covered next month?" takes 7 steps across two documents and a date calculation with the policy, and 3 taps with ims. The plain version of three key clauses ==reads at grade 4, against grade 14.5 for the originals==.
 
-==These are my own self-checks, not a user test.== The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes.
+These are my own self-checks, not a user test. The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes.
 
 ![Measured so far, and what the user test will add.](31-validation.png)
 

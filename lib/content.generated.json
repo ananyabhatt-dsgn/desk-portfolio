@@ -42,7 +42,7 @@
     },
     {
      "kind": "p",
-     "text": "In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==. In one platform's analysis of about 2 lakh claims, ==two-thirds of rejections came down to people not knowing what their policy said==: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended."
+     "text": "In FY 2023-24, about ₹22 of every ₹100 claimed was cut or rejected. In one platform's analysis of about 2 lakh claims, two-thirds of rejections came down to people not knowing what their policy said: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended."
     },
     {
      "kind": "image",
@@ -102,7 +102,7 @@
     },
     {
      "kind": "p",
-     "text": "In India, ==existing tools help at buying and at claiming, rarely in between==. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay."
+     "text": "In India, existing tools help at buying and at claiming, rarely in between. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay."
     },
     {
      "kind": "image",
@@ -333,11 +333,11 @@
     },
     {
      "kind": "p",
-     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes ==7 steps== across two documents and a date calculation with the policy, and ==3 taps with ims==. The plain version of three key clauses ==reads at grade 4, against grade 14.5 for the originals==."
+     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes 7 steps across two documents and a date calculation with the policy, and 3 taps with ims. The plain version of three key clauses ==reads at grade 4, against grade 14.5 for the originals==."
     },
     {
      "kind": "p",
-     "text": "==These are my own self-checks, not a user test.== The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
+     "text": "These are my own self-checks, not a user test. The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
     },
     {
      "kind": "image",
@@ -474,7 +474,7 @@
     },
     {
      "kind": "p",
-     "text": "The market falls. The screen shows only red numbers. Fear and family pressure build (\"how much did you lose?\"), the SIP is stopped at a low point, the loss becomes real, and trust drops before the next fall. ==The investor is not the problem: the information they see at that moment is.=="
+     "text": "The market falls. The screen shows only red numbers. Fear and family pressure build (\"how much did you lose?\"), the SIP is stopped at a low point, the loss becomes real, and trust drops before the next fall. The investor is not the problem: the information they see at that moment is."
     },
     {
      "kind": "image",
@@ -735,7 +735,7 @@
     },
     {
      "kind": "p",
-     "text": "We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. ==UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable==. When the words a culture speaks are at risk, everything carried by those words is at risk too."
+     "text": "We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable. When the words a culture speaks are at risk, everything carried by those words is at risk too."
     },
     {
      "kind": "image",
@@ -790,7 +790,7 @@
     },
     {
      "kind": "p",
-     "text": "But an app had no reason to exist. Pahadi communities already live on Instagram, Facebook and YouTube. Why would anyone download one more app, and how would it spread? ==Only 13% blamed missing digital presence. 85% blamed migration and urban life.=="
+     "text": "But an app had no reason to exist. Pahadi communities already live on Instagram, Facebook and YouTube. Why would anyone download one more app, and how would it spread? Only 13% blamed missing digital presence. 85% blamed migration and urban life."
     },
     {
      "kind": "p",
@@ -814,7 +814,7 @@
     },
     {
      "kind": "p",
-     "text": "Yet Uttarakhand's designed environment carries none of its cultural visual heritage. ==No Aipan on its websites. No Pahadi palette on its signage.=="
+     "text": "Yet Uttarakhand's designed environment carries none of its cultural visual heritage. No Aipan on its websites. No Pahadi palette on its signage."
     },
     {
      "kind": "heading",
@@ -930,7 +930,7 @@
     },
     {
      "kind": "p",
-     "text": "Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand, with nothing borrowed from another state. Culturally sensitive: ==ceremonial elements are used only in matching contexts, shared ones stay open==, and the system labels every element. Clear across languages, literacy levels and contexts. Contemporary, not an archive: proof that Pahadi heritage works today. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one."
+     "text": "Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand, with nothing borrowed from another state. Culturally sensitive: ceremonial elements are used only in matching contexts, shared ones stay open, and the system labels every element. Clear across languages, literacy levels and contexts. Contemporary, not an archive: proof that Pahadi heritage works today. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one."
     },
     {
      "kind": "heading",
@@ -1010,7 +1010,7 @@
     },
     {
      "kind": "p",
-     "text": "The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red that colours every sacred surface, the nath that marks a Pahadi woman's face, and the Brahma Kamal, the sacred flower that blooms once a year above 4,500 metres. The obvious way was a temple or an Aipan pattern, but temples read as generic and religious, and Aipan is ceremonial. So I built a face from everyday markers found only here, and the petals went from red to white to match the real Brahma Kamal. The trade-off: no single face or skin tone represents everyone. Sensitivity: ceremonial, so yes for Char Dham wayfinding, temple and festival signage, ==no for food packaging, sports flags or general merchandise==."
+     "text": "The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red that colours every sacred surface, the nath that marks a Pahadi woman's face, and the Brahma Kamal, the sacred flower that blooms once a year above 4,500 metres. The obvious way was a temple or an Aipan pattern, but temples read as generic and religious, and Aipan is ceremonial. So I built a face from everyday markers found only here, and the petals went from red to white to match the real Brahma Kamal. The trade-off: no single face or skin tone represents everyone. Sensitivity: ceremonial, so yes for Char Dham wayfinding, temple and festival signage, no for food packaging, sports flags or general merchandise."
     },
     {
      "kind": "image",
@@ -1025,7 +1025,7 @@
     },
     {
      "kind": "p",
-     "text": "The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of Devprayag, where the Bhagirathi and Alaknanda meet and become the Ganga. ==The mountain as form, not photograph. The river as line, not stock image.== A generic peak could be any mountain state. I chose shape over height: Nanda Devi is taller, but Trishul is more recognisable. Fine contours vanish at small sizes, so I tried three levels of detail. Sensitivity: shared. A mountain silhouette is geography, fit for tourism, government and wayfinding."
+     "text": "The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of Devprayag, where the Bhagirathi and Alaknanda meet and become the Ganga. The mountain as form, not photograph. The river as line, not stock image. A generic peak could be any mountain state. I chose shape over height: Nanda Devi is taller, but Trishul is more recognisable. Fine contours vanish at small sizes, so I tried three levels of detail. Sensitivity: shared. A mountain silhouette is geography, fit for tourism, government and wayfinding."
     },
     {
      "kind": "image",
@@ -1142,7 +1142,7 @@
     },
     {
      "kind": "p",
-     "text": "The goal: ==modernise the identity while keeping what people already recognise==, and let the pack show clearly whether a jar is everyday or premium."
+     "text": "The goal: modernise the identity while keeping what people already recognise, and let the pack show clearly whether a jar is everyday or premium."
     },
     {
      "kind": "heading",

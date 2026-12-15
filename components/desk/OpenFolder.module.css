@@ -335,7 +335,7 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: calc(18 * var(--u));
-  line-height: calc(44 * var(--u)); /* written on the rules */
+  line-height: 1.5; /* the Resume page is plain now, no rules to write on (15 Dec) */
 }
 
 /* Resume: "Download PDF" only */
