@@ -158,8 +158,8 @@
     "_about": "The notice board (15 Dec): where each piece sits, board px on the 1280 x 800 board scene (13.11 px a cm). x, y = top-left before turning; rotation clockwise about the middle, within 5 degrees; layer = stacking order. The photos and words are in content/board/board.md under the same ids, in piles: a pile's pieces overlap, its first on top. Ananya arranges them with the board editor (?edit=1, then look up), which saves here.",
     "pieces": {
       "b1": {
-        "x": 131,
-        "y": 128,
+        "x": 130,
+        "y": 175,
         "rotation": -2,
         "layer": 4
       },
@@ -169,27 +169,21 @@
         "rotation": 2,
         "layer": 9
       },
-      "c2": {
-        "x": 259,
-        "y": 213,
-        "rotation": -4,
-        "layer": 8
-      },
       "c3": {
-        "x": 357,
-        "y": 106,
+        "x": 392,
+        "y": 83,
         "rotation": -3,
         "layer": 7
       },
       "c5": {
-        "x": 320,
-        "y": 138,
+        "x": 309,
+        "y": 116,
         "rotation": -1,
         "layer": 5
       },
       "c6": {
-        "x": 392,
-        "y": 123,
+        "x": 393,
+        "y": 154,
         "rotation": 3,
         "layer": 4
       },
@@ -212,32 +206,32 @@
         "layer": 5
       },
       "d4": {
-        "x": 599,
-        "y": 142,
+        "x": 622,
+        "y": 146,
         "rotation": 2,
         "layer": 4
       },
       "g1": {
-        "x": 826,
-        "y": 128,
+        "x": 843,
+        "y": 129,
         "rotation": 2,
         "layer": 11
       },
       "g2": {
-        "x": 801,
-        "y": 146,
+        "x": 800,
+        "y": 174,
         "rotation": 3,
         "layer": 10
       },
       "g3": {
-        "x": 830,
+        "x": 845,
         "y": 91,
         "rotation": 4,
         "layer": 9
       },
       "g4": {
-        "x": 839,
-        "y": 141,
+        "x": 882,
+        "y": 164,
         "rotation": -4,
         "layer": 8
       },
@@ -248,8 +242,8 @@
         "layer": 7
       },
       "g6": {
-        "x": 865,
-        "y": 108,
+        "x": 917,
+        "y": 95,
         "rotation": -3,
         "layer": 6
       },
@@ -266,20 +260,20 @@
         "layer": 4
       },
       "u1": {
-        "x": 124,
-        "y": 453,
+        "x": 121,
+        "y": 517,
         "rotation": 2,
         "layer": 8
       },
       "u2": {
-        "x": 99,
-        "y": 471,
+        "x": 79,
+        "y": 500,
         "rotation": 4,
         "layer": 7
       },
       "u3": {
-        "x": 128,
-        "y": 416,
+        "x": 143,
+        "y": 444,
         "rotation": -4,
         "layer": 6
       },
@@ -290,20 +284,20 @@
         "layer": 5
       },
       "u5": {
-        "x": 91,
-        "y": 448,
+        "x": 102,
+        "y": 407,
         "rotation": -2,
         "layer": 4
       },
       "o1": {
-        "x": 369,
-        "y": 441,
+        "x": 374,
+        "y": 469,
         "rotation": -2,
         "layer": 12
       },
       "o2": {
-        "x": 344,
-        "y": 459,
+        "x": 357,
+        "y": 498,
         "rotation": -2,
         "layer": 11
       },
@@ -428,20 +422,20 @@
         "layer": 4
       },
       "z1": {
-        "x": 822,
+        "x": 853,
         "y": 460,
         "rotation": -2,
         "layer": 8
       },
       "z2": {
-        "x": 797,
-        "y": 478,
+        "x": 824,
+        "y": 476,
         "rotation": -3,
         "layer": 7
       },
       "z3": {
-        "x": 826,
-        "y": 423,
+        "x": 859,
+        "y": 414,
         "rotation": -2,
         "layer": 6
       },
@@ -452,8 +446,8 @@
         "layer": 5
       },
       "z5": {
-        "x": 789,
-        "y": 455,
+        "x": 880,
+        "y": 435,
         "rotation": 3,
         "layer": 4
       }

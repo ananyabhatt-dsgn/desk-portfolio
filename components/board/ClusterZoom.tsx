@@ -16,8 +16,7 @@ import styles from "./ClusterZoom.module.css";
 // (board.md), no loop: the first pile has no previous arrow and the last none for next,
 // where "back to my desk" (bottom centre, drawn by the board) is the way on. × top right,
 // Esc or a click outside closes.
-// Phone (built 15 Dec, not switched on: the phone's zoom was dropped 30 Oct; Ananya to say):
-// the same, as a column of two photos a row that scrolls, arrows at the bottom.
+// Phone (15 Dec, Ananya: yes, turn it on; the phone's zoom had been dropped 30 Oct): the same, as a column of two photos a row that scrolls, arrows at the bottom.
 
 // The spread fills this area of the 1280 × 800 frame, clear of the arrows, × and pills
 const FIT = { x: 110, y: 66, w: 1060, h: 650, maxScale: 2.2, gap: 30 };
@@ -145,8 +144,8 @@ export default function ClusterZoom({
         </div>
         <CloseButton className={`${styles.controls} ${styles.phoneClose}`} onClick={onClose} />
         <div className={`${styles.controls} ${styles.phoneArrows}`}>
-          {prev ? <PillButton label="previous" name="Previous pile on the board" arrow="left" anchor="start" onClick={prev} /> : <span />}
-          {next && <PillButton label="next" name="Next pile on the board" arrow="right" anchor="end" onClick={next} />}
+          <div>{prev && <PillButton label="previous" name="Previous pile on the board" arrow="left" anchor="start" onClick={prev} />}</div>
+          <div>{next && <PillButton label="next" name="Next pile on the board" arrow="right" anchor="end" onClick={next} />}</div>
         </div>
       </div>,
       document.body,

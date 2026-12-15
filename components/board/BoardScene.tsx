@@ -270,8 +270,6 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
                     elevation="soft"
                     className={`${styles.clusterItem} ${warm ? deskStyles.rendered : ""}`}
                     control={
-                      // the phone has no spread view (dropped 30 Oct; asked again 15 Dec)
-                      !phone &&
                       !editing && (
                         <button
                           type="button"
@@ -317,7 +315,7 @@ export default function BoardScene({ active, onBack }: { active: boolean; onBack
           </svg>
         </div>
 
-        {zoom && !phone && (
+        {zoom && (
           <ClusterZoom clusters={clusters} index={zoom.i} onIndex={(i) => setZoom({ i, closing: false })} closing={zoom.closing} onClose={closeZoom} phone={phone} />
         )}
 

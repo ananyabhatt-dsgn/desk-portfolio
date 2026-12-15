@@ -124,12 +124,17 @@
   position: absolute;
   left: 16px;
   right: 16px;
-  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  height: max(48 * var(--u), 44px);
   display: flex;
   justify-content: space-between;
   pointer-events: none;
 }
+/* each pill measures from a 48px box (it is drawn absolute inside it) */
 .phoneArrows > * {
+  position: relative;
+  width: max(48 * var(--u), 44px);
+  height: 100%;
   pointer-events: auto;
 }
 

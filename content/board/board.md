@@ -1,4 +1,4 @@
-The notice board: clusters of photos, maybe a note in between. No titles.
+The notice board: piles of photos. No titles, no notes (15 Dec): just photos.
 Claude keeps this file from what you say in chat; you don't need to edit it.
 Photos go in content/board/photos (jpg, png or heic straight from the phone). Any number of them.
 
@@ -22,7 +22,6 @@ polaroid b1: baby.jpg | me, version 0.1
 
 ## convent
 polaroid c1: convent-prefect-badge.jpg | prefect badge broke
-note c2: 4th in Uttarakhand, state drawing competition. No practice, no drawing teacher.
 polaroid c3: convent-blue-tunic.jpg |
 polaroid c5: convent-red-jacket.jpg |
 polaroid c6: convent-moving-bridge.jpg |
