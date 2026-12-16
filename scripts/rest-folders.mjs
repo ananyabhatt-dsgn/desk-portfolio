@@ -12,7 +12,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { grade } from "./render-grade.mjs";
 
 const root = new URL("../", import.meta.url).pathname;
-const src = `${root}assets-source/render/out/room/pieces/`;
+// TAG: "", "-night", "-phone" or "-phone-night" (render-room.py MODE=pieces with NIGHT / PHONE)
+const TAG = process.env.TAG ?? "";
+const NIGHT = TAG.includes("night"), PHN = TAG.includes("phone") ? "-phone" : "";
+const src = `${root}assets-source/render/out/room/pieces${TAG}/`;
 const out = process.argv[2] ?? `${root}public/render/`;
 const info = JSON.parse(readFileSync(src + "pieces.json", "utf8"));
 const LUT = process.env.MATCH === "1" && existsSync(src + "match.json") ? JSON.parse(readFileSync(src + "match.json", "utf8")) : null;
@@ -68,11 +71,14 @@ for (const [name, [p0, p1, p2]] of Object.entries(info.corners).filter(([n]) => 
   }
   const [, part, i] = name.match(/^(back|cover)-(\d)$/);
   const img = sharp(out4, { raw: { width: OW, height: OH, channels: 4 } });
-  await (await matched(grade(img, true, true))).webp({ quality: 88, alphaQuality: 90 }).toFile(`${out}folder-${i}-${part}.webp`);
-  console.log("laid", name, "->", `folder-${i}-${part}.webp`);
+  const file = `folder-${i}-${part}${PHN}${NIGHT ? "-night" : ""}.webp`;
+  await (await matched(grade(img, true, !NIGHT))).webp({ quality: 88, alphaQuality: 90 }).toFile(out + file);
+  console.log("laid", name, "->", file);
 }
 
-// the folders' rest patch from the same render (its soft edge kept from rest-pictures.mjs)
+// the folders' rest patch from the same render (the folder test only: since change 34 every
+// patch is cut by rest-pictures.mjs from the room's own frame). PATCH=1
+if (process.env.PATCH !== "1") process.exit(0);
 const P = `${root}public/render/rest-folders.webp`, OLD = process.env.OLD_PATCH ?? P;
 const box = JSON.parse(readFileSync(`${root}lib/rest.json`, "utf8")).desk.folders; // scene px
 const [rx, ry] = info.region, k = (await sharp(src + "full.png").metadata()).width / info.region[2];

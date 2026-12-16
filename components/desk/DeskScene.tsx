@@ -5,7 +5,7 @@ import { DESK, DESK_MOBILE, type Placement } from "@/lib/desk-layout";
 import LAYOUT from "@/lib/layout.json";
 import REST from "@/lib/rest.json";
 import { useSettle } from "@/lib/useSettle";
-import { isPhone } from "@/lib/viewport";
+import { PHONE, isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
@@ -35,13 +35,20 @@ const PLAYER_IMG: React.CSSProperties = { position: "absolute", left: `${(-90 / 
 // picture fades into it as the object settles, and back as it returns (.pic-rest, .pic-away in
 // globals.css, keyed to .is-swept on the object). Desktop only: the phone never sweeps.
 const PIC_WRAP: React.CSSProperties = { position: "absolute", inset: 0 };
-function Pics({ name, night, style, lazy = false }: { name: string; night: boolean; style: React.CSSProperties; lazy?: boolean }) {
+function Pics({ name, night, style, lazy = false, phone = false }: { name: string; night: boolean; style: React.CSSProperties; lazy?: boolean; phone?: boolean }) {
   const load = lazy ? "lazy" : undefined;
+  // phone: the phone desk has its own render of it (16 Dec, change 34)
+  const pic = (t: string) => (
+    <picture>
+      {phone && <source media={PHONE} srcSet={`/render/${name}-phone${t}.webp`} />}
+      <img className={t ? "render-night" : "render-day"} src={`/render/${name}${t}.webp`} alt="" loading={load} style={style} />
+    </picture>
+  );
   return (
     <>
       <span className="pic-rest" style={PIC_WRAP}>
-        <img className="render-day" src={`/render/${name}.webp`} alt="" loading={load} style={style} />
-        {night && <img className="render-night" src={`/render/${name}-night.webp`} alt="" loading={load} style={style} />}
+        {pic("")}
+        {night && pic("-night")}
       </span>
       <span className={`pic-away ${styles.desktopOnly}`} style={PIC_WRAP}>
         <img className="render-day" src={`/render/${name}-away.webp`} alt="" loading="lazy" style={style} />
@@ -134,7 +141,7 @@ const boxStyle = ([x, y, w, h]: Box): React.CSSProperties => ({
   width: `calc(${w} * var(--u))`,
   height: `calc(${h} * var(--u))`,
 });
-function RestFrame({ phone, night, off }: { phone: boolean; night: boolean; off: boolean }) {
+function RestFrame({ phone, night, off, hide }: { phone: boolean; night: boolean; off: boolean; hide: string[] }) {
   const { frame, ...patches } = (phone ? REST.phone : REST.desk) as Record<string, Box>;
   const t = phone ? "-phone" : "";
   const load = phone ? "lazy" : undefined;
@@ -145,11 +152,26 @@ function RestFrame({ phone, night, off }: { phone: boolean; night: boolean; off:
         {night && <img className="render-night" src={`/render/rest${t}-night.webp`} alt="" loading={load} />}
       </span>
       {Object.entries(patches).map(([name, box]) => (
-        <span key={name} className={styles.restPiece} data-rest={name} style={boxStyle(box)}>
+        <span key={name} className={styles.restPiece} data-rest={name} data-hide={hide.includes(name) || undefined} style={boxStyle(box)}>
           <img className="render-day" src={`/render/rest-${name}${t}.webp`} alt="" loading={load} />
           {night && <img className="render-night" src={`/render/rest-${name}${t}-night.webp`} alt="" loading={load} />}
         </span>
       ))}
+    </div>
+  );
+}
+
+// A folder open on the big screen (16 Dec, change 34): the whole desk from the room with the
+// iPod, earphones and ID card slid aside and the lamp in its corner, faded in once the folder
+// has opened and everything has landed; gone the moment it starts to close
+function RestOpen({ night, on }: { night: boolean; on: boolean }) {
+  const frame = REST.desk.frame as Box;
+  return (
+    <div className={`${styles.rest} ${styles.restOpen} ${on ? styles.restOpenOn : ""} ${styles.desktopOnly}`} aria-hidden="true">
+      <span className={styles.restPiece} style={boxStyle(frame)}>
+        <img className="render-day" src="/render/rest-open.webp" alt="" loading="lazy" />
+        {night && <img className="render-night" src="/render/rest-open-night.webp" alt="" loading="lazy" />}
+      </span>
     </div>
   );
 }
@@ -263,7 +285,15 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const [editing, setEditing] = useState(false);
   useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
   const settling = Object.values(settle.phase).some(Boolean) || settle.ipodCue || settle.peek;
-  const restOff = isOpen || cardOpen || editing || settling;
+  // The room's own picture stays on while the ID card or the sketchbook is open (only that
+  // object's patch steps aside), and while the phone's folder grows; with a folder open on the big
+  // screen the desk is the room's open picture (RestOpen) once everything has landed (change 34)
+  const restOff = (isOpen && !open.phone) || editing || settling;
+  const restHide = [
+    ...(card !== "closed" ? ["idcard"] : []),
+    ...(sb !== null ? ["sketchbook"] : []),
+    ...(isOpen && open.phone ? ["folders"] : []),
+  ];
   return (
     <main className={styles.desk} style={{ "--stack-k": DESK.folders.w / 592 } as React.CSSProperties}>
       {/* For screen readers: who this is, the same words as the stamp on the Projects
@@ -379,7 +409,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
         control={<IpodButton />}
       >
-        <Pics name="ipod" night={night} style={PLAYER_IMG} />
+        <Pics name="ipod" night={night} style={PLAYER_IMG} phone />
         <IpodDrawn className="drawn-day" />
         <IpodScreen />
       </DeskObject>
@@ -395,8 +425,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       >
         <LampTop className={styles.dayHidden} />
       </DeskObject>
-      <RestFrame phone={false} night={night} off={restOff} />
-      <RestFrame phone night={night} off={restOff} />
+      <RestFrame phone={false} night={night} off={restOff} hide={restHide} />
+      <RestFrame phone night={night} off={restOff} hide={restHide} />
+      <RestOpen night={night} on={swept && !editing} />
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
       {/* About me steps away while a folder or the sketchbook is open: a click on the desk already goes back */}
       <DeskObject

@@ -61,3 +61,16 @@
   fill: var(--paper-bright);
   opacity: 0.16;
 }
+
+/* The rendered parts: the big screen's, or on the phone the phone desk's own (16 Dec) */
+.small {
+  display: none;
+}
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .big {
+    display: none;
+  }
+  .small {
+    display: inline;
+  }
+}

@@ -19,6 +19,20 @@ const CARD = { x: RIM, y: RIM, width: BADGE.w - 2 * RIM, height: BADGE.h - 2 * R
 const COIL =
   "M66 -20 C60 -50 90 -62 140 -58 C230 -50 330 -40 400 -12 C455 10 448 62 392 70 C322 80 230 48 180 22 C130 -4 90 -5 77 -20";
 
+// One rendered part, by day and at night; on the phone its own render (16 Dec, change 34: every
+// picture from the one room, where the phone desk has it)
+function Part({ name, x, y, width, height, night }: { name: string; x: number; y: number; width: number; height: number; night: boolean }) {
+  const box = { x, y, width, height };
+  return (
+    <>
+      <image className={`render-day ${styles.big}`} href={`/render/${name}.webp`} {...box} />
+      <image className={`render-day ${styles.small}`} href={`/render/${name}-phone.webp`} {...box} />
+      {night && <image className={`render-night ${styles.big}`} href={`/render/${name}-night.webp`} {...box} />}
+      {night && <image className={`render-night ${styles.small}`} href={`/render/${name}-phone-night.webp`} {...box} />}
+    </>
+  );
+}
+
 // away: also carry the pictures rendered where the card lands when a folder opens (desktop,
 // choice A, 4 Dec); they fade in under .is-swept (globals.css)
 export default function IdBadgeDesk({ back, night = false, away = false }: { back: ReactNode; night?: boolean; away?: boolean }) {
@@ -27,13 +41,12 @@ export default function IdBadgeDesk({ back, night = false, away = false }: { bac
       <svg className={styles.art} viewBox={`0 0 ${BADGE.w} ${BADGE.h}`} aria-hidden="true">
         {/* Rendered-images test (29 Nov): the strap rendered in Blender, by day */}
         <g className="pic-rest">
-          <image className="render-day" href="/render/badge-strap.webp" x={0} y={-186} width={445} height={212} />
-          {night && <image className="render-night" href="/render/badge-strap-night.webp" x={0} y={-186} width={445} height={212} />}
+          <Part name="badge-strap" x={-10} y={-250} width={470} height={280} night={night} />
         </g>
         {away && (
           <g className="pic-away">
-            <image className="render-day" href="/render/badge-strap-away.webp" x={0} y={-186} width={445} height={212} />
-            {night && <image className="render-night" href="/render/badge-strap-away-night.webp" x={0} y={-186} width={445} height={212} />}
+            <image className="render-day" href="/render/badge-strap-away.webp" x={-10} y={-250} width={470} height={280} />
+            {night && <image className="render-night" href="/render/badge-strap-away-night.webp" x={-10} y={-250} width={470} height={280} />}
           </g>
         )}
         {/* Strap: an ink edge, the woven fabric, and a stitched seam down each side */}
@@ -55,8 +68,7 @@ export default function IdBadgeDesk({ back, night = false, away = false }: { bac
         </defs>
         {/* Rendered-images test (29 Nov): case rim, tab and clip rendered in Blender, by day */}
         <g className="pic-rest">
-          <image className="render-day" href="/render/badge-case.webp" x={-20} y={-50} width={190} height={300} />
-          {night && <image className="render-night" href="/render/badge-case-night.webp" x={-20} y={-50} width={190} height={300} />}
+          <Part name="badge-case" x={-20} y={-50} width={190} height={300} night={night} />
         </g>
         {away && (
           <g className="pic-away">
@@ -78,8 +90,7 @@ export default function IdBadgeDesk({ back, night = false, away = false }: { bac
         {/* Over the card (3 Dec): the sleeve's glossy clear front, and the metal crimp, swivel
             and lobster clasp through the tab's slot, rendered by day and at night */}
         <g className="pic-rest">
-          <image className="render-day" href="/render/badge-sleeve.webp" x={-20} y={-60} width={190} height={310} />
-          {night && <image className="render-night" href="/render/badge-sleeve-night.webp" x={-20} y={-60} width={190} height={310} />}
+          <Part name="badge-sleeve" x={-20} y={-60} width={190} height={310} night={night} />
         </g>
         {away && (
           <g className="pic-away">

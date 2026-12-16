@@ -563,8 +563,19 @@
 .desk:has([data-peek="true"], [data-moved="true"], [data-edit="folders"]:focus-within) [data-rest="folders"],
 .desk:has([data-edit="idcard"]:hover, [data-edit="idcard"]:focus-within) [data-rest="idcard"],
 .desk:has([data-edit="ipod"]:hover, [data-edit="ipod"]:focus-within, [data-playing="true"]) [data-rest="ipod"],
-.desk:has([data-edit="sketchbook"]:hover, [data-edit="sketchbook"]:focus-within) [data-rest="sketchbook"] {
+.desk:has([data-edit="sketchbook"]:hover, [data-edit="sketchbook"]:focus-within) [data-rest="sketchbook"],
+.restPiece[data-hide] {
   opacity: 0;
+}
+/* The room's open picture (change 34): over the slid-aside pieces once the folder has opened
+   (--dur-open-a + --dur-open-b) and they have landed, gone at once as it closes */
+.restOpen {
+  opacity: 0;
+  transition: opacity 0.1s linear;
+}
+.restOpenOn {
+  opacity: 1;
+  transition: opacity 0.25s ease-out calc(var(--dur-open-a) + var(--dur-open-b));
 }
 @media (prefers-reduced-motion: reduce) {
   .rest,

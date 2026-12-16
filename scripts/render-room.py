@@ -240,6 +240,7 @@ scene.collection.children.link(board_light)
 for o in [wall] + board_parts + cards + pins + [o for o in board_objs if o.name == "decal-board"]:
     board_light.objects.link(o)  # (the film's board details are lit as the cards are)
 
+night_lamp = []  # the lamp's own lights (night only), moved with it when it slides aside
 if not NIGHT:
     render_window.day_light(sun, bgnode, 0.0)
     # The same low sun reaches the back wall through the window's far pane, raking across the
@@ -263,7 +264,7 @@ else:
     # desktop moved 12 cm right on 3 Dec (change list item 19)
     head, aim = ((378.19, 185.51, 4.56), (74.31, 525.43, 0)) if PHONE else ((986.49 + 233, 145.21, 5.77), (465.34 + 233, 393.76, 0))
     sa = minimal_lamp.SPILL_AIM_PHONE if PHONE else minimal_lamp.SPILL_AIM_DESK
-    minimal_lamp.night_lights(scene.collection, B(head[0], head[1], head[2]), B(aim[0], aim[1]), B(sa[0], sa[1], sa[2]))
+    night_lamp = minimal_lamp.night_lights(scene.collection, B(head[0], head[1], head[2]), B(aim[0], aim[1]), B(sa[0], sa[1], sa[2]))
 
 # ---------- the camera ----------
 cam_data = bpy.data.cameras.new("cam")
@@ -358,7 +359,7 @@ if MODE == "pieces":
     scene.render.resolution_percentage = int(os.environ.get("PCT", "267"))
     set_camera(0.0)
     bpy.context.view_layer.update()
-    rx, ry, rw, rh = (float(v) for v in os.environ.get("REGION", "190,70,760,760").split(","))
+    rx, ry, rw, rh = (float(v) for v in os.environ.get("REGION", "190,70,760,760" if not PHONE else "-50,335,700,690").split(","))
     scene.render.use_border = True
     scene.render.use_crop_to_border = True
     scene.render.border_min_x = (rx - dx) / dw
@@ -410,8 +411,10 @@ if MODE == "pieces":
     # places it), seen through this camera at each piece's top: three corners in this
     # picture's px, so scripts/rest-folders.mjs can lay each piece into the site's box
     from bpy_extras.object_utils import world_to_camera_view
-    lay = json.loads((ROOT / "lib" / "layout.json").read_text())["desk"]["folders"]
-    geo = json.loads((SRC / "geometry.json").read_text())["folders"]
+    lay = json.loads((ROOT / "lib" / "layout.json").read_text())["deskPhone" if PHONE else "desk"]["folders"]
+    if PHONE:  # phone px to desk px, as render-objects-test.py's EXPORT
+        lay = {**lay, **{k: lay[k] * PK for k in ("x", "y", "w", "h")}}
+    geo = json.loads((SRC / ("geometry-phone.json" if PHONE else "geometry.json")).read_text())["folders"]
     order = {"Projects": 0, "Resume": 1, "Half baked": 2, "Explorations": 2}
 
     def Bx(x, y):
@@ -441,6 +444,243 @@ if MODE == "pieces":
                 pts.append([v.x * W - scene.render.border_min_x * W, (1 - v.y) * H - (1 - scene.render.border_max_y) * H])
             corners[o.name] = pts
     (folder / "pieces.json").write_text(json.dumps({"region": [rx, ry, rw, rh], "frame": list(DESK_R), "pct": scene.render.resolution_percentage, "px": PX, "corners": corners}))
+
+if MODE == "set":
+    # Every desk picture from the one room (16 Dec, change 34, Ananya: "take the scene from the
+    # blender 3d model room with current lighting and shadow effects"). Into out/room/set<TAG>/:
+    #   frame.png          the film's desk camera, sharp: the desk at rest (rest-pictures.mjs)
+    #   open.png           the same with a folder open: the iPod, earphones and ID card slid
+    #                      aside, the lamp in its corner (its light with it at night)
+    #   bg.png             the desk under every object: the small sliding things taken out of the
+    #                      room (no shadows), the folders, lamp, specs and sketchbook unseen but
+    #                      still casting theirs (their pictures carry none)
+    #   <pic>.png          each object alone, exactly as the room shows it, see-through around
+    #   <pic>-add.png      the sliding things only: bg's room with this one object put back, so
+    #                      its own shadow can travel with it (scripts/room-set.mjs)
+    #   ...-away...        the same where they land while a folder is open
+    # Pieces use a straight-down orthographic camera over each picture's own area, so a picture
+    # px is a scene px times its scale (from 3000 units away the film's camera is the same to
+    # well under a tenth of a px). set.json: each picture's area and where the site lays it.
+    # ONLY=name,name renders just those.
+    from mathutils import Matrix as _M
+    folder = OUT / "room" / ("set" + TAG)
+    folder.mkdir(parents=True, exist_ok=True)
+    ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]
+    LAY = json.loads((ROOT / "lib" / "layout.json").read_text())
+    side_wall = [o for o in window_parts if o.name.startswith(("wall-", "mullion", "transom"))]
+    by_name = {o.name: o for o in things}
+
+    def pick(*prefixes):
+        return [o for o in things if o.name.startswith(prefixes) and not o.name.startswith("decal-")]
+    player = pick("player")
+    ear = pick("earphones")
+    strap = pick("strap")
+    case = pick("sleeve-back", "sleeve-rim", "sleeve-tab", "card-shadow")
+    sleeve = pick("sleeve-front", "crimp", "swivel", "clasp")
+    specs = pick("arm-", "bridge", "hinge-", "lens-", "rim-", "print-", "glint-")
+    sketch = pick("sketchbook")
+    folders_ = [o for o in things if o.name.split("-")[0] in ("back", "cover") and o.name.split("-")[-1].isdigit()]
+    card_decal = [o for o in decals if o.name == "decal-card"]
+    sliders = player + ear + strap + case + sleeve + card_decal
+    print("SET", {k: len(v) for k, v in dict(player=player, ear=ear, strap=strap, case=case, sleeve=sleeve, specs=specs, sketch=sketch, folders=folders_, lamp=lamp).items()})
+
+    # the site's places (desk px; the phone's phone px times PK), as render-objects-test.py's
+    # EXPORT set the objects down: drawing px of an object built in a built_w x built_h box
+    def site_matrix(place, built_w, built_h):
+        x, y, w, h, r = place
+        return (_M.Translation(B(x + w / 2, y + h / 2)) @ _M.Rotation(math.radians(-r), 4, "Z")
+                @ _M.Translation(-B(w / 2, h / 2)) @ _M.Scale(w / built_w, 4))
+
+    def place_of(key):
+        if PHONE:
+            p = LAY["deskPhone"][key]
+            return (p["x"] * PK, p["y"] * PK, p["w"] * PK, p["h"] * PK, p["rotation"])
+        p = LAY["desk"][key]
+        return (p["x"], p["y"], p["w"], p["h"], p["rotation"])
+
+    def swept(place, sw):
+        x, y, w, h, r = place
+        a = math.radians(sw["turn"])
+        ddx, ddy = x + w / 2 - sw["from"]["x"], y + h / 2 - sw["from"]["y"]
+        cx = sw["to"]["x"] + ddx * math.cos(a) - ddy * math.sin(a)
+        cy = sw["to"]["y"] + ddx * math.sin(a) + ddy * math.cos(a)
+        return (cx - w / 2, cy - h / 2, w, h, r + sw["turn"])
+
+    SW = LAY["openFolder"]["sweeps"]
+    # name, objects, place key, built box, drawing area (x0, y0, x1, y1), image px a drawing px,
+    # kind (add: carries its own shadow; exact: its shadow stays in bg), sweep group
+    PICS = [
+        ("ipod", player, "ipod", (94.9, 143.8), (-90, -110, 134.9, 213.8), 4, "add", "ipod"),
+        ("badge-strap", strap, "idcard", (143, 220), (-10, -250, 460, 30), 2, "add", "idcard"),  # the whole loop (16 Dec; the site box in IdBadgeDesk.tsx)
+        ("badge-case", case, "idcard", (143, 220), (-20, -50, 170, 250), 3, "add", "idcard"),
+        ("badge-sleeve", sleeve, "idcard", (143, 220), (-20, -60, 170, 250), 3, "add", "idcard"),
+    ]
+    if not PHONE:
+        ew, eh = LAY["desk"]["earphones"]["w"], LAY["desk"]["earphones"]["h"]
+        PICS += [
+            ("earphones", ear, "earphones", (ew, eh), (0, 0, ew, eh), 2, "add", "ipod"),
+            ("specs", specs, "specs", (270, 112), (-45, -30, 315, 200), 3, "add", None),
+            ("sketchbook", sketch, "sketchbook", (287, 407), (-30, -30, 317, 437), 3, "add", None),
+        ]
+    # what lies under a picture in the room and takes its shadow (16 Dec): the clear sleeve
+    # shades the case and card beneath it, not the bare desk
+    UNDER = {"badge-sleeve": case + card_decal}
+    # the lamp and bg in scene px (the phone's in phone px), as render-desk-test.py's
+    BG_AREA = (-120 * PK, 0, 510 * PK, 900 * PK) if PHONE else (-400, -300, 1680, 1100)
+    BG_SCALE = 2.5 / PK if PHONE else 1.5
+
+    # a straight-down orthographic camera over a scene px area
+    ocam_data = bpy.data.cameras.new("ocam")
+    ocam_data.type = "ORTHO"
+    ocam_data.clip_start, ocam_data.clip_end = 0.05, 200
+    ocam = bpy.data.objects.new("ocam", ocam_data)
+    scene.collection.objects.link(ocam)
+
+    def aim_area(x0, y0, x1, y1, s):
+        w, h = x1 - x0, y1 - y0
+        ocam.location = Vector(((x0 + w / 2) / 100, -(y0 + h / 2) / 100, 50))
+        ocam.rotation_euler = (0, 0, 0)
+        ocam_data.sensor_fit = "HORIZONTAL" if w >= h else "VERTICAL"
+        ocam_data.ortho_scale = max(w, h) / 100
+        scene.render.resolution_x, scene.render.resolution_y = round(w * s), round(h * s)
+        scene.render.resolution_percentage = 100
+        scene.camera = ocam
+
+    seen = [o for o in everything + side_wall if o.visible_camera]
+    shadowless = {o.name for o in everything if not o.visible_shadow}
+
+    def setup(visible=(), hidden=(), shadow_off=()):
+        """visible: the only things the camera sees; hidden: taken out of the room entirely."""
+        vis, hid = set(visible), set(hidden)
+        for o in everything + side_wall:
+            o.visible_camera = o in vis
+            o.hide_render = o in hid
+        for o in decals:  # the live printed parts: only the whole pictures show them
+            if o not in vis:
+                o.hide_render = True
+
+    def restore():
+        for o in everything + side_wall:
+            o.visible_camera = o in seen
+            o.hide_render = False
+
+    def shot(name, transparent):
+        if ONLY and name.split("@")[0] not in ONLY:
+            return False
+        scene.render.film_transparent = transparent
+        scene.render.filepath = str(folder / f"{name.replace('@', '-')}.png")
+        bpy.ops.render.render(write_still=True)
+        print("rendered", name, scene.render.resolution_x, scene.render.resolution_y)
+        return True
+
+    def move(objs, M):
+        bpy.context.view_layer.update()
+        for o in objs:
+            if o.parent is None:
+                o.matrix_world = M @ o.matrix_world
+        bpy.context.view_layer.update()
+
+    info = {"pics": {}, "bg": {"area": BG_AREA, "scale": BG_SCALE}, "frame": list(DESK_R)}
+
+    # 1. the whole pictures, from the film's own desk camera
+    scene.camera = cam
+    set_camera(0.0)
+    scene.render.resolution_x, scene.render.resolution_y = round(dw * PX), round(dh * PX)
+    scene.render.resolution_percentage = int(os.environ.get("PCT", "267" if not PHONE else "208"))
+    restore()
+    shot("frame", False)
+    if not PHONE:
+        moves = {"ipod": player + ear, "idcard": strap + case + sleeve + card_decal}
+        undo = []
+        for g, objs in moves.items():
+            M = site_matrix(swept(place_of("ipod" if g == "ipod" else "idcard"), SW[g]), 1, 1) @ site_matrix(place_of("ipod" if g == "ipod" else "idcard"), 1, 1).inverted()
+            move(objs, M)
+            undo.append((objs, M.inverted()))
+        LM = _M.Translation(B(SW["lamp"]["to"]["x"], SW["lamp"]["to"]["y"]))
+        move(lamp, LM)
+        for o in night_lamp:
+            o.location = LM @ o.location
+        shot("open", False)
+        for objs, M in undo:
+            move(objs, M)
+        move(lamp, LM.inverted())
+        for o in night_lamp:
+            o.location = LM.inverted() @ o.location
+
+    # 2. bg: the bare desk, every object taken out of the room (on a first visit the objects
+    # drop onto it one by one, so nothing may mark where they will land). Each picture carries
+    # its own shadow; the folder stack's is the site's own (FolderStack.module.css)
+    removable = sliders + folders_ + lamp + specs + sketch
+    bare_room = [o for o in seen if o not in removable and o not in things]
+    # at night the lamp's shade stays in the room, unseen, so its light leaves it exactly as in
+    # the frame (taken out, the bulb would light the whole desk); by day it is taken out too
+    gone = [o for o in removable if not (NIGHT and o in lamp)]
+    aim_area(*BG_AREA, BG_SCALE)
+    setup(visible=bare_room, hidden=gone)
+    shot("bg", False)
+    # the lamp alone, where it stands (the site slides this one picture into the corner), with
+    # its shadow: the bare room with it and without it
+    setup(visible=lamp, hidden=[o for o in gone if o not in lamp])
+    shot("lamp", True)
+    setup(visible=bare_room + lamp, hidden=[o for o in gone if o not in lamp])
+    shot("lamp@add", False)
+    info["lamp"] = {"area": list(BG_AREA), "scale": BG_SCALE}
+
+    # 3. each picture alone, at rest and (desktop) where it lands
+    def pic_shots(name, objs, key, built, area, s, kind, sweep, away):
+        place = place_of(key)
+        if away:
+            place = swept(place, SW[sweep])
+        M = site_matrix(place, *built)
+        x0, y0, x1, y1 = area
+        pts = [M @ B(x, y) for (x, y) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
+        xs, ys = [p.x * 100 for p in pts], [-p.y * 100 for p in pts]
+        # the scene px area this picture covers, with room for the warp's edges
+        ax0, ay0, ax1, ay1 = min(xs) - 6, min(ys) - 6, max(xs) + 6, max(ys) + 6
+        ss = s / (built[0] and place[2] / built[0])  # image px a scene px
+        aim_area(ax0, ay0, ax1, ay1, ss)
+        tag = name + ("-away" if away else "")
+        info["pics"][tag] = {"area": [ax0, ay0, ax1, ay1], "scale": ss, "size": [round((x1 - x0) * s), round((y1 - y0) * s)],
+                             "corners": [[(p.x * 100 - ax0) * ss, (-p.y * 100 - ay0) * ss] for p in pts[:3]], "kind": kind}
+        under = UNDER.get(name, [])
+        others = [o for o in gone if o not in objs and o not in under]
+        if kind == "add":
+            # its own room: every other object out, this one in; and that room without it
+            setup(visible=objs, hidden=others)
+            shot(tag, True)
+            setup(visible=bare_room + under + objs, hidden=others)
+            shot(tag + "@add", False)
+            setup(visible=bare_room + under, hidden=[o for o in gone if o not in under])
+            shot(tag + "@bare", False)
+        else:
+            setup(visible=objs)
+            shot(tag, True)
+
+    for name, objs, key, built, area, s, kind, sweep in PICS:
+        pic_shots(name, objs, key, built, area, s, kind, sweep, False)
+        if sweep and not PHONE:
+            moved = objs + UNDER.get(name, [])
+            pl = place_of(key)
+            M = site_matrix(swept(pl, SW[sweep]), 1, 1) @ site_matrix(pl, 1, 1).inverted()
+            move(moved, M)
+            LM = _M.Translation(B(SW["lamp"]["to"]["x"], SW["lamp"]["to"]["y"]))
+            for o in night_lamp:  # where it lands, the lamp is in its corner too
+                o.location = LM @ o.location
+            move(lamp, LM)
+            pic_shots(name, objs, key, built, area, s, kind, sweep, True)
+            move(lamp, LM.inverted())
+            for o in night_lamp:
+                o.location = LM.inverted() @ o.location
+            move(moved, M.inverted())
+    restore()
+    if not ONLY:
+        (folder / "set.json").write_text(json.dumps(info, indent=1))
+    else:
+        old = json.loads((folder / "set.json").read_text()) if (folder / "set.json").exists() else {"pics": {}}
+        old["pics"].update(info["pics"])
+        old.update({k: v for k, v in info.items() if k != "pics"})
+        (folder / "set.json").write_text(json.dumps(old, indent=1))
+    scene.camera = cam
 
 if MODE == "board":
     # The board view's layers, from the film's last camera, so the film lands on them; sharper
