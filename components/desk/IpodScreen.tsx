@@ -11,6 +11,8 @@ import deskStyles from "./DeskScene.module.css";
 // (play / pause glyph, battery), the default "no artwork" tile (a black music note on a
 // grey square; no album art exists for the track), title, composer and a progress bar.
 // No "my current fav" label (16 Nov, Ananya: it isn't her favourite song).
+const CREDIT = "3D model by Guy in a Poncho, CC BY";
+
 export function IpodScreen() {
   const playing = useMusicPlaying();
   const progress = useMusicProgress();
@@ -41,6 +43,12 @@ export function IpodScreen() {
         <div className={`${styles.line} ${styles.artist}`}>
           <span>{TRACK.artist}</span>
         </div>
+      </div>
+      {/* The player model's credit (16 Dec, Ananya: on the screen, seen whenever it is lit): it
+          takes turns with the song, running once across the screen as a real iPod scrolls a long
+          name; a hover starts with it */}
+      <div className={styles.credit}>
+        <span>{CREDIT}</span>
       </div>
       <div className={styles.bar}>
         <span style={{ width: `${progress * 100}%` }} />

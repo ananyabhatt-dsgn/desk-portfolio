@@ -144,6 +144,79 @@
   }
 }
 
+/* The model credit, in the song's place (the screen is too small for a third line): over the
+   artwork and title, then gone. A hover or focus starts the turn with it: it runs once across
+   the screen (6.5s) and the song comes back (3.5s); it keeps taking turns while the screen is lit */
+.credit {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: center;
+  container-type: inline-size;
+  overflow: hidden;
+  margin: 0 calc(3.5 * var(--iu));
+  font-family: var(--font-body);
+  font-size: calc(12 * var(--iu));
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+}
+.credit > span {
+  display: inline-block;
+}
+:global([data-edit="ipod"]:is(:hover, :focus-within)) .credit,
+.screen[data-playing="true"] .credit {
+  animation: ipod-credit-turn 10s linear infinite;
+}
+:global([data-edit="ipod"]:is(:hover, :focus-within)) .credit > span,
+.screen[data-playing="true"] .credit > span {
+  animation: ipod-credit-run 10s linear infinite;
+}
+:global([data-edit="ipod"]:is(:hover, :focus-within)) :is(.art, .text),
+.screen[data-playing="true"] :is(.art, .text) {
+  animation: ipod-song-turn 10s linear infinite;
+}
+@keyframes ipod-credit-turn {
+  0%,
+  64% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ipod-song-turn {
+  0%,
+  64% {
+    opacity: 0;
+  }
+  66%,
+  100% {
+    opacity: 1;
+  }
+}
+/* with reduced motion: still views of its start, middle and end */
+@keyframes ipod-credit-steps {
+  0% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(calc(50cqw - 50%));
+  }
+  44% {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}
+@keyframes ipod-credit-run {
+  0% {
+    transform: translateX(60cqw);
+  }
+  65%,
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
 /* Progress: a thin rounded track with a dark fill */
 .bar {
   grid-column: 1 / -1;
@@ -162,8 +235,9 @@
 }
 
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
-  .text {
-    display: none;
+  .text,
+  .credit {
+    display: none; /* too small to read on the phone's smaller player */
   }
   .screen {
     grid-template-columns: 1fr;
@@ -188,5 +262,10 @@
   .screen[data-playing="true"] .line span {
     display: inline;
     animation: none;
+  }
+  /* no running line: the credit shows in three still views, its start, middle and end */
+  :global([data-edit="ipod"]:is(:hover, :focus-within)) .credit > span,
+  .screen[data-playing="true"] .credit > span {
+    animation: ipod-credit-steps 10s steps(1) infinite;
   }
 }

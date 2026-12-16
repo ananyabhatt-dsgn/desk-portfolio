@@ -457,3 +457,11 @@ complete.
     desktop." (components/PhoneNote.tsx): it fades in after the desk settles, goes after 6
     seconds or its ×, and is remembered. Never on desktop. Guardrail Don't 9 has it as its one
     exception. Drawn by the site, not rendered.
+
+36. **The iPod model's credit on the iPod screen** (Ananya, 16 Dec: "put the credit in the ipod
+    screen. make it visible even when hovered over it"). The screen is about 55 x 39 px on a
+    laptop, too small for a third line, so "3D model by Guy in a Poncho, CC BY" takes turns
+    with the song: a hover starts with it running once across the screen (6.5 s), then the
+    song comes back (3.5 s), and it keeps taking turns while the screen is lit or music plays.
+    Reduced motion: three still views instead of the running line. Not on the phone, where the
+    player is too small for the song's name too.
