@@ -30,8 +30,23 @@ body {
 /* Live (not rendered) parts that lie on the desk, such as the ID card's printed face: at
    night they sit in the lamp-lit render's dim far corner, so they dim and warm to match */
 .night-dim {
-  /* by day the card lies in the room's shade, away from the window: a little dimmer too */
-  filter: brightness(calc(0.58 + 0.3 * var(--desk-shade-opacity))) sepia(calc(0.18 * (1 - var(--desk-shade-opacity))));
+  /* by day the card lies in the room's shade, away from the window: a little dimmer too.
+     Measured against the room's own picture of the desk (16 Dec): brightness and warmth by
+     night (--n-*) and by day (--d-*); on the phone the lamp shines right on the card */
+  --n-b: 0.61;
+  --n-s: 0.45;
+  --d-b: 0.85;
+  --d-s: 0.2;
+  filter: brightness(calc(var(--n-b) + (var(--d-b) - var(--n-b)) * var(--desk-shade-opacity)))
+    sepia(calc(var(--n-s) + (var(--d-s) - var(--n-s)) * var(--desk-shade-opacity)));
+}
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .night-dim {
+    --n-b: 1.3;
+    --n-s: 0.1;
+    --d-b: 0.8;
+    --d-s: 0.3;
+  }
 }
 
 /* Moved aside for an open folder (4 Dec, choice A): each object's picture rendered where it

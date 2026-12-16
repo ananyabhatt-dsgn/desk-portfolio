@@ -615,6 +615,10 @@ if MODE == "set":
     # at night the lamp's shade stays in the room, unseen, so its light leaves it exactly as in
     # the frame (taken out, the bulb would light the whole desk); by day it is taken out too
     gone = [o for o in removable if not (NIGHT and o in lamp)]
+    # the bare desk from the film's own camera too (16 Dec): the varnish's sheen depends on where
+    # it is seen from, so inside the frame room-set.mjs takes bg from this one
+    setup(visible=bare_room, hidden=gone)
+    shot("frame-bare", False)
     aim_area(*BG_AREA, BG_SCALE)
     setup(visible=bare_room, hidden=gone)
     shot("bg", False)

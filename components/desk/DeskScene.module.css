@@ -73,7 +73,10 @@
 /* Test 29 Nov (visual polish): by day the light falls off a little toward the edges of
    the view, as in a photo of a desk, so it isn't lit flat like a scan. On the wood and mat
    only, under every object. Fades out at night, where the lamp does the lighting. */
+/* The old darkened edges of the drawn desk: off since every desk picture comes from the room
+   (16 Dec), whose picture has none, so the pieces under it match it */
 .shade {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 1;

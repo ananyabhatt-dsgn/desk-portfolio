@@ -465,3 +465,14 @@ complete.
     song comes back (3.5 s), and it keeps taking turns while the screen is lit or music plays.
     Reduced motion: three still views instead of the running line. Not on the phone, where the
     player is too small for the song's name too.
+
+37. **The final render** (16 Dec, change 34 carried out). All four desks (laptop and phone, day
+    and night) rendered from the one room: the resting desk is the film's own camera picture,
+    every piece under it from the same room with its own shadow, the bare desk from the film's
+    camera, the open-folder desk one whole picture. Films and board re-rendered; the films'
+    desk end has no colour shift, only the night board end was matched (the plan's one
+    allowance). Checks: films to desk and board all match; the old darkened screen edges are off
+    (the room picture has none); the desk ID card keeps the real card's white at night and is
+    dimmed to the room's light (bright on the phone, where the lamp shines on it). Left as is:
+    while a folder moves, the pieces differ slightly from the whole picture (bounce light from
+    the objects, about 5%), gone once it settles.

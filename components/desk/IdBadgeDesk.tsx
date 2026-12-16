@@ -83,7 +83,8 @@ export default function IdBadgeDesk({ back, night = false, away = false }: { bac
           <rect x={0} y={0} width={BADGE.w} height={BADGE.h} rx={8} className={styles.metal} />
         </g>
 
-        <g className="night-dim">
+        {/* the real card's white at night too (the room lights it); night-dim does the dimming */}
+        <g className="night-dim" style={{ "--paper": "var(--paper-fixed)" } as React.CSSProperties}>
           <IdCardFront {...CARD} />
         </g>
 

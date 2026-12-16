@@ -79,7 +79,25 @@ async function piece(tag, p, bare = tag + "-bare") {
 
 const want = (n) => !ONLY.length || ONLY.includes(n);
 if (want("bg")) {
-  await grade(sharp(src + "bg.png").removeAlpha(), false, SUN).webp({ quality: 86 }).toFile(`${out}bg${PHONE ? "-phone" : ""}${NT}.webp`);
+  // straight down over the whole area; inside the film's frame, the film camera's own bare desk
+  // (its sheen as seen in the frame), so the pieces under the frame match it (16 Dec)
+  let bg = grade(sharp(src + "bg.png").removeAlpha(), false, SUN);
+  if (existsSync(src + "frame-bare.png")) {
+    const { area, scale } = info.bg, [fx, fy, fw, fh] = info.frame;
+    const fb = await sharp(src + "frame-bare.png").metadata();
+    const k = (scale * fw) / fb.width;
+    const W = Math.round(fb.width * k), H = Math.round(fb.height * k);
+    let left = Math.round((fx - area[0]) * scale), top = Math.round((fy - area[1]) * scale);
+    const bgm = await sharp(src + "bg.png").metadata();
+    let img = sharp(await grade(sharp(src + "frame-bare.png").removeAlpha(), false, SUN).resize(W, H).png().toBuffer());
+    // keep only the part that lies on bg
+    const cx = Math.max(0, -left), cy = Math.max(0, -top);
+    const cw = Math.min(W - cx, bgm.width - Math.max(0, left)), ch = Math.min(H - cy, bgm.height - Math.max(0, top));
+    img = await img.extract({ left: cx, top: cy, width: cw, height: ch }).png().toBuffer();
+    bg = sharp(await bg.png().toBuffer()).composite([{ input: img, left: Math.max(0, left), top: Math.max(0, top) }]);
+    console.log("bg: film camera inside", [Math.max(0, left), Math.max(0, top), cw, ch].join(","));
+  }
+  await bg.webp({ quality: 86 }).toFile(`${out}bg${PHONE ? "-phone" : ""}${NT}.webp`);
   console.log("bg");
 }
 if (want("lamp")) {
