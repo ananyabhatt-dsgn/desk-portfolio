@@ -450,3 +450,10 @@ complete.
     each object where it slides to while a folder is open, and the light on the open folder.
     Night defaults fixed in the scripts the same day (change 28's values: lamp spread 150,
     bounce 60, room light 0.10), so no run can fall back to the darker night.
+
+35. **The phone: simple, with a note** (Ananya, 16 Dec: the site is made for a big screen).
+    The phone desk stays as it is (no sketchbook, no layout changes, frozen for the render).
+    On a phone's first visit an ink label says "This desk is best explored on a laptop or
+    desktop." (components/PhoneNote.tsx): it fades in after the desk settles, goes after 6
+    seconds or its ×, and is remembered. Never on desktop. Guardrail Don't 9 has it as its one
+    exception. Drawn by the site, not rendered.

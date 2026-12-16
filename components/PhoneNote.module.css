@@ -1,0 +1,64 @@
+/* The phone note: an ink label (master doc §7: ink fill, paper text, Supreme Regular 13px,
+   6px corners), centred near the foot of the screen, over the mat. Phone only. */
+.note {
+  position: fixed;
+  z-index: 900;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: none;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 0 0 0 12px;
+  border-radius: 6px;
+  background: var(--ink-fixed);
+  color: var(--paper-fixed);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+  pointer-events: none;
+}
+.note[data-show="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.close svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .note {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    transform: translate(-50%, 0);
+    transition: opacity 150ms linear;
+  }
+}

@@ -5,6 +5,7 @@ import BoardScene from "./board/BoardScene";
 import DeskScene from "./desk/DeskScene";
 import { isPhone, sceneOffsetX, sceneOffsetY, sceneUnit } from "@/lib/viewport";
 import styles from "./Scenes.module.css";
+import PhoneNote from "./PhoneNote";
 
 // The two scenes, one spatial model (master doc Concept): look down at the desk, look up
 // at the notice board. About me (or scrolling up) pans the camera up to the wall;
@@ -192,6 +193,7 @@ export default function Scenes() {
         <BoardScene active={view === "board"} onBack={toDesk} />
       </div>
       <div ref={holder} className={styles.filmHolder} />
+      <PhoneNote />
     </div>
   );
 }
