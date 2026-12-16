@@ -154,7 +154,7 @@ def night_lights(collection, head, aim, spill_aim):
     spot = bpy.data.objects.new("lamp-light", bpy.data.lights.new("lamp-light", "SPOT"))
     spot.data.energy = 1800  # an evening lamp, bright enough that the tab labels read
     spot.data.color = warm
-    spot.data.spot_size = math.radians(float(__import__("os").environ.get("SPOT_DEG", "105")))  # 150 from 3 Dec; 105 since 4 Dec (Ananya: night darker at the edges, a real pool)
+    spot.data.spot_size = math.radians(float(__import__("os").environ.get("SPOT_DEG", "150")))  # 150 (16 Dec, change 28: one night light everywhere, the desk's own; the darker 105 of 4 Dec is not used)
     spot.data.spot_blend = 1.0
     spot.data.shadow_soft_size = 0.35
     spot.location = head
@@ -173,7 +173,7 @@ def night_lights(collection, head, aim, spill_aim):
     # off the wall and ceiling round the lamp, so the desk keeps its light near the lamp and
     # falls off a little more toward the far left edge. No shadows: bounced light has none.
     bounce = bpy.data.objects.new("lamp-bounce", bpy.data.lights.new("lamp-bounce", "POINT"))
-    bounce.data.energy = float(__import__("os").environ.get("BOUNCE", "30"))
+    bounce.data.energy = float(__import__("os").environ.get("BOUNCE", "60"))  # 60 (16 Dec, change 28; 30 was the darker night of 4 Dec)
     bounce.data.color = (1.0, 0.88, 0.74)
     bounce.data.shadow_soft_size = 3.0
     bounce.data.use_shadow = False

@@ -317,7 +317,7 @@ def night_rig(to_local=lambda x, y: (x, y)):
     # lamp's light bounces off the walls and ceiling, so the darkest wood sits a few tones
     # lighter; the lamp's pool stays the brightest part
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
-    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.03"))  # 0.16, then 0.10 (4 Dec), 0.03 since the light test (4 Dec): darker edges at night
+    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.10"))  # 0.10 (16 Dec, change 28: one night light everywhere, the desk's own; 0.03 was the darker night of 4 Dec)
     import minimal_lamp as _ml
     hx, hy = to_local(LAMP_HEAD[0], LAMP_HEAD[1])
     ax, ay = to_local(LAMP_AIM[0], LAMP_AIM[1])

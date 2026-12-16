@@ -3,7 +3,7 @@
 Ananya: find every flaw before the final render, so it is the last one. Checked against
 guardrails.md, master-doc.md, change-list.md (items 26 to 33) and every render script.
 
-## 1. Needs Ananya's decision (blocks the render)
+## 1. Decided: A (Ananya, 16 Dec; change-list 34)
 
 **The desk still swaps to differently lit pictures at four moments.** The desk at rest is
 the room's own picture (change 31). But it steps aside, showing the older separately lit

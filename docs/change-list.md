@@ -440,3 +440,13 @@ complete.
     For the last render: frame, film and pieces all from the one room run, no film-match on
     the desk end; MODE=pieces for every moving object (night and phone too), then
     rest-folders.mjs without MATCH.
+
+34. **Every desk picture from the one room** (Ananya, 15 Dec night, confirmed 16 Dec: "can we
+    not simply take the scene from the blender 3d model room with current lighting and shadow
+    effects"). Change 31 only made the resting desk the room's own picture; while a folder,
+    the ID card or the sketchbook is open, and while the desk settles on a first visit, the
+    older separately lit pictures still showed. Now every desk picture comes from the room's
+    own camera and light: the desk without the movable objects, each object where it lies,
+    each object where it slides to while a folder is open, and the light on the open folder.
+    Night defaults fixed in the scripts the same day (change 28's values: lamp spread 150,
+    bounce 60, room light 0.10), so no run can fall back to the darker night.

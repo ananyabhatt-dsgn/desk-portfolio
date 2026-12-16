@@ -257,7 +257,7 @@ else:
     for o in window_parts:
         o.hide_render = not o.name.startswith(("wall-", "mullion", "transom"))
     bgnode.inputs[0].default_value = (0.5, 0.43, 0.38, 1)
-    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.03"))  # 0.16, then 0.10 (4 Dec), 0.03 since the light test (4 Dec): darker edges at night
+    bgnode.inputs[1].default_value = float(os.environ.get("FILL", "0.10"))  # 0.10 (16 Dec, change 28: one night light everywhere, the desk's own; 0.03 was the darker night of 4 Dec)
     import minimal_lamp
     # the lamp's head and aim as the desk renders print them (EXPORT=1: LAMPHEAD, LAMPAIM);
     # desktop moved 12 cm right on 3 Dec (change list item 19)
