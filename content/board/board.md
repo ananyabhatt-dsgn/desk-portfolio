@@ -31,7 +31,7 @@ polaroid d3: dps-green-hat.jpg | passing out of rkp
 polaroid d4: dps-flowers.jpg @ 50 40 | u doubt i touch grass
 
 ## gbpiet
-polaroid g1: gbpiet-wall.jpg | rookie days
+polaroid g1: gbpiet-wall.jpg | rookie engineer
 video g2: gbpiet-wall-painting.mp4 | painted workshop
 polaroid g4: gbpiet-department.jpg | Mech
 polaroid g6: gbpiet-jcb.jpg | college intern

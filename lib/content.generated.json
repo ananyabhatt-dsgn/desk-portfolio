@@ -1415,7 +1415,7 @@
     "stage": "baby",
     "pin": true,
     "photo": "/content/board/baby.webp",
-    "text": "me, version 0.1"
+    "text": "yep, that's me."
    },
    {
     "id": "c3",
@@ -1426,20 +1426,12 @@
     "text": "convent school days"
    },
    {
-    "id": "c6",
-    "kind": "polaroid",
-    "stage": "convent",
-    "pin": false,
-    "photo": "/content/board/convent-moving-bridge-50-38.webp",
-    "text": ""
-   },
-   {
     "id": "d3",
     "kind": "polaroid",
     "stage": "dps",
     "pin": true,
     "photo": "/content/board/dps-green-hat.webp",
-    "text": "DPS RK Puram days"
+    "text": "passing out of rkp"
    },
    {
     "id": "d4",
@@ -1447,7 +1439,7 @@
     "stage": "dps",
     "pin": false,
     "photo": "/content/board/dps-flowers-50-40.webp",
-    "text": "hunting for nature"
+    "text": "u doubt i touch grass"
    },
    {
     "id": "g1",
@@ -1455,7 +1447,7 @@
     "stage": "gbpiet",
     "pin": true,
     "photo": "/content/board/gbpiet-wall.webp",
-    "text": "engineering college days"
+    "text": "rookie engineer"
    },
    {
     "id": "g2",
@@ -1464,7 +1456,7 @@
     "pin": false,
     "video": "/content/board/gbpiet-wall-painting.mp4",
     "photo": "/content/board/gbpiet-wall-painting.webp",
-    "text": "I painted this wall"
+    "text": "painted workshop"
    },
    {
     "id": "g4",
@@ -1472,7 +1464,7 @@
     "stage": "gbpiet",
     "pin": false,
     "photo": "/content/board/gbpiet-department.webp",
-    "text": ""
+    "text": "Mech"
    },
    {
     "id": "g6",
@@ -1480,7 +1472,7 @@
     "stage": "gbpiet",
     "pin": false,
     "photo": "/content/board/gbpiet-jcb.webp",
-    "text": ""
+    "text": "college intern"
    },
    {
     "id": "g7",
@@ -1531,20 +1523,12 @@
     "text": ""
    },
    {
-    "id": "u5",
-    "kind": "polaroid",
-    "stage": "dtu",
-    "pin": false,
-    "photo": "/content/board/dtu-first-year-work.webp",
-    "text": ""
-   },
-   {
     "id": "o1",
     "kind": "polaroid",
     "stage": "outdoors",
     "pin": true,
     "photo": "/content/board/out-river-helmet-50-62.webp",
-    "text": ""
+    "text": "safe to say i like nature"
    },
    {
     "id": "o2",
@@ -1552,7 +1536,7 @@
     "stage": "outdoors",
     "pin": false,
     "photo": "/content/board/out-trek.webp",
-    "text": ""
+    "text": "first big hike"
    },
    {
     "id": "o3",
@@ -1561,7 +1545,7 @@
     "pin": false,
     "video": "/content/board/out-skateboarding.mp4",
     "photo": "/content/board/out-skateboarding.webp",
-    "text": ""
+    "text": "skateboarding"
    },
    {
     "id": "o6",
@@ -1601,7 +1585,7 @@
     "stage": "making",
     "pin": false,
     "photo": "/content/board/make-furniture-50-70.webp",
-    "text": "I renovated this furniture"
+    "text": "renovating furniture"
    },
    {
     "id": "m3",
@@ -1609,7 +1593,7 @@
     "stage": "making",
     "pin": false,
     "photo": "/content/board/make-egg-41-55-92.webp",
-    "text": ""
+    "text": "doodles"
    },
    {
     "id": "m4",
@@ -1618,7 +1602,7 @@
     "pin": false,
     "video": "/content/board/make-painted-jeans.mp4",
     "photo": "/content/board/make-painted-jeans.webp",
-    "text": ""
+    "text": "painted my jeans"
    },
    {
     "id": "m5",
@@ -1637,35 +1621,11 @@
     "text": ""
    },
    {
-    "id": "m7",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-hand-doodle.webp",
-    "text": ""
-   },
-   {
-    "id": "m8",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-homies-waiting-50-70.webp",
-    "text": ""
-   },
-   {
     "id": "m10",
     "kind": "polaroid",
     "stage": "making",
     "pin": false,
     "photo": "/content/board/make-painting.webp",
-    "text": ""
-   },
-   {
-    "id": "m11",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-felt-pebble-55-50-100.webp",
     "text": ""
    },
    {
