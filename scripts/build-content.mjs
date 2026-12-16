@@ -146,7 +146,9 @@ async function boardVideo(file) {
   const base = file.replace(/\.(mp4|mov|m4v)$/i, "");
   const clip = `${root}public/content/board/${base}.mp4`;
   const still = `${root}public/content/board/${base}.webp`;
-  if (!fresh(clip, src) || !fresh(still, src)) {
+  // Without Blender (the online build), the clip and still already made and saved are used.
+  const made = existsSync(clip) && existsSync(still);
+  if ((!fresh(clip, src) || !fresh(still, src)) && !(made && !existsSync(BLENDER))) {
     if (!existsSync(BLENDER)) throw new Error(`board.md: the clip ${file} needs Blender to be made small`);
     const png = `${root}.next/board-${base}.png`;
     mkdirSync(`${root}.next`, { recursive: true });
