@@ -41,6 +41,21 @@ moments would visibly change colour and light, the same jump the folder test fix
 | ID card big view (hanging, over the dimmed desk) | close-up set | unchanged (never next to the room picture) |
 | Phone full-screen folder page (paper only) | paper | unchanged (no desk in it) |
 
+### Best accuracy (16 Dec, recommended to Ananya)
+
+Every still moment is one whole room picture (at rest, each folder open, the ID card taken
+off the desk, the sketchbook open); pieces from the same room only while something moves.
+
+### Frozen by the render (Ananya to confirm before it starts)
+
+Anything the room shows is baked into the pictures and films; changing it afterwards means
+rendering again:
+- every position on the big-screen desk and the phone desk (the "phone layout fixes" listed
+  for after launch must be done before the render, or left as they are)
+- the ID card's face, the folder tab names, the name stamp
+- the board: which photos, which pile, which one is on top, the titles
+The papers peeking out of the folders are plain paper, so case study text can change freely.
+
 ## 2. Fixes before rendering (no decision needed)
 
 1. **Night light fixed in the scripts.** Change 28 says every night picture uses the desk's
