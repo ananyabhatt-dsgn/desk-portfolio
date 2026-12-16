@@ -25,6 +25,22 @@ moments would visibly change colour and light, the same jump the folder test fix
   that move. Faster, but the objects that slide aside (iPod, earphones, ID card, lamp) would
   still change colour as they move.
 
+### What A means, picture by picture (each by day and at night)
+
+| Picture on the site | Today | From the room |
+|---|---|---|
+| Desk under everything (bg, also the 404 page) | own set | the room with the movable objects taken out |
+| Lamp (slides to the corner while a folder is open) | own set | the room, in place |
+| Specs | own set | the room, in place |
+| Folders, back and cover x 3 (big screen and phone) | own set | the room (folder test method) |
+| ID card: case, sleeve, strap, in place and slid aside | own set | the room, in both places |
+| iPod and earphones, in place and slid aside | own set | the room, in both places |
+| Sketchbook | own set | the room, in place |
+| Open folder spread x 3 and the light on it | own set | the room: the folder lying open where the site shows it |
+| Desk at rest, board, films | room | room (one run with all of the above) |
+| ID card big view (hanging, over the dimmed desk) | close-up set | unchanged (never next to the room picture) |
+| Phone full-screen folder page (paper only) | paper | unchanged (no desk in it) |
+
 ## 2. Fixes before rendering (no decision needed)
 
 1. **Night light fixed in the scripts.** Change 28 says every night picture uses the desk's
