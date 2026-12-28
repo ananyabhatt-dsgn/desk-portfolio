@@ -1,0 +1,47 @@
+[
+ {
+  "name": "card",
+  "file": "decals-phone/card.png",
+  "x": 3.1435185185185186,
+  "y": 69.60648148148147,
+  "w": 155.37962962962962,
+  "h": 225.88425925925924,
+  "z": 0.025
+ },
+ {
+  "name": "folder-Explorations-inside",
+  "file": "decals-phone/folder-Explorations-inside.png",
+  "x": 69.60648148148147,
+  "y": 409.10648148148147,
+  "w": 453.11574074074065,
+  "h": 554.6064814814814,
+  "z": 0.011
+ },
+ {
+  "name": "folder-Resume-inside",
+  "file": "decals-phone/folder-Resume-inside.png",
+  "x": 61.07407407407407,
+  "y": 403.2685185185185,
+  "w": 448.62499999999994,
+  "h": 549.2175925925926,
+  "z": 0.131
+ },
+ {
+  "name": "folder-Projects-inside",
+  "file": "decals-phone/folder-Projects-inside.png",
+  "x": 44.00925925925925,
+  "y": 406.8611111111111,
+  "w": 451.7685185185185,
+  "h": 550.5648148148148,
+  "z": 0.251
+ },
+ {
+  "name": "folder-Projects-cover",
+  "file": "decals-phone/folder-Projects-cover.png",
+  "x": 43.11111111111111,
+  "y": 418.537037037037,
+  "w": 388.89814814814815,
+  "h": 162.5648148148148,
+  "z": 0.276
+ }
+]

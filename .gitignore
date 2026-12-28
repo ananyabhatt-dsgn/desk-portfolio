@@ -11,11 +11,12 @@ references/style-references/
 
 # design audit screenshots (taste skill)
 .taste-skill/
-assets-source/models/
 
-# the one room (3 Dec): Blender files and captured details, made by the scripts
-assets-source/render/room/*.blend
-assets-source/render/room/decals*/
+# Blender scenes, models and decals ARE backed up (28 Dec). Blender autosaves are not.
+*.blend1
 scripts/__pycache__/
 .vercel
 .env*
+
+# leftover temp scripts from build sessions
+scripts/.*-tmp.mjs

@@ -1,19 +1,26 @@
 import { chromium } from "playwright";
-const out = "screenshots/bru";
+const out = "screenshots/15dec";
 const b = await chromium.launch();
-for (const theme of ["light", "dark"]) for (const [w, h, tag] of [[1280, 800, "d"], [390, 844, "m"]]) {
-  for (const [folder, pick] of [["Projects", 0], ["Projects", 2], ["Explorations", 1]]) {
-    const p = await b.newPage({ viewport: { width: w, height: h }, colorScheme: theme });
+const errs = [];
+for (const dark of [false, true]) {
+  const sfx = dark ? "-dark" : "";
+  let p = await b.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: dark ? "dark" : "light" });
+  p.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 200)));
+  await p.goto("http://localhost:3000", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
+  await p.$eval('[aria-label="Projects"]', (e) => e.click()); await p.waitForTimeout(1800);
+  await p.screenshot({ path: `${out}/index-projects${sfx}.png` });
+  if (!dark) {
     await p.goto("http://localhost:3000", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
-    await p.$eval(`[aria-label="${folder}"]`, (e) => e.click()); await p.waitForTimeout(1600);
-    if (tag === "d") {
-      const items = await p.$$('[class*=indexItem]'); await items[pick].evaluate((e) => e.click()); await p.waitForTimeout(900);
-      await p.mouse.move(900, 500); await p.mouse.wheel(0, 600); await p.waitForTimeout(700);
-    } else {
-      for (let k = 0; k < pick; k++) { const n = await p.$('[aria-label="Next case study"]'); if (n) { await n.evaluate((e) => e.click()); await p.waitForTimeout(700); } }
-    }
-    await p.screenshot({ path: `${out}/pv-${tag}-${theme}-${folder}-${pick}.png` });
-    await p.close();
+    await p.$eval('[aria-label="Explorations"]', (e) => e.click()); await p.waitForTimeout(1800);
+    await p.screenshot({ path: `${out}/index-explorations.png` });
   }
+  await p.close();
+  p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: dark ? "dark" : "light" });
+  await p.goto("http://localhost:3000", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
+  await p.$eval('[aria-label="Projects"]', (e) => e.click()); await p.waitForTimeout(1800);
+  await p.$eval('[aria-label^="Projects index"]', (e) => e.click()); await p.waitForTimeout(600);
+  await p.screenshot({ path: `${out}/index-phone${sfx}.png` });
+  await p.close();
 }
+console.log(errs.join("\n") || "no errors");
 await b.close();
