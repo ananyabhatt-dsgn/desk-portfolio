@@ -6,7 +6,7 @@ next-env.d.ts
 .DS_Store
 screenshots/
 .tools/
-source-photos/
+
 references/style-references/
 
 # design audit screenshots (taste skill)
