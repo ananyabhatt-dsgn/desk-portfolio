@@ -45,4 +45,6 @@ The identity carries across a website, a poster and a café concept.
 
 ## Before and after
 
+Today's BRU Gold and BRU Instant packs are on the left, and the new packs are on the right. BRU's green stays, and red now sits beside it so the everyday and premium ranges can be told apart.
+
 ![alt: The current BRU Gold and BRU Instant packs, beside the new ones](13-compare.jpg)

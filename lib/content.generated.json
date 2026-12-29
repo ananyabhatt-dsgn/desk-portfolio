@@ -522,8 +522,13 @@
      "text": "\"There is no point asking directions to a village you do not intend to go to.\""
     },
     {
+     "kind": "p",
+     "text": "Someone I interviewed shared this Pahadi saying. I liked it, and I felt it."
+    },
+    {
      "kind": "image",
-     "caption": "A Pahadi saying, shared by someone I interviewed.",
+     "caption": "",
+     "alt": "A black and white photo of people in a Pahadi village",
      "images": [
       {
        "src": "/content/projects/mool-pachaan/04-village.webp",
@@ -819,6 +824,10 @@
     {
      "kind": "heading",
      "text": "Before and after"
+    },
+    {
+     "kind": "p",
+     "text": "Today's BRU Gold and BRU Instant packs are on the left, and the new packs are on the right. BRU's green stays, and red now sits beside it so the everyday and premium ranges can be told apart."
     },
     {
      "kind": "image",

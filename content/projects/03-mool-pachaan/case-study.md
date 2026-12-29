@@ -28,7 +28,9 @@ It was Aipan. For a long time I thought this was just my experience.
 
 ## "There is no point asking directions to a village you do not intend to go to."
 
-![A Pahadi saying, shared by someone I interviewed.](04-village.jpg narrow)
+Someone I interviewed shared this Pahadi saying. I liked it, and I felt it.
+
+![alt: A black and white photo of people in a Pahadi village](04-village.jpg narrow)
 
 ## I started designing an app. Then I stopped.
 
