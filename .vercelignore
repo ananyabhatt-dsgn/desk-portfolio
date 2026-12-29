@@ -1,0 +1,12 @@
+# Only what the website needs goes up to Vercel (29 Dec). These are kept in git as backups.
+assets-source/
+class-work/
+backups/
+source-photos/
+references/
+docs/
+screenshots/
+.taste-skill/
+.tools/
+*.blend
+*.blend1
