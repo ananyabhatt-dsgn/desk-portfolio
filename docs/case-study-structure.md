@@ -1,51 +1,73 @@
-# Case study structure: "The turning point"
+# Case study structure
 
-Decided 8 Dec 2026 by Ananya. Every case study in the Projects folder follows this spine.
-It comes from her own decks (ims and Mool Pachaan), not from classmates' portfolios:
-both her projects turn on research that redefines the problem, which almost no one in her
-batch shows.
+Rewritten 29 Dec 2026 from Ananya's case study chats (see `docs/handoff-from-chats.md`).
+These rules replace the 8 Dec "turning point" spine. The old pages are kept in
+`backups/case-studies-before-rewrite-2026-12-29/`.
 
-## The spine
+## Rules
 
-1. **Title and tension line.** `title` and `lede` in the file header. `meta` is the strip:
-   project type, course, date, team.
-2. **Why it mattered to me (optional).** Only when there is a real personal story, like
-   Mool Pachaan's. Two or three lines, first person, written by Ananya. Skipped for ims (8 Dec).
-3. **It wasn't just me.** The evidence, with real counts and named sources.
-4. **In their own words.** One or two real quotes (`>`); one line saying where they came
-   from is enough, no label on each quote.
-5. **How it looks today.** The current state, competitors, or how others do it.
-6. **Turning point.** One `>>` line: the problem, redefined. One per case study. The site
-   shows it as the same large block in every case study.
-7. **What I made.** The idea in one line, then its key pieces with pictures.
-8. **Choices and dead ends.** What was dropped or parked, and why.
-9. **What's proven, and what isn't.** Label every number: measured, self-check, survey,
-   published. Say what hasn't been tested.
-10. **Where this could go.** Short.
-11. **What I'd do differently**, then a closing line as a `>` quote.
+1. Show the finished product first, then tell the story.
+2. One thread per project. ims follows one family from November to March. SIP pause follows a
+   note written on a calm day. Mool Pachaan follows Ananya's own search.
+3. Reading only the headings must make sense.
+4. Each section is one heading, one visual group and about 30 words. A caption can add up to 25.
+5. Pictures carry the detail. Don't describe what a screen already shows.
+6. Text inside images must be readable on a laptop without zooming.
+7. Self-checks are never called user tests. Sample people are never presented as real.
+8. Lead with what Ananya did. Credit the team and AI briefly. Don't name her SIP pause teammates.
+9. Everything cut stays in the full deck, linked at the end.
+10. ims took 1 week.
 
-## Writing rules
+## How the text should sound
 
-- Headings say the point, not the topic ("People feel sure. Far fewer are.", not "Say-do gap").
-- First person, short sentences, concrete numbers.
-- Never invent quotes, numbers or results. Unknowns are written as `TBD:` for Ananya.
-- Text lives in the page, not inside images, so it can be read on a phone and by screen readers.
-- The folder's preview page (problem, role, outcome) serves the 30-second reader; the page
-  itself can stay a story.
+- Like Ananya explaining it to a friend: what happened, what she did, why. Everyday words.
+  "I" for her work, "we" for team work.
+- Never write "it's not X, it's Y" lines or similar contrasts.
+- No slogans, dramatic endings or groups of three made for rhythm. No praise for her own work.
+- Avoid: seamless, intuitive, empower, elevate, leverage, journey, crafted, delve, unlock,
+  robust, holistic, meaningful.
+- No em dashes, middle dots or text arrows.
+- Never invent a fact, feeling, quote or number. Ask her. Ananya edits the wording herself.
+
+## Keep off the website and resume
+
+The clinic queue project (part of an active interview process) until Ananya says it can be shared.
 
 ## Per project
 
-- **ims:** follows the spine (8 Dec), without section 2. Solo, 1 week (corrected 29 Dec).
-- **Mool Pachaan:** built 8 Dec from the deck, which already follows it almost slide for slide (Figma Slides
-  XiPW69bC9MhPrFUvM4qxA7). Turning point: "The gap is not cultural absence. The gap is
-  representation." Has its own limits slide and closing line.
-- **SIP pause:** built 8 Dec from the team deck (class-work/SIP Pause Solution.pdf, not committed).
-  Accent: a deeper shade of the deck's Groww green, #006B52, for contrast. A `!!` "My part" box
-  sits at the top; her part (8 Dec): UX research and the UX/UI decisions, not the UI screens; dropping the note from every screen was her idea. A classmate on the same
-  team has published this project, so her part is what makes this page hers.
+- **ims:** solo, 1 week, November 2026. Accent #1D3BC9. Has a clickable Figma prototype.
+- **SIP pause:** team of 4, 2026, from the team deck (class-work/SIP Pause Solution.pdf).
+  Accent #006B52, a deeper shade of the deck's Groww green, for contrast. Her part: UX
+  research and the UX/UI decisions it shaped, not the visual UI. A classmate on the same team
+  has published this project, so her part is what makes this page hers.
+- **Mool Pachaan:** solo, about 2 months, from the deck (Figma Slides XiPW69bC9MhPrFUvM4qxA7).
+  Accent #A8361C. Survey of 93 responses. A concept, still to be tested with people.
 
-## File syntax (content/projects/NN-slug/case-study.md)
+## File syntax (content/projects/NN-slug/case-study.md, content/half-baked/NN-slug/case-study.md)
 
-`## Heading`, plain paragraphs, `> quote`, `>> turning point`, `!! my part`, `==highlight==`, `![Caption](one.png)` for one
-wide image, `![Caption](a.png b.png c.png)` for phone screens side by side. Every picture
-can be clicked to zoom.
+Header: `key: value` lines, then `---`.
+
+- `title`, `lede`, `meta` (the strip: project type, team, length, date)
+- `tag`: the one line under the project's name in the folder's list
+- `hero`: the big heading over the finished product, when it differs from the title
+- `accent: #hex`: the project's own colour, from its deck
+- `cover: a.png b.png`: the pictures on the folder's preview page
+- `problem`, `role`, `outcome`: the preview page for the 30-second reader
+- `deck: deck.pdf`: the full original deck, offered as a download at the end
+- `prototype: https://…`: the clickable prototype link
+
+Body, with a blank line between blocks:
+
+- `## Heading`, plain paragraphs, `> quote`, `>> turning point`, `!! my part`
+- `==highlight==` inside any text: a highlight in the project's accent colour
+- `![Caption](one.png)`: one wide picture. `![Caption](a.png b.png c.png)`: phone screens side
+  by side. Every picture can be clicked to zoom.
+- After the file names: `phone` shows a single picture as a phone screen, `stack` puts several
+  pictures one under another, `wide` puts several wide pictures side by side, `narrow` keeps a
+  tall photo from filling the page.
+- `![alt: words](…)`: a description for screen readers, with no caption under the picture.
+- `[[prototype]]`: the button to the clickable prototype (from the `prototype` header line).
+- `[[compare 7 3]]`: a before and after count, such as 7 steps against 3 taps.
+- `[[steps` then one step a line, `name | when`, with `| key` on the step that matters most, then `]]`.
+- `[[stats` then one big number a line, `number | words`, then `]]`.
+- `[[todo words]]`: a note for Ananya, shown until she fills it in.

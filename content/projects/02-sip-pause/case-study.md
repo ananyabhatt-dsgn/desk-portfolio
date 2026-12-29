@@ -1,5 +1,5 @@
 title: SIP pause
-tag: Investing app feature, designed for Groww
+tag: Helping young investors stay calm when markets fall. Tested with 6 people
 accent: #006B52
 hero: Pause before you pause
 lede: A small change inside Groww that helps young investors decide calmly when markets first fall.

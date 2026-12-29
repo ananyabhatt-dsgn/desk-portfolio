@@ -1,5 +1,5 @@
 title: Mool Pachaan
-tag: Visual identity system for Uttarakhand
+tag: A design language for Uttarakhand, built from 93 survey responses
 accent: #A8361C
 hero: Mool Pachaan
 lede: A design language for Uttarakhand, so young Pahadis can see their heritage where they live.

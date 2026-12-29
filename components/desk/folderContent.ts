@@ -80,6 +80,25 @@ export const RESUME = {
     },
   ] satisfies ResumeEntry[],
   projects: [
+    // ims and SIP pause added 29 Dec (draft wording from the case study chats, for Ananya to check)
+    {
+      where: "ims, insurance made simple",
+      what: "Product design, solo, 1 week",
+      when: "2026",
+      points: [
+        "Designed a mobile guide that explains a family's health policy at four moments, using AI to explore and build 37 screens",
+        "Cut a coverage question from 7 steps to 3 taps in my own checks",
+      ],
+    },
+    {
+      where: "SIP pause (Groww concept)",
+      what: "UX research, team of 4",
+      when: "2026",
+      points: [
+        "Researched why young investors stop SIPs at the first market fall, which shaped what each screen shows",
+        "Tested with 6 people as a team, leading to seven design changes",
+      ],
+    },
     {
       where: "Mool Pachaan: Cultural Identity System for Uttarakhand",
       what: "UX research, self-initiated project",
