@@ -51,11 +51,11 @@
     },
     {
      "kind": "heading",
-     "text": "A doctor running late, and one person answering everyone"
+     "text": "Patients keep asking the receptionist how long the wait is"
     },
     {
      "kind": "p",
-     "text": "The brief: a small clinic, one receptionist, 18 patients and a doctor 40 minutes behind. Only Meera at the desk can see the queue, so everyone asks her. All names are sample people."
+     "text": "It's 11 am at a small clinic. Dr Rao is 40 minutes behind, the waiting room is full, and only Meera at the desk can see the queue. Meera, Dr Rao and the patients are sample people."
     },
     {
      "kind": "stats",
@@ -76,15 +76,15 @@
     },
     {
      "kind": "heading",
-     "text": "Predicting the wait wasn't possible, so I showed the queue"
+     "text": "Nobody can predict how long a visit will take"
     },
     {
      "kind": "p",
-     "text": "In my simulations, four ways of mixing booked and walk-in patients gave the same average wait. On forums, people said a visit can take 3 minutes or 45."
+     "text": "I ran simulations of four ways to mix booked and walk-in patients. The average wait stayed the same. On forums, people said a visit can take 3 minutes or 45."
     },
     {
      "kind": "turn",
-     "text": "Show everyone the queue, and explain why it changes."
+     "text": "So I stopped predicting the wait, and showed everyone the queue, with a reason when it changes."
     },
     {
      "kind": "heading",
@@ -113,11 +113,11 @@
     },
     {
      "kind": "heading",
-     "text": "Telling patients about a delay before they ask"
+     "text": "When the doctor runs late, patients hear before they ask"
     },
     {
      "kind": "p",
-     "text": "The app notices the doctor is running late. Meera sets how late and why, and sends one message. It says \"at least 40 min late\", because the doctor may catch up."
+     "text": "Six people haven't arrived yet. Meera sets how late and why, and sends one message. I made it say \"at least 40 min late\", because the doctor may catch up."
     },
     {
      "kind": "phones",
@@ -142,16 +142,16 @@
     },
     {
      "kind": "heading",
-     "text": "Showing patients their place in line and a rough range"
+     "text": "Patients see their place in line and a rough range"
     },
     {
      "kind": "p",
-     "text": "Studies from the US and Japan found your place in line helps more than an estimated wait. So the patient's phone leads with the people ahead."
+     "text": "Studies from the US and Japan found your place in line helps more than an estimated wait. So Deepak's phone leads with the people ahead of him."
     },
     {
      "kind": "phones",
      "caption": "",
-     "alt": "A patient's phone while waiting, when next, and when it is their turn",
+     "alt": "Deepak's phone while waiting, when he is next, and when it is his turn",
      "images": [
       {
        "src": "/content/projects/clinic-queue/07-patient-waiting.webp",
@@ -172,16 +172,16 @@
     },
     {
      "kind": "heading",
-     "text": "Keeping a missed turn's place"
+     "text": "A patient who misses their turn keeps their place"
     },
     {
      "kind": "p",
-     "text": "Skip someone, and when they come back they look like a queue jumper. So I keep their place for 30 minutes. Holding it for 3 turns meant nobody could plan."
+     "text": "Arjun was running late and missed his turn. Skipped people look like queue jumpers when they return, so I keep the place for 30 minutes. Holding it for 3 turns meant nobody could plan."
     },
     {
      "kind": "phones",
      "caption": "",
-     "alt": "A patient's phone after a missed turn, with the time their place is kept until",
+     "alt": "Arjun's phone after his turn passed, with the time his place is kept until",
      "images": [
       {
        "src": "/content/projects/clinic-queue/06-turn-passed.webp",
@@ -192,11 +192,11 @@
     },
     {
      "kind": "heading",
-     "text": "Finding a waiting-room screen everyone can read"
+     "text": "Four waiting-room screens before this one"
     },
     {
      "kind": "p",
-     "text": "I tried the queue as a line, which looked like a travel graphic, and as rows of chairs, which couldn't hold a long queue."
+     "text": "I tried a wireframe, a line, rows of chairs and one large number. The line looked like a travel graphic. The chairs couldn't hold a long queue."
     },
     {
      "kind": "image",
@@ -228,7 +228,7 @@
     },
     {
      "kind": "heading",
-     "text": "What I would test next"
+     "text": "What I know so far"
     },
     {
      "kind": "p",

@@ -17,9 +17,9 @@ outcome: One queue, shown in three places, that moves each time Meera taps "Send
 
 [[prototype]]
 
-## A doctor running late, and one person answering everyone
+## Patients keep asking the receptionist how long the wait is
 
-The brief: a small clinic, one receptionist, 18 patients and a doctor 40 minutes behind. Only Meera at the desk can see the queue, so everyone asks her. All names are sample people.
+It's 11 am at a small clinic. Dr Rao is 40 minutes behind, the waiting room is full, and only Meera at the desk can see the queue. Meera, Dr Rao and the patients are sample people.
 
 [[stats
 12 | patients booked
@@ -27,11 +27,11 @@ The brief: a small clinic, one receptionist, 18 patients and a doctor 40 minutes
 40 | minutes late
 ]]
 
-## Predicting the wait wasn't possible, so I showed the queue
+## Nobody can predict how long a visit will take
 
-In my simulations, four ways of mixing booked and walk-in patients gave the same average wait. On forums, people said a visit can take 3 minutes or 45.
+I ran simulations of four ways to mix booked and walk-in patients. The average wait stayed the same. On forums, people said a visit can take 3 minutes or 45.
 
->> Show everyone the queue, and explain why it changes.
+>> So I stopped predicting the wait, and showed everyone the queue, with a reason when it changes.
 
 ## One queue, shown in three places
 
@@ -39,35 +39,35 @@ Meera's phone, the waiting-room screen and each patient's phone show the same li
 
 ![alt: Meera's phone with the full list, and a patient's phone with one person ahead](02-meera-phone.png 03-patient-phone.png)
 
-## Telling patients about a delay before they ask
+## When the doctor runs late, patients hear before they ask
 
-The app notices the doctor is running late. Meera sets how late and why, and sends one message. It says "at least 40 min late", because the doctor may catch up.
+Six people haven't arrived yet. Meera sets how late and why, and sends one message. I made it say "at least 40 min late", because the doctor may catch up.
 
 ![alt: Meera's queue with the delay band, and the delay message ready to send](04-meera-delay.png 05-tell-people.png)
 
 I didn't let the app send it by itself. If a message is wrong, patients blame Meera.
 
-## Showing patients their place in line and a rough range
+## Patients see their place in line and a rough range
 
-Studies from the US and Japan found your place in line helps more than an estimated wait. So the patient's phone leads with the people ahead.
+Studies from the US and Japan found your place in line helps more than an estimated wait. So Deepak's phone leads with the people ahead of him.
 
-![alt: A patient's phone while waiting, when next, and when it is their turn](07-patient-waiting.png 08-patient-next.png 09-patient-go-in.png)
+![alt: Deepak's phone while waiting, when he is next, and when it is his turn](07-patient-waiting.png 08-patient-next.png 09-patient-go-in.png)
 
-## Keeping a missed turn's place
+## A patient who misses their turn keeps their place
 
-Skip someone, and when they come back they look like a queue jumper. So I keep their place for 30 minutes. Holding it for 3 turns meant nobody could plan.
+Arjun was running late and missed his turn. Skipped people look like queue jumpers when they return, so I keep the place for 30 minutes. Holding it for 3 turns meant nobody could plan.
 
-![alt: A patient's phone after a missed turn, with the time their place is kept until](06-turn-passed.png phone)
+![alt: Arjun's phone after his turn passed, with the time his place is kept until](06-turn-passed.png phone)
 
-## Finding a waiting-room screen everyone can read
+## Four waiting-room screens before this one
 
-I tried the queue as a line, which looked like a travel graphic, and as rows of chairs, which couldn't hold a long queue.
+I tried a wireframe, a line, rows of chairs and one large number. The line looked like a travel graphic. The chairs couldn't hold a long queue.
 
 ![alt: Two earlier directions: the queue as a line, and as rows of chairs](10-try-line.png 11-try-chairs.png wide)
 
 ![The final screen. Everyone has a numbered place, an empty chair means still coming, and a missed turn has its own box.](01-waiting-room.png)
 
-## What I would test next
+## What I know so far
 
 No receptionist has used it yet, and I've only heard from patients, forums and studies. Next, I'd spend a day beside a receptionist in a busy clinic, and test it in Meera's role, with interruptions.
 
