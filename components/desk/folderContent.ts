@@ -61,53 +61,64 @@ export const FOLDER_CONTENT: Record<string, FolderContent> = {
 type ResumeEntry = { where: string; what: string; when: string; points?: string[] };
 
 export const RESUME = {
+  // Matches her resume of 29 Dec 2026 (public/files/ananya-bhatt-resume.pdf). The clinic
+  // queue project can be shared from 29 Dec (Ananya).
   name: "Ananya Bhatt",
-  role: "M.Des, Interaction Design",
+  role: "Interaction Designer, M.Des Interaction Design, DTU 2027",
   place: "Delhi, India",
   about:
-    "I've always been drawn to creating and finding better ways to do things. For me, design isn't just about aesthetics but also about how it feels to use and whether it truly helps people. I believe good design should be simple and empathetic with thoughtful details that quietly make life easier.",
+    "I studied mechanical engineering, then moved into interaction design. I like finding the exact moment people get stuck and designing for it: reading a health policy, holding an investment through a market fall, or waiting in a clinic queue.",
   experience: [
     {
-      where: "Divine Lab, IIT Delhi",
+      where: "Divine Lab, Department of Design, IIT Delhi",
       what: "UX Research & Design Intern",
       when: "Dec 2025 to Feb 2026",
       points: [
-        "Drafted faculty interviews on mid-career learners, uncovering drop-off signals, support needs and assessment gaps to shape IIT Delhi's AI-led UX and CX executive programme",
-        "Structured content for 12 modules, adapting AI and UX concepts for professionals from varied backgrounds",
-        "Audited IIT Delhi's brand and defined visual direction for course materials, testing 3 directions through moodboards and AI-built prototypes in Figma Make",
-        "Evaluated AI tools for UX and CX workflows and produced instructional videos demonstrating AI-generated design artefacts",
+        "Drafted faculty interview guides on mid-career learners, covering drop-off signals, support needs and assessment, for IIT Delhi's AI-led UX and CX executive programme",
+        "Structured content for 12 modules and produced instructional videos showing AI-generated design artefacts for working professionals",
+        "Audited IIT Delhi's brand and tested 3 visual directions for course materials through moodboards and Figma Make prototypes",
       ],
     },
   ] satisfies ResumeEntry[],
   projects: [
-    // ims and SIP pause added 29 Dec (draft wording from the case study chats, for Ananya to check)
     {
-      where: "ims, insurance made simple",
-      what: "Product design, solo, 1 week",
+      where: "A queue everyone can see",
+      what: "Product design assignment, solo, 3 days",
       when: "2026",
       points: [
-        "Designed a mobile guide that explains a family's health policy at four moments, using AI to explore and build 37 screens",
-        "Cut a coverage question from 7 steps to 3 taps in my own checks",
+        "Changed the brief from predicting wait times to showing the live queue, after research showed visits run 3 to 45 minutes and complaints start when the order changes",
+        "Designed one queue shown in three places (the receptionist's phone, the patient's phone and a waiting-room screen), all updated by a single \"Send in\" tap",
+        "Tested 6 tricky situations in simulations; dropped \"warn everyone\" after 45% false alarms, and kept a missed turn's place for 30 minutes",
       ],
     },
     {
-      where: "SIP pause (Groww concept)",
-      what: "UX research, team of 4",
+      where: "ims: Health insurance explained when it matters",
+      what: "Semester project, solo, 1 week",
       when: "2026",
       points: [
-        "Researched why young investors stop SIPs at the first market fall, which shaped what each screen shows",
-        "Tested with 6 people as a team, leading to seven design changes",
+        "Mapped 4 moments when a family can still act on their health policy, after finding people misread their cover despite India's mandated policy summaries",
+        "Designed a form check that flags an undeclared condition while it can still be fixed, and an emergency mode that leads with the 24-hour deadline to tell the insurer",
+        "Explored 12 Home screen directions with AI; in my own checks, key tasks went from 7 steps to 3",
       ],
     },
     {
-      where: "Mool Pachaan: Cultural Identity System for Uttarakhand",
-      what: "UX research, self-initiated project",
+      where: "SIP pause: Helping young investors stay calm when markets fall",
+      what: "Groww concept, team of 4",
       when: "2026",
       points: [
-        "Conducted mixed-method research: a survey of 93 respondents, interviews and a review of 4 academic studies on sense of place and culturally adaptive design",
-        "Benchmarked Uttarakhand's visual identity against other Indian states, reframing the problem from cultural absence to a lack of representation",
-        "Synthesized findings into a design system covering principles, logo system, contextual color palettes, Devanagari/Latin type pairings, iconography and a pattern library",
-        "Wrote usage and governance guidelines with sensitivity classification for ceremonial vs shareable motifs, and iterated logo concepts through multiple rounds of sketching and abstraction",
+        "Led UX research that shaped each screen; we picked the first market fall to design for, out of 3 points where investors stop SIPs",
+        "Proposed showing the investor's own goal note only from the third skip, after the first version felt invasive",
+        "Ran 2 of 6 moderated usability sessions; findings led to 7 changes, such as replacing a growth projection with a plain total",
+      ],
+    },
+    {
+      where: "Devbhoomi: Mool Pachaan, a cultural design system for Uttarakhand",
+      what: "Self-initiated, solo, 2 months",
+      when: "2026",
+      points: [
+        "Surveyed 93 people and interviewed 6; 97% said young people are losing touch with Pahadi culture",
+        "Dropped a planned app after research showed communities already connect online and the gap was in public spaces",
+        "Built a design system template with type, colour, iconography, 3 example marks, and labels for ceremonial, shared and open motifs",
       ],
     },
   ] satisfies ResumeEntry[],
@@ -116,17 +127,13 @@ export const RESUME = {
     { where: "GBPIET", what: "B.Tech, Mechanical Engineering", when: "2022" },
     { where: "Delhi Public School, RK Puram", what: "Science", when: "2018" },
   ] satisfies ResumeEntry[],
+  // Grouped as in her 29 Dec resume
   skills: [
-    "UX Research",
-    "Data Interpretation",
-    "Heuristic Evaluation",
-    "Wireframing",
-    "Branding & Identity",
-    "Usability Testing",
-    "UX/UI",
-    "Game design",
+    { group: "Research", items: "Surveys, interviews, usability testing, heuristic evaluation, accessibility audits" },
+    { group: "Design", items: "Interaction design, information architecture, user flows, wireframing, prototyping, design systems" },
+    { group: "AI and build", items: "AI-assisted UI exploration, Claude Code, Figma Make, Claude Design" },
   ],
-  tools: ["Framer", "FigJam", "Figma", "Claude Design", "Unity", "Canva"],
+  tools: ["Figma", "FigJam", "Framer", "Blender", "Unity", "Canva"],
 };
 
 // The Contact folder's short note, in Ananya's words (15 Nov; no time zone needed)

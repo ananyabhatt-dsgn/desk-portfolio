@@ -47,24 +47,17 @@ export function ResumePage({ phone = false }: { phone?: boolean }) {
       <h2 className={styles.heading}>Education</h2>
       {entries(RESUME.education)}
 
-      <div className={styles.twoLists}>
-        <div>
-          <h2 className={styles.heading}>Skills</h2>
-          <ul className={styles.list}>
-            {RESUME.skills.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
+      {/* Skills in groups, as in her 29 Dec resume, then tools */}
+      <h2 className={styles.heading}>Skills</h2>
+      {RESUME.skills.map((s) => (
+        <div key={s.group} className={styles.entry}>
+          <p className={styles.where}>{s.group}</p>
+          <p className={styles.body}>{s.items}</p>
         </div>
-        <div>
-          <h2 className={styles.heading}>Tools</h2>
-          <ul className={styles.list}>
-            {RESUME.tools.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      ))}
+
+      <h2 className={styles.heading}>Tools</h2>
+      <p className={styles.body}>{RESUME.tools.join(", ")}</p>
     </div>
   );
 }

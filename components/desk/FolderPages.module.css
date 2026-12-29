@@ -88,6 +88,10 @@
 .resume[data-phone="true"] .entry + .entry {
   margin-top: calc(18 * var(--u));
 }
+/* On the phone the contact note follows the resume: a heading-sized gap before it (29 Dec) */
+.resume[data-phone="true"] > :last-child {
+  margin-bottom: calc(32 * var(--u));
+}
 
 /* ---------- Contact ---------- */
 

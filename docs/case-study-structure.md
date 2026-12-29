@@ -29,9 +29,10 @@ These rules replace the 8 Dec "turning point" spine. The old pages are kept in
 - No em dashes, middle dots or text arrows.
 - Never invent a fact, feeling, quote or number. Ask her. Ananya edits the wording herself.
 
-## Keep off the website and resume
+## Clinic queue project
 
-The clinic queue project (part of an active interview process) until Ananya says it can be shared.
+Kept off the site until 29 Dec 2026, when Ananya said it can be shared. It is now on her resume
+("A queue everyone can see") and in the Resume folder. No case study page on the site yet.
 
 ## Per project
 
