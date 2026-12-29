@@ -31,7 +31,7 @@
     "src": "/content/projects/clinic-queue/clinic-queue-deck.pdf",
     "size": "6 MB"
    },
-   "role": "Solo, 3 days. Family interviews, a forum review, a competitor study, published research and simulations, then the concept and the screens for ==three places==: Meera's phone, the waiting-room screen and the patient's phone.",
+   "role": "Solo, 3 days. I talked to family members who visit clinics often, read forums and published studies, looked at a token app and ran simulations with Claude. Then I designed the screens for ==three places==: Meera's phone, the waiting-room screen and the patient's phone.",
    "outcome": "One queue, shown in three places, that moves each time Meera taps \"Send in\". Patients see their place and a reason when it changes. ==No receptionist has used it yet==.",
    "blocks": [
     {
@@ -51,11 +51,11 @@
     },
     {
      "kind": "heading",
-     "text": "11 am: Dr Rao is 40 minutes late"
+     "text": "Thursday, 11 am: Dr Rao is 40 minutes late"
     },
     {
      "kind": "p",
-     "text": "Meera runs the desk with a register and a phone. She can't speed the doctor up, but she has to answer everyone. Meera, Dr Rao and the patients are sample people."
+     "text": "The brief gave me one receptionist, 18 patients and a doctor running late. Meera has a register and a phone, and everyone asks her how long. Meera, Dr Rao and the patients are sample people."
     },
     {
      "kind": "stats",
@@ -76,48 +76,23 @@
     },
     {
      "kind": "heading",
-     "text": "No one can promise an exact wait"
+     "text": "I couldn't predict the wait, so I showed the queue"
     },
     {
      "kind": "p",
-     "text": "In my simulations, four ways of mixing booked and walk-in patients gave the same average wait. Forums showed a visit can take 3 minutes or 45."
+     "text": "In my simulations, four ways of mixing booked and walk-in patients gave the same average wait. On forums, people said a visit can take 3 minutes or 45."
     },
     {
      "kind": "turn",
-     "text": "So I stopped predicting the wait, and showed everyone the queue instead, with a reason when it changes."
+     "text": "Show everyone the queue, and explain why it changes."
     },
     {
      "kind": "heading",
-     "text": "One queue, in three places"
+     "text": "11:00: six people don't know yet"
     },
     {
      "kind": "p",
-     "text": "When Meera taps \"Send in\", the next token is called on the screen and every patient's place moves up. ==She doesn't update anything else.=="
-    },
-    {
-     "kind": "phones",
-     "caption": "",
-     "alt": "Meera's phone with the full list, and a patient's phone with one person ahead",
-     "images": [
-      {
-       "src": "/content/projects/clinic-queue/02-meera-phone.webp",
-       "w": 948,
-       "h": 2038
-      },
-      {
-       "src": "/content/projects/clinic-queue/03-patient-phone.webp",
-       "w": 948,
-       "h": 2038
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Telling people before they ask"
-    },
-    {
-     "kind": "p",
-     "text": "Meera sets how late Dr Rao is and why, then sends one message to the five people not here yet. Lata has no WhatsApp, so she gets a call."
+     "text": "The app notices the delay. Meera sets how late and why, and sends one message. I made it say \"at least 40 min late\", because the doctor may catch up."
     },
     {
      "kind": "phones",
@@ -138,65 +113,15 @@
     },
     {
      "kind": "p",
-     "text": "The message says the smaller number, ==at least 40 min late==, because the doctor may catch up."
+     "text": "I didn't let the app send it by itself. If a message is wrong, patients blame Meera."
     },
     {
      "kind": "heading",
-     "text": "What the patient sees"
+     "text": "11:24: the waiting room sees the same queue"
     },
     {
      "kind": "p",
-     "text": "The people ahead and a rough range, never an exact time. Then \"You're next\", and \"Please go in\" at the same moment as the waiting-room screen."
-    },
-    {
-     "kind": "phones",
-     "caption": "",
-     "alt": "The patient's phone while waiting, when next, and when it is their turn",
-     "images": [
-      {
-       "src": "/content/projects/clinic-queue/07-patient-waiting.webp",
-       "w": 878,
-       "h": 1886
-      },
-      {
-       "src": "/content/projects/clinic-queue/08-patient-next.webp",
-       "w": 878,
-       "h": 1886
-      },
-      {
-       "src": "/content/projects/clinic-queue/09-patient-go-in.webp",
-       "w": 878,
-       "h": 1886
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "A missed turn keeps its place"
-    },
-    {
-     "kind": "p",
-     "text": "Skip someone, and when they come back they look like a queue jumper. So their place is kept for 30 minutes, on the screen and on their phone."
-    },
-    {
-     "kind": "phones",
-     "caption": "",
-     "alt": "The patient's phone after a missed turn, with the time their place is kept until",
-     "images": [
-      {
-       "src": "/content/projects/clinic-queue/06-turn-passed.webp",
-       "w": 878,
-       "h": 1886
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Four tries at the waiting-room screen"
-    },
-    {
-     "kind": "p",
-     "text": "A line looked like a travel graphic. Chairs showed who was here, but not a long queue. The final screen gives everyone a numbered place."
+     "text": "Before this screen, I tried the queue as a line and as rows of chairs. The line looked like a travel graphic. The chairs couldn't hold a long queue."
     },
     {
      "kind": "image",
@@ -217,11 +142,86 @@
     },
     {
      "kind": "heading",
+     "text": "11:32: Meera taps \"Send in\""
+    },
+    {
+     "kind": "p",
+     "text": "Farah goes in, and Suresh is next. The next token is called on the screen, and everyone's place moves up on their phones. I kept it to that one tap, because Meera works alone."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "Meera's phone with Farah inside and Suresh next, and Deepak's phone with one person ahead",
+     "images": [
+      {
+       "src": "/content/projects/clinic-queue/02-meera-phone.webp",
+       "w": 948,
+       "h": 2038
+      },
+      {
+       "src": "/content/projects/clinic-queue/03-patient-phone.webp",
+       "w": 948,
+       "h": 2038
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Deepak's phone: token K4, booked for 11:00"
+    },
+    {
+     "kind": "p",
+     "text": "I show the people ahead and a rough range, never an exact time. Studies from the US and Japan found your place in line helps more than an estimated wait."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "Deepak's phone while waiting, when he is next, and when it is his turn",
+     "images": [
+      {
+       "src": "/content/projects/clinic-queue/07-patient-waiting.webp",
+       "w": 878,
+       "h": 1886
+      },
+      {
+       "src": "/content/projects/clinic-queue/08-patient-next.webp",
+       "w": 878,
+       "h": 1886
+      },
+      {
+       "src": "/content/projects/clinic-queue/09-patient-go-in.webp",
+       "w": 878,
+       "h": 1886
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Until 11:54: Arjun's place is kept"
+    },
+    {
+     "kind": "p",
+     "text": "Arjun missed his turn. Skipped people look like queue jumpers when they return, so I keep the place for 30 minutes. Holding it for 3 turns meant nobody could plan."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "Arjun's phone after his turn passed, with the time his place is kept until",
+     "images": [
+      {
+       "src": "/content/projects/clinic-queue/06-turn-passed.webp",
+       "w": 878,
+       "h": 1886
+      }
+     ]
+    },
+    {
+     "kind": "heading",
      "text": "What I would do next"
     },
     {
      "kind": "p",
-     "text": "No receptionist has used it yet, and the simulations use assumed visit lengths. Next, I'd spend a day beside a receptionist in a busy clinic, and test it in Meera's role, with interruptions."
+     "text": "No receptionist has used it yet, and I've only heard from patients, forums and studies. Next, I'd spend a day beside a receptionist in a busy clinic, and test it in Meera's role, with interruptions."
     },
     {
      "kind": "p",
