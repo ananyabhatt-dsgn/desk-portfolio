@@ -1,122 +1,73 @@
 title: ims, insurance made simple
-tag: Mobile app that explains your health insurance
+tag: Know what your health policy covers, before you need it
 accent: #1D3BC9
-lede: A guide that explains your own health policy at the moments you can still act on it.
-meta: Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026
+hero: From fine print to the next step
+lede: ims explains your family's health policy at the moments you can still act on it.
+meta: Solo semester project, 1 week, November 2026. Research, concept and design, with AI-assisted UI.
 cover: b1-home.png c1-declared.png d2-answer.png
+prototype: https://www.figma.com/proto/psjeBQRvDmW804X8fQW1Zd/ims?page-id=35%3A1460&node-id=36-2535&starting-point-node-id=36%3A2535&scaling=scale-down
 problem: Health policies in India are written in legal language few people read. ==Most families meet their exclusions for the first time at the hospital==, when it is too late to act. In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==.
 deck: deck.pdf
-role: Solo, over 2 months. Research across reports, articles, online interviews and forum stories, then the concept, information architecture, design system, ==37 high-fidelity screens== and a clickable prototype.
+role: Solo, 1 week. Research across reports, articles, online interviews and forum stories, then the concept, information architecture, design system, ==37 high-fidelity screens== and a clickable prototype.
 outcome: A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In my self-checks, a coverage question took ==3 taps instead of 7 steps==.
 
 ---
 
-## It isn't just a few unlucky families
+![alt: ims screens: the Home screen, an answer about cover, and the hospital mode](b1-home.png d2-answer.png g3-emergency.png)
 
-Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand. ==Most people meet them for the first time at the hospital, when it is too late to act.==
+[[prototype]]
 
-In FY 2023-24, about ₹22 of every ₹100 claimed was cut or rejected. In one platform's analysis of about 2 lakh claims, two-thirds of rejections came down to people not knowing what their policy said: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended.
+## Rohan's asthma was left off the form
 
-![Where ₹1.17 lakh crore of health claims went in FY 2023-24. Sources: IRDAI Annual Report 2023-24, Lok Sabha reply (Feb 2025), Council for Insurance Ombudsmen.](03-evidence.png)
+The Kulkarnis have just bought health cover. One answer on the form says No where it should say Yes. They could find out at the hospital, when it's too late.
 
-## In their own words
+![The Kulkarnis are a sample family. In 2023-24, about ₹22 of every ₹100 claimed in India was cut or rejected.](c1-asthma-row.png)
 
-From interviews, videos, forum posts and articles. Separate stories, one pattern: people learned what their policy said only after it mattered.
+## People find out too late
 
-> "I have seen people running door to door for claim settlement. It's humiliating."
+India already requires a simple policy summary, and people still misread their cover. So I designed for the four moments when they can still act.
 
-> "It sounded like a scam to me."
+[[steps
+Policy arrives | Day 0 to 30
+Living with it | Month 1 to 60
+At the hospital | Within hours | key
+Discharge and after | 15 to 30 days
+]]
 
-## People feel sure. Far fewer are.
+## 26 November: 16 days left to fix it
 
-People often feel they understand their policy. When tested, far fewer do. These are different studies, places and people, so not a direct comparison. Together, they are why this project tests understanding instead of asking about it.
+ims spots the mismatch, says why it matters and drafts the letter, while the form can still be corrected.
 
-![86% said they understood their policy (CAG Chennai survey, 2022). 14% could explain four basic terms when tested (Loewenstein et al., 2013).](06-saydo.png)
+![alt: What was declared, and the correction letter ims drafts](c1-declared.png c2-correction.png)
 
-## Simpler documents haven't fixed it
+## Any day: "Is Mummy's cataract surgery covered?"
 
-India, the US, the EU and the UK all require a simplified summary of the policy. People still misread their cover.
+Not yet. The answer comes with a date, a likely cost and the exact clause. It's calculated from details the family has confirmed.
 
-In India, existing tools help at buying and at claiming, rarely in between. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay.
+![alt: The answer about cataract surgery, and the policy clause behind it](d2-answer.png d3-clause.png)
 
-![Who helps at each stage, mapped from each company's public pages (24 Nov 2026).](10-competitive.png)
+## 3 March, 11:40 pm: Rohan is in hospital
 
-![An example journey: a family with a policy bought through an agent. Thoughts and feelings are illustrative, drawn from desk research and public stories.](14-journey.png)
+The colour drops away. One countdown leads: 24 hours to tell the insurer, with the call one tap away.
 
->> The problem isn't the wording. It's the timing.
+![alt: The hospital mode with its 24 hour countdown](g3-emergency.png phone)
 
-Claims are lost on things that happen months after the policy is read, if it is read at all. ==Help today explains the policy, not the person, and arrives after the moment to act has passed.==
+## The next morning: cashless isn't approved
 
-> How might we help families understand what their health policy means for them, at the moments when they can still act on it?
+It sounds like a no. ims explains that it isn't a rejection, and lists what to collect before leaving the hospital.
 
-## Four moments, one policy
+![alt: The notification that cashless is not approved, and the screen that explains it](e1-notification.png e2-cashless.png)
 
-The same policy, brought into focus at the four points where things most often go wrong and there is still time to act: when the policy arrives, while living with it, at the hospital, and after discharge.
+## Twelve Home screens before this one
 
-Five features cover them: a disclosure check, a family cover timeline, hospital mode, a before-you-file check, and "Am I covered if…?", which ties the other four together.
+I explored 12 directions with AI. The glowing dial looked generic. The wave line meant nothing. I kept a plain track, drawn to scale.
 
-Three guardrails shaped every screen. ==Explain, never recommend==, because IRDAI rules don't allow advice on which policy to buy. Your data, your consent, under the DPDP Act. And mobile first: it has to work at the hospital desk.
+![alt: Three Home directions: the glowing dial, the wave line, and the plain track that was kept](h1-dial.png h2-wave.png h3-blend.png)
 
-![The four moments, and what the guide does at each.](21-moments.png)
+## What I know so far
 
-Setup runs once. Then four tabs, each a short tree of screens. The Hospital tab follows one stay from admission to after discharge.
+In my own checks, 3 taps replaced 7 steps. No policyholder has tested it yet. That's next, with 6 people.
 
-![Information architecture.](22-ia.png)
+[[compare 7 3]]
 
-## Calm until it matters
-
-The soft corner colour is the policy's weather: lilac when nothing is due, peach as a deadline nears, and none at all at the hospital, where the type gets larger and only one decision shows at a time.
-
-Every track and bar is drawn to scale: solid for time gone, dashed for time left, a dot for today. Cobalt is for the brand and for actions; burnt orange only for risk and for what you pay, and risk is never shown by colour alone.
-
-![The design system: three states of the policy's weather, type, colour and the core cards.](27-system.png)
-
-## Moment 1: the first 30 days
-
-The screens follow a sample family: the Kulkarnis from Pune, on one ₹5 lakh family policy.
-
-Rohan's asthma was left off his proposal form. ==The app finds the mismatch and drafts the correction while the 30-day free-look is still open.==
-
-![Home shows one deadline on a true-scale track. What was declared is checked against the form, and the letter is drafted before the window closes.](b1-home.png c1-declared.png c2-correction.png)
-
-## Am I covered if…?
-
-Questions are answered from your own policy, with the clause next to the answer.
-
-AI reads the policy once and you confirm each detail. After that, ==every answer is calculated from those details, not generated==, so it can always show its clause and its arithmetic. If the policy doesn't say, Ask says so.
-
-![A verdict with the wait on a true-scale track, the plain words above the original clause, and each person's timeline of when cover begins.](d2-answer.png d3-clause.png f2-mummy.png)
-
-## Moment 3: at the hospital
-
-==Hospital mode drops the colour, enlarges the type and shows one decision at a time.== In an emergency, the deadline to tell the insurer counts down in hours, with the call one tap away.
-
-![The emergency checklist, what each room really costs under the cap, and the bill broken down so it adds up.](g3-emergency.png g6-room.png g7-share.png)
-
-## Eleven ideas, six kept
-
-Every idea had to pass the same four questions. Does it prevent a known cause of rejection? Does it already exist? Can it be prototyped? Does it stay within the advice rules?
-
-Two were dropped: a plain-language explainer already exists, and comparing or recommending policies breaks the advice rules. Three were parked for later: a tool for agents (they are paid at the sale, not after it), shared family access, and help after a rejection. Some of the kept ideas changed shape on the way: the room picker became hospital mode, and the chatbot became "Am I covered if…?".
-
-![Eleven ideas, judged on four questions: six kept, three parked, two dropped.](19-ideation.png)
-
-## What's proven, and what isn't
-
-I compared answering the same coverage question with the real policy wording and with the prototype. "Is Mummy's cataract surgery covered next month?" takes 7 steps across two documents and a date calculation with the policy, and 3 taps with ims. The plain version of three key clauses ==reads at grade 4, against grade 14.5 for the originals==.
-
-These are my own self-checks, not a user test. The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes.
-
-![Measured so far, and what the user test will add.](31-validation.png)
-
-## Where this could go
-
-Help after a rejection or a partial payout, with deadlines, escalation and a clause check. Shared family access, with alerts. Regional languages. And, in time, built into an insurer's app or Bima Sugam, so the guide reaches people where their policy already lives.
-
-## What I'd do differently
-
-I would test the plain-language answers with policyholders earlier, before building the screens around them.
-
-Stressful moments need fewer choices, larger type and the next step first. Decoration had to earn its place, so every chart here is to scale.
-
-> From fine print to the next step.
+[[prototype]]

@@ -193,3 +193,162 @@
     transition: none;
   }
 }
+
+/* ---------- The moment-by-moment case study (29 Dec rewrite) ---------- */
+/* Each heading starts a moment of the story, with a wide breath of paper before the next */
+.plain {
+  display: contents;
+}
+.moment {
+  display: block;
+  margin-top: var(--moment-gap, calc(150 * var(--u)));
+}
+.moment:first-of-type {
+  margin-top: calc(40 * var(--u));
+}
+.moment > :last-child,
+.moment > :last-child.figure {
+  margin-bottom: 0;
+}
+/* The opening line under the title, a step up from a section heading */
+.hero.hero {
+  margin-top: calc(28 * var(--u));
+  font-size: var(--hero-size, calc(44 * var(--u)));
+  line-height: 1.08;
+}
+.protoSpot {
+  margin: calc(28 * var(--u)) 0 0;
+}
+/* Steps before and taps with the design, as two rows of dots: the second in the accent */
+.compare {
+  display: grid;
+  gap: calc(18 * var(--u));
+  margin: calc(32 * var(--u)) 0 calc(8 * var(--u));
+  padding: calc(28 * var(--u)) calc(32 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: color-mix(in srgb, var(--cs, var(--ink-fixed)) 8%, transparent);
+}
+.compareRow {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+  color: color-mix(in srgb, var(--ink-fixed) 55%, transparent);
+}
+.compareNow {
+  color: var(--cs, var(--ink-fixed));
+}
+.dots {
+  display: flex;
+  gap: calc(10 * var(--u));
+}
+.dot {
+  width: max(18 * var(--u), 12px);
+  height: max(18 * var(--u), 12px);
+  border-radius: 50%;
+  background: currentColor;
+}
+.compareLabel.compareLabel {
+  margin: 0;
+  font-weight: 700;
+  color: inherit;
+}
+/* A picture still to come: a dashed box, so the gap is plain to see in a preview */
+.todo {
+  display: grid;
+  place-items: center;
+  min-height: calc(220 * var(--u));
+  margin: calc(8 * var(--u)) 0;
+  padding: calc(24 * var(--u));
+  border: 1.5px dashed color-mix(in srgb, var(--cs, var(--ink-fixed)) 55%, transparent);
+  border-radius: calc(4 * var(--u));
+  text-align: center;
+  color: var(--cs, inherit);
+}
+/* Phone screens stay phone-sized: a single screen no longer fills the whole width */
+.phones .row {
+  grid-template-columns: repeat(var(--n), minmax(0, var(--phone-max, calc(250 * var(--u)))));
+  justify-content: center;
+}
+/* Numbered moments (29 Dec): four tiles in the accent, lighter to darker as in the deck's ring,
+   the key one solid. Two by two on a phone. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(var(--steps-cols, 4), minmax(0, 1fr));
+  gap: calc(12 * var(--u));
+  margin: calc(32 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  padding: calc(20 * var(--u)) calc(18 * var(--u)) calc(22 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: color-mix(in srgb, var(--cs, var(--ink-fixed)) calc(10% + var(--k) * 9%), transparent);
+  color: var(--ink-fixed);
+}
+.stepKey {
+  background: var(--cs, var(--ink-fixed));
+  color: var(--paper-fixed, #fff);
+}
+.stepNum {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: calc(40 * var(--u));
+  line-height: 1;
+  color: var(--cs, inherit);
+}
+.stepKey .stepNum {
+  color: inherit;
+}
+.stepName.stepName {
+  margin: calc(6 * var(--u)) 0 0;
+  font-weight: 700;
+  line-height: 1.25;
+  color: inherit;
+}
+.stepWhen.stepWhen {
+  margin: 0;
+  color: var(--cs, inherit);
+  font-weight: 700;
+}
+.stepKey .stepWhen {
+  color: inherit;
+  opacity: 0.85;
+}
+/* A single phone screen gets more room, so the words on it can be read (29 Dec) */
+.phones .row:has(> img:only-child) {
+  grid-template-columns: minmax(0, var(--phone-single, calc(320 * var(--u))));
+}
+/* Big numbers side by side (29 Dec): the number in the accent, its words under it */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(200 * var(--u)), 1fr));
+  gap: calc(24 * var(--u));
+  margin: calc(32 * var(--u)) 0 0;
+  padding: calc(28 * var(--u)) calc(32 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: color-mix(in srgb, var(--cs, var(--ink-fixed)) 8%, transparent);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  margin: 0;
+}
+.statValue {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: calc(64 * var(--u));
+  line-height: 1;
+  color: var(--cs, inherit);
+}
+.statLabel.statLabel {
+  margin: 0;
+}
+/* A tall photo stays a sensible size (29 Dec) */
+.narrow .row {
+  max-width: calc(420 * var(--u));
+  margin: 0 auto;
+}

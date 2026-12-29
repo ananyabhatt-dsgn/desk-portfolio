@@ -1,0 +1,195 @@
+/* What the reading view and the phone page share (8 Dec). The project's own pictures keep
+   their own colours; they sit on the paper like prints, with a hairline edge. */
+
+/* The project's accent (8 Dec): --cs comes from its case-study.md, ink if it has none */
+.body {
+  display: contents;
+}
+.kicker {
+  color: var(--cs, inherit);
+  font-weight: 700;
+}
+.hl {
+  color: var(--cs, inherit);
+  font-weight: 700;
+}
+
+.lede {
+  font-size: 1.12em;
+}
+.meta {
+  margin: 0 0 calc(8 * var(--u));
+  opacity: 0.7;
+}
+.metaLine {
+  display: block;
+}
+
+.quote {
+  margin: calc(28 * var(--u)) 0;
+  padding: 0;
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 400;
+  font-size: calc(24 * var(--u));
+  line-height: 1.25;
+  color: var(--cs, inherit);
+  padding-left: calc(20 * var(--u));
+  border-left: 3px solid color-mix(in srgb, var(--cs, var(--ink-fixed)) 45%, transparent);
+}
+
+/* The turning point (8 Dec): the one moment each case study turns on, the problem
+   redefined. The same look in every case study, so it becomes the site's signature. */
+.turn {
+  margin: calc(44 * var(--u)) calc(-1 * var(--bleed, 40 * var(--u)));
+  padding: calc(36 * var(--u)) var(--bleed, calc(40 * var(--u))) calc(40 * var(--u));
+  background: color-mix(in srgb, var(--cs, var(--ink-fixed)) 9%, transparent);
+  border-radius: calc(4 * var(--u));
+}
+.turnLabel {
+  margin: 0 0 calc(14 * var(--u));
+  color: var(--cs, inherit);
+  font-weight: 700;
+}
+.turnText {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(36 * var(--u));
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--cs, inherit);
+}
+
+/* "My part" in a group project (8 Dec): what was mine, kept apart from the team's work */
+.part {
+  margin: calc(8 * var(--u)) 0 calc(36 * var(--u));
+  padding: calc(20 * var(--u)) calc(24 * var(--u)) calc(6 * var(--u));
+  border: 1.5px solid color-mix(in srgb, var(--cs, var(--ink-fixed)) 55%, transparent);
+  border-radius: calc(4 * var(--u));
+}
+.partText.partText {
+  margin-bottom: calc(14 * var(--u));
+}
+
+/* The page's own grey placeholder box is undone: real pictures size themselves */
+.figure.figure {
+  display: block;
+  aspect-ratio: auto;
+  background: none;
+  margin-bottom: calc(36 * var(--u));
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: calc(20 * var(--u));
+  align-items: start;
+}
+/* The whole picture is a button that opens the zoom */
+/* Every picture sits on the same mat (8 Dec): a faint wash of the project's accent with even
+   space around it, so dark slides, light slides and phone screens read as one set of prints */
+.zoom {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  padding: var(--mat, calc(18 * var(--u)));
+  border-radius: calc(4 * var(--u));
+  background: color-mix(in srgb, var(--cs, var(--ink-fixed)) 8%, transparent);
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+.zoom:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+.row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wide img {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-fixed) 12%, transparent);
+}
+
+/* Phone screens: their own rounded corners and a soft lift off the paper */
+.phones .row {
+  padding: var(--phones-pad, calc(28 * var(--u)) calc(36 * var(--u)));
+}
+.phones img,
+.cover img {
+  border-radius: 7%/3.3%;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink-fixed) 10%, transparent),
+    0 calc(6 * var(--u)) calc(18 * var(--u)) color-mix(in srgb, var(--ink-fixed) 14%, transparent);
+}
+
+.caption {
+  margin-top: calc(10 * var(--u));
+  opacity: 0.75;
+}
+
+.cover {
+  gap: calc(10 * var(--u));
+  padding: calc(14 * var(--u)) calc(18 * var(--u));
+  background: color-mix(in srgb, var(--ink-fixed) 6%, transparent);
+}
+
+/* The full deck at the end (9 Dec): the same paper pill as the resume's "download pdf" */
+.deck {
+  margin-top: calc(48 * var(--u));
+  padding-top: calc(28 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--cs, var(--ink-fixed)) 30%, transparent);
+}
+.deckText {
+  margin-bottom: calc(16 * var(--u));
+}
+.deckPill {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  height: max(48 * var(--u), 44px);
+  padding: 0 calc(22 * var(--u));
+  border: 1.5px solid var(--edge-ink);
+  border-radius: 999px;
+  background-color: var(--paper);
+  background-image: var(--paper-face);
+  background-size: var(--paper-face-size);
+  color: var(--ink-fixed);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(24 * var(--u), 18px);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-rest);
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    box-shadow var(--dur-lift) var(--ease-lift);
+}
+.deckPill:focus-visible {
+  outline: none;
+}
+.deckPill:focus-visible,
+.deckPill:hover {
+  transform: var(--lift-move);
+  box-shadow: var(--shadow-hover);
+}
+.deckPill:active {
+  transform: var(--press-move);
+  box-shadow: var(--shadow-pressed);
+}
+.deckSize {
+  margin-top: calc(10 * var(--u));
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deckPill {
+    transition: none;
+  }
+}

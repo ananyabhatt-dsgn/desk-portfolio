@@ -1,0 +1,626 @@
+/* The open folder. Sizes are scene px (× --u); --bw × --bh is one panel (524 × 680).
+   --sx, --sy, --sr: where the desk folder sits (centre, turn); --fit shrinks the spread
+   on short screens. Layout matches Ananya's open folder screenshots (2 Nov): the spread
+   sits 34px below centre so "close folder" can hang above its top-left corner. */
+
+/* The visible desk while a folder is open: catches the click that closes it.
+   The swept iPod and the lamp sit above it and stay usable. */
+.catcher {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+/* The book is drawn in --u-ui (the frame before the camera pulled back, 3 Dec), so the open
+   spread keeps its size. The closed copy starts where the desk folder lies, in the desk's
+   own unit and offsets: smaller by 1280 / 1472, the camera's pull-back. */
+.layer {
+  --u: var(--u-ui);
+  --closed-book: translate(
+      calc(var(--ox) + var(--sx) * var(--u-desk) - var(--bw) / 2 * var(--u)),
+      calc(var(--oy) + var(--sy) * var(--u-desk) - var(--bh) / 2 * var(--u))
+    )
+    rotate(calc(var(--sr) * 1deg - 90deg)) scale(calc(0.87 * 1280 / 1472));
+  --open-book: translate(calc(50vw - var(--bw) / 2 * var(--u)), calc(50vh + (34 - var(--bh) / 2) * var(--u) * var(--fit))) rotate(0deg)
+    scale(var(--fit));
+  --open-slide: translateX(calc(var(--bw) / 2 * var(--u) * var(--fit)));
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Phase B's half-page slide, so the open spread ends centred */
+.slide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform var(--dur-close-b) var(--ease-close-b) 0s;
+}
+
+/* The folder's shadow, outside every turn so it always falls bottom left: hard while it
+   travels (it is the folder you clicked), soft once it lies open, since the spread itself
+   isn't clickable (guardrails Don't 2) */
+.shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* --shadow-rest and --shadow-soft, written in one colour form: the browser blended the
+     two forms through a yellow-green glow round the folder as it opened (3 Dec) */
+  filter: drop-shadow(-4px 7px 12px rgba(42, 38, 34, 0.4));
+  transition: filter var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
+}
+:global([data-theme="dark"]) .shadow {
+  filter: drop-shadow(-4px 7px 12px rgba(11, 8, 6, 0.4)); /* the night --shadow-ink */
+}
+.layer[data-state="open"] .shadow,
+:global([data-theme="dark"]) .layer[data-state="open"] .shadow {
+  filter: drop-shadow(-3px 6px 10px rgba(42, 38, 34, var(--shadow-soft-opacity)));
+  transition: filter var(--dur-open-b) var(--ease-open-b) var(--dur-open-a);
+}
+
+/* Phase A: lift, turn upright, grow, travel. Closing runs it last. */
+.book {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--bw) * var(--u));
+  height: calc(var(--bh) * var(--u));
+  transform-origin: 50% 50%;
+  transform: var(--closed-book);
+  transition: transform var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
+  pointer-events: auto;
+  outline: none;
+}
+
+.layer[data-state="open"] .slide {
+  transform: var(--open-slide);
+  transition: transform var(--dur-open-b) var(--ease-open-b) var(--dur-open-a);
+}
+.layer[data-state="open"] .book {
+  transform: var(--open-book);
+  transition: transform var(--dur-open-a) var(--ease-open-a) 0s;
+}
+
+.back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: calc(var(--bh) * var(--u));
+  overflow: visible;
+}
+
+/* Its own layer under the cover, so nothing inside can rise above it */
+/* The tab label matches the desk (18px) as the folder lifts off, and settles to 18px on
+   screen once the folder is open and full size (the drawing grows by 1 / 0.87) */
+.tabLabel {
+  font-size: 18px;
+  transition: font-size var(--dur-close-a) var(--ease-close-a) var(--dur-close-b);
+}
+.layer[data-state="open"] .tabLabel {
+  font-size: 15.66px; /* 18 × 0.87 */
+  transition: font-size var(--dur-open-a) var(--ease-open-a);
+}
+
+.right {
+  position: absolute;
+  z-index: 0;
+  isolation: isolate;
+  left: 0;
+  top: 0;
+  width: calc(var(--bw) * var(--u));
+  height: calc(var(--bh) * var(--u));
+}
+
+/* Phase B: the cover swings open on the spine (its left edge) and lands on the left.
+   A flat flip with no perspective, as everything on the desk is seen from straight above. */
+.cover {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: calc(var(--bw) * var(--u));
+  height: calc(var(--bh) * var(--u));
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-close-b) var(--ease-close-b) 0s;
+}
+.layer[data-state="open"] .cover {
+  transform: rotateY(-180deg);
+  transition: transform var(--dur-open-b) var(--ease-open-b) var(--dur-open-a);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+.layer[data-state="open"] .outside {
+  pointer-events: none;
+}
+
+/* Inside of the cover: same folder colour and paper, with the index paper clipped on */
+.inside {
+  transform: rotateY(180deg);
+  background-color: var(--folder); /* until the rendered paper has loaded */
+  border: 1.5px solid var(--edge-ink);
+}
+/* The folder's own rendered paper (3 Dec, change list item 7) */
+.insidePaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* "close folder" hangs over the top-left corner of the left panel */
+.closeSpot {
+  position: absolute;
+  left: calc(32 * var(--u)); /* -24 until 3 Dec: moved in so the settings row fits before it */
+  top: calc(-72 * var(--u));
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
+  z-index: 2;
+}
+
+/* ---------- Paper (master doc Open decisions item 13) ---------- */
+
+.paper,
+.page {
+  background-color: var(--paper);
+  border-radius: 1px;
+  color: var(--ink-fixed);
+}
+
+/* Left: index paper, faint ruled lines every 44px (one index row, the smallest hit area) */
+.paper {
+  position: absolute;
+  left: calc(42 * var(--u));
+  top: calc(56 * var(--u));
+  width: calc(440 * var(--u));
+  height: calc(568 * var(--u));
+  padding: calc(24 * var(--u)) calc(28 * var(--u)) 0 calc(36 * var(--u));
+  box-shadow: var(--shadow-soft);
+}
+
+.rules span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink-fixed) 14%, transparent);
+}
+
+.paperFoot {
+  position: absolute;
+  left: calc(36 * var(--u));
+  bottom: calc(18 * var(--u));
+}
+
+.indexTitle {
+  position: relative;
+  height: calc(40 * var(--u));
+  margin: 0 0 calc(12 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
+  line-height: calc(40 * var(--u));
+}
+
+/* The folder's one-line note sits in the first ruled row, so the titles stay on their rules */
+.indexNote {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(44 * var(--u));
+  margin: 0;
+  padding: calc(6 * var(--u)) 0 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: calc(15 * var(--u));
+  opacity: 0.8;
+}
+
+.index {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One index entry: two 44px rows on the rules, the title on the first and what kind of
+   project it is on the second (15 Dec) */
+.indexItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(34 * var(--u)) 1fr;
+  grid-template-rows: repeat(2, calc(44 * var(--u)));
+  align-items: center;
+  justify-items: start;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: calc(18 * var(--u));
+  text-align: left;
+  cursor: pointer;
+}
+.indexItem > * {
+  padding-top: calc(6 * var(--u));
+}
+.indexItem > .tick {
+  padding-top: 0;
+}
+.indexItem:focus-visible {
+  outline: none; /* no focus ring: the highlighter stroke shows focus */
+}
+
+/* The active index tick, the one accent mark on the page */
+.tick {
+  position: absolute;
+  left: calc(-26 * var(--u));
+  top: calc(25 * var(--u)); /* the middle of the title's row */
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  translate: 0 -40%;
+  fill: none;
+  stroke: var(--accent-on-paper);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.indexItem[data-active="true"] .tick {
+  opacity: 1;
+}
+
+.num {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: calc(13 * var(--u));
+}
+
+.titleWrap {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+}
+/* What kind of project it is: smaller and quieter, on the rule under the title */
+.tag {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: calc(14 * var(--u));
+  opacity: 0.72;
+}
+.titleText {
+  position: relative;
+}
+.indexItem[data-active="true"] .titleText {
+  font-weight: 700;
+}
+
+/* Highlighter stroke behind the title (Open decisions item 14): multiply blend, uneven
+   edge, drawn left to right in 0.25s on the active title and on hover or focus */
+.mark {
+  position: absolute;
+  left: calc(-5 * var(--u));
+  top: 26%; /* test 29 Nov: swept through the lower part of the letters, a touch tilted */
+  width: calc(100% + 10 * var(--u));
+  height: 72%;
+  fill: var(--hl);
+  mix-blend-mode: multiply;
+  rotate: -0.8deg;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.15s ease-in;
+}
+.indexItem[data-active="true"] .mark,
+.indexItem:focus-visible .mark {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.25s ease-out;
+}
+@media (hover: hover) {
+  .indexItem:hover .mark {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.25s ease-out;
+  }
+}
+
+.note {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(18 * var(--u));
+  line-height: 1.5; /* the Resume page is plain now, no rules to write on (15 Dec) */
+}
+
+/* Resume: "Download PDF" only */
+.download {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(14 * var(--u));
+  padding-top: calc(12 * var(--u));
+}
+.plainPill {
+  display: inline-flex; /* a link to the PDF */
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  height: max(48 * var(--u), 44px);
+  padding: 0 calc(22 * var(--u));
+  border: 1.5px solid var(--edge-ink);
+  border-radius: 999px;
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
+  color: var(--ink-fixed);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-rest);
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    box-shadow var(--dur-lift) var(--ease-lift);
+}
+.plainPill:focus-visible {
+  outline: none;
+}
+.plainPill:focus-visible,
+.plainPill:hover {
+  transform: var(--lift-move);
+  box-shadow: var(--shadow-hover);
+}
+.plainPill:active {
+  transform: var(--press-move);
+  box-shadow: var(--shadow-pressed);
+}
+
+/* ---------- Right: the page stack (at most 3 edges show) ---------- */
+
+.pages {
+  position: absolute;
+  left: calc(42 * var(--u));
+  top: calc(56 * var(--u));
+  width: calc(440 * var(--u));
+  height: calc(568 * var(--u));
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: calc(30 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u));
+}
+/* A page longer than itself (the resume) scrolls inside, without moving the desk */
+.scrollPage {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  outline: none;
+}
+
+/* Pages underneath: soft shadow and a thin contact line, not clickable */
+.underPage,
+.plainPage {
+  box-shadow:
+    var(--shadow-soft),
+    0 0 0 0.5px color-mix(in srgb, var(--ink-fixed) 40%, transparent);
+}
+/* Edges peek out above and to the sides of the top page */
+.underPage[data-n="1"] {
+  z-index: 1;
+  transform: translate(calc(-7 * var(--u)), calc(-9 * var(--u))) rotate(-0.8deg);
+}
+.underPage[data-n="2"] {
+  z-index: 0;
+  transform: translate(calc(9 * var(--u)), calc(-14 * var(--u))) rotate(0.9deg);
+}
+
+/* The preview page: a real action, so the hard shadow and lift (master doc §4).
+   Scrolls inside; the scroll bar shows only while it moves. */
+.topPage {
+  z-index: 2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  cursor: pointer;
+  /* Test 29 Nov (visual polish): paper casts a soft shadow, not a hard block, and has no
+     ink outline; it still lifts on hover. Was --shadow-rest plus a 1.5px ink outline. */
+  box-shadow: var(--shadow-soft);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  animation: shuffle-in 0.3s var(--ease-lift);
+  transition:
+    transform var(--dur-lift) var(--ease-lift),
+    box-shadow var(--dur-lift) var(--ease-lift),
+    scrollbar-color 0.2s linear;
+}
+.topPage[data-scrolling="true"] {
+  scrollbar-color: color-mix(in srgb, var(--ink-fixed) 35%, transparent) transparent;
+}
+.topPage:focus-visible {
+  outline: none;
+  transform: var(--lift-move);
+  box-shadow: var(--shadow-paper-lift);
+}
+@media (hover: hover) {
+  .topPage:hover {
+    transform: var(--lift-move);
+    box-shadow: var(--shadow-paper-lift);
+  }
+}
+
+/* Index click: the chosen page comes up from the stack and settles on top */
+@keyframes shuffle-in {
+  from {
+    transform: translate(calc(16 * var(--u)), calc(14 * var(--u))) rotate(1.4deg);
+  }
+}
+
+.small {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(13 * var(--u));
+  line-height: 1.4;
+}
+
+.pageTitle {
+  margin: calc(4 * var(--u)) 0 calc(16 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
+  line-height: 1.1;
+}
+
+.coverImage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 15 / 8;
+  margin-bottom: calc(8 * var(--u));
+  background: color-mix(in srgb, var(--ink-fixed) 10%, transparent);
+}
+
+.section {
+  margin: calc(17 * var(--u)) 0 calc(2 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(18 * var(--u));
+}
+
+/* The preview's text at the body size, 18px (guardrails Do 2; raised from 13px 15 Nov) */
+.body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(18 * var(--u));
+  line-height: 1.6;
+}
+
+/* 13 Dec: the preview opens like the full case study, at the preview's size */
+.lede {
+  margin: 0 0 calc(10 * var(--u));
+  line-height: 1.45;
+}
+.meta.meta {
+  margin: 0 0 calc(18 * var(--u));
+}
+/* The turning point, the same box as in the full case study, scaled to the page */
+.turn.turn {
+  --bleed: calc(28 * var(--u));
+  margin: calc(26 * var(--u)) calc(-28 * var(--u)) calc(6 * var(--u));
+  padding: calc(20 * var(--u)) calc(28 * var(--u)) calc(22 * var(--u));
+}
+.turnText.turnText {
+  font-size: calc(24 * var(--u));
+  line-height: 1.15;
+}
+
+.readOn {
+  margin: calc(24 * var(--u)) 0 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+}
+
+
+/* ---------- Reduced motion: no flight or flip, a 150ms cross-fade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .book,
+  .cover,
+  .tabLabel {
+    transition: none !important;
+  }
+  .layer {
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+  .layer[data-state="open"] {
+    opacity: 1;
+  }
+  /* Closing fades the open spread out where it is */
+  .layer[data-state="closing"] .slide {
+    transform: var(--open-slide);
+  }
+  .layer[data-state="closing"] .book {
+    transform: var(--open-book);
+  }
+  .layer[data-state="closing"] .cover {
+    transform: rotateY(-180deg);
+  }
+  .topPage {
+    animation: fade-in 150ms linear;
+  }
+  /* the highlighter stroke fades in whole instead of being drawn */
+  .mark {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+  .indexItem[data-active="true"] .mark,
+  .indexItem:focus-visible .mark,
+  .indexItem:hover .mark {
+    clip-path: none;
+    opacity: 1;
+    transition: opacity 150ms linear;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Settings (music, light/dark) top left of the screen, in a row before "close folder".
+   They fade in once the folder has opened and step aside while the reading view is up
+   (it brings its own). Doubled class: wins over ViewControls' row layout. */
+.settings.settings {
+  --u: var(--u-ui);
+  position: fixed;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s linear;
+}
+.settings.settings[data-state="open"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.25s linear 0.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings.settings[data-state="open"] {
+    transition: opacity 0.15s linear;
+  }
+}
+
+/* The light on the open spread (3 Dec): multiplied over everything in the book, shown once
+   the folder lies open, gone as soon as it starts to close */
+.light {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  height: calc(var(--bh) * var(--u));
+  overflow: visible;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.layer[data-state="open"] .light {
+  opacity: 1;
+  transition: opacity 0.35s linear calc(var(--dur-open-a) + var(--dur-open-b));
+}
+
+/* The case study's first screens as its cover (8 Dec) */
+.coverRow {
+  margin-bottom: calc(8 * var(--u));
+}

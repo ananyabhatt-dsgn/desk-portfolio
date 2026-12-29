@@ -78,14 +78,38 @@ for (const [folder, key] of Object.entries(SECTIONS)) {
     page.blocks = [];
     for (const chunk of body.split(/\n\s*\n/).map((c) => c.trim()).filter(Boolean)) {
       const img = chunk.match(/^!\[(.*)\]\((.+)\)$/s);
-      if (chunk.startsWith("## ")) page.blocks.push({ kind: "heading", text: chunk.slice(3).trim() });
+      const tag = chunk.match(/^\[\[(\w+)\s*(.*)\]\]$/s); // [[prototype]], [[compare 7 3]], [[todo …]] (29 Dec rewrite)
+      if (tag && tag[1] === "prototype") page.blocks.push({ kind: "prototype" });
+      else if (tag && tag[1] === "compare") {
+        const [before, after] = tag[2].trim().split(/\s+/).map(Number);
+        page.blocks.push({ kind: "compare", before, after });
+      } else if (tag && tag[1] === "steps") {
+        // [[steps …]]: one step a line, "name | when", "| key" marks the one that matters most
+        const steps = tag[2].trim().split("\n").map((l) => l.split("|").map((x) => x.trim()));
+        page.blocks.push({ kind: "steps", steps: steps.map(([name, when, key]) => ({ name, when, key: key === "key" })) });
+      } else if (tag && tag[1] === "stats") {
+        // [[stats …]]: one big number a line, "number | words"
+        const stats = tag[2].trim().split("\n").map((l) => l.split("|").map((x) => x.trim()));
+        page.blocks.push({ kind: "stats", stats: stats.map(([value, label]) => ({ value, label })) });
+      } else if (tag && tag[1] === "todo") page.blocks.push({ kind: "todo", text: tag[2].trim() });
+      else if (chunk.startsWith("## ")) page.blocks.push({ kind: "heading", text: chunk.slice(3).trim() });
       else if (chunk.startsWith("!! ")) page.blocks.push({ kind: "part", text: chunk.slice(3).replace(/\s*\n\s*/g, " ").trim() });
       else if (chunk.startsWith(">> ")) page.blocks.push({ kind: "turn", text: chunk.slice(3).replace(/\s*\n\s*/g, " ").trim() });
       else if (chunk.startsWith("> ")) page.blocks.push({ kind: "quote", text: chunk.slice(2).trim() });
       else if (img) {
-        const files = img[2].trim().split(/\s+/);
+        // "phone" after a single file shows it as a phone screen, not a wide picture (29 Dec)
+        const words = img[2].trim().split(/\s+/);
+        const asPhone = words.includes("phone");
+        // "stack" puts several pictures one under another; "narrow" keeps a tall photo from filling the page (29 Dec)
+        const stack = words.includes("stack");
+        const narrow = words.includes("narrow");
+        const wide = words.includes("wide"); // several wide pictures side by side, not phone screens
+        const files = words.filter((w) => !["phone", "stack", "narrow", "wide"].includes(w));
         const images = await Promise.all(files.map((f) => image(dir, f, pub)));
-        page.blocks.push({ kind: files.length > 1 ? "phones" : "image", caption: img[1].trim(), images });
+        // ![alt: words](…) gives the pictures a description for screen readers but no caption under them
+        const said = img[1].trim();
+        const alt = said.startsWith("alt:") ? said.slice(4).trim() : undefined;
+        page.blocks.push({ kind: stack || wide ? "image" : files.length > 1 || asPhone ? "phones" : "image", caption: alt === undefined ? said : "", alt, images, ...(stack && { stack }), ...(narrow && { narrow }) });
       } else page.blocks.push({ kind: "p", text: chunk.replace(/\s*\n\s*/g, " ") });
     }
     out[key].push(page);

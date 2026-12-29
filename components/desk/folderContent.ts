@@ -11,7 +11,12 @@ import CONTENT from "@/lib/content.generated.json";
 export type ContentImage = { src: string; w: number; h: number; zoom?: string };
 export type CaseStudyBlock =
   | { kind: "heading" | "p" | "quote" | "turn" | "part"; text: string }
-  | { kind: "image" | "phones"; caption: string; images: ContentImage[] };
+  | { kind: "image" | "phones"; caption: string; alt?: string; images: ContentImage[]; stack?: boolean; narrow?: boolean }
+  | { kind: "stats"; stats: { value: string; label: string }[] } // big numbers side by side (29 Dec)
+  | { kind: "prototype" } // a button to the clickable prototype (29 Dec rewrite)
+  | { kind: "compare"; before: number; after: number } // steps before and with the design, as two rows of dots
+  | { kind: "steps"; steps: { name: string; when: string; key: boolean }[] } // numbered moments, as live text
+  | { kind: "todo"; text: string }; // a picture still to come, shown as a dashed box until it arrives
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -23,6 +28,8 @@ export type CaseStudy = {
   role?: string;
   outcome?: string;
   deck?: { src: string; size: string }; // the full original deck as a PDF (9 Dec)
+  hero?: string; // the opening heading under the title (29 Dec rewrite)
+  prototype?: string; // the clickable prototype's link (29 Dec rewrite)
   tag?: string; // a short phrase under the title in the index: what kind of project it is (15 Dec)
   blocks: CaseStudyBlock[];
 };
@@ -78,7 +85,7 @@ export const RESUME = {
       what: "UX research, self-initiated project",
       when: "2026",
       points: [
-        "Conducted mixed-method research: a survey of 92 respondents, interviews and a review of 4 academic studies on sense of place and culturally adaptive design",
+        "Conducted mixed-method research: a survey of 93 respondents, interviews and a review of 4 academic studies on sense of place and culturally adaptive design",
         "Benchmarked Uttarakhand's visual identity against other Indian states, reframing the problem from cultural absence to a lack of representation",
         "Synthesized findings into a design system covering principles, logo system, contextual color palettes, Devanagari/Latin type pairings, iconography and a pattern library",
         "Wrote usage and governance guidelines with sensitivity classification for ceremonial vs shareable motifs, and iterated logo concepts through multiple rounds of sketching and abstraction",

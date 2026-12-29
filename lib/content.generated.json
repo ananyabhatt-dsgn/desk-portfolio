@@ -3,10 +3,11 @@
   {
    "slug": "ims",
    "title": "ims, insurance made simple",
-   "tag": "Mobile app that explains your health insurance",
+   "tag": "Know what your health policy covers, before you need it",
    "accent": "#1D3BC9",
-   "lede": "A guide that explains your own health policy at the moments you can still act on it.",
-   "meta": "Semester project, M.Des Interaction Design · Solo, over 2 months · November 2026",
+   "hero": "From fine print to the next step",
+   "lede": "ims explains your family's health policy at the moments you can still act on it.",
+   "meta": "Solo semester project, 1 week, November 2026. Research, concept and design, with AI-assisted UI.",
    "cover": [
     {
      "src": "/content/projects/ims/b1-home.webp",
@@ -24,211 +25,105 @@
      "h": 2532
     }
    ],
+   "prototype": "https://www.figma.com/proto/psjeBQRvDmW804X8fQW1Zd/ims?page-id=35%3A1460&node-id=36-2535&starting-point-node-id=36%3A2535&scaling=scale-down",
    "problem": "Health policies in India are written in legal language few people read. ==Most families meet their exclusions for the first time at the hospital==, when it is too late to act. In FY 2023-24, ==about ₹22 of every ₹100 claimed was cut or rejected==.",
    "deck": {
     "src": "/content/projects/ims/ims-deck.pdf",
     "size": "9 MB"
    },
-   "role": "Solo, over 2 months. Research across reports, articles, online interviews and forum stories, then the concept, information architecture, design system, ==37 high-fidelity screens== and a clickable prototype.",
+   "role": "Solo, 1 week. Research across reports, articles, online interviews and forum stories, then the concept, information architecture, design system, ==37 high-fidelity screens== and a clickable prototype.",
    "outcome": "A mobile guide that explains a family's own policy at four moments: when it arrives, while living with it, at the hospital and after discharge. In my self-checks, a coverage question took ==3 taps instead of 7 steps==.",
    "blocks": [
     {
-     "kind": "heading",
-     "text": "It isn't just a few unlucky families"
-    },
-    {
-     "kind": "p",
-     "text": "Indians buy health insurance to feel protected. But the clauses that decide a claim (waiting periods, exclusions, room rent caps, co-pays, sub-limits, disclosure) are written in legal language that few people read or understand. ==Most people meet them for the first time at the hospital, when it is too late to act.=="
-    },
-    {
-     "kind": "p",
-     "text": "In FY 2023-24, about ₹22 of every ₹100 claimed was cut or rejected. In one platform's analysis of about 2 lakh claims, two-thirds of rejections came down to people not knowing what their policy said: undisclosed illnesses, unknown exclusions, claims made before a waiting period ended."
-    },
-    {
-     "kind": "image",
-     "caption": "Where ₹1.17 lakh crore of health claims went in FY 2023-24. Sources: IRDAI Annual Report 2023-24, Lok Sabha reply (Feb 2025), Council for Insurance Ombudsmen.",
-     "images": [
-      {
-       "src": "/content/projects/ims/03-evidence.webp",
-       "w": 1920,
-       "h": 780,
-       "zoom": "/content/projects/ims/03-evidence@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "In their own words"
-    },
-    {
-     "kind": "p",
-     "text": "From interviews, videos, forum posts and articles. Separate stories, one pattern: people learned what their policy said only after it mattered."
-    },
-    {
-     "kind": "quote",
-     "text": "\"I have seen people running door to door for claim settlement. It's humiliating.\""
-    },
-    {
-     "kind": "quote",
-     "text": "\"It sounded like a scam to me.\""
-    },
-    {
-     "kind": "heading",
-     "text": "People feel sure. Far fewer are."
-    },
-    {
-     "kind": "p",
-     "text": "People often feel they understand their policy. When tested, far fewer do. These are different studies, places and people, so not a direct comparison. Together, they are why this project tests understanding instead of asking about it."
-    },
-    {
-     "kind": "image",
-     "caption": "86% said they understood their policy (CAG Chennai survey, 2022). 14% could explain four basic terms when tested (Loewenstein et al., 2013).",
-     "images": [
-      {
-       "src": "/content/projects/ims/06-saydo.webp",
-       "w": 1920,
-       "h": 740,
-       "zoom": "/content/projects/ims/06-saydo@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Simpler documents haven't fixed it"
-    },
-    {
-     "kind": "p",
-     "text": "India, the US, the EU and the UK all require a simplified summary of the policy. People still misread their cover."
-    },
-    {
-     "kind": "p",
-     "text": "In India, existing tools help at buying and at claiming, rarely in between. Almost none follow your own situation over time. Two gaps stood out: the first 30 days, when you can still return the policy, and the hospital desk, where a room choice decides what you pay."
-    },
-    {
-     "kind": "image",
-     "caption": "Who helps at each stage, mapped from each company's public pages (24 Nov 2026).",
-     "images": [
-      {
-       "src": "/content/projects/ims/10-competitive.webp",
-       "w": 1920,
-       "h": 790,
-       "zoom": "/content/projects/ims/10-competitive@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "image",
-     "caption": "An example journey: a family with a policy bought through an agent. Thoughts and feelings are illustrative, drawn from desk research and public stories.",
-     "images": [
-      {
-       "src": "/content/projects/ims/14-journey.webp",
-       "w": 1920,
-       "h": 700,
-       "zoom": "/content/projects/ims/14-journey@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "turn",
-     "text": "The problem isn't the wording. It's the timing."
-    },
-    {
-     "kind": "p",
-     "text": "Claims are lost on things that happen months after the policy is read, if it is read at all. ==Help today explains the policy, not the person, and arrives after the moment to act has passed.=="
-    },
-    {
-     "kind": "quote",
-     "text": "How might we help families understand what their health policy means for them, at the moments when they can still act on it?"
-    },
-    {
-     "kind": "heading",
-     "text": "Four moments, one policy"
-    },
-    {
-     "kind": "p",
-     "text": "The same policy, brought into focus at the four points where things most often go wrong and there is still time to act: when the policy arrives, while living with it, at the hospital, and after discharge."
-    },
-    {
-     "kind": "p",
-     "text": "Five features cover them: a disclosure check, a family cover timeline, hospital mode, a before-you-file check, and \"Am I covered if…?\", which ties the other four together."
-    },
-    {
-     "kind": "p",
-     "text": "Three guardrails shaped every screen. ==Explain, never recommend==, because IRDAI rules don't allow advice on which policy to buy. Your data, your consent, under the DPDP Act. And mobile first: it has to work at the hospital desk."
-    },
-    {
-     "kind": "image",
-     "caption": "The four moments, and what the guide does at each.",
-     "images": [
-      {
-       "src": "/content/projects/ims/21-moments.webp",
-       "w": 1920,
-       "h": 760,
-       "zoom": "/content/projects/ims/21-moments@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "p",
-     "text": "Setup runs once. Then four tabs, each a short tree of screens. The Hospital tab follows one stay from admission to after discharge."
-    },
-    {
-     "kind": "image",
-     "caption": "Information architecture.",
-     "images": [
-      {
-       "src": "/content/projects/ims/22-ia.webp",
-       "w": 1920,
-       "h": 660,
-       "zoom": "/content/projects/ims/22-ia@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Calm until it matters"
-    },
-    {
-     "kind": "p",
-     "text": "The soft corner colour is the policy's weather: lilac when nothing is due, peach as a deadline nears, and none at all at the hospital, where the type gets larger and only one decision shows at a time."
-    },
-    {
-     "kind": "p",
-     "text": "Every track and bar is drawn to scale: solid for time gone, dashed for time left, a dot for today. Cobalt is for the brand and for actions; burnt orange only for risk and for what you pay, and risk is never shown by colour alone."
-    },
-    {
-     "kind": "image",
-     "caption": "The design system: three states of the policy's weather, type, colour and the core cards.",
-     "images": [
-      {
-       "src": "/content/projects/ims/27-system.webp",
-       "w": 1920,
-       "h": 810,
-       "zoom": "/content/projects/ims/27-system@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Moment 1: the first 30 days"
-    },
-    {
-     "kind": "p",
-     "text": "The screens follow a sample family: the Kulkarnis from Pune, on one ₹5 lakh family policy."
-    },
-    {
-     "kind": "p",
-     "text": "Rohan's asthma was left off his proposal form. ==The app finds the mismatch and drafts the correction while the 30-day free-look is still open.=="
-    },
-    {
      "kind": "phones",
-     "caption": "Home shows one deadline on a true-scale track. What was declared is checked against the form, and the letter is drafted before the window closes.",
+     "caption": "",
+     "alt": "ims screens: the Home screen, an answer about cover, and the hospital mode",
      "images": [
       {
        "src": "/content/projects/ims/b1-home.webp",
        "w": 1170,
        "h": 2532
       },
+      {
+       "src": "/content/projects/ims/d2-answer.webp",
+       "w": 1170,
+       "h": 2532
+      },
+      {
+       "src": "/content/projects/ims/g3-emergency.webp",
+       "w": 1170,
+       "h": 2532
+      }
+     ]
+    },
+    {
+     "kind": "prototype"
+    },
+    {
+     "kind": "heading",
+     "text": "Rohan's asthma was left off the form"
+    },
+    {
+     "kind": "p",
+     "text": "The Kulkarnis have just bought health cover. One answer on the form says No where it should say Yes. They could find out at the hospital, when it's too late."
+    },
+    {
+     "kind": "image",
+     "caption": "The Kulkarnis are a sample family. In 2023-24, about ₹22 of every ₹100 claimed in India was cut or rejected.",
+     "images": [
+      {
+       "src": "/content/projects/ims/c1-asthma-row.webp",
+       "w": 1090,
+       "h": 660
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "People find out too late"
+    },
+    {
+     "kind": "p",
+     "text": "India already requires a simple policy summary, and people still misread their cover. So I designed for the four moments when they can still act."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      {
+       "name": "Policy arrives",
+       "when": "Day 0 to 30",
+       "key": false
+      },
+      {
+       "name": "Living with it",
+       "when": "Month 1 to 60",
+       "key": false
+      },
+      {
+       "name": "At the hospital",
+       "when": "Within hours",
+       "key": true
+      },
+      {
+       "name": "Discharge and after",
+       "when": "15 to 30 days",
+       "key": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "26 November: 16 days left to fix it"
+    },
+    {
+     "kind": "p",
+     "text": "ims spots the mismatch, says why it matters and drafts the letter, while the form can still be corrected."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "What was declared, and the correction letter ims drafts",
+     "images": [
       {
        "src": "/content/projects/ims/c1-declared.webp",
        "w": 1170,
@@ -243,19 +138,16 @@
     },
     {
      "kind": "heading",
-     "text": "Am I covered if…?"
+     "text": "Any day: \"Is Mummy's cataract surgery covered?\""
     },
     {
      "kind": "p",
-     "text": "Questions are answered from your own policy, with the clause next to the answer."
-    },
-    {
-     "kind": "p",
-     "text": "AI reads the policy once and you confirm each detail. After that, ==every answer is calculated from those details, not generated==, so it can always show its clause and its arithmetic. If the policy doesn't say, Ask says so."
+     "text": "Not yet. The answer comes with a date, a likely cost and the exact clause. It's calculated from details the family has confirmed."
     },
     {
      "kind": "phones",
-     "caption": "A verdict with the wait on a true-scale track, the plain words above the original clause, and each person's timeline of when cover begins.",
+     "caption": "",
+     "alt": "The answer about cataract surgery, and the policy clause behind it",
      "images": [
       {
        "src": "/content/projects/ims/d2-answer.webp",
@@ -266,38 +158,49 @@
        "src": "/content/projects/ims/d3-clause.webp",
        "w": 1170,
        "h": 2532
-      },
-      {
-       "src": "/content/projects/ims/f2-mummy.webp",
-       "w": 1170,
-       "h": 2532
       }
      ]
     },
     {
      "kind": "heading",
-     "text": "Moment 3: at the hospital"
+     "text": "3 March, 11:40 pm: Rohan is in hospital"
     },
     {
      "kind": "p",
-     "text": "==Hospital mode drops the colour, enlarges the type and shows one decision at a time.== In an emergency, the deadline to tell the insurer counts down in hours, with the call one tap away."
+     "text": "The colour drops away. One countdown leads: 24 hours to tell the insurer, with the call one tap away."
     },
     {
      "kind": "phones",
-     "caption": "The emergency checklist, what each room really costs under the cap, and the bill broken down so it adds up.",
+     "caption": "",
+     "alt": "The hospital mode with its 24 hour countdown",
      "images": [
       {
        "src": "/content/projects/ims/g3-emergency.webp",
        "w": 1170,
        "h": 2532
-      },
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "The next morning: cashless isn't approved"
+    },
+    {
+     "kind": "p",
+     "text": "It sounds like a no. ims explains that it isn't a rejection, and lists what to collect before leaving the hospital."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "The notification that cashless is not approved, and the screen that explains it",
+     "images": [
       {
-       "src": "/content/projects/ims/g6-room.webp",
+       "src": "/content/projects/ims/e1-notification.webp",
        "w": 1170,
        "h": 2532
       },
       {
-       "src": "/content/projects/ims/g7-share.webp",
+       "src": "/content/projects/ims/e2-cashless.webp",
        "w": 1170,
        "h": 2532
       }
@@ -305,75 +208,49 @@
     },
     {
      "kind": "heading",
-     "text": "Eleven ideas, six kept"
+     "text": "Twelve Home screens before this one"
     },
     {
      "kind": "p",
-     "text": "Every idea had to pass the same four questions. Does it prevent a known cause of rejection? Does it already exist? Can it be prototyped? Does it stay within the advice rules?"
+     "text": "I explored 12 directions with AI. The glowing dial looked generic. The wave line meant nothing. I kept a plain track, drawn to scale."
     },
     {
-     "kind": "p",
-     "text": "Two were dropped: a plain-language explainer already exists, and comparing or recommending policies breaks the advice rules. Three were parked for later: a tool for agents (they are paid at the sale, not after it), shared family access, and help after a rejection. Some of the kept ideas changed shape on the way: the room picker became hospital mode, and the chatbot became \"Am I covered if…?\"."
-    },
-    {
-     "kind": "image",
-     "caption": "Eleven ideas, judged on four questions: six kept, three parked, two dropped.",
+     "kind": "phones",
+     "caption": "",
+     "alt": "Three Home directions: the glowing dial, the wave line, and the plain track that was kept",
      "images": [
       {
-       "src": "/content/projects/ims/19-ideation.webp",
-       "w": 1920,
-       "h": 794,
-       "zoom": "/content/projects/ims/19-ideation@2x.webp"
+       "src": "/content/projects/ims/h1-dial.webp",
+       "w": 1170,
+       "h": 2532
+      },
+      {
+       "src": "/content/projects/ims/h2-wave.webp",
+       "w": 1170,
+       "h": 2532
+      },
+      {
+       "src": "/content/projects/ims/h3-blend.webp",
+       "w": 1170,
+       "h": 2532
       }
      ]
     },
     {
      "kind": "heading",
-     "text": "What's proven, and what isn't"
+     "text": "What I know so far"
     },
     {
      "kind": "p",
-     "text": "I compared answering the same coverage question with the real policy wording and with the prototype. \"Is Mummy's cataract surgery covered next month?\" takes 7 steps across two documents and a date calculation with the policy, and 3 taps with ims. The plain version of three key clauses ==reads at grade 4, against grade 14.5 for the originals==."
+     "text": "In my own checks, 3 taps replaced 7 steps. No policyholder has tested it yet. That's next, with 6 people."
     },
     {
-     "kind": "p",
-     "text": "These are my own self-checks, not a user test. The design uses one policy and a sample family, with no live insurer data, and some evidence comes from platforms and surveys rather than official sources. The next step is a paired test with 6 policyholders: the same 3 questions, policy first, then the guide, counting correct answers and confident mistakes."
+     "kind": "compare",
+     "before": 7,
+     "after": 3
     },
     {
-     "kind": "image",
-     "caption": "Measured so far, and what the user test will add.",
-     "images": [
-      {
-       "src": "/content/projects/ims/31-validation.webp",
-       "w": 1920,
-       "h": 750,
-       "zoom": "/content/projects/ims/31-validation@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Where this could go"
-    },
-    {
-     "kind": "p",
-     "text": "Help after a rejection or a partial payout, with deadlines, escalation and a clause check. Shared family access, with alerts. Regional languages. And, in time, built into an insurer's app or Bima Sugam, so the guide reaches people where their policy already lives."
-    },
-    {
-     "kind": "heading",
-     "text": "What I'd do differently"
-    },
-    {
-     "kind": "p",
-     "text": "I would test the plain-language answers with policyholders earlier, before building the screens around them."
-    },
-    {
-     "kind": "p",
-     "text": "Stressful moments need fewer choices, larger type and the next step first. Decoration had to earn its place, so every chart here is to scale."
-    },
-    {
-     "kind": "quote",
-     "text": "From fine print to the next step."
+     "kind": "prototype"
     }
    ]
   },
@@ -382,8 +259,9 @@
    "title": "SIP pause",
    "tag": "Investing app feature, designed for Groww",
    "accent": "#006B52",
-   "lede": "Pause before you pause: a small change inside Groww that helps young investors decide calmly when the market first falls.",
-   "meta": "Group project, Systems design, M.Des Interaction Design, DTU · Team of 4 · November 2026",
+   "hero": "Pause before you pause",
+   "lede": "A small change inside Groww that helps young investors decide calmly when markets first fall.",
+   "meta": "Team of 4, 2026. I worked on the UX research that shaped what each screen shows. UI by my teammates.",
    "cover": [
     {
      "src": "/content/projects/sip-pause/cover.webp",
@@ -397,180 +275,13 @@
     "src": "/content/projects/sip-pause/sip-pause-deck.pdf",
     "size": "5 MB"
    },
-   "role": "Team of 4, with Abhinaba Dash, Kavita Pallavi and Mayank Saini. ==My part: the UX research==, and the UX and UI decisions it shaped. The visual UI was designed by my teammates.",
+   "role": "Team of 4. ==My part: the UX research==, and the UX and UI decisions it shaped. The visual UI was designed by my teammates.",
    "outcome": "Seven of Groww's screens change a little and two are new, all switched off with one toggle. Tested with 6 young investors: ==none found it pushy==, and those who had stopped SIPs before said it could calm them down.",
    "blocks": [
     {
-     "kind": "part",
-     "text": "I did not design the visual UI. My contribution was on the UX side: ==I worked on the UX research (interviews, and primary and secondary research) and used its insights to shape the UX and UI decisions: what each screen should show, and why.== For example, the team's first version showed the investor's own note every time they wanted to skip an instalment. I proposed limiting it, since a reminder at every skip would feel invasive rather than supportive. The note now appears only from the third skip in a row, and when cancelling."
-    },
-    {
-     "kind": "heading",
-     "text": "Every investing decision sits inside a system"
-    },
-    {
-     "kind": "p",
-     "text": "This was a systems design project, so we started wide: an investor's journey from research to monitoring, and the outer forces around it. Regulators, apps, fund houses, family, the news. Each one matters most at a different step."
-    },
-    {
      "kind": "image",
-     "caption": "The investor's journey and the forces that shape it, with where each matters most.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/02-system.webp",
-       "w": 1920,
-       "h": 730,
-       "zoom": "/content/projects/sip-pause/02-system@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "We picked the moment where helping hurts no one"
-    },
-    {
-     "kind": "p",
-     "text": "We found three places where the system breaks: people who open accounts and never invest, young F&O traders who keep losing small amounts, and young investors who stop their SIPs at the first market fall."
-    },
-    {
-     "kind": "p",
-     "text": "We chose the third. ==Investor, fund house and app all gain when the investor stays==, so helping here works against no one in the system, and it happens at one clear moment: the first fall."
-    },
-    {
-     "kind": "image",
-     "caption": "Three moments where the system breaks, and how much each conflicts with the system.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/03-moments.webp",
-       "w": 1920,
-       "h": 770,
-       "zoom": "/content/projects/sip-pause/03-moments@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Young investors are leaving earlier"
-    },
-    {
-     "kind": "p",
-     "text": "The share of SIPs closed within a year rose from 35% for accounts opened in 2020 to 48% for those opened in 2023. Only 12% of direct-plan SIPs are still running after five years, against 23% of advisor-guided ones. And 79.7% of households prefer safety of capital over higher returns."
-    },
-    {
-     "kind": "image",
-     "caption": "Early SIP closures, guidance and safety. Sources: NISM, SEBI Investor Survey 2025.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/04-evidence.webp",
-       "w": 1920,
-       "h": 770,
-       "zoom": "/content/projects/sip-pause/04-evidence@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "A loop that feeds itself"
-    },
-    {
-     "kind": "p",
-     "text": "The market falls. The screen shows only red numbers. Fear and family pressure build (\"how much did you lose?\"), the SIP is stopped at a low point, the loss becomes real, and trust drops before the next fall. The investor is not the problem: the information they see at that moment is."
-    },
-    {
-     "kind": "image",
-     "caption": "The fear loop, and where we act: between the red numbers and the fear.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/06-loop.webp",
-       "w": 1920,
-       "h": 980,
-       "zoom": "/content/projects/sip-pause/06-loop@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "turn",
-     "text": "The leverage point is timing, not information."
-    },
-    {
-     "kind": "p",
-     "text": "==Investors usually have the information. It just does not reach them at the moment they decide.== And any change has to respect the system's rules: the market will fall again, only registered advisers may advise, apps like Groww cannot recommend funds, and dark patterns that make leaving harder are not allowed."
-    },
-    {
-     "kind": "quote",
-     "text": "How might we bring the right facts to young investors at the moment they decide, without telling them what to do?"
-    },
-    {
-     "kind": "heading",
-     "text": "Facts and their own words, never advice"
-    },
-    {
-     "kind": "p",
-     "text": "We show only facts and the investor's own words, and we chose every phrase so nothing on screen reads as advice or pressure. \"Buy the dip\" was out: it is advice to invest more. So was \"Don't cancel now, you'll lose out\", which is pressure, and \"Switch to this safer fund\", which is advice (even index funds are rated very high risk)."
-    },
-    {
-     "kind": "image",
-     "caption": "What we chose to show, and the words we chose not to use.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/08-leverage.webp",
-       "w": 1920,
-       "h": 770,
-       "zoom": "/content/projects/sip-pause/08-leverage@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Fit into the system. Don't add a layer."
-    },
-    {
-     "kind": "p",
-     "text": "Seven of Groww's existing screens change a little, and two are new. ==One switch in Settings turns it all off, and Groww works exactly as before.=="
-    },
-    {
-     "kind": "image",
-     "caption": "The changes across starting a SIP and a market fall: changed, new and existing screens.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/09-flow.webp",
-       "w": 1920,
-       "h": 770,
-       "zoom": "/content/projects/sip-pause/09-flow@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Set it up while calm"
-    },
-    {
-     "kind": "p",
-     "text": "Most of the work happens before any fall. The fund page shows the worst past fall before you invest. Starting a SIP shows a goal and a plain total, with no growth guess. And an optional dip plan asks: if markets fall, what should we remind you? ==You write it while you are calm.=="
-    },
-    {
-     "kind": "image",
-     "caption": "Fund page, Start SIP and the dip plan.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/10-calm.webp",
-       "w": 1920,
-       "h": 1394,
-       "zoom": "/content/projects/sip-pause/10-calm@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Facts in plain words when fear hits"
-    },
-    {
-     "kind": "p",
-     "text": "On a fall day the dashboard explains what happened: how far small caps have fallen, and that past recoveries took 7 to 25 months. The investor's own note comes back only when it matters, from the third skip in a row."
-    },
-    {
-     "kind": "image",
-     "caption": "The calm fall card, the dip plan on the SIP, and their own note on the skip sheet.",
+     "caption": "",
+     "alt": "SIP pause screens: the fall day card, the dip plan on the SIP, and the investor's own note on the skip sheet",
      "images": [
       {
        "src": "/content/projects/sip-pause/11-fear.webp",
@@ -582,15 +293,117 @@
     },
     {
      "kind": "heading",
-     "text": "The reason decides the help"
+     "text": "The market falls. All they see is red."
     },
     {
      "kind": "p",
-     "text": "After Groww's existing reason screen, there is at most one more screen, matched to the reason given. Not satisfied with returns: past falls and their own SIP so far. Can't invest for a while: their note, then pause, skip or lower. Fund too risky: one fact, then lower-risk funds. ==Cancel is always two taps away.=="
+     "text": "Family asks how much they lost. The SIP is stopped at a low point, and the loss becomes real."
     },
     {
      "kind": "image",
-     "caption": "Groww's reason screen, then the one screen of help for each reason.",
+     "caption": "A SIP is a fixed monthly investment. 48% of those opened in 2023 closed within a year.",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/06-loop-crop.webp",
+       "w": 1797,
+       "h": 1358
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "The facts are there, but nobody sees them in time"
+    },
+    {
+     "kind": "p",
+     "text": "We found three places where the system breaks. We picked the first market fall, because helping here works against no one."
+    },
+    {
+     "kind": "image",
+     "caption": "",
+     "alt": "Three places where the system breaks, and how much each conflicts with the system",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/03-moments-rows.webp",
+       "w": 1920,
+       "h": 1628,
+       "zoom": "/content/projects/sip-pause/03-moments-rows@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "On a calm day, they write a note"
+    },
+    {
+     "kind": "p",
+     "text": "\"I am investing for my first home in 2033.\" The app also shows the fund's worst past fall, before they invest."
+    },
+    {
+     "kind": "image",
+     "caption": "",
+     "alt": "Fund page, Start SIP and the dip plan",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/10-calm.webp",
+       "w": 1920,
+       "h": 1394,
+       "zoom": "/content/projects/sip-pause/10-calm@2x.webp"
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "On a red day, they see facts"
+    },
+    {
+     "kind": "p",
+     "text": "How far the market fell, and how long past recoveries took. No advice."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "The fall day card on the dashboard",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/11-fear-fallday.webp",
+       "w": 585,
+       "h": 1297
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Their own words come back, only when they help"
+    },
+    {
+     "kind": "p",
+     "text": "Our first version showed the note at every skip. I proposed limiting it, because it felt invasive. Now it returns from the third skip."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "The skip sheet showing the investor's own note",
+     "images": [
+      {
+       "src": "/content/projects/sip-pause/11-fear-skip.webp",
+       "w": 585,
+       "h": 1297
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Leaving stays easy"
+    },
+    {
+     "kind": "p",
+     "text": "Each reason to cancel gets at most one screen of help. Cancel is always two taps away."
+    },
+    {
+     "kind": "image",
+     "caption": "",
+     "alt": "Groww's reason screen, then one screen of help for each reason",
      "images": [
       {
        "src": "/content/projects/sip-pause/12-reason.webp",
@@ -602,79 +415,23 @@
     },
     {
      "kind": "heading",
-     "text": "Tested with the people it is for"
+     "text": "Six people tested it. Seven things changed."
     },
     {
      "kind": "p",
-     "text": "We tested with 6 people aged 22 to 26. Four already use Groww, and three had skipped or cancelled a SIP before. What they told us, paraphrased:"
-    },
-    {
-     "kind": "quote",
-     "text": "\"The information came at the right moment, and it never felt pushy.\""
-    },
-    {
-     "kind": "quote",
-     "text": "\"Comparing this fall with past falls was the most useful part, with my own note next to it.\""
+     "text": "A growth projection felt pointless, so it became a plain total. We haven't measured how many investors stay."
     },
     {
      "kind": "image",
-     "caption": "Who we tested with, and what they said.",
+     "caption": "",
+     "alt": "Three of the seven changes: what we heard, and what we changed",
      "images": [
       {
-       "src": "/content/projects/sip-pause/13-test.webp",
-       "w": 1920,
-       "h": 770,
-       "zoom": "/content/projects/sip-pause/13-test@2x.webp"
+       "src": "/content/projects/sip-pause/14-changes-three.webp",
+       "w": 1720,
+       "h": 1258
       }
      ]
-    },
-    {
-     "kind": "heading",
-     "text": "What testing changed"
-    },
-    {
-     "kind": "p",
-     "text": "Seven things changed. \"Want to withdraw money\" didn't match how people think, so it became \"Can't invest for a few months\". A \"redeem some money\" option encouraged inconsistent investing, so it went. A growth projection marked \"not a promise\" felt pointless, so it became a plain total of what you will put in. The note on every skip wasn't useful, so it now shows from the third skip in a row. And fixed alert options felt limiting, so they became a 10% to 30% slider."
-    },
-    {
-     "kind": "image",
-     "caption": "What we heard, and what we changed.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/14-changes.webp",
-       "w": 1920,
-       "h": 770,
-       "zoom": "/content/projects/sip-pause/14-changes@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "What's proven, and what isn't"
-    },
-    {
-     "kind": "p",
-     "text": "Success is a calm, informed decision, not just fewer cancellations. Testers could tell pause, skip and cancel apart, and ==none of the six said it felt pushy==. Those who had stopped SIPs before said it could calm them down."
-    },
-    {
-     "kind": "p",
-     "text": "We did not measure the stay rate (how many keep, pause or skip instead of cancelling in a simulated fall); that is the next round. The effects across the system are expected, not proven: they need a live pilot. Fund names are real; amounts and past-fall figures in the prototype are illustrative."
-    },
-    {
-     "kind": "image",
-     "caption": "Expected effects on the investor, family, Groww, the fund house, SEBI's line and the fear loop.",
-     "images": [
-      {
-       "src": "/content/projects/sip-pause/16-effects.webp",
-       "w": 1920,
-       "h": 725,
-       "zoom": "/content/projects/sip-pause/16-effects@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "quote",
-     "text": "See the whole system. Find the moment that matters. Change as little as possible. Keep the choice with the person."
     }
    ]
   },
@@ -683,8 +440,9 @@
    "title": "Mool Pachaan",
    "tag": "Visual identity system for Uttarakhand",
    "accent": "#A8361C",
-   "lede": "A research-led case for giving Uttarakhand a design language of its own, so young Pahadis can see their heritage in the places they live.",
-   "meta": "Self-initiated project, M.Des Interaction Design · Solo, over 2 months · Concept, 2026",
+   "hero": "Mool Pachaan",
+   "lede": "A design language for Uttarakhand, so young Pahadis can see their heritage where they live.",
+   "meta": "Solo project, about 2 months. Research, framework and marks. Concept.",
    "cover": [
     {
      "src": "/content/projects/mool-pachaan/02-personal.webp",
@@ -698,24 +456,38 @@
     "size": "4 MB"
    },
    "problem": "Uttarakhand's public design, from its tourism logo to the state emblem, draws almost nothing from its own heritage. Meanwhile young Pahadis are losing touch with their culture: ==60% of the 18 to 25 year olds I surveyed can't speak their regional language fluently==.",
-   "role": "Solo, over 2 months: a survey of 93 people, 6 interviews, a literature review, an archive study and ==a visual audit of 7 states==, then the framework and three test cases.",
+   "role": "Solo, about 2 months: a survey of 93 people, 6 interviews, a literature review, an archive study and ==a visual audit of 7 states==, then the framework and three test cases.",
    "outcome": "A framework for an Uttarakhand design manual, ==a 4-step method any designer can follow==, and three test cases that put it to work. A concept, still to be tested with people.",
    "blocks": [
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "The final Pahadi Face and Mountain Mark",
+     "images": [
+      {
+       "src": "/content/projects/mool-pachaan/23-face-final.webp",
+       "w": 696,
+       "h": 696
+      },
+      {
+       "src": "/content/projects/mool-pachaan/24-mountain-final.webp",
+       "w": 694,
+       "h": 689
+      }
+     ]
+    },
     {
      "kind": "heading",
      "text": "I never knew the name of my own art form"
     },
     {
      "kind": "p",
-     "text": "My cultural exposure to Uttarakhand was limited to occasional visits to my hometown and whatever my family carried with them. For a long time I thought this was just my experience: a personal gap, something specific to how I grew up."
-    },
-    {
-     "kind": "p",
-     "text": "But the more I talked to people my age, the more I realised ==this disconnect runs deep across an entire generation==."
+     "text": "It was Aipan. For a long time I thought this was just my experience."
     },
     {
      "kind": "image",
-     "caption": "Aipan, the art form I didn't know the name of. Illustration made from my own photo.",
+     "caption": "",
+     "alt": "Illustration of a girl drawing Aipan on the floor",
      "images": [
       {
        "src": "/content/projects/mool-pachaan/02-personal.webp",
@@ -731,54 +503,35 @@
     },
     {
      "kind": "p",
-     "text": "I ran a survey: 96 responses, 3 blank, 93 analysed. 59% were 18 to 25, and 99% had Uttarakhandi ancestry. ==60% of the 18 to 25 year olds can't speak their regional language fluently==. 97% say young people are losing touch. 86% learn about their culture mostly from family; social media accounts for 13%, friends for 1%. They feel connected, 4.2 out of 5, yet 74% seldom or never take part."
-    },
-    {
-     "kind": "p",
-     "text": "We still carry the emotion of being Pahadi, but the substance of what that means (the language, the traditions, the knowledge) is slowly fading. UNESCO's Atlas of the World's Languages in Danger lists both Garhwali and Kumaoni as vulnerable. When the words a culture speaks are at risk, everything carried by those words is at risk too."
+     "text": "97% of the 93 people I surveyed said young people are losing touch. 86% learn their culture mostly from family."
     },
     {
      "kind": "image",
-     "caption": "What 93 survey respondents said.",
+     "caption": "",
+     "alt": "97% say youth are losing touch. 86% learn about their culture mostly from family.",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/03-stats.webp",
-       "w": 1920,
-       "h": 550,
-       "zoom": "/content/projects/mool-pachaan/03-stats@2x.webp"
+       "src": "/content/projects/mool-pachaan/03-stats-two.webp",
+       "w": 1579,
+       "h": 414
       }
      ]
     },
     {
      "kind": "heading",
-     "text": "In their own words"
-    },
-    {
-     "kind": "p",
-     "text": "From the survey and 6 interviews."
-    },
-    {
-     "kind": "quote",
-     "text": "\"Not knowing about the cultural history, feeling ashamed of their accent, their language being inferior...\""
-    },
-    {
-     "kind": "quote",
-     "text": "\"I understand my grandkids need to keep up with the world, learn English and everything, but to not know who we are and where we come from, is a systemic failure.\""
-    },
-    {
-     "kind": "quote",
-     "text": "\"Jo gaon ni jaan, vek baat ke puchain.\" There is no point asking directions to a village you do not intend to go to."
+     "text": "\"There is no point asking directions to a village you do not intend to go to.\""
     },
     {
      "kind": "image",
-     "caption": "Photo: Ananya Bhatt.",
+     "caption": "A Pahadi saying, shared by someone I interviewed.",
      "images": [
       {
        "src": "/content/projects/mool-pachaan/04-village.webp",
        "w": 1006,
        "h": 1634
       }
-     ]
+     ],
+     "narrow": true
     },
     {
      "kind": "heading",
@@ -786,219 +539,45 @@
     },
     {
      "kind": "p",
-     "text": "My first idea was a social app to connect Pahadis. The survey seemed to back it: 68% said \"yes, definitely\" to a digital platform for Uttarakhand's culture."
+     "text": "68% wanted a digital platform, but only 13% blamed missing digital presence. Pahadi communities were already online."
     },
     {
-     "kind": "p",
-     "text": "But an app had no reason to exist. Pahadi communities already live on Instagram, Facebook and YouTube. Why would anyone download one more app, and how would it spread? Only 13% blamed missing digital presence. 85% blamed migration and urban life."
-    },
-    {
-     "kind": "p",
-     "text": "And 86% learn their culture mostly at home; public spaces carry none of it. Sense of place research (Jorgensen and Stedman, 2001) shows that our bond with a place is built from what we believe, feel and commit to it. Auckland already acts on this: its Te Aranga principles, developed with Māori communities and adopted by Auckland Council in 2016, build Māori identity into streets and buildings."
-    },
-    {
-     "kind": "p",
-     "text": "==Not one more app. A way for Uttarakhand's own spaces to look like home again.=="
-    },
-    {
-     "kind": "heading",
-     "text": "People bond with a place through what it looks like"
-    },
-    {
-     "kind": "p",
-     "text": "Visual character is how people bond with a place. ==When it reflects culture, belonging follows. When it doesn't, homogenisation does== (Edward Relph, Place and Placelessness, 1976)."
-    },
-    {
-     "kind": "p",
-     "text": "Four sources point the same way. A place's physical features shape the meanings people give it and how attached they feel (Stedman, 2003). The languages on road signs, street names and shopfronts mark which communities hold status in a place (Landry and Bourhis, 1997). Toronto's Ogimaa Mikana project put Indigenous language back into the city through renamed streets and visual interventions. And for young people to feel attached to their heritage, a sense of place has to be created through lived heritage experiences (Tan and others, 2025)."
-    },
-    {
-     "kind": "p",
-     "text": "Yet Uttarakhand's designed environment carries none of its cultural visual heritage. No Aipan on its websites. No Pahadi palette on its signage."
-    },
-    {
-     "kind": "heading",
-     "text": "Uttarakhand shows photos. Other states built a look."
-    },
-    {
-     "kind": "p",
-     "text": "I audited how 7 states present themselves: their logos, emblems and tourism websites."
-    },
-    {
-     "kind": "image",
-     "caption": "How Uttarakhand presents itself: its tourism logo, state emblem and official websites.",
-     "images": [
+     "kind": "stats",
+     "stats": [
       {
-       "src": "/content/projects/mool-pachaan/07-uttarakhand.webp",
-       "w": 1920,
-       "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/07-uttarakhand@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "image",
-     "caption": "Meanwhile, this is how other states show up.",
-     "images": [
+       "value": "68%",
+       "label": "wanted a digital platform"
+      },
       {
-       "src": "/content/projects/mool-pachaan/08-states.webp",
-       "w": 1920,
-       "h": 880,
-       "zoom": "/content/projects/mool-pachaan/08-states@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "image",
-     "caption": "Other states didn't just use photos. They built thoughtful visuals.",
-     "images": [
-      {
-       "src": "/content/projects/mool-pachaan/09-visuals.webp",
-       "w": 1920,
-       "h": 880,
-       "zoom": "/content/projects/mool-pachaan/09-visuals@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "p",
-     "text": "In Uttarakhand, photos do all the work: remove them and it could be any mountain state. The tourism logo's swooshes reference nothing local, no peaks, temples or rivers. Where Aipan does appear, on shop banners, it's crowded and the art gets lost."
-    },
-    {
-     "kind": "p",
-     "text": "Other states start every mark from a real local symbol: Bihar's Bodhi tree, Maharashtra's Trimurti, Punjab's turban. Their palette and type come from the land, like Rajasthan's sandstone cream and Kerala's backwater green. And their language is visible: Bihar greets visitors in four languages before anything else."
-    },
-    {
-     "kind": "p",
-     "text": "The state's own 2007 tourism master plan already found the logo ==“not recognizable as representing Uttarakhand”==. Nearly two decades later, my audit found the same gap."
-    },
-    {
-     "kind": "turn",
-     "text": "The gap is not cultural absence. The gap is representation."
-    },
-    {
-     "kind": "p",
-     "text": "Uttarakhand has no design system that gives local communities a meaningful presence, visibility and a say in the design of their own public spaces. The culture is all there. It just isn't seen."
-    },
-    {
-     "kind": "heading",
-     "text": "Everything starts from what's already there"
-    },
-    {
-     "kind": "p",
-     "text": "Before designing anything, I went looking for what Uttarakhand's visual heritage actually contains: crafts, festivals, food, geography, music, colours and symbols."
-    },
-    {
-     "kind": "image",
-     "caption": "Images collected online during research.",
-     "images": [
-      {
-       "src": "/content/projects/mool-pachaan/12-found.webp",
-       "w": 1920,
-       "h": 760,
-       "zoom": "/content/projects/mool-pachaan/12-found@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "p",
-     "text": "Then I documented and categorised it in my notebooks. Every design decision traces back to these pages."
-    },
-    {
-     "kind": "image",
-     "caption": "Documented, categorised and discovered: my notebooks.",
-     "images": [
-      {
-       "src": "/content/projects/mool-pachaan/13-catalogue.webp",
-       "w": 1920,
-       "h": 820,
-       "zoom": "/content/projects/mool-pachaan/13-catalogue@2x.webp"
+       "value": "13%",
+       "label": "blamed missing digital presence"
       }
      ]
     },
     {
      "kind": "heading",
-     "text": "A framework, built with communities"
+     "text": "Our culture is there, but our public spaces don't show it"
     },
     {
      "kind": "p",
-     "text": "Rapid urbanisation is homogenising Uttarakhand's spaces and erasing their cultural identity. A place-based design system gives communities a structured way to see their heritage in public space. Mine builds on the literature, my own experience and the Te Aranga Māori Design Principles."
-    },
-    {
-     "kind": "p",
-     "text": "An Uttarakhand design manual would hold seven sections: a design philosophy; a logo system for state, tourism, regional and spiritual use; a cold landscape palette and a warm festival palette; Devanagari and Latin type for headings, body and signage; icons for maps, signage and digital use; a visual and pattern library where every element is tagged with its origin, meaning and sensitivity; and guidance on what is appropriate, where, and who to ask. ==It is a proposed structure: each section is meant to be filled in with communities, not by one designer.=="
-    },
-    {
-     "kind": "p",
-     "text": "Six principles shape it. Rooted in heritage: every element traces back to something real, as every Aipan begins from one dot. Distinctive: remove the text and you can still tell it's Uttarakhand, with nothing borrowed from another state. Culturally sensitive: ceremonial elements are used only in matching contexts, shared ones stay open, and the system labels every element. Clear across languages, literacy levels and contexts. Contemporary, not an archive: proof that Pahadi heritage works today. And owned by the community: Garhwal, Kumaon, Jaunsar, Bhotia and Tharu in one shared framework, not flattened into one."
-    },
-    {
-     "kind": "heading",
-     "text": "Colours borrowed from the land itself"
-    },
-    {
-     "kind": "p",
-     "text": "Uttarakhand's colour system lives in two moods. The mountain palette is the land as it exists on its own: rice white, river blue-grey, deodar green, with Buransh red as the only interruption. The temple palette is the land as people have shaped it: geru saffron, worn brass, temple stone and shadow. ==One is geography. The other is culture.=="
+     "text": "Other states build their identity from local symbols. Uttarakhand mostly relies on photos."
     },
     {
      "kind": "image",
-     "caption": "Mountain palette: Rice White from Aipan paste and snow, River Blue-Grey from the Ganga and Alaknanda, Buransh Red from the state flower, Deodar Green from the old forests.",
+     "caption": "",
+     "alt": "Uttarakhand Tourism's website, beside the Rajasthan and Kerala tourism logos",
      "images": [
       {
-       "src": "/content/projects/mool-pachaan/19-mountain.webp",
-       "w": 1920,
-       "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/19-mountain@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "image",
-     "caption": "Temple palette: Geru Saffron from Aipan clay and temple cloth, Worn Brass from temple bells, Temple Stone from carved walls, Shadow from sanctum interiors.",
-     "images": [
+       "src": "/content/projects/mool-pachaan/07-uttarakhand-site.webp",
+       "w": 1344,
+       "h": 723
+      },
       {
-       "src": "/content/projects/mool-pachaan/20-temple.webp",
-       "w": 1920,
-       "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/20-temple@2x.webp"
+       "src": "/content/projects/mool-pachaan/08-states-logos.webp",
+       "w": 1283,
+       "h": 470
       }
      ]
-    },
-    {
-     "kind": "image",
-     "caption": "Type, option A: Rozha One for display, Hind for text. Both cover Devanagari and Latin.",
-     "images": [
-      {
-       "src": "/content/projects/mool-pachaan/17-type.webp",
-       "w": 1920,
-       "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/17-type@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Four steps any designer can follow"
-    },
-    {
-     "kind": "p",
-     "text": "I turned the principles into a method that any designer, in any state, can follow."
-    },
-    {
-     "kind": "p",
-     "text": "Step 1, start from the archive. Pick a real element: a motif, material, place or word. Nothing invented."
-    },
-    {
-     "kind": "p",
-     "text": "Step 2, check its sensitivity. Ceremonial, shared or open. Ceremonial elements are used only where the context matches their meaning."
-    },
-    {
-     "kind": "p",
-     "text": "Step 3, abstract, don't copy. Simplify until it is recognisable but not literal."
-    },
-    {
-     "kind": "p",
-     "text": "Step 4, remove the text. Can you still tell it is Uttarakhand? If not, go back to step 1. ==This step is still to be tested with people.=="
     },
     {
      "kind": "heading",
@@ -1006,65 +585,65 @@
     },
     {
      "kind": "p",
-     "text": "I tested the framework on three cases, each following the four steps."
-    },
-    {
-     "kind": "p",
-     "text": "The Pahadi Face is built from what makes Uttarakhand recognisable: the geru red that colours every sacred surface, the nath that marks a Pahadi woman's face, and the Brahma Kamal, the sacred flower that blooms once a year above 4,500 metres. The obvious way was a temple or an Aipan pattern, but temples read as generic and religious, and Aipan is ceremonial. So I built a face from everyday markers found only here, and the petals went from red to white to match the real Brahma Kamal. The trade-off: no single face or skin tone represents everyone. Sensitivity: ceremonial, so yes for Char Dham wayfinding, temple and festival signage, no for food packaging, sports flags or general merchandise."
+     "text": "Pahadi Face: built from everyday markers. Mountain Mark: Trishul, for its recognisable shape. State Emblem: a provocation in geru red."
     },
     {
      "kind": "image",
-     "caption": "The Pahadi Face: two iterations and the final mark.",
+     "caption": "",
+     "alt": "Inputs, iterations and finals for the Pahadi Face, the Mountain Mark and the State Emblem",
      "images": [
       {
        "src": "/content/projects/mool-pachaan/23-face.webp",
        "w": 1740,
        "h": 820
-      }
-     ]
-    },
-    {
-     "kind": "p",
-     "text": "The Mountain Mark merges the silhouette of Mount Trishul with the contour lines of Devprayag, where the Bhagirathi and Alaknanda meet and become the Ganga. The mountain as form, not photograph. The river as line, not stock image. A generic peak could be any mountain state. I chose shape over height: Nanda Devi is taller, but Trishul is more recognisable. Fine contours vanish at small sizes, so I tried three levels of detail. Sensitivity: shared. A mountain silhouette is geography, fit for tourism, government and wayfinding."
-    },
-    {
-     "kind": "image",
-     "caption": "The Mountain Mark: map, contours and photograph, three iterations, and the final mark.",
-     "images": [
+      },
       {
        "src": "/content/projects/mool-pachaan/24-mountain-mark.webp",
        "w": 1920,
        "h": 469,
        "zoom": "/content/projects/mool-pachaan/24-mountain-mark@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "p",
-     "text": "The current state emblem shows mountains and rivers as generic geometric shapes, with nothing that belongs to this state alone. I kept its structure and changed only the colour: the state's map filled with geru red, the colour that has covered the walls and floors of Uttarakhandi homes for generations through Aipan. ==A provocation, not a proposal==: the national emblem can only be used by a state with Central Government permission (State Emblem of India Act, 2005)."
-    },
-    {
-     "kind": "image",
-     "caption": "The state emblem, reimagined in geru red.",
-     "images": [
+      },
       {
        "src": "/content/projects/mool-pachaan/25-emblem.webp",
        "w": 1880,
        "h": 820
       }
+     ],
+     "stack": true
+    },
+    {
+     "kind": "heading",
+     "text": "Some symbols are not for everything"
+    },
+    {
+     "kind": "p",
+     "text": "Each element is labelled ceremonial, shared or open. The Pahadi Face can go on temple signs, but never on food packaging."
+    },
+    {
+     "kind": "image",
+     "caption": "",
+     "alt": "Yes: the Pahadi Face on a temple sign. No: the Pahadi Face on food packaging.",
+     "images": [
+      {
+       "src": "/content/projects/mool-pachaan/08-yes-no.webp",
+       "w": 1920,
+       "h": 928,
+       "zoom": "/content/projects/mool-pachaan/08-yes-no@2x.webp"
+      }
      ]
     },
     {
      "kind": "heading",
-     "text": "Recognisable, not literal"
+     "text": "This shouldn't be one designer's work"
     },
     {
      "kind": "p",
-     "text": "The marks went through notebook sketches, mind maps and rounds of abstraction, including directions I dropped, to find the point where each is recognisable without being literal."
+     "text": "The marks are untested. Next: a recognition test, then building it with Aipan artists and communities."
     },
     {
      "kind": "image",
-     "caption": "Early explorations: sketches, symbol studies and rejected directions.",
+     "caption": "",
+     "alt": "Early explorations and process: notebook sketches and symbol explorations",
      "images": [
       {
        "src": "/content/projects/mool-pachaan/21-process.webp",
@@ -1073,42 +652,6 @@
        "zoom": "/content/projects/mool-pachaan/21-process@2x.webp"
       }
      ]
-    },
-    {
-     "kind": "heading",
-     "text": "Who builds this"
-    },
-    {
-     "kind": "p",
-     "text": "Uttarakhand is not one culture, and a design system cannot be one designer's work. Communities who hold the knowledge would co-create it: Aipan artists and women's craft groups, Garhwali, Kumaoni and Jaunsari speakers and writers, folk artists, and the Garhwal, Kumaon, Jaunsar, Bhotia, Tharu and Raji communities. Bodies like the Department of Culture, the Uttarakhand Tourism Development Board, the Bhasha Sansthan and the Badrinath-Kedarnath Temple Committee would approve and protect it. Himadri, self-help groups, municipal bodies, vendors and design schools would put it into the world. And young Pahadis, residents and pilgrims (about 65 lakh visited the Char Dham in one season) would live with it."
-    },
-    {
-     "kind": "p",
-     "text": "==Start here: Himadri already sells Aipan products and has worked with NID, and the temple committee installs new signage every season.== The path is the one Te Aranga took in Auckland: co-develop with communities, test on one real project, then adopt as official guidance."
-    },
-    {
-     "kind": "heading",
-     "text": "What's proven, and what isn't"
-    },
-    {
-     "kind": "p",
-     "text": "This is a concept. Phase 1, done in this project, made the case: the survey of 93 people and 6 interviews, the 7-state audit, a framework and a 4-step method, three test cases and who builds it. ==Nothing has been tested with people yet.== The survey was written to scope a social app, before the project pivoted, and this was shaped by one person's research and perspective."
-    },
-    {
-     "kind": "p",
-     "text": "Phase 2 is to validate it with people: a 5-second recognition test to check step 4 of the method, a governance card for one Aipan motif written with an Aipan practitioner, and co-design sessions with the communities who hold the knowledge."
-    },
-    {
-     "kind": "heading",
-     "text": "Where this could go"
-    },
-    {
-     "kind": "p",
-     "text": "Phase 3 would apply it: Char Dham wayfinding with the temple committee, a packaging pilot with Himadri for products like Bal Mithai and Buransh juice, and the Uttarakhand Tourism homepage rebuilt on this design language. Then festival identity kits for Phool Dei, Harela and the Nanda Devi Jat Yatra, Garhwali and Kumaoni in designed spaces, a visual archive communities add to themselves, and kits that teach children their own visual heritage. ==The method transfers to other states. The motifs don't.=="
-    },
-    {
-     "kind": "quote",
-     "text": "Identity lives in memory. Can it find a home in design too?"
     }
    ]
   }
@@ -1119,8 +662,9 @@
    "title": "BRU coffee rebranding",
    "tag": "Packaging redesign",
    "accent": "#2E5F32",
-   "lede": "A rebrand of BRU, a pioneer of instant coffee in India, that keeps its green and its bold wordmark but clears the clutter from the pack.",
-   "meta": "Class assignment, first semester, M.Des Interaction Design · Solo, a few weeks",
+   "hero": "BRU coffee rebranding",
+   "lede": "A rebrand of BRU, a pioneer of instant coffee in India, that clears the clutter from the pack. Red and green packs tell the everyday and premium ranges apart.",
+   "meta": "Class assignment, first semester, M.Des Interaction Design. Solo, a few weeks.",
    "cover": [
     {
      "src": "/content/half-baked/brew/cover.webp",
@@ -1133,32 +677,43 @@
    "outcome": "==A new mark, a red and green palette and a bean pattern==, carried across packs, a website, a poster and a café concept.",
    "blocks": [
     {
+     "kind": "image",
+     "caption": "",
+     "alt": "The new BRU pouches and jars in red and green",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/10-packaging.webp",
+       "w": 1920,
+       "h": 800,
+       "zoom": "/content/half-baked/brew/10-packaging@2x.webp"
+      }
+     ]
+    },
+    {
      "kind": "heading",
      "text": "A trusted name in a cluttered pack"
     },
     {
      "kind": "p",
-     "text": "BRU was launched by Hindustan Unilever in the 1960s and was one of the first instant coffees in India. People trust it, and they recognise its long-running green, its gold accents and its bold wordmark. But ==the pack around them is seen as cluttered and dated==, it adds to the noise on the shelf, and the everyday and premium ranges don't feel like one family."
+     "text": "People trust BRU's green and its bold wordmark. But the pack around them looks cluttered and dated, and the everyday and premium ranges don't feel like one family."
     },
     {
-     "kind": "p",
-     "text": "The goal: modernise the identity while keeping what people already recognise, and let the pack show clearly whether a jar is everyday or premium."
+     "kind": "image",
+     "caption": "",
+     "alt": "The current BRU Gold and BRU Instant packs",
+     "images": [
+      {
+       "src": "/content/half-baked/brew/13-compare-current.webp",
+       "w": 1920,
+       "h": 1583,
+       "zoom": "/content/half-baked/brew/13-compare-current@2x.webp"
+      }
+     ],
+     "narrow": true
     },
     {
      "kind": "heading",
      "text": "Sketching the mark"
-    },
-    {
-     "kind": "image",
-     "caption": "Logo explorations: cups, steam, beans and homes, sketched by hand.",
-     "images": [
-      {
-       "src": "/content/half-baked/brew/05-sketches.webp",
-       "w": 1920,
-       "h": 768,
-       "zoom": "/content/half-baked/brew/05-sketches@2x.webp"
-      }
-     ]
     },
     {
      "kind": "p",
@@ -1166,15 +721,23 @@
     },
     {
      "kind": "image",
-     "caption": "The final logo, in red and in green.",
+     "caption": "",
+     "alt": "Logo sketches of cups, steam, beans and homes, and the final logo in red and green",
      "images": [
+      {
+       "src": "/content/half-baked/brew/05-sketches.webp",
+       "w": 1920,
+       "h": 768,
+       "zoom": "/content/half-baked/brew/05-sketches@2x.webp"
+      },
       {
        "src": "/content/half-baked/brew/06-logo.webp",
        "w": 1920,
        "h": 650,
        "zoom": "/content/half-baked/brew/06-logo@2x.webp"
       }
-     ]
+     ],
+     "stack": true
     },
     {
      "kind": "heading",
@@ -1186,35 +749,36 @@
     },
     {
      "kind": "image",
-     "caption": "The typeface and a sample text style.",
+     "caption": "",
+     "alt": "The typeface, and the brand colours",
      "images": [
       {
        "src": "/content/half-baked/brew/07-type.webp",
        "w": 1920,
        "h": 1079,
        "zoom": "/content/half-baked/brew/07-type@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "image",
-     "caption": "Brand colours: #6B1E1E, #7D4040, #1F3B2C and #366E3A on #F5EBD0.",
-     "images": [
+      },
       {
        "src": "/content/half-baked/brew/08-colours.webp",
        "w": 1920,
        "h": 760,
        "zoom": "/content/half-baked/brew/08-colours@2x.webp"
       }
-     ]
+     ],
+     "stack": true
     },
     {
      "kind": "heading",
      "text": "A pattern of beans"
     },
     {
+     "kind": "p",
+     "text": "Each pack has the bean pattern above and a clean cream label below."
+    },
+    {
      "kind": "image",
-     "caption": "Visual elements: a coffee-bean pattern in red and in green, with the mark.",
+     "caption": "",
+     "alt": "A coffee-bean pattern in red and in green, with the mark",
      "images": [
       {
        "src": "/content/half-baked/brew/09-pattern.webp",
@@ -1230,43 +794,27 @@
     },
     {
      "kind": "p",
-     "text": "Each pack has the bean pattern above and ==a clean cream label below, listing flavour, body, process, roast level and weight.=="
+     "text": "The identity carries across a website, a poster and a café concept."
     },
     {
      "kind": "image",
-     "caption": "Packaging mockups: pouches and jars in red and green.",
-     "images": [
-      {
-       "src": "/content/half-baked/brew/10-packaging.webp",
-       "w": 1920,
-       "h": 800,
-       "zoom": "/content/half-baked/brew/10-packaging@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "image",
-     "caption": "A website home page and a \"Morning ritual\" poster.",
+     "caption": "",
+     "alt": "A website home page, a \"Morning ritual\" poster, and a café concept",
      "images": [
       {
        "src": "/content/half-baked/brew/11-web.webp",
        "w": 1920,
        "h": 992,
        "zoom": "/content/half-baked/brew/11-web@2x.webp"
-      }
-     ]
-    },
-    {
-     "kind": "image",
-     "caption": "A café concept that carries the brand into a space.",
-     "images": [
+      },
       {
        "src": "/content/half-baked/brew/12-cafe.webp",
        "w": 1920,
        "h": 980,
        "zoom": "/content/half-baked/brew/12-cafe@2x.webp"
       }
-     ]
+     ],
+     "stack": true
     },
     {
      "kind": "heading",
@@ -1274,7 +822,8 @@
     },
     {
      "kind": "image",
-     "caption": "The current BRU Gold and BRU Instant packs, beside the new ones.",
+     "caption": "",
+     "alt": "The current BRU Gold and BRU Instant packs, beside the new ones",
      "images": [
       {
        "src": "/content/half-baked/brew/13-compare.webp",
@@ -1291,8 +840,9 @@
    "title": "Pikl pick",
    "tag": "Kitchen product design",
    "accent": "#8F4420",
+   "hero": "Pikl pick",
    "lede": "A sieve-spoon for Indian pickle jars that scoops, strains and spears, so you can take only the pickle, only the oil, or a mix.",
-   "meta": "Design Thinking final assignment, M.Des Interaction Design · Solo",
+   "meta": "Design Thinking final assignment, M.Des Interaction Design. Solo.",
    "cover": [
     {
      "src": "/content/half-baked/pickle-picker/cover.webp",
@@ -1306,24 +856,31 @@
    "outcome": "==A one-piece sieve-spoon shaped like a cupped hand== that scoops, strains and spears. It fits any jar size and has no moving parts.",
    "blocks": [
     {
+     "kind": "image",
+     "caption": "",
+     "alt": "The rough form model of the sieve-spoon, with notes on how it works",
+     "images": [
+      {
+       "src": "/content/half-baked/pickle-picker/cover.webp",
+       "w": 1920,
+       "h": 1966,
+       "zoom": "/content/half-baked/pickle-picker/cover@2x.webp"
+      }
+     ],
+     "narrow": true
+    },
+    {
      "kind": "heading",
      "text": "Pickle or oil, rarely cleanly"
     },
     {
      "kind": "p",
-     "text": "Indian pickles are oil based and heavily spiced. On most days you want either a piece of pickle or a spoon of its flavoured oil. ==Getting either one out of the jar is messy.== Oil drips off a picked piece, and chunks fall out when you pour the oil."
-    },
-    {
-     "kind": "heading",
-     "text": "What already exists"
-    },
-    {
-     "kind": "p",
-     "text": "Strainer inserts and lift-out baskets have tried to solve this. But ==most fit only one jar size==, feel plasticky, or are sold as storage jars rather than as a utensil for the hand."
+     "text": "On most days you want either a piece of pickle or a spoon of its oil. Getting either one out of the jar is messy. Strainer inserts exist, but most fit only one jar size."
     },
     {
      "kind": "image",
-     "caption": "Existing pickle accessories: strainer inserts, lift-out baskets and serving sets.",
+     "caption": "",
+     "alt": "Existing pickle accessories: strainer inserts, lift-out baskets and serving sets",
      "images": [
       {
        "src": "/content/half-baked/pickle-picker/03-existing.webp",
@@ -1331,11 +888,8 @@
        "h": 2116,
        "zoom": "/content/half-baked/pickle-picker/03-existing@2x.webp"
       }
-     ]
-    },
-    {
-     "kind": "p",
-     "text": "Five things make it hard. Jars vary, from home-made bharanis to wide jars and narrow shop jars. Hidden crevices trap oil and are hard to clean. Metal and plastic can react with acidic brine. People already use spoons, forks and toothpicks, so a new tool has to be faster than those. And it has to stay cheap to make."
+     ],
+     "narrow": true
     },
     {
      "kind": "heading",
@@ -1343,11 +897,12 @@
     },
     {
      "kind": "p",
-     "text": "I started from the spoon people already use, and used SCAMPER, a checklist of ways to change an existing object, to set five goals. One tool for every jar shape. Open surfaces and no moving parts, so it rinses clean. Silicone or food-grade plastic that won't react with the brine. Scoop, drain and spear in one. A single material, or two parts, that is cheap to mould."
+     "text": "I started from the spoon people already use, and used SCAMPER to set goals: one tool for every jar shape, no moving parts, and scoop, drain and spear in one."
     },
     {
      "kind": "image",
-     "caption": "Inspiration from small scoops and serving spoons, and the first sketches combining a scoop, a strainer and a fork.",
+     "caption": "",
+     "alt": "Small scoops and serving spoons, and the first sketches combining a scoop, a strainer and a fork",
      "images": [
       {
        "src": "/content/half-baked/pickle-picker/06-sketches.webp",
@@ -1358,20 +913,17 @@
      ]
     },
     {
-     "kind": "turn",
-     "text": "A cupped hand already does this. It holds the pieces and lets the oil run out between the fingers."
-    },
-    {
      "kind": "heading",
      "text": "Shaped like a cupped hand"
     },
     {
      "kind": "p",
-     "text": "The form follows that gesture. ==A deeper rear basin holds the pieces, and a flexible slotted edge drains the oil when pressed against the jar wall.== The rim tapers so it bends to the jar's curve, and the edge thickens toward the handle for a firm hold."
+     "text": "A cupped hand holds the pieces and lets the oil run out between the fingers. A deeper basin holds the pieces, and a slotted edge drains the oil against the jar wall."
     },
     {
      "kind": "image",
-     "caption": "Hand cusp biomimicry: the gesture, and rough form models of the basin and the slotted edge.",
+     "caption": "",
+     "alt": "The cupped hand gesture, and rough form models of the basin and the slotted edge",
      "images": [
       {
        "src": "/content/half-baked/pickle-picker/07-hand.webp",

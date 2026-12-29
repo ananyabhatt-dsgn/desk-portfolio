@@ -9,7 +9,8 @@ import { PHONE, isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
-import FolderStack, { folderPose } from "./FolderStack";
+import FolderStack, { FOLDERS, folderPose } from "./FolderStack";
+import { FOLDER_CONTENT } from "./folderContent";
 import { EarphonesDrawn, IpodDrawn, LampTop } from "./Drawn";
 import { useNightRenders } from "@/lib/useNightRenders";
 import IdBadgeDesk from "./IdBadgeDesk";
@@ -176,6 +177,18 @@ function RestOpen({ night, on }: { night: boolean; on: boolean }) {
   );
 }
 
+// Which folder and page a case study's slug lives in, for direct links (29 Dec)
+function findLinkedPage(slug: string | null) {
+  if (!slug) return null;
+  for (let i = 0; i < FOLDERS.length; i++) {
+    const content = FOLDER_CONTENT[FOLDERS[i].name];
+    if (content?.kind !== "index") continue;
+    const page = content.pages.findIndex((p) => p.slug === slug);
+    if (page >= 0) return { i, page };
+  }
+  return null;
+}
+
 export default function DeskScene({ active, onAboutMe }: { active: boolean; onAboutMe: () => void }) {
   const [open, setOpen] = useState<{ i: number; pose: Pose; phone: boolean } | null>(null);
   const [closing, setClosing] = useState(false);
@@ -226,9 +239,13 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
     cardWasOpen.current = card !== "closed";
   }, [card]);
 
-  const openFolder = (i: number) => {
+  // A direct link to a case study (29 Dec): /work/ims comes here as /?work=ims, and the desk
+  // opens that folder straight to the page once the objects have landed
+  const [start, setStart] = useState<{ page: number; read: boolean } | null>(null);
+  const openFolder = (i: number, at?: { page: number; read: boolean }) => {
     if (open) return;
     setClosing(false);
+    setStart(at ?? null);
     setOpen({ i, pose: folderPose(i), phone: isPhone() });
   };
 
@@ -285,6 +302,21 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   const [editing, setEditing] = useState(false);
   useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
   const settling = Object.values(settle.phase).some(Boolean) || settle.ipodCue || settle.peek;
+  // (on the phone the specs never arrive, so their "pending" is not waited for)
+  const landing =
+    Object.entries(settle.phase).some(([g, v]) => v && !(g === "specs" && isPhone())) || settle.ipodCue || settle.peek;
+  const linked = useRef<{ i: number; page: number } | null | undefined>(undefined);
+  useEffect(() => {
+    if (linked.current === undefined) linked.current = findLinkedPage(new URLSearchParams(window.location.search).get("work"));
+    if (!linked.current || landing || !active) return;
+    const t = setTimeout(() => {
+      if (!linked.current) return;
+      openFolder(linked.current.i, { page: linked.current.page, read: true });
+      linked.current = null;
+    }, 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [landing, active]);
   // The room's own picture stays on while the ID card or the sketchbook is open (only that
   // object's patch steps aside), and while the phone's folder grows; with a folder open on the big
   // screen the desk is the room's open picture (RestOpen) once everything has landed (change 34)
@@ -447,9 +479,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/lamp-phone-night.webp" alt="" aria-hidden="true" data-edit="lamp" loading="lazy" />}
       {open &&
         (open.phone ? (
-          <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} />
+          <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} startPage={start?.page} />
         ) : (
-          <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} />
+          <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} startPage={start?.page} startReading={start?.read} />
         ))}
       {sb && <OpenSketchbook from={sb} closing={sbClosing} onClose={() => setSbClosing(true)} onClosed={sbClosed} />}
       {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}

@@ -239,6 +239,9 @@ li:last-child .listItem {
   --bleed: calc(10 * var(--u)); /* pictures and the turning point reach 10 past the text */
   --mat: calc(8 * var(--u)); /* thinner picture mats on a phone */
   --phones-pad: calc(6 * var(--u)) calc(4 * var(--u));
+  --moment-gap: calc(72 * var(--u)); /* space between moments of a case study (29 Dec) */
+  --hero-size: calc(28 * var(--u));
+  --steps-cols: 2;
 }
 .figure {
   display: grid;

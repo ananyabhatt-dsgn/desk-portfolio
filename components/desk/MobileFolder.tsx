@@ -8,6 +8,7 @@ import cs from "./CaseStudyBody.module.css";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import { Settings } from "./ViewControls";
+import { syncAddress } from "./OpenFolder";
 import styles from "./MobileFolder.module.css";
 
 // A folder on the phone (master doc Build notes, Mobile 3): a tap on a tab opens the folder
@@ -23,16 +24,18 @@ export default function MobileFolder({
   from,
   closing,
   onClose,
+  startPage = 0,
 }: {
   index: number;
   from: () => DOMRect | null; // the folder in the stack, to grow from and shrink back to
   closing: boolean;
   onClose: () => void;
+  startPage?: number; // a direct link opens the folder at this page (29 Dec)
 }) {
   const folder = FOLDERS[index];
   const content = FOLDER_CONTENT[folder.name];
   const [state, setState] = useState<"start" | "open" | "closing">("start");
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(startPage);
   const panel = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -74,6 +77,13 @@ export default function MobileFolder({
     scroller.current?.scrollTo({ top: 0 });
   };
   const items = content.kind === "index" ? content.items : null;
+
+  // The address follows the case study on screen, so it can be copied and shared (29 Dec)
+  const slug = content.kind === "index" ? content.pages[active]?.slug : undefined;
+  useEffect(() => {
+    syncAddress(slug);
+  }, [slug]);
+  useEffect(() => () => syncAddress(undefined), []);
 
   return (
     <div className={styles.layer} data-state={state}>

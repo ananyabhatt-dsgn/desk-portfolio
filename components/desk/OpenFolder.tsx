@@ -53,22 +53,36 @@ const previewRect = () => document.querySelector("[data-preview-page]")?.getBoun
 
 export type Pose = { cx: number; cy: number; rot: number };
 
+// /?work=<slug> while a case study is open full screen, the plain address otherwise (29 Dec).
+// /work/<slug> is the short form to share; next.config.ts sends it here.
+export function syncAddress(slug: string | undefined) {
+  const url = new URL(window.location.href);
+  if ((url.searchParams.get("work") ?? undefined) === slug) return;
+  if (slug) url.searchParams.set("work", slug);
+  else url.searchParams.delete("work");
+  window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+}
+
 export default function OpenFolder({
   index,
   pose,
   closing,
   onClose,
+  startPage = 0,
+  startReading = false,
 }: {
   index: number;
   pose: Pose;
   closing: boolean;
   onClose: () => void;
+  startPage?: number; // a direct link opens the folder at this page (29 Dec)
+  startReading?: boolean; // and straight into the full-screen reading view
 }) {
   const folder = FOLDERS[index];
   const content = FOLDER_CONTENT[folder.name];
   const [state, setState] = useState<"start" | "open" | "closing">("start");
   const [fit, setFit] = useState(1);
-  const [active, setActive] = useState(0); // the chosen index item
+  const [active, setActive] = useState(startPage); // the chosen index item
   const [reading, setReading] = useState<"off" | "open" | "closing">("off");
   const book = useRef<HTMLDivElement>(null);
   const readTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -103,6 +117,21 @@ export default function OpenFolder({
   useEffect(() => {
     if (closing) setState("closing");
   }, [closing]);
+
+  // A direct link: once the folder has flown open, the page widens to full screen
+  useEffect(() => {
+    if (!startReading || state !== "open") return;
+    const t = setTimeout(() => setReading((r) => (r === "off" ? "open" : r)), 650);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
+
+  // The address follows the case study being read, so it can be copied and shared (29 Dec)
+  const readSlug = reading === "open" && content.kind === "index" ? content.pages[active]?.slug : undefined;
+  useEffect(() => {
+    syncAddress(readSlug);
+  }, [readSlug]);
+  useEffect(() => () => syncAddress(undefined), []);
 
   const items = content.kind === "index" ? content.items : [];
   const closeReading = useCallback(() => {

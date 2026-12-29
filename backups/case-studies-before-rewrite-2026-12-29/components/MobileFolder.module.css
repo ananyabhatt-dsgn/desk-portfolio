@@ -1,0 +1,341 @@
+/* A folder on the phone. Sizes are phone px (× --u, the 390 frame). Mobile type scale:
+   40 / 24 / 17 / 13. The folder grows from its place in the stack (--from) to full
+   screen in 0.48s; its contents fade in once it has grown. */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  background-color: var(--folder);
+  /* the folder's own rendered paper (3 Dec, item 7: the same material as the stack it grows
+     from; scripts/render-objects-test.py "page-folder-N"), one phone screen of it */
+  background-image: var(--page);
+  background-size: cover;
+  background-position: center top;
+  outline: none;
+  clip-path: var(--from);
+  transition: clip-path 0.48s var(--ease-read) 0.06s;
+}
+.layer[data-state="open"] .panel {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0s;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.08s linear;
+}
+.layer[data-state="open"] .inner {
+  opacity: 1;
+  transition: opacity 0.16s linear 0.34s;
+}
+
+/* Top bar: "close folder" and the folder name */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(76 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  flex: none;
+}
+.closeSpot {
+  position: relative;
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
+}
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(24 * var(--u));
+  color: var(--ink-fixed);
+}
+
+/* The index dropdown: paper, ink outline, hard shadow (a real control) */
+.picker {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  margin: 0 calc(16 * var(--u)) calc(14 * var(--u));
+}
+.pickerButton {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  min-height: 48px;
+  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  border: 1.5px solid var(--edge-ink);
+  border-radius: 2px;
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
+  color: var(--ink-fixed);
+  font-family: var(--font-body);
+  font-size: calc(17 * var(--u));
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-rest);
+}
+.pickerButton:active {
+  transform: var(--press-move);
+  box-shadow: var(--shadow-pressed);
+}
+.pickerButton:focus-visible {
+  outline: none;
+  transform: var(--lift-move);
+  box-shadow: var(--shadow-hover);
+}
+.num {
+  flex: none;
+  width: calc(26 * var(--u));
+  font-size: calc(13 * var(--u));
+}
+.current {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The highlighter stroke behind the current title (folder's colour, item 14) */
+.mark {
+  padding: 0 calc(6 * var(--u));
+  /* test 29 Nov: a marker sweep through the lower letters with slanted chisel ends */
+  background: linear-gradient(var(--hl), var(--hl)) 0 72% / 100% 62% no-repeat;
+  clip-path: polygon(calc(5 * var(--u)) 20%, 100% 18%, calc(100% - 5 * var(--u)) 100%, 0 100%);
+  mix-blend-mode: multiply;
+}
+.indexWord {
+  flex: none;
+  font-size: calc(17 * var(--u));
+}
+.chevron {
+  flex: none;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease;
+}
+.chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+/* The open list: ruled index paper, one 44px row per title */
+.list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  margin: 0;
+  padding: calc(6 * var(--u)) calc(14 * var(--u));
+  list-style: none;
+  border: 1.5px solid var(--edge-ink);
+  border-radius: 2px;
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
+  box-shadow: var(--shadow-rest); /* it holds controls: hard shadow */
+}
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-fixed) 14%, transparent);
+  background: none;
+  color: var(--ink-fixed);
+  font-family: var(--font-body);
+  font-size: calc(17 * var(--u));
+  text-align: left;
+  cursor: pointer;
+}
+/* Title, then what kind of project it is in smaller type (15 Dec) */
+.listText {
+  display: flex;
+  flex-direction: column;
+  padding: calc(6 * var(--u)) 0;
+}
+.listTag {
+  font-size: calc(13 * var(--u));
+  opacity: 0.72;
+}
+li:last-child .listItem {
+  border-bottom: 0;
+}
+.listItem:focus-visible {
+  outline: none; /* no focus rings: the highlighter shows focus */
+}
+.listItem:focus-visible .listText > span:first-child {
+  background: var(--hl);
+  mix-blend-mode: multiply;
+}
+
+/* The page: fills the width and scrolls; the scroll bar shows only while moving */
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.page {
+  min-height: 100%;
+  margin: 0 calc(10 * var(--u));
+  padding: calc(26 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u));
+  border-radius: 1px 1px 0 0;
+  background: var(--paper);
+  color: var(--ink-fixed);
+  box-shadow: var(--shadow-soft);
+}
+
+.small {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(13 * var(--u));
+  line-height: 1.4;
+}
+.title {
+  margin: calc(6 * var(--u)) 0 calc(14 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(34 * var(--u));
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.heading {
+  margin: calc(32 * var(--u)) 0 calc(10 * var(--u));
+  font-family: var(--font-serif); /* Fraunces, 8 Dec */
+  font-variation-settings: "SOFT" 50;
+  font-weight: 500;
+  font-size: calc(22 * var(--u));
+  line-height: 1.15;
+}
+.body {
+  margin: 0 0 calc(14 * var(--u));
+  font-family: var(--font-body);
+  font-size: calc(17 * var(--u));
+  line-height: 1.6;
+}
+/* Images run wider than the text, to the page's edge */
+.page {
+  --bleed: calc(10 * var(--u)); /* pictures and the turning point reach 10 past the text */
+  --mat: calc(8 * var(--u)); /* thinner picture mats on a phone */
+  --phones-pad: calc(6 * var(--u)) calc(4 * var(--u));
+}
+.figure {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  margin: calc(24 * var(--u)) calc(-10 * var(--u)) calc(4 * var(--u));
+  background: color-mix(in srgb, var(--ink-fixed) 10%, transparent);
+}
+
+.prevNext {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(36 * var(--u));
+}
+.navSpot {
+  position: relative;
+  width: max(48 * var(--u), 44px);
+  height: max(48 * var(--u), 44px);
+}
+
+.download {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(10 * var(--u));
+  margin-bottom: calc(24 * var(--u));
+}
+.plainPill {
+  display: inline-flex; /* a link to the PDF */
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  height: max(48 * var(--u), 44px);
+  padding: 0 calc(22 * var(--u));
+  border: 1.5px solid var(--edge-ink);
+  border-radius: 999px;
+  background-color: var(--paper);
+  background-image: var(--paper-face); /* grain and light, 30 Nov */
+  background-size: var(--paper-face-size);
+  color: var(--ink-fixed);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-rest);
+}
+.plainPill:active {
+  transform: var(--press-move);
+  box-shadow: var(--shadow-pressed);
+}
+.plainPill:focus-visible {
+  outline: none;
+  transform: var(--lift-move);
+  box-shadow: var(--shadow-hover);
+}
+
+
+/* Reduced motion: no growing, a 150ms fade */
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .layer[data-state="open"] .panel {
+    clip-path: none;
+    transition: none;
+  }
+  .layer {
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+  .layer[data-state="open"] {
+    opacity: 1;
+  }
+  .inner,
+  .layer[data-state] .inner {
+    opacity: 1;
+    transition: none;
+  }
+  .chevron {
+    transition: none;
+  }
+}
+
+/* Settings sit in the top bar, at its right (doubled class: wins over the views' absolute
+   top-left placement) */
+.bar .barSettings.barSettings {
+  position: static;
+  margin-left: auto;
+}
+.bar .name + .barSettings.barSettings {
+  margin-left: calc(12 * var(--u));
+}
+
+/* Explorations: the folder's one line, above the page label (9 Dec) */
+.folderNote {
+  margin: 0 0 calc(18 * var(--u));
+  padding-bottom: calc(12 * var(--u));
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-fixed) 14%, transparent);
+  font-style: italic;
+  opacity: 0.8;
+}
