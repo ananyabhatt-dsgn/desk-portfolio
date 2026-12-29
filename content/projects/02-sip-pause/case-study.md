@@ -1,7 +1,7 @@
 title: SIP pause
 tag: Helping young investors stay calm when markets fall. Tested with 6 people
 accent: #006B52
-hero: Pause before you pause
+hero: SIP pause
 lede: A small change inside Groww that helps young investors decide calmly when markets first fall.
 meta: Team of 4, 2026. I worked on the UX research that shaped what each screen shows. UI by my teammates.
 cover: cover.png
@@ -28,7 +28,7 @@ We found three places where the system breaks. We picked the first market fall, 
 
 ## On a calm day, they write a note
 
-"I am investing for my first home in 2033." The app also shows the fund's worst past fall, before they invest.
+For example: "I am investing for my first home in 2033." The app also shows the fund's worst past fall, before they invest.
 
 ![alt: Fund page, Start SIP and the dip plan](10-calm.png)
 

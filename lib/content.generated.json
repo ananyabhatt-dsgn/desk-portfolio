@@ -5,7 +5,7 @@
    "title": "ims, insurance made simple",
    "tag": "Know what your health policy covers, before you need it",
    "accent": "#1D3BC9",
-   "hero": "From fine print to the next step",
+   "hero": "ims, insurance made simple",
    "lede": "ims explains your family's health policy at the moments you can still act on it.",
    "meta": "Solo semester project, 1 week, November 2026. Research, concept and design, with AI-assisted UI.",
    "cover": [
@@ -187,7 +187,7 @@
     },
     {
      "kind": "p",
-     "text": "It sounds like a no. ims explains that it isn't a rejection, and lists what to collect before leaving the hospital."
+     "text": "ims explains what it means, and lists what to collect before leaving the hospital."
     },
     {
      "kind": "phones",
@@ -259,7 +259,7 @@
    "title": "SIP pause",
    "tag": "Helping young investors stay calm when markets fall. Tested with 6 people",
    "accent": "#006B52",
-   "hero": "Pause before you pause",
+   "hero": "SIP pause",
    "lede": "A small change inside Groww that helps young investors decide calmly when markets first fall.",
    "meta": "Team of 4, 2026. I worked on the UX research that shaped what each screen shows. UI by my teammates.",
    "cover": [
@@ -337,7 +337,7 @@
     },
     {
      "kind": "p",
-     "text": "\"I am investing for my first home in 2033.\" The app also shows the fund's worst past fall, before they invest."
+     "text": "For example: \"I am investing for my first home in 2033.\" The app also shows the fund's worst past fall, before they invest."
     },
     {
      "kind": "image",

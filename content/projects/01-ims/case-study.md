@@ -1,7 +1,7 @@
 title: ims, insurance made simple
 tag: Know what your health policy covers, before you need it
 accent: #1D3BC9
-hero: From fine print to the next step
+hero: ims, insurance made simple
 lede: ims explains your family's health policy at the moments you can still act on it.
 meta: Solo semester project, 1 week, November 2026. Research, concept and design, with AI-assisted UI.
 cover: b1-home.png c1-declared.png d2-answer.png
@@ -54,7 +54,7 @@ The colour drops away. One countdown leads: 24 hours to tell the insurer, with t
 
 ## The next morning: cashless isn't approved
 
-It sounds like a no. ims explains that it isn't a rejection, and lists what to collect before leaving the hospital.
+ims explains what it means, and lists what to collect before leaving the hospital.
 
 ![alt: The notification that cashless is not approved, and the screen that explains it](e1-notification.png e2-cashless.png)
 
