@@ -51,11 +51,11 @@
     },
     {
      "kind": "heading",
-     "text": "Thursday, 11 am: Dr Rao is 40 minutes late"
+     "text": "A doctor running late, and one person answering everyone"
     },
     {
      "kind": "p",
-     "text": "The brief gave me one receptionist, 18 patients and a doctor running late. Meera has a register and a phone, and everyone asks her how long. Meera, Dr Rao and the patients are sample people."
+     "text": "The brief: a small clinic, one receptionist, 18 patients and a doctor 40 minutes behind. Only Meera at the desk can see the queue, so everyone asks her. All names are sample people."
     },
     {
      "kind": "stats",
@@ -76,7 +76,7 @@
     },
     {
      "kind": "heading",
-     "text": "I couldn't predict the wait, so I showed the queue"
+     "text": "Predicting the wait wasn't possible, so I showed the queue"
     },
     {
      "kind": "p",
@@ -88,11 +88,36 @@
     },
     {
      "kind": "heading",
-     "text": "11:00: six people don't know yet"
+     "text": "One queue, shown in three places"
     },
     {
      "kind": "p",
-     "text": "The app notices the delay. Meera sets how late and why, and sends one message. I made it say \"at least 40 min late\", because the doctor may catch up."
+     "text": "Meera's phone, the waiting-room screen and each patient's phone show the same line. When Meera taps \"Send in\", the next token is called and every place moves up. I kept it to that one tap, because she works alone."
+    },
+    {
+     "kind": "phones",
+     "caption": "",
+     "alt": "Meera's phone with the full list, and a patient's phone with one person ahead",
+     "images": [
+      {
+       "src": "/content/projects/clinic-queue/02-meera-phone.webp",
+       "w": 948,
+       "h": 2038
+      },
+      {
+       "src": "/content/projects/clinic-queue/03-patient-phone.webp",
+       "w": 948,
+       "h": 2038
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Telling patients about a delay before they ask"
+    },
+    {
+     "kind": "p",
+     "text": "The app notices the doctor is running late. Meera sets how late and why, and sends one message. It says \"at least 40 min late\", because the doctor may catch up."
     },
     {
      "kind": "phones",
@@ -117,66 +142,16 @@
     },
     {
      "kind": "heading",
-     "text": "11:24: the waiting room sees the same queue"
+     "text": "Showing patients their place in line and a rough range"
     },
     {
      "kind": "p",
-     "text": "Before this screen, I tried the queue as a line and as rows of chairs. The line looked like a travel graphic. The chairs couldn't hold a long queue."
-    },
-    {
-     "kind": "image",
-     "caption": "",
-     "alt": "Two earlier directions: the queue as a line, and as rows of chairs",
-     "images": [
-      {
-       "src": "/content/projects/clinic-queue/10-try-line.webp",
-       "w": 966,
-       "h": 549
-      },
-      {
-       "src": "/content/projects/clinic-queue/11-try-chairs.webp",
-       "w": 966,
-       "h": 549
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "11:32: Meera taps \"Send in\""
-    },
-    {
-     "kind": "p",
-     "text": "Farah goes in, and Suresh is next. The next token is called on the screen, and everyone's place moves up on their phones. I kept it to that one tap, because Meera works alone."
+     "text": "Studies from the US and Japan found your place in line helps more than an estimated wait. So the patient's phone leads with the people ahead."
     },
     {
      "kind": "phones",
      "caption": "",
-     "alt": "Meera's phone with Farah inside and Suresh next, and Deepak's phone with one person ahead",
-     "images": [
-      {
-       "src": "/content/projects/clinic-queue/02-meera-phone.webp",
-       "w": 948,
-       "h": 2038
-      },
-      {
-       "src": "/content/projects/clinic-queue/03-patient-phone.webp",
-       "w": 948,
-       "h": 2038
-      }
-     ]
-    },
-    {
-     "kind": "heading",
-     "text": "Deepak's phone: token K4, booked for 11:00"
-    },
-    {
-     "kind": "p",
-     "text": "I show the people ahead and a rough range, never an exact time. Studies from the US and Japan found your place in line helps more than an estimated wait."
-    },
-    {
-     "kind": "phones",
-     "caption": "",
-     "alt": "Deepak's phone while waiting, when he is next, and when it is his turn",
+     "alt": "A patient's phone while waiting, when next, and when it is their turn",
      "images": [
       {
        "src": "/content/projects/clinic-queue/07-patient-waiting.webp",
@@ -197,16 +172,16 @@
     },
     {
      "kind": "heading",
-     "text": "Until 11:54: Arjun's place is kept"
+     "text": "Keeping a missed turn's place"
     },
     {
      "kind": "p",
-     "text": "Arjun missed his turn. Skipped people look like queue jumpers when they return, so I keep the place for 30 minutes. Holding it for 3 turns meant nobody could plan."
+     "text": "Skip someone, and when they come back they look like a queue jumper. So I keep their place for 30 minutes. Holding it for 3 turns meant nobody could plan."
     },
     {
      "kind": "phones",
      "caption": "",
-     "alt": "Arjun's phone after his turn passed, with the time his place is kept until",
+     "alt": "A patient's phone after a missed turn, with the time their place is kept until",
      "images": [
       {
        "src": "/content/projects/clinic-queue/06-turn-passed.webp",
@@ -217,7 +192,43 @@
     },
     {
      "kind": "heading",
-     "text": "What I would do next"
+     "text": "Finding a waiting-room screen everyone can read"
+    },
+    {
+     "kind": "p",
+     "text": "I tried the queue as a line, which looked like a travel graphic, and as rows of chairs, which couldn't hold a long queue."
+    },
+    {
+     "kind": "image",
+     "caption": "",
+     "alt": "Two earlier directions: the queue as a line, and as rows of chairs",
+     "images": [
+      {
+       "src": "/content/projects/clinic-queue/10-try-line.webp",
+       "w": 966,
+       "h": 549
+      },
+      {
+       "src": "/content/projects/clinic-queue/11-try-chairs.webp",
+       "w": 966,
+       "h": 549
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "caption": "The final screen. Everyone has a numbered place, an empty chair means still coming, and a missed turn has its own box.",
+     "images": [
+      {
+       "src": "/content/projects/clinic-queue/01-waiting-room.webp",
+       "w": 1788,
+       "h": 1010
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "What I would test next"
     },
     {
      "kind": "p",

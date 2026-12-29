@@ -17,9 +17,9 @@ outcome: One queue, shown in three places, that moves each time Meera taps "Send
 
 [[prototype]]
 
-## Thursday, 11 am: Dr Rao is 40 minutes late
+## A doctor running late, and one person answering everyone
 
-The brief gave me one receptionist, 18 patients and a doctor running late. Meera has a register and a phone, and everyone asks her how long. Meera, Dr Rao and the patients are sample people.
+The brief: a small clinic, one receptionist, 18 patients and a doctor 40 minutes behind. Only Meera at the desk can see the queue, so everyone asks her. All names are sample people.
 
 [[stats
 12 | patients booked
@@ -27,45 +27,47 @@ The brief gave me one receptionist, 18 patients and a doctor running late. Meera
 40 | minutes late
 ]]
 
-## I couldn't predict the wait, so I showed the queue
+## Predicting the wait wasn't possible, so I showed the queue
 
 In my simulations, four ways of mixing booked and walk-in patients gave the same average wait. On forums, people said a visit can take 3 minutes or 45.
 
 >> Show everyone the queue, and explain why it changes.
 
-## 11:00: six people don't know yet
+## One queue, shown in three places
 
-The app notices the delay. Meera sets how late and why, and sends one message. I made it say "at least 40 min late", because the doctor may catch up.
+Meera's phone, the waiting-room screen and each patient's phone show the same line. When Meera taps "Send in", the next token is called and every place moves up. I kept it to that one tap, because she works alone.
+
+![alt: Meera's phone with the full list, and a patient's phone with one person ahead](02-meera-phone.png 03-patient-phone.png)
+
+## Telling patients about a delay before they ask
+
+The app notices the doctor is running late. Meera sets how late and why, and sends one message. It says "at least 40 min late", because the doctor may catch up.
 
 ![alt: Meera's queue with the delay band, and the delay message ready to send](04-meera-delay.png 05-tell-people.png)
 
 I didn't let the app send it by itself. If a message is wrong, patients blame Meera.
 
-## 11:24: the waiting room sees the same queue
+## Showing patients their place in line and a rough range
 
-Before this screen, I tried the queue as a line and as rows of chairs. The line looked like a travel graphic. The chairs couldn't hold a long queue.
+Studies from the US and Japan found your place in line helps more than an estimated wait. So the patient's phone leads with the people ahead.
+
+![alt: A patient's phone while waiting, when next, and when it is their turn](07-patient-waiting.png 08-patient-next.png 09-patient-go-in.png)
+
+## Keeping a missed turn's place
+
+Skip someone, and when they come back they look like a queue jumper. So I keep their place for 30 minutes. Holding it for 3 turns meant nobody could plan.
+
+![alt: A patient's phone after a missed turn, with the time their place is kept until](06-turn-passed.png phone)
+
+## Finding a waiting-room screen everyone can read
+
+I tried the queue as a line, which looked like a travel graphic, and as rows of chairs, which couldn't hold a long queue.
 
 ![alt: Two earlier directions: the queue as a line, and as rows of chairs](10-try-line.png 11-try-chairs.png wide)
 
-## 11:32: Meera taps "Send in"
+![The final screen. Everyone has a numbered place, an empty chair means still coming, and a missed turn has its own box.](01-waiting-room.png)
 
-Farah goes in, and Suresh is next. The next token is called on the screen, and everyone's place moves up on their phones. I kept it to that one tap, because Meera works alone.
-
-![alt: Meera's phone with Farah inside and Suresh next, and Deepak's phone with one person ahead](02-meera-phone.png 03-patient-phone.png)
-
-## Deepak's phone: token K4, booked for 11:00
-
-I show the people ahead and a rough range, never an exact time. Studies from the US and Japan found your place in line helps more than an estimated wait.
-
-![alt: Deepak's phone while waiting, when he is next, and when it is his turn](07-patient-waiting.png 08-patient-next.png 09-patient-go-in.png)
-
-## Until 11:54: Arjun's place is kept
-
-Arjun missed his turn. Skipped people look like queue jumpers when they return, so I keep the place for 30 minutes. Holding it for 3 turns meant nobody could plan.
-
-![alt: Arjun's phone after his turn passed, with the time his place is kept until](06-turn-passed.png phone)
-
-## What I would do next
+## What I would test next
 
 No receptionist has used it yet, and I've only heard from patients, forums and studies. Next, I'd spend a day beside a receptionist in a busy clinic, and test it in Meera's role, with interruptions.
 
