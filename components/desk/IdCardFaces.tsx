@@ -99,15 +99,16 @@ export function IdCardBack(box: Box) {
       </text>
       <line x1={14} x2={202} y1={44} y2={44} strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ stroke: INK }} />
 
-      {/* From her resume (15 Nov); smaller handwriting on closer rules, so all eight skills fit */}
+      {/* From her resume of 29 Dec: five lines hold only some of its skills, so the core ones;
+          software is its Tools list */}
       <Ruled
         y={64}
         label="SKILLS"
-        lines={["UX Research, Wireframing,", "Data Interpretation,", "Heuristic Evaluation, UX/UI,", "Usability Testing, Game design,", "Branding & Identity"]}
+        lines={["Surveys, Interviews,", "Usability testing, Prototyping,", "Interaction design, User flows,", "Information architecture,", "Design systems, AI-assisted UI"]}
         size={12}
         gap={16}
       />
-      <Ruled y={164} label="SOFTWARE" lines={["Framer, FigJam, Figma,", "Claude Design, Unity, Canva"]} size={12} gap={16} />
+      <Ruled y={164} label="SOFTWARE" lines={["Figma, FigJam, Framer,", "Blender, Unity, Canva"]} size={12} gap={16} />
       <text x={14} y={226} fontSize={9} style={LABEL}>
         CONTACT
       </text>

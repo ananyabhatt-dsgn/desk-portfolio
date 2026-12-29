@@ -98,7 +98,7 @@ export const RESUME = {
       points: [
         "Mapped 4 moments when a family can still act on their health policy, after finding people misread their cover despite India's mandated policy summaries",
         "Designed a form check that flags an undeclared condition while it can still be fixed, and an emergency mode that leads with the 24-hour deadline to tell the insurer",
-        "Explored 12 Home screen directions with AI; in my own checks, key tasks went from 7 steps to 3",
+        "Explored 12 Home screen directions with AI; in my own checks, a coverage question took 3 taps instead of 7 steps",
       ],
     },
     {
