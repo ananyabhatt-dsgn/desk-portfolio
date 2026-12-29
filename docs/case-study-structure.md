@@ -31,8 +31,12 @@ These rules replace the 8 Dec "turning point" spine. The old pages are kept in
 
 ## Clinic queue project
 
-Kept off the site until 29 Dec 2026, when Ananya said it can be shared. It is now on her resume
-("A queue everyone can see") and in the Resume folder. No case study page on the site yet.
+Kept off the site until 29 Dec 2026, when Ananya said it can be shared. It is on her resume
+("A queue everyone can see") and in the Resume folder. Its page (content/projects/04-clinic-queue,
+/work/clinic-queue) was made on 29 Dec from the Figma deck KAGGFZe2MHwD85HMAQ5fTG: solo, 3 days,
+22 to 24 Dec 2026, assignment for Eternal. Accent #2B4C8C. Meera, Dr Rao and the patients are
+sample people; the simulations are her own and are never called tests. Three prototypes
+(Meera's phone, patient's phone, waiting room); the page links Meera's.
 
 ## Per project
 
