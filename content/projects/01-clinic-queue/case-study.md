@@ -4,7 +4,7 @@ accent: #2B4C8C
 hero: A queue everyone can see
 lede: A queue tool for a neighbourhood clinic: for the receptionist, her patients and the doctor.
 meta: Product design assignment for Eternal, solo, 3 days, December 2026. Research, strategy and design, with an AI assistant.
-cover: 02-meera-phone.png 01-waiting-room.png 03-patient-phone.png
+cover: 02-meera-phone.png 03-patient-phone.png
 prototype: https://www.figma.com/proto/U6J6GjAnJejxcuZ4f25H1t/Meera-clinic-queue?page-id=3%3A2&node-id=14-4192&starting-point-node-id=14%3A4192&scaling=scale-down
 problem: At 11 am the doctor is ==40 minutes late==, with 12 patients booked and 6 walk-ins. Only Meera at the desk can see the queue, ==so everyone asks her== how long the wait is.
 deck: deck.pdf
