@@ -52,8 +52,14 @@
   width: max(48 * var(--u), 44px);
   height: max(48 * var(--u), 44px);
 }
+/* touch screens show the whole pill at rest: keep its room, so the name stands clear of it (31 Dec) */
+@media (hover: none) {
+  .closeSpot {
+    width: calc(167 * var(--u));
+  }
+}
 .name {
-  margin: 0;
+  margin: 0 auto;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: calc(24 * var(--u));
@@ -331,7 +337,7 @@ li:last-child .listItem {
   margin-left: auto;
 }
 .bar .name + .barSettings.barSettings {
-  margin-left: calc(12 * var(--u));
+  margin-left: 0;
 }
 
 /* Explorations: the folder's one line, above the page label (9 Dec) */

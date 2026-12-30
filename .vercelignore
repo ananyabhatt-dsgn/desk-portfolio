@@ -8,3 +8,8 @@ screenshots/
 .tools/
 *.blend
 *.blend1
+# automatic tests and their output (31 Dec)
+tests/
+playwright.config.ts
+test-results/
+playwright-report/

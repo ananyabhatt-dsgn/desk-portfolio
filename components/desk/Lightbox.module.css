@@ -50,9 +50,20 @@
 }
 .phones img {
   display: block;
-  height: min(calc(100dvh - 140px), 844px);
+  flex: none;
+  /* as tall as the screen, but never wider than it: a square picture on a phone kept its height
+     and was squeezed (31 Dec) */
+  height: min(100dvh - 140px, 844px, (100vw - 48px) / var(--shape));
   width: auto;
+  max-width: none;
   border-radius: 7%/3.3%;
+}
+
+/* On a big screen the whole row fits side by side (31 Dec) */
+@media (min-width: 768px) {
+  .phones img {
+    height: min(100dvh - 140px, 844px, (100vw - 48px - var(--gaps) * 24px) / var(--row));
+  }
 }
 
 .caption {

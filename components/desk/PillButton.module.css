@@ -158,6 +158,12 @@
     opacity: 1;
     transform: translate(0, -42%);
   }
+  /* a tap leaves "hover" on: the arrow stays put (it slid half out of "next", 31 Dec) */
+  .pill[data-arrow]:hover .arrow,
+  .pill[data-arrow]:focus-visible .arrow {
+    transform: translate(0, -50%);
+    opacity: 1;
+  }
   /* A right arrow comes after its word ("next" then the arrow) */
   .pill[data-arrow="right"] .arrow {
     left: auto;
@@ -175,6 +181,8 @@
   .label {
     transition: opacity 150ms linear;
   }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
   .pill:hover .arrow,
   .pill:focus-visible .arrow,
   .pill[data-arrow]:hover .arrow,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { ContentImage } from "./folderContent";
 import { CloseButton } from "./ViewControls";
@@ -59,10 +59,13 @@ export default function Lightbox({
     >
       <div className={styles.stage} onClick={(e) => e.target === e.currentTarget && onClose()}>
         {phones ? (
-          <div className={styles.phones} onClick={(e) => e.target === e.currentTarget && onClose()}>
+          <div
+            className={styles.phones}
+            style={{ "--row": images.reduce((sum, im) => sum + im.w / im.h, 0), "--gaps": images.length - 1 } as CSSProperties}
+            onClick={(e) => e.target === e.currentTarget && onClose()}>
             {images.map((im) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={im.src} src={im.zoom ?? im.src} data-f={im.src} width={im.w} height={im.h} alt="" />
+              <img key={im.src} src={im.zoom ?? im.src} data-f={im.src} width={im.w} height={im.h} style={{ "--shape": im.w / im.h } as CSSProperties} alt="" />
             ))}
           </div>
         ) : (
