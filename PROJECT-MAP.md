@@ -3,7 +3,7 @@
 Live site: https://ananyabhatt.vercel.app (Vercel project "ananyabhatt")
 Backup: private GitHub repo ananyabhatt-dsgn/desk-portfolio
 
-## On this Mac (Documents/desk-portfolio)
+## On this Mac (projects/desk-portfolio)
 
 | Folder | What it is | GitHub branch |
 | --- | --- | --- |
