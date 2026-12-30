@@ -50,6 +50,11 @@
   stroke-linecap: round;
 }
 
+.everywhere {
+  display: flex;
+  padding: 10px 12px;
+}
+
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .note {
     display: flex;

@@ -1,10 +1,21 @@
 /* Made by scripts/optimise-images.mjs */
 :root {
-  --tex-frame-wood-h: image-set(url("/o/textures/frame-wood-h.bc34b442.1600.avif") type("image/avif"), url("/textures/frame-wood-h.webp") type("image/webp"));
-  --tex-frame-wood-v: image-set(url("/o/textures/frame-wood-v.0d917ce3.256.avif") type("image/avif"), url("/textures/frame-wood-v.webp") type("image/webp"));
-  --tex-paper-fibre: image-set(url("/o/textures/paper-fibre.01aae797.384.avif") type("image/avif"), url("/textures/paper-fibre.webp") type("image/webp"));
-  --tex-sheet-shadow: image-set(url("/o/textures/sheet-shadow.f9cd9cfb.1130.avif") type("image/avif"), url("/textures/sheet-shadow.webp") type("image/webp"));
-  --tex-wall-weave: image-set(url("/o/textures/wall-weave.8f208389.512.avif") type("image/avif"), url("/textures/wall-weave.webp") type("image/webp"));
-  --tex-wood-day: image-set(url("/o/textures/wood-day.da314786.1600.avif") type("image/avif"), url("/textures/wood-day.webp") type("image/webp"));
-  --tex-wood-night: image-set(url("/o/textures/wood-night.aa1375a7.1600.avif") type("image/avif"), url("/textures/wood-night.webp") type("image/webp"));
+  --tex-frame-wood-h: url("/textures/frame-wood-h.webp");
+  --tex-frame-wood-v: url("/textures/frame-wood-v.webp");
+  --tex-paper-fibre: url("/textures/paper-fibre.webp");
+  --tex-sheet-shadow: url("/textures/sheet-shadow.webp");
+  --tex-wall-weave: url("/textures/wall-weave.webp");
+  --tex-wood-day: url("/textures/wood-day.webp");
+  --tex-wood-night: url("/textures/wood-night.webp");
+}
+@supports (background: image-set(url("a.avif") type("image/avif"))) {
+  :root {
+    --tex-frame-wood-h: image-set(url("/o/textures/frame-wood-h.bc34b442.1600.avif") type("image/avif"), url("/textures/frame-wood-h.webp") type("image/webp"));
+    --tex-frame-wood-v: image-set(url("/o/textures/frame-wood-v.0d917ce3.256.avif") type("image/avif"), url("/textures/frame-wood-v.webp") type("image/webp"));
+    --tex-paper-fibre: image-set(url("/o/textures/paper-fibre.01aae797.384.avif") type("image/avif"), url("/textures/paper-fibre.webp") type("image/webp"));
+    --tex-sheet-shadow: image-set(url("/o/textures/sheet-shadow.f9cd9cfb.1130.avif") type("image/avif"), url("/textures/sheet-shadow.webp") type("image/webp"));
+    --tex-wall-weave: image-set(url("/o/textures/wall-weave.8f208389.512.avif") type("image/avif"), url("/textures/wall-weave.webp") type("image/webp"));
+    --tex-wood-day: image-set(url("/o/textures/wood-day.da314786.1600.avif") type("image/avif"), url("/textures/wood-day.webp") type("image/webp"));
+    --tex-wood-night: image-set(url("/o/textures/wood-night.aa1375a7.1600.avif") type("image/avif"), url("/textures/wood-night.webp") type("image/webp"));
+  }
 }

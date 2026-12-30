@@ -71,6 +71,15 @@ export default function ReadingView({
   useLayoutEffect(() => {
     if (!closing) return;
     clipToPreview();
+    // the settled sheet has no clip, and a browser cannot shrink from none: put the full-size
+    // one back first, then let it close down to the preview
+    const s = sheet.current;
+    if (s) {
+      s.style.transition = "none";
+      s.style.clipPath = "inset(0 0 0 0)";
+      void getComputedStyle(s).clipPath;
+      s.style.transition = s.style.clipPath = "";
+    }
     setState("closing");
   }, [closing]);
 
@@ -98,7 +107,7 @@ export default function ReadingView({
   };
 
   return (
-    <div className={styles.reading} data-state={state} data-settled={settled || undefined}>
+    <div className={styles.reading} data-state={state} data-settled={(settled && state === "open") || undefined}>
       <div className={styles.scrim} />
       <div
         ref={scroller}

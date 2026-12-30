@@ -1,5 +1,6 @@
 "use client";
 
+import { within } from "./onDemand";
 import { useEffect, useState } from "react";
 import { warmHref } from "./img";
 import { isPhone } from "./viewport";
@@ -58,7 +59,7 @@ export function useSettle() {
     const timers: ReturnType<typeof setTimeout>[] = [];
     const later = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
     const set = (fn: (s: State) => State) => setState(fn);
-    const fonts = document.fonts?.ready ?? Promise.resolve();
+    const fonts = within(1500, document.fonts?.ready ?? Promise.resolve()); // never held up by a font server
     // the phone has no specs, so its groups close up
     const groups = ORDER.filter((g) => !(isPhone() && g === "specs"));
     let cancelled = false;

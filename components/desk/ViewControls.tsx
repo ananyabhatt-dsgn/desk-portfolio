@@ -60,6 +60,8 @@ function BulbButton() {
       aria-label={dark ? "Light mode" : "Dark mode"}
       data-tooltip="Dark mode"
       data-tooltip-dark="Light mode"
+      onPointerEnter={() => void prepareTheme()}
+      onFocus={() => void prepareTheme()}
       onClick={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         switchTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });

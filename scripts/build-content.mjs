@@ -43,7 +43,7 @@ async function image(dir, file, pub) {
   // a tiny blurred stand-in shown until the picture arrives (30 Dec, optimisation)
   const key = `${pub.slice(1)}/${file.replace(/\.\w+$/, "")}`;
   const zoomed = meta.width > width;
-  const v = await variants(src, key, [480, 960, width, ...(zoomed ? [Math.min(meta.width, width * 2)] : [])]);
+  const v = await variants(src, key, [480, 720, 960, 1200, width, ...(zoomed ? [Math.min(meta.width, width * 2)] : [])]);
   const url = (w) => `/o/${key}.${v.hash}.${w}.avif`;
   out.set = v.sizes.filter((w) => w <= width).map((w) => `${url(w)} ${w}w`).join(", ");
   if (zoomed) out.zoom = url(v.sizes.at(-1));
@@ -211,7 +211,7 @@ if (existsSync(boardFile)) {
       else if (file) piece.photo = await boardPhoto(file);
       if (piece.photo) {
         const key = piece.photo.slice(1).replace(/\.\w+$/, "");
-        const v = await variants(`${root}public${piece.photo}`, key, [400, 900], { quality: 58 });
+        const v = await variants(`${root}public${piece.photo}`, key, [270, 480, 900], { quality: 58 });
         piece.photoSet = v.sizes.map((w) => `/o/${key}.${v.hash}.${w}.avif ${w}w`).join(", ");
       }
       piece.text = words;

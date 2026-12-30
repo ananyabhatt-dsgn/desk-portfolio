@@ -8,6 +8,7 @@
     "prebuild": "npm run content",
     "build": "next build",
     "start": "next start",
+    "test": "playwright test",
     "shots": "node scripts/screenshots.mjs",
     "bake:wood": "node scripts/bake-wood.mjs",
     "bake:paper": "node scripts/bake-paper.mjs",
@@ -25,6 +26,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.64.1",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",

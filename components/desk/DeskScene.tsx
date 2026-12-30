@@ -7,7 +7,7 @@ import REST from "@/lib/rest.json";
 import SLUGS from "@/lib/slugs.generated.json";
 import { DayNight } from "@/components/Pics";
 import { warm, warmHref, img } from "@/lib/img";
-import { busy, fetchOnce, piece, within } from "@/lib/onDemand";
+import { arrived, fetchOnce, piece, within } from "@/lib/onDemand";
 import { useSettle } from "@/lib/useSettle";
 import { isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
@@ -42,9 +42,10 @@ const EDITOR = piece(() => import("./LayoutEditor").then((m) => m.default));
 const lit = () => (document.documentElement.dataset.theme === "dark" ? "-night" : "");
 const AWAY = ["badge-strap-away", "badge-case-away", "badge-sleeve-away"];
 
-function fetchFolder(i: number) {
+function fetchFolder(i: number, phone = isPhone()) {
   const t = lit();
-  if (isPhone()) return Promise.all([MOBILE_FOLDER.load(), FOLDER_WORDS[i].load()]);
+  void document.fonts?.load(`500 20px ${getComputedStyle(document.documentElement).getPropertyValue("--font-fraunces") || "serif"}`).catch(() => {});
+  if (phone) return Promise.all([MOBILE_FOLDER.load(), FOLDER_WORDS[i].load()]);
   void warmHref(`/render/spread-light${t}.webp`);
   return Promise.all([OPEN_FOLDER.load(), FOLDER_WORDS[i].load(), within(1200, warmHref(`/render/spread-folder-${i}${t}.webp`))]);
 }
@@ -202,21 +203,6 @@ function findLinkedPage(slug: string | null) {
 }
 
 export default function DeskScene({ active, onAboutMe, onAboutIntent }: { active: boolean; onAboutMe: () => void; onAboutIntent: () => void }) {
-  // One thing opens at a time: waits for a clicked thing to arrive, and says no if another
-  // click is already waiting or the network failed (a second click tries again)
-  const waiting = useRef(false);
-  const arrived = useCallback(async (fetchIt: () => Promise<unknown>) => {
-    if (waiting.current) return false;
-    waiting.current = true;
-    try {
-      await busy(fetchIt());
-      return true;
-    } catch {
-      return false;
-    } finally {
-      waiting.current = false;
-    }
-  }, []);
   const [open, setOpen] = useState<{ i: number; pose: Pose; phone: boolean; content: FolderContent } | null>(null);
   const [closing, setClosing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -240,7 +226,8 @@ export default function DeskScene({ active, onAboutMe, onAboutIntent }: { active
   const sbClosed = useCallback(() => {
     setSb(null);
     setSbClosing(false);
-    document.querySelector<HTMLElement>('[aria-label="Sketchbook"]')?.focus({ preventScroll: true });
+    // once the desk can be reached again
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-label="Sketchbook"]')?.focus({ preventScroll: true }));
   }, []);
   const settle = useSettle();
   const cardTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -274,12 +261,14 @@ export default function DeskScene({ active, onAboutMe, onAboutIntent }: { active
   // opens that folder straight to the page once the objects have landed
   const [start, setStart] = useState<{ page: number; read: boolean } | null>(null);
   const openFolder = async (i: number, at?: { page: number; read: boolean }) => {
-    if (open || !(await arrived(() => fetchFolder(i)))) return;
+    const phone = isPhone(); // asked once: the window may turn while the folder is on its way
+    if (open || !(await arrived(() => fetchFolder(i, phone)))) return false;
     const content = FOLDER_WORDS[i].get();
-    if (!content) return;
+    if (!content) return false;
     setClosing(false);
     setStart(at ?? null);
-    setOpen({ i, pose: folderPose(i), phone: isPhone(), content });
+    setOpen({ i, pose: folderPose(i), phone, content });
+    return true;
   };
 
   const closeFolder = useCallback(() => {
@@ -347,18 +336,21 @@ export default function DeskScene({ active, onAboutMe, onAboutIntent }: { active
   useEffect(() => {
     if (new URLSearchParams(window.location.search).has("edit")) EDITOR.load().then(() => setEditing(true));
   }, []);
-  const settling = Object.values(settle.phase).some(Boolean) || settle.ipodCue || settle.peek;
-  // (on the phone the specs never arrive, so their "pending" is not waited for)
+  // The objects are still landing (on the phone the specs never arrive, so their "pending" is not
+  // waited for: before 31 Dec it was, and a phone's first visit never got the sharp resting desk)
   const landing =
     Object.entries(settle.phase).some(([g, v]) => v && !(g === "specs" && isPhone())) || settle.ipodCue || settle.peek;
   const linked = useRef<{ i: number; page: number } | null | undefined>(undefined);
   useEffect(() => {
     if (linked.current === undefined) linked.current = findLinkedPage(new URLSearchParams(window.location.search).get("work"));
-    if (!linked.current || landing || !active) return;
-    const t = setTimeout(() => {
+    if (!linked.current) return;
+    quietly(fetchFolder(linked.current.i)); // on its way while the objects land
+    if (landing || !active) return;
+    const t = setTimeout(async () => {
       if (!linked.current) return;
-      openFolder(linked.current.i, { page: linked.current.page, read: true });
+      const { i, page } = linked.current;
       linked.current = null;
+      for (let go = 0; go < 2; go++) if (await openFolder(i, { page, read: true })) break; // a dropped connection gets a second try
     }, 250);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -366,7 +358,7 @@ export default function DeskScene({ active, onAboutMe, onAboutIntent }: { active
   // The room's own picture stays on while the ID card or the sketchbook is open (only that
   // object's patch steps aside), and while the phone's folder grows; with a folder open on the big
   // screen the desk is the room's open picture (RestOpen) once everything has landed (change 34)
-  const restOff = (isOpen && !open.phone) || editing || settling;
+  const restOff = (isOpen && !open.phone) || editing || landing;
   const restHide = [
     ...(card !== "closed" ? ["idcard"] : []),
     ...(sb !== null ? ["sketchbook"] : []),

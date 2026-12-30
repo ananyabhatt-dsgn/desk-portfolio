@@ -29,6 +29,16 @@ Old visual tests live as branches only: test/direction-1-colours, test/rendered,
 - scripts/: render and image scripts
 - docs/, CLAUDE.md: decisions and instructions for Claude Code
 
+## Tests
+
+Automatic checks (tests/, 30 Dec) that open the site like a visitor and make sure nothing went missing, every step still works, and the pages stay light. Claude runs them after every change and before anything goes online.
+
+- `npm test`: builds the site, starts it on port 3100, checks it, stops it. It rebuilds the site's files, so stop any other copy running from this folder first.
+- `BASE_URL=http://localhost:3000 npm test`: checks a site that is already running.
+- After a failure, `npx playwright show-report` shows what was on screen.
+- tests/expected.ts lists by name everything that must be there. Adding something never fails a check; when Ananya takes something away on purpose, take it off that list too.
+- On a new computer, run `npx playwright install` once, for the test browsers.
+
 ## Not in GitHub
 
 - data/ (30 Dec): Blender scenes, models, source images, original photos, class files. The Blender scenes, models and source-photos were copied to Google Drive (source-files-for-drive) on 30 Dec; older versions are in the GitHub history.

@@ -36,7 +36,9 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
+    "backups",
     "node_modules",
-    "backups"
+    "playwright.config.ts",
+    "tests"
   ]
 }

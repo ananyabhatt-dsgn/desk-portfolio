@@ -37,7 +37,7 @@ export function DayNight({
     const s = img(ph, phone.px, "deskPhone");
     return (
       <picture>
-        <source media={PHONE} srcSet={s.srcSet ?? s.src} sizes={s.sizes} />
+        <source media={PHONE} srcSet={s.srcSet ?? s.src} sizes={s.sizes} data-f={ph} />
         {image}
       </picture>
     );

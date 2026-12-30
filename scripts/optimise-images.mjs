@@ -26,11 +26,13 @@ await pool(jobs, 3, async ({ dir, f, key }) => {
 const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
 writeFileSync(`${root}lib/images.generated.json`, JSON.stringify(sorted) + "\n");
 
+const plain = []; // for browsers that cannot choose between two kinds of picture
 const css = Object.entries(sorted)
   .filter(([k]) => k.startsWith("textures/"))
   .map(([k, [hash, sizes]]) => {
     const name = k.replace(/\.\w+$/, "");
-    return `  --tex-${name.slice(9)}: image-set(url("/o/${name}.${hash}.${sizes.at(-1)}.avif") type("image/avif"), url("/${k}") type("image/webp"));`;
+    plain.push(`  --tex-${name.slice(9)}: url("/${k}");`);
+    return `    --tex-${name.slice(9)}: image-set(url("/o/${name}.${hash}.${sizes.at(-1)}.avif") type("image/avif"), url("/${k}") type("image/webp"));`;
   });
-writeFileSync(`${root}app/images.generated.css`, `/* Made by scripts/optimise-images.mjs */\n:root {\n${css.join("\n")}\n}\n`);
+writeFileSync(`${root}app/images.generated.css`, `/* Made by scripts/optimise-images.mjs */\n:root {\n${plain.join("\n")}\n}\n@supports (background: image-set(url("a.avif") type("image/avif"))) {\n  :root {\n${css.join("\n")}\n  }\n}\n`);
 console.log(`pictures: ${jobs.length} desk and board pictures ready`);

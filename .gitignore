@@ -6,6 +6,8 @@ next-env.d.ts
 .DS_Store
 screenshots/
 .tools/
+test-results/
+playwright-report/
 
 references/style-references/
 

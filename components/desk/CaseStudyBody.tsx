@@ -119,7 +119,11 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudySummary; c: 
       {!blocks && (
         <div className={`${c.body} ${styles.waiting}`} role="status">
           {failed ? (
-            <button type="button" className={styles.deckPill} onClick={retry}>
+            <button type="button" className={styles.deckPill} onClick={(e) => {
+                // the button goes away, so focus stays with the page it is on
+                e.currentTarget.closest<HTMLElement>('[tabindex="-1"], [role="dialog"]')?.focus({ preventScroll: true });
+                retry();
+              }}>
               try again
             </button>
           ) : (

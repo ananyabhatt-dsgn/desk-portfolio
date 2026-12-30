@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import DeskScene from "./desk/DeskScene";
 import { isPhone, sceneOffsetX, sceneOffsetY, sceneUnit } from "@/lib/viewport";
-import { busy, piece, within } from "@/lib/onDemand";
+import { prepareTheme } from "@/lib/useTheme";
+import { arrived, piece, within } from "@/lib/onDemand";
 import styles from "./Scenes.module.css";
+import OpenNote from "./OpenNote";
 import PhoneNote from "./PhoneNote";
 
 // The two scenes, one spatial model (master doc Concept): look down at the desk, look up
@@ -109,10 +111,11 @@ export default function Scenes() {
         setBoardIn(true);
         await new Promise((r) => setTimeout(r, 50));
         const now = document.documentElement.dataset.theme === "dark" ? "night" : "day";
-        await Promise.all([...document.querySelectorAll<HTMLImageElement>(`img[data-board-light].render-${now}`)].map((i) => i.decode().catch(() => {})));
+        await within(3000, Promise.all([...document.querySelectorAll<HTMLImageElement>(`img[data-board-light].render-${now}`)].map((i) => i.decode().catch(() => {}))));
       },
-      () => {
+      (e) => {
         heading.current = undefined; // no network: the next try starts again
+        throw e;
       },
     ));
   }, [fetchFilm]);
@@ -129,16 +132,35 @@ export default function Scenes() {
     }
     setView(to);
   }, []);
-  const leaving = useRef(false);
+  // Films that took too long once are not waited for again (a phone saving power or data may
+  // never load one): the scenes turn instead, as with no film
+  const slow = useRef(new Set<string>());
   const toBoard = useCallback(async () => {
-    if (leaving.current || current.current === "board") return;
-    leaving.current = true;
+    if (current.current === "board") return;
+    const src = filmSrc("up");
     // usually here already, since the pointer got there first; never more than a short wait
-    await busy(within(4000, Promise.all([fetchBoard(), within(2500, fetchFilm("up"))])));
-    leaving.current = false;
-    if (BOARD.get()) go("board");
+    const film = slow.current.has(src) ? undefined : within(1500, fetchFilm("up"));
+    if (!(await arrived(() => Promise.all([fetchBoard(), film])))) return;
+    if (!ready.current[src]) slow.current.add(src);
+    go("board");
   }, [go, fetchBoard, fetchFilm]);
+  const boardSoon = useCallback(() => void fetchBoard().catch(() => {}), [fetchBoard]);
   const toDesk = useCallback(() => go("desk"), [go]);
+
+  // The lamp answers its first press at once: when the desk has been quiet a moment, the few
+  // pictures it shows in the other light are fetched too (not for visitors saving data)
+  useEffect(() => {
+    const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saving) return;
+    let t: ReturnType<typeof setTimeout>;
+    const soon = () => (t = setTimeout(() => void prepareTheme({ few: true }), 3000));
+    if (document.readyState === "complete") soon();
+    else window.addEventListener("load", soon, { once: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", soon);
+    };
+  }, []);
 
   // Once up at the board, fetch the way back down; and again if the lamp changes the light
   useEffect(() => {
@@ -205,26 +227,28 @@ export default function Scenes() {
   }, [film]);
 
   useEffect(() => {
-    if (shown.current === view) return;
+    // the scene reached can only take focus once the film has swapped the two
+    if (shown.current === view || (film && phase === "a")) return;
     shown.current = view;
     const target =
       view === "board"
         ? document.querySelector<HTMLElement>("[data-board-scene]")
         : document.querySelector<HTMLElement>('[aria-label="About me"]');
     target?.focus({ preventScroll: true });
-  }, [view]);
+  }, [view, film, phase]);
 
   const BoardScene = boardIn ? BOARD.get() : undefined;
   return (
     <div className={styles.world} data-view={view} data-film={film ?? undefined} data-phase={film ? phase : undefined}>
       <div className={`${styles.scene} ${styles.desk}`} inert={view !== "desk"}>
-        <DeskScene active={view === "desk"} onAboutMe={toBoard} onAboutIntent={fetchBoard} />
+        <DeskScene active={view === "desk"} onAboutMe={toBoard} onAboutIntent={boardSoon} />
       </div>
       <div className={`${styles.scene} ${styles.board}`} inert={view !== "board"}>
         {BoardScene && <BoardScene active={view === "board"} onBack={toDesk} />}
       </div>
       <div ref={holder} className={styles.filmHolder} />
       <PhoneNote />
+      <OpenNote />
     </div>
   );
 }
