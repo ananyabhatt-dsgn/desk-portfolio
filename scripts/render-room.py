@@ -15,7 +15,7 @@ film starts and ends on the stills. Far away at the start (nearly flat, like the
 straight-down render), closer in the middle (the room opens up in depth), and at the end the
 very camera the board stills are rendered with.
 
-MODE=preview  a few frames, small (FRAMES=0,8,15,22,29 PCT=40)
+MODE=preview  a few frames, small (FRAMES=0,16,30,44,58 PCT=40)
 MODE=film     every frame, full size, into out/room/<name>/0000.png ...
 MODE=board    the board view's layers (the board scene's stills), and its numbers
 NIGHT=1 the lamp on. PHONE=1 the phone's portrait version.
@@ -44,7 +44,7 @@ MODE = os.environ.get("MODE", "preview")
 TAG = ("-phone" if PHONE else "") + ("-night" if NIGHT else "")
 PK = 19.4 / 14.4  # phone px to desk px
 K = 19.4 / 13.11  # board px to desk px (the board scene is drawn at 13.11 px a cm)
-FRAMES_N = 30  # the 1s look at 30 frames a second
+FRAMES_N = 59  # the 1s look at 60 frames a second (30 Dec; 30 before, and those are every second one of these)
 WALL_Y = -283  # desk scene px: the wall, at the window's far edge, behind the lamp's foot
 
 # ---------- the two views the film joins (see Scenes / RoomFilm on the site) ----------
@@ -113,6 +113,30 @@ lamp = [o for o in desk_objs if "lamp" in o.name]
 mat = [o for o in desk_objs if o.name.startswith("Cube") or o.name.startswith("Plane")]
 things = load(ROOM / f"objects{TAG}.blend")
 board_objs = load(ROOM / "board.blend")
+
+
+def find_pictures():
+    """The scenes remember where their textures were when they were saved. The project has moved
+    since (30 Dec), which turned the wood, mat and board pink: look for each one in this project."""
+    for i in bpy.data.images:
+        if i.packed_file or not i.filepath or Path(bpy.path.abspath(i.filepath)).exists():
+            continue
+        parts = Path(i.filepath).parts
+        for top in ("public", "assets-source"):
+            if top in parts:
+                rest = Path(*parts[parts.index(top):])
+                here = ROOT / ("data" if top == "assets-source" else "") / rest
+                if here.exists():
+                    i.filepath = str(here)
+                    i.reload()
+                    break
+        else:
+            here = None
+        if not Path(i.filepath).exists():
+            sys.exit(f"missing texture: {i.filepath}")
+
+
+find_pictures()
 
 # The printed details drawn live on the site (the ID card's face, the folders' tab labels and
 # the papers peeking out, the name stamp): taken from the live desk by scripts/room-decals.mjs
@@ -332,9 +356,12 @@ desk_side = [o for o in desk_side if o not in lamp]
 
 if MODE in ("preview", "film"):
     name = "look" + TAG
-    folder = OUT / "room" / name
+    folder = OUT / "room" / (name + "-60")
     folder.mkdir(parents=True, exist_ok=True)
-    frames = [int(f) for f in os.environ.get("FRAMES", "0,8,15,22,29").split(",")] if MODE == "preview" else range(FRAMES_N)
+    frames = [int(f) for f in os.environ.get("FRAMES", "0,16,30,44,58").split(",")] if MODE == "preview" else range(FRAMES_N)
+    if os.environ.get("ONLY"):  # just some of the film's frames, e.g. ONLY=1,3,5
+        frames = [int(f) for f in os.environ["ONLY"].split(",")]
+        frames = [f for f in frames if not (folder / f"{f:04d}.png").exists()]  # picks up where it stopped
     scene.render.resolution_percentage = int(os.environ.get("PCT", "40")) if MODE == "preview" else 100
     scene.render.film_transparent = False
     for f in frames:

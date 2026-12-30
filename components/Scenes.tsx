@@ -36,7 +36,7 @@ const FADE = 0.15; // s: the film fades in over the scene it leaves, and out ove
 
 function filmSrc(dir: Dir) {
   const night = document.documentElement.dataset.theme === "dark" ? "-night" : "";
-  return `/film/look-${dir}${isPhone() ? "-phone" : ""}${night}.mp4`; // e.g. look-up-phone-night.mp4
+  return `/film/look-${dir}${isPhone() ? "-phone" : ""}${night}.mp4?v=60`; // e.g. look-up-phone-night.mp4; v: raise when the films change, so browsers fetch the new ones
 }
 
 // Where a film frame sits on screen at its desk end and its board end
@@ -175,10 +175,8 @@ export default function Scenes() {
         w: from.w + (to.w - from.w) * p,
         h: from.h + (to.h - from.h) * p,
       };
-      v.style.left = `${r.x}px`;
-      v.style.top = `${r.y}px`;
-      v.style.width = `${r.w}px`;
-      v.style.height = `${r.h}px`;
+      // moved and sized by transform, which the graphics chip does on its own (30 Dec)
+      v.style.transform = `translate(${r.x}px, ${r.y}px) scale(${r.w / from.w}, ${r.h / from.h})`;
       const left = v.duration ? v.duration - v.currentTime : 1;
       v.style.opacity = String(Math.min(1, v.currentTime / FADE, left / FADE));
       if (!swapped && v.currentTime >= FADE) {
@@ -191,6 +189,7 @@ export default function Scenes() {
       }
       raf = requestAnimationFrame(place);
     };
+    Object.assign(v.style, { left: "0", top: "0", width: `${from.w}px`, height: `${from.h}px`, transformOrigin: "0 0", willChange: "transform, opacity" });
     v.currentTime = 0;
     v.style.opacity = "0";
     place();
