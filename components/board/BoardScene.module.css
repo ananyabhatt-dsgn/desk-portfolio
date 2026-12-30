@@ -104,19 +104,15 @@
   position: absolute;
   inset: calc(-12 * var(--u)); /* runs past the edges, as it drifts with the mouse */
   background-color: var(--wall);
-  background-image: url("/textures/wall-weave.webp");
+  background-image: var(--tex-wall-weave);
   background-size: calc(256 * var(--u));
 }
 
 .wood {
   position: absolute;
   inset: 0;
-  background-image: url("/textures/wood-day.webp");
+  background-image: var(--wood-tex);
   background-size: calc(1280 * var(--u)) calc(1024 * var(--u));
-}
-.woodNight {
-  background-image: url("/textures/wood-night.webp");
-  opacity: var(--wood-night-opacity);
 }
 
 .deskStrip {
@@ -368,7 +364,7 @@
 .scene[data-warm] .deskStrip,
 .scene[data-warm] .frame,
 .scene[data-warm] .pool {
-  opacity: 0;
+  display: none; /* not just see-through: then their photo textures are never fetched (30 Dec) */
 }
 /* the pins' shadows are in the render */
 .scene[data-warm] .pinShadow {

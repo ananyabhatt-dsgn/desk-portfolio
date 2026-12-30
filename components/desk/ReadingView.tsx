@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { CaseStudy } from "./folderContent";
+import type { CaseStudySummary } from "./folderContent";
 import CaseStudyBody, { accentVars } from "./CaseStudyBody";
 import cs from "./CaseStudyBody.module.css";
 import PillButton from "./PillButton";
@@ -28,7 +28,7 @@ export default function ReadingView({
 }: {
   label: string;
   title: string;
-  page: CaseStudy;
+  page: CaseStudySummary;
   closing: boolean;
   previewRect: () => DOMRect | null; // where the preview page sits, to grow from and shrink back to
   onClose: () => void;
@@ -81,6 +81,15 @@ export default function ReadingView({
     scroller.current?.scrollTo({ top: 0 });
   }, [title, swapped]);
 
+  // Once the sheet has grown it no longer needs its clip: a clip on a sheet this tall asks for
+  // more picture memory than some browsers give, and parts of the page went missing (30 Dec)
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (state !== "open") return setSettled(false);
+    const t = setTimeout(() => setSettled(true), 700);
+    return () => clearTimeout(t);
+  }, [state]);
+
   // The scroll bar shows only while the page is moving
   const onScroll = () => {
     setScrolling(true);
@@ -89,7 +98,7 @@ export default function ReadingView({
   };
 
   return (
-    <div className={styles.reading} data-state={state}>
+    <div className={styles.reading} data-state={state} data-settled={settled || undefined}>
       <div className={styles.scrim} />
       <div
         ref={scroller}

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DESK } from "@/lib/desk-layout";
+import { DayNightSvg } from "@/components/Pics";
+import { href } from "@/lib/img";
 import { usePhone } from "@/lib/viewport";
 import deskStyles from "./DeskScene.module.css";
 import FolderStamp from "./FolderStamp";
@@ -198,12 +200,12 @@ export default function FolderStack({
   openIndex,
   onOpen,
   cuePeek = false,
-  night = false,
+  onIntent,
 }: {
   openIndex: number | null;
   onOpen: (i: number) => void;
   cuePeek?: boolean;
-  night?: boolean; // load the lamp-lit renders (lib/useNightRenders)
+  onIntent?: (i: number) => void; // the pointer or a finger is on a folder: fetch what it holds
 }) {
   // cue: the first-visit cue, which only tilts the cover (no rise)
   const [peek, setPeek] = useState<{ i: number; cue?: boolean } | null>(null);
@@ -241,7 +243,7 @@ export default function FolderStack({
       <svg width="0" height="0" className={styles.defs} aria-hidden="true">
         <defs>
           <pattern id="folder-paper" patternUnits="userSpaceOnUse" width={256} height={256}>
-            <image href="/textures/paper-fibre.webp" width={256} height={256} />
+            <image href={href("/textures/paper-fibre.webp")} data-f="/textures/paper-fibre.webp" width={256} height={256} />
           </pattern>
         </defs>
       </svg>
@@ -265,8 +267,7 @@ export default function FolderStack({
             <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
               <g transform={`translate(${dx} 0) rotate(${rot} ${W / 2} ${cy})`}>
                 <g className={styles.back}>
-                  <image className="render-day" href={`/render/folder-${i}-back${ph}.webp`} {...RENDER_BOX} />
-                  {night && <image className="render-night" href={`/render/folder-${i}-back${ph}-night.webp`} {...RENDER_BOX} />}
+                  <DayNightSvg path={`/render/folder-${i}-back${ph}.webp`} {...RENDER_BOX} />
                   <Panel d={backPath(i, backTop(i, step), bottom(i, step), phone)} colour={colour} className="drawn-day" />
                 </g>
                 {layout.map((s) => (
@@ -292,8 +293,7 @@ export default function FolderStack({
                   <clipPath id={`tab-clip-${i}`}>
                     <path d={tabPath(i, true, step)} />
                   </clipPath>
-                  <image className="render-day" href={`/render/folder-${i}-back${ph}.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />
-                  {night && <image className="render-night" href={`/render/folder-${i}-back${ph}-night.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />}
+                  <DayNightSvg path={`/render/folder-${i}-back${ph}.webp`} {...RENDER_BOX} clipPath={`url(#tab-clip-${i})`} />
                   <g className="drawn-day">
                     <path d={tabPath(i, true, step)} style={{ fill: colour }} />
                     <path d={tabPath(i, true, step)} fill="url(#folder-paper)" />
@@ -316,8 +316,7 @@ export default function FolderStack({
             <div className={styles.nudge} style={{ translate: `calc(${dx} * var(--u)) 0`, rotate: `${rot}deg`, transformOrigin: `50% ${pct(cy)}` }}>
               <div className={styles.cover} style={{ transformOrigin: `50% ${pct(bottom(i, step))}` }}>
                 <svg viewBox={`0 ${TOP} ${W} ${H - TOP}`} className={styles.drawing}>
-                  <image className="render-day" href={`/render/folder-${i}-cover${ph}.webp`} {...RENDER_BOX} />
-                  {night && <image className="render-night" href={`/render/folder-${i}-cover${ph}-night.webp`} {...RENDER_BOX} />}
+                  <DayNightSvg path={`/render/folder-${i}-cover${ph}.webp`} {...RENDER_BOX} />
                   <Panel d={`M0 ${-i * step}H${W}V${bottom(i, step)}H0Z`} colour={colour} className="drawn-day" />
                   {i === 0 && <FolderStamp upright={phone} />}
                 </svg>
@@ -352,9 +351,16 @@ export default function FolderStack({
               transformOrigin: `50% calc(${(backTop(i, step) + bottom(i, step)) / 2 - (backTop(i, step) - TAB_H - pad)} * var(--u))`,
             } as CSSProperties
           }
-          onPointerEnter={(e) => e.pointerType !== "touch" && start(i, INTENT_DELAY)}
+          onPointerEnter={(e) => {
+            onIntent?.(i);
+            if (e.pointerType !== "touch") start(i, INTENT_DELAY);
+          }}
           onPointerLeave={() => stop(i)}
-          onFocus={(e) => e.currentTarget.matches(":focus-visible") && start(i, 0)}
+          onFocus={(e) => {
+            if (!e.currentTarget.matches(":focus-visible")) return;
+            onIntent?.(i);
+            start(i, 0);
+          }}
           onBlur={() => stop(i)}
           onClick={() => {
             onOpen(i);

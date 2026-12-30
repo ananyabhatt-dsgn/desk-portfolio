@@ -2,6 +2,7 @@
 
 import type { SVGProps } from "react";
 import { ContactRows, IdCardBack, IdCardFront } from "./IdCardFaces";
+import { DayNight } from "@/components/Pics";
 import styles from "./IdBadge.module.css";
 
 // The ID card hanging on its lanyard (the big view, IdCardSpread): a woven strap from the
@@ -17,8 +18,7 @@ export default function IdBadge({ flipped, kick, onFlip: flip }: { flipped: bool
         <div className={styles.strap} aria-hidden="true" />
         {/* Rendered in Blender (3 Dec, scripts/render-badge-hang.py), by day and at night */}
         <span className={styles.clip} aria-hidden="true">
-          <img className="render-day" src="/render/badge-hang-clip.webp" alt="" />
-          <img className="render-night" src="/render/badge-hang-clip-night.webp" alt="" />
+          <DayNight path="/render/badge-hang-clip.webp" px={160} view="open" />
         </span>
         <div
           className={styles.flipper}
@@ -59,8 +59,7 @@ export default function IdBadge({ flipped, kick, onFlip: flip }: { flipped: bool
 function CaseRender() {
   return (
     <span className={styles.caseRender} aria-hidden="true">
-      <img className="render-day" src="/render/badge-hang-case.webp" alt="" />
-      <img className="render-night" src="/render/badge-hang-case-night.webp" alt="" />
+      <DayNight path="/render/badge-hang-case.webp" px={400} view="open" />
     </span>
   );
 }

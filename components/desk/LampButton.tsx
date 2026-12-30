@@ -2,7 +2,7 @@
 
 import { LAMP_HIT, LAMP_HIT_MOBILE, LAMP_SHADE, LAMP_SHADE_MOBILE } from "@/lib/desk-layout";
 import { isPhone, sceneOffsetX, sceneOffsetY, sceneUnit } from "@/lib/viewport";
-import { switchTheme, useTheme } from "@/lib/useTheme";
+import { prepareTheme, switchTheme, useTheme } from "@/lib/useTheme";
 import styles from "./DeskScene.module.css";
 
 // The desk lamp as the theme switch (master doc §5 and §7). Lamp off = light theme,
@@ -20,6 +20,8 @@ export default function LampButton() {
       data-hit
       data-tooltip="Turn lamp on"
       data-tooltip-dark="Turn lamp off"
+      onPointerEnter={() => void prepareTheme()}
+      onFocus={() => void prepareTheme()}
       onClick={() => {
         const u = sceneUnit();
         const shade = isPhone() ? LAMP_SHADE_MOBILE : LAMP_SHADE;

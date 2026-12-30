@@ -12,12 +12,16 @@
     {
      "src": "/content/projects/clinic-queue/02-meera-phone.webp",
      "w": 948,
-     "h": 2038
+     "h": 2038,
+     "set": "/o/content/projects/clinic-queue/02-meera-phone.c8344bd6.480.avif 480w, /o/content/projects/clinic-queue/02-meera-phone.c8344bd6.948.avif 948w",
+     "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBQCdASoUACsAPwFyrVGrJqQiqrgMAWAgCWcAy6QKGmkMYdFx58si/UIM5Vdgzfs1Rl+6AAD+3x1DSTauNXM2PxmHZxYcK5aTGbOTPao16ZAQb7w0TbHrEER0UV7fn2sDII58EWQRx4Ot64v1r6n22EbW0/GZNUoCza08CrhD4THnmyLGrQfsoOO7BAZn9xLsiLJKldP1cFWFuup4mU7RENhz5eckLlKmha2v3c97aFLvyeXX80063sxgAAAA"
     },
     {
      "src": "/content/projects/clinic-queue/03-patient-phone.webp",
      "w": 948,
-     "h": 2038
+     "h": 2038,
+     "set": "/o/content/projects/clinic-queue/03-patient-phone.653f3071.480.avif 480w, /o/content/projects/clinic-queue/03-patient-phone.653f3071.948.avif 948w",
+     "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASoUACsAPvFoo06ppiMiNVgMATAeCWMAy+BBOh1upal0K+U8JdnYwkf/YJvYKMAAAP7v4u+yop+Wbowc0jIuv0ovc51wMjXux5Sk4Dq9EnuCjgj0nBd6f+nMYmhCwDdwBGq0HvG6qxXgc+QAR0oQkd2yZCAmaiw9tXPsj74A/4+4tT9RQz0LlwlLlUtvHHSNqmTz4q2SskR8B9nGPL8AAA=="
     }
    ],
    "prototype": "https://www.figma.com/proto/U6J6GjAnJejxcuZ4f25H1t/Meera-clinic-queue?page-id=3%3A2&node-id=14-4192&starting-point-node-id=14%3A4192&scaling=scale-down",
@@ -37,7 +41,9 @@
       {
        "src": "/content/projects/clinic-queue/01-waiting-room.webp",
        "w": 1788,
-       "h": 1010
+       "h": 1010,
+       "set": "/o/content/projects/clinic-queue/01-waiting-room.84d9804e.480.avif 480w, /o/content/projects/clinic-queue/01-waiting-room.84d9804e.960.avif 960w, /o/content/projects/clinic-queue/01-waiting-room.84d9804e.1788.avif 1788w",
+       "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwAwCdASoUAAsAPwForE6rJaQiMAgBYCAJYwAASg1Go0taIAAA/gEz3f1i6oFLa7Ywu4w2zPUjnIfg6Jrni/UuTZUbtH5R0PmHubt58FYtqeR2EMBcy7LRyE4UgAAA"
       }
      ]
     },
@@ -97,12 +103,16 @@
       {
        "src": "/content/projects/clinic-queue/02-meera-phone.webp",
        "w": 948,
-       "h": 2038
+       "h": 2038,
+       "set": "/o/content/projects/clinic-queue/02-meera-phone.c8344bd6.480.avif 480w, /o/content/projects/clinic-queue/02-meera-phone.c8344bd6.948.avif 948w",
+       "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBQCdASoUACsAPwFyrVGrJqQiqrgMAWAgCWcAy6QKGmkMYdFx58si/UIM5Vdgzfs1Rl+6AAD+3x1DSTauNXM2PxmHZxYcK5aTGbOTPao16ZAQb7w0TbHrEER0UV7fn2sDII58EWQRx4Ot64v1r6n22EbW0/GZNUoCza08CrhD4THnmyLGrQfsoOO7BAZn9xLsiLJKldP1cFWFuup4mU7RENhz5eckLlKmha2v3c97aFLvyeXX80063sxgAAAA"
       },
       {
        "src": "/content/projects/clinic-queue/03-patient-phone.webp",
        "w": 948,
-       "h": 2038
+       "h": 2038,
+       "set": "/o/content/projects/clinic-queue/03-patient-phone.653f3071.480.avif 480w, /o/content/projects/clinic-queue/03-patient-phone.653f3071.948.avif 948w",
+       "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASoUACsAPvFoo06ppiMiNVgMATAeCWMAy+BBOh1upal0K+U8JdnYwkf/YJvYKMAAAP7v4u+yop+Wbowc0jIuv0ovc51wMjXux5Sk4Dq9EnuCjgj0nBd6f+nMYmhCwDdwBGq0HvG6qxXgc+QAR0oQkd2yZCAmaiw9tXPsj74A/4+4tT9RQz0LlwlLlUtvHHSNqmTz4q2SskR8B9nGPL8AAA=="
       }
      ]
     },
@@ -122,12 +132,16 @@
       {
        "src": "/content/projects/clinic-queue/04-meera-delay.webp",
        "w": 1182,
-       "h": 2544
+       "h": 2544,
+       "set": "/o/content/projects/clinic-queue/04-meera-delay.05fd7c22.480.avif 480w, /o/content/projects/clinic-queue/04-meera-delay.05fd7c22.960.avif 960w, /o/content/projects/clinic-queue/04-meera-delay.05fd7c22.1182.avif 1182w",
+       "blur": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABwBQCdASoUACsAPv1qq06rJiOiKq35YB+JYwDGuBQ08+1irGro1w7Ybs0UJfF6JaLMg0aAAP7nU40VlFNtzSA5qSvnhubw9gWC97E2/xechDb8eVRExXyXnpHV8O8DBeSYwhD6j0/Djo0ZV6m8aszZWaiX/wtNkR2Tgc8DWsTuuBGKT7BjtUo4891Ep7Ff+WKAFvxCvT3UTQz0rbzeKJ8dxwiUE4WV+5MloEC2PjOy2wJj4YdUACz6S882wby8FXjtVTAA"
       },
       {
        "src": "/content/projects/clinic-queue/05-tell-people.webp",
        "w": 1182,
-       "h": 2544
+       "h": 2544,
+       "set": "/o/content/projects/clinic-queue/05-tell-people.8cf9c94b.480.avif 480w, /o/content/projects/clinic-queue/05-tell-people.8cf9c94b.960.avif 960w, /o/content/projects/clinic-queue/05-tell-people.8cf9c94b.1182.avif 1182w",
+       "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBQCdASoUACsAPwFmrU8rJSQiMBVdUWAgCWUAyFwLNryKV6WbAbID8cW60ao/w8A9hsoAAP7qjiToGVjvCsdM6FFaxqHaiIR15UJe46EAcb1MH2w2e3IyeEq4vU9ttOkFAYYtrjCVpUi0k02ASqX3DPVhGWFIeRsGjIPLSCasH6fspWph92pAXdj7j/0OrSheCiUYDlkrCP7aUI0usO4r9YdxUBdIOk/0EnMQog7qYpRq1jdXgAAA"
       }
      ]
     },
@@ -151,17 +165,23 @@
       {
        "src": "/content/projects/clinic-queue/07-patient-waiting.webp",
        "w": 878,
-       "h": 1886
+       "h": 1886,
+       "set": "/o/content/projects/clinic-queue/07-patient-waiting.e38e2456.480.avif 480w, /o/content/projects/clinic-queue/07-patient-waiting.e38e2456.878.avif 878w",
+       "blur": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAAAwBgCdASoUACsAPwFqr1CrJaQisBVaqWAgCWMAxNncAS/6Bef5gaKUplQEwQQINWESou2nHWxbSBAAAP7tbzgmYiuqrRTWEhOuz7QqhiCG0lBcHQAO4AANWWlWtrOjo0vkpSZFWzTnXOa4uVVe3WN1eqDN4r7sQZ1l9Z6CUH4XOqJVXXV9jVCR2iuvEpMH1YaicUh1g2nd2CMwCAcKlB+mI3CKycQ+5muM0I6ug+qlsQhX5yM4oZ8tSDb430SbIAAAAA=="
       },
       {
        "src": "/content/projects/clinic-queue/08-patient-next.webp",
        "w": 878,
-       "h": 1886
+       "h": 1886,
+       "set": "/o/content/projects/clinic-queue/08-patient-next.6203b12a.480.avif 480w, /o/content/projects/clinic-queue/08-patient-next.6203b12a.878.avif 878w",
+       "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBQCdASoUACsAPwFwsFErJiSiqrgMAWAgCWcAynggnQwUyOnZqgwhuXLk+7sUYR4QMgHgaRsgAP7tbzgl+/iCjqa7qNqsqCGQ5sOeoBGrvLxRQLfDGoJ+Jsx6PWnyRrss9i/aVUWzUSPiC1fg+kBCu+dEyIH2OBKzOOz3A0FGwkicvOQdGIftIuSo+tWp2zxLbAAAAAA="
       },
       {
        "src": "/content/projects/clinic-queue/09-patient-go-in.webp",
        "w": 878,
-       "h": 1886
+       "h": 1886,
+       "set": "/o/content/projects/clinic-queue/09-patient-go-in.a5aba946.480.avif 480w, /o/content/projects/clinic-queue/09-patient-go-in.a5aba946.878.avif 878w",
+       "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBQCdASoUACsAPu1gp06ppaOiNVv8ATAdiUAWnQPYkyOwt7c4wGfEPXOJUVt+cgDOeZInwAD+MSLd5zP+6iu62zPGBE51V/kdhDdhy3uWikPpY1ytDqCsgVmazKpAFq9FbX2rSzq/RJV8wFHWvzFMP5vPLIZDXUictUaUMXeXHVn2sehFfZuuW7YQlBwiNxz5WtH9CYqQoSjRkj5xVa3lkjGirhxRp8die8Xw3V4cAAAA"
       }
      ]
     },
@@ -181,7 +201,9 @@
       {
        "src": "/content/projects/clinic-queue/06-turn-passed.webp",
        "w": 878,
-       "h": 1886
+       "h": 1886,
+       "set": "/o/content/projects/clinic-queue/06-turn-passed.0cb7be69.480.avif 480w, /o/content/projects/clinic-queue/06-turn-passed.0cb7be69.878.avif 878w",
+       "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBQCdASoUACsAPwFqr1CrJaQisBVaqWAgCWcAyvAqGfcUOD4S+Uw4d5fSQ4a1+psAAP7tbzgmYivzOW9yBiQhYDS9JHji5hI1sqBAyFNYDXGfimmdmY6Spfi2naxjUk0fNVXpwZi/GD6n3dXGPtN57JKVv8k1fPoFrJvAZ9wDgWf8AAA="
       }
      ]
     },
@@ -201,12 +223,16 @@
       {
        "src": "/content/projects/clinic-queue/10-try-line.webp",
        "w": 966,
-       "h": 549
+       "h": 549,
+       "set": "/o/content/projects/clinic-queue/10-try-line.1e0f0a40.480.avif 480w, /o/content/projects/clinic-queue/10-try-line.1e0f0a40.960.avif 960w, /o/content/projects/clinic-queue/10-try-line.1e0f0a40.966.avif 966w",
+       "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoUAAsAPwFqrE8rJaQiMAgBYCAJQBfnBC18220D0xYAAP4BaciH+AeiaVeo20FCNw3+aS69hxhlAR37kngD4Ev4d8bYepR9U9Aln+os1a3AAAAA"
       },
       {
        "src": "/content/projects/clinic-queue/11-try-chairs.webp",
        "w": 966,
-       "h": 549
+       "h": 549,
+       "set": "/o/content/projects/clinic-queue/11-try-chairs.b8aa89e7.480.avif 480w, /o/content/projects/clinic-queue/11-try-chairs.b8aa89e7.960.avif 960w, /o/content/projects/clinic-queue/11-try-chairs.b8aa89e7.966.avif 966w",
+       "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoUAAsAPwFqrE8rJaQiMAgBYCAJQBOgA9XiERbaMuw9uYAA/gEnhJPRDVUexGZlyQdigVDGYgVeC15+U7VRHC7TehMsZjmGPaugeOnq69eS84KNWmHGYci7y6oAAA=="
       }
      ]
     },
@@ -217,7 +243,9 @@
       {
        "src": "/content/projects/clinic-queue/01-waiting-room.webp",
        "w": 1788,
-       "h": 1010
+       "h": 1010,
+       "set": "/o/content/projects/clinic-queue/01-waiting-room.84d9804e.480.avif 480w, /o/content/projects/clinic-queue/01-waiting-room.84d9804e.960.avif 960w, /o/content/projects/clinic-queue/01-waiting-room.84d9804e.1788.avif 1788w",
+       "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwAwCdASoUAAsAPwForE6rJaQiMAgBYCAJYwAASg1Go0taIAAA/gEz3f1i6oFLa7Ywu4w2zPUjnIfg6Jrni/UuTZUbtH5R0PmHubt58FYtqeR2EMBcy7LRyE4UgAAA"
       }
      ]
     },
@@ -250,17 +278,23 @@
     {
      "src": "/content/projects/ims/b1-home.webp",
      "w": 1170,
-     "h": 2532
+     "h": 2532,
+     "set": "/o/content/projects/ims/b1-home.2e1e6d9d.480.avif 480w, /o/content/projects/ims/b1-home.2e1e6d9d.960.avif 960w, /o/content/projects/ims/b1-home.2e1e6d9d.1170.avif 1170w",
+     "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoUACsAPwFwrVArJqQiqqwBYCAJZWfBXMYNIoj+SShEsQuNMAAA/u6f2tjpcVaBSW3OPg0upmdPu8jc4KCmVARbYh1XXrLj75936t7zBnyBew908HgjFP8TMn/gx4+FWVqn8l/37UfnlCuMCsVWxBm3B9/szEkeTvKnmW026eap0tQAAAA="
     },
     {
      "src": "/content/projects/ims/c1-declared.webp",
      "w": 1170,
-     "h": 2532
+     "h": 2532,
+     "set": "/o/content/projects/ims/c1-declared.ccffd154.480.avif 480w, /o/content/projects/ims/c1-declared.ccffd154.960.avif 960w, /o/content/projects/ims/c1-declared.ccffd154.1170.avif 1170w",
+     "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAQBgCdASoUACsAPulapU6pJSOiOrmYASAdCWYAvln/4DyQ6QKCb/j2UP63OhfvMbEQCP6+PapzKgAA/uB2184I1CWtWbI02AeUBdLohWUDXr0HVWw+foDSIV9j8frPj5pkOlvJeKLfvzJiA8Xt+Z7Cqsxnyd4Yda275H63vOypZrTpXozw0vtNH4UFQQhxT33MeU3TqVjxIdUnb3MEyzQ5LtI/RIN3cxMjhkcna9x2wAFplTUUKVHGaOOJOq0AAAA="
     },
     {
      "src": "/content/projects/ims/d2-answer.webp",
      "w": 1170,
-     "h": 2532
+     "h": 2532,
+     "set": "/o/content/projects/ims/d2-answer.0779013d.480.avif 480w, /o/content/projects/ims/d2-answer.0779013d.960.avif 960w, /o/content/projects/ims/d2-answer.0779013d.1170.avif 1170w",
+     "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASoUACsAPwF2tVQrJyUjJWmZYCAJZwAAIT+Eh7/mfHz0GXp5TyBFA+Yua3dNYIyAAP7FjDTRyFInTXxEmhqQZH7u+jI8uNEvzf7xWJI5elE6wBfEQNCzFXc41ZQVdzINEIjLcLvlcSj6TeSTgOEvz3OgNghyZWNLUnlRFYGjc1MuOOAAAAA="
     }
    ],
    "prototype": "https://www.figma.com/proto/psjeBQRvDmW804X8fQW1Zd/ims?page-id=35%3A1460&node-id=36-2535&starting-point-node-id=36%3A2535&scaling=scale-down",
@@ -280,17 +314,23 @@
       {
        "src": "/content/projects/ims/b1-home.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/b1-home.2e1e6d9d.480.avif 480w, /o/content/projects/ims/b1-home.2e1e6d9d.960.avif 960w, /o/content/projects/ims/b1-home.2e1e6d9d.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoUACsAPwFwrVArJqQiqqwBYCAJZWfBXMYNIoj+SShEsQuNMAAA/u6f2tjpcVaBSW3OPg0upmdPu8jc4KCmVARbYh1XXrLj75936t7zBnyBew908HgjFP8TMn/gx4+FWVqn8l/37UfnlCuMCsVWxBm3B9/szEkeTvKnmW026eap0tQAAAA="
       },
       {
        "src": "/content/projects/ims/d2-answer.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/d2-answer.0779013d.480.avif 480w, /o/content/projects/ims/d2-answer.0779013d.960.avif 960w, /o/content/projects/ims/d2-answer.0779013d.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASoUACsAPwF2tVQrJyUjJWmZYCAJZwAAIT+Eh7/mfHz0GXp5TyBFA+Yua3dNYIyAAP7FjDTRyFInTXxEmhqQZH7u+jI8uNEvzf7xWJI5elE6wBfEQNCzFXc41ZQVdzINEIjLcLvlcSj6TeSTgOEvz3OgNghyZWNLUnlRFYGjc1MuOOAAAAA="
       },
       {
        "src": "/content/projects/ims/g3-emergency.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/g3-emergency.34e1458c.480.avif 480w, /o/content/projects/ims/g3-emergency.34e1458c.960.avif 960w, /o/content/projects/ims/g3-emergency.34e1458c.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoUACsAPvVkpU6qpaMiNVgMAVAeiWMAzNAUO8pb0UcB2WLHusK92mG/o7AzQAD+7dDcy72t8EkIrGTtPZup7IHfeE55/++R2/1xG8dIcg4eTnkzcMv6ZkbywEf8rDK39Jkk6vLXAFCdY9qayl0iyo9bGKnPnimZ0CNpGfHbYaOWSYnm1zVHSe7a9lX/BPk87QYPeTYh1Xc9Z3zHWkEmLKfjS9r3ssR1kPh+p7e1JAA="
       }
      ]
     },
@@ -312,7 +352,9 @@
       {
        "src": "/content/projects/ims/c1-asthma-row.webp",
        "w": 1090,
-       "h": 660
+       "h": 660,
+       "set": "/o/content/projects/ims/c1-asthma-row.c0b69109.480.avif 480w, /o/content/projects/ims/c1-asthma-row.c0b69109.960.avif 960w, /o/content/projects/ims/c1-asthma-row.c0b69109.1090.avif 1090w",
+       "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAwCdASoUAAwAPwFqrE6rJiQiMAgBYCAJaQAAesFhYDAA/vAWDAW4VOhYcURG5dRjkTgW9aSQvYbdfgaW3TcqDObyJBQA"
       }
      ]
     },
@@ -365,12 +407,16 @@
       {
        "src": "/content/projects/ims/c1-declared.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/c1-declared.ccffd154.480.avif 480w, /o/content/projects/ims/c1-declared.ccffd154.960.avif 960w, /o/content/projects/ims/c1-declared.ccffd154.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAQBgCdASoUACsAPulapU6pJSOiOrmYASAdCWYAvln/4DyQ6QKCb/j2UP63OhfvMbEQCP6+PapzKgAA/uB2184I1CWtWbI02AeUBdLohWUDXr0HVWw+foDSIV9j8frPj5pkOlvJeKLfvzJiA8Xt+Z7Cqsxnyd4Yda275H63vOypZrTpXozw0vtNH4UFQQhxT33MeU3TqVjxIdUnb3MEyzQ5LtI/RIN3cxMjhkcna9x2wAFplTUUKVHGaOOJOq0AAAA="
       },
       {
        "src": "/content/projects/ims/c2-correction.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/c2-correction.728fbecc.480.avif 480w, /o/content/projects/ims/c2-correction.728fbecc.960.avif 960w, /o/content/projects/ims/c2-correction.728fbecc.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBgCdASoUACsAPuliqE6pJiQiNVv8ASAdCWYAyPULif4DaPTqO9jPujCpgFAiqT9fFd1hMXdxT3EAAP7gdlx4LTtSgDbEw4u83RHPQuATE3P4lU86UNIZj+h1nbe8+5OY1/OUs26kzLuxNMAHfH8gUZRH/HVZKArhle+dAOYFfkkNMrQXOUOG4sxHi3Yf670wosxcih9EjYa3asp4TF7CTpMpgVJ/HfWqUwT4+327Fr0A+GpcCtc5ttDrhGwA"
       }
      ]
     },
@@ -390,12 +436,16 @@
       {
        "src": "/content/projects/ims/d2-answer.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/d2-answer.0779013d.480.avif 480w, /o/content/projects/ims/d2-answer.0779013d.960.avif 960w, /o/content/projects/ims/d2-answer.0779013d.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASoUACsAPwF2tVQrJyUjJWmZYCAJZwAAIT+Eh7/mfHz0GXp5TyBFA+Yua3dNYIyAAP7FjDTRyFInTXxEmhqQZH7u+jI8uNEvzf7xWJI5elE6wBfEQNCzFXc41ZQVdzINEIjLcLvlcSj6TeSTgOEvz3OgNghyZWNLUnlRFYGjc1MuOOAAAAA="
       },
       {
        "src": "/content/projects/ims/d3-clause.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/d3-clause.0510f9c3.480.avif 480w, /o/content/projects/ims/d3-clause.0510f9c3.960.avif 960w, /o/content/projects/ims/d3-clause.0510f9c3.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwBACdASoUACsAPvloqU6qpiOiNVQMAVAfCWUAASyJm1gjPD3SJ234w+hzRLcAAP7jaVfKOWRUeNbPncevSz6zvOX/qUv8wYnaX8N/DQ+kJm432L9zdHGwtWM4pkHWSjC3CTjOX4/xTZVOaSQocNcs7i5EqjxLm+5zx3MtosNsAvt1LyG0sNAA"
       }
      ]
     },
@@ -415,7 +465,9 @@
       {
        "src": "/content/projects/ims/g3-emergency.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/g3-emergency.34e1458c.480.avif 480w, /o/content/projects/ims/g3-emergency.34e1458c.960.avif 960w, /o/content/projects/ims/g3-emergency.34e1458c.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoUACsAPvVkpU6qpaMiNVgMAVAeiWMAzNAUO8pb0UcB2WLHusK92mG/o7AzQAD+7dDcy72t8EkIrGTtPZup7IHfeE55/++R2/1xG8dIcg4eTnkzcMv6ZkbywEf8rDK39Jkk6vLXAFCdY9qayl0iyo9bGKnPnimZ0CNpGfHbYaOWSYnm1zVHSe7a9lX/BPk87QYPeTYh1Xc9Z3zHWkEmLKfjS9r3ssR1kPh+p7e1JAA="
       }
      ]
     },
@@ -435,12 +487,16 @@
       {
        "src": "/content/projects/ims/e1-notification.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/e1-notification.29d11a90.480.avif 480w, /o/content/projects/ims/e1-notification.29d11a90.960.avif 960w, /o/content/projects/ims/e1-notification.29d11a90.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABQBQCdASoUACsAPvVcrE6qpKSiNVgMAVAeiWIAvkmLwpRFmApW6r9eQ0LfH9xg6TiHq+AA/ui5yw1/Lfvl+WDU3DQSXTTxSU88TOm67xgNRpvfyOwhuw5RGGjWRCCjehQxP/7fBH2ir9HeIMe56qJtdK6/tYv7eQ6PMDp2WSFxShkEsv87y0HDMbRjB7/+iIQr33dT2k+DSdD90bNPPgBk/TZBkCEKv5JXknjGVQPru9Q8fAGR7xfsAoAAAA=="
       },
       {
        "src": "/content/projects/ims/e2-cashless.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/e2-cashless.b3b725b1.480.avif 480w, /o/content/projects/ims/e2-cashless.b3b725b1.960.avif 960w, /o/content/projects/ims/e2-cashless.b3b725b1.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoUACsAPwFsslKrJSSiqrgKAWAgCWcA0nALNrLelwEL6uVYdUgAAP7tZMIIo7PpTeCQi6lz2BzL9uHWx3v9sHDh4SejGGy2p39zhIbMomWwBDbuuQMlYAIddHicyjBVcDljFNCM7wJxso2S9HAvnutPNhnXSI4AAAA="
       }
      ]
     },
@@ -460,17 +516,23 @@
       {
        "src": "/content/projects/ims/h1-dial.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/h1-dial.28a659bc.480.avif 480w, /o/content/projects/ims/h1-dial.28a659bc.960.avif 960w, /o/content/projects/ims/h1-dial.28a659bc.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoUACsAPwFysFIrJqSiqqgBYCAJZQDKABZj2Ff5Ne9gj8iUjVXksBQ3RJNru07sUEYIAP7rJ2IAej37gjRmuohIEZG2mg4IcwBY/taD+6WYUo60plRIz6CLFF+ukrOb3bRWF12Ef0fOLGTTVZv6lxB6bg7bo0wTiYBFmZQJONiXoSPzvHslFkcQAAA="
       },
       {
        "src": "/content/projects/ims/h2-wave.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/h2-wave.095c2cd8.480.avif 480w, /o/content/projects/ims/h2-wave.095c2cd8.960.avif 960w, /o/content/projects/ims/h2-wave.095c2cd8.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASoUACsAPwFwrU+rJqQiMBVaqWAgCWdXn1sDhOFnbSI1LbwwCiMux+5lB9qOE0AAAP7nfCkIGv/Q2xSMRm/cvnO8ZqLskCkmliQZYRN0uJQr8i0MgZJIhXoOlz7YRjcrlGI8+tJYhJOvS/uOvY5BRAekYVZeqGC+iock8S/YkyWM8i2TQAA="
       },
       {
        "src": "/content/projects/ims/h3-blend.webp",
        "w": 1170,
-       "h": 2532
+       "h": 2532,
+       "set": "/o/content/projects/ims/h3-blend.ca27a035.480.avif 480w, /o/content/projects/ims/h3-blend.ca27a035.960.avif 960w, /o/content/projects/ims/h3-blend.ca27a035.1170.avif 1170w",
+       "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQAwCdASoUACsAPv1sq06rJiOiKq35YB+JY2eeXCcNPYtOIQXQAP7un9rXXVUwT6Z0KHiIeGM1RX27RLIbp7yNzgoKY29LldKQC/LfBBI0vEBmv7WN3Eu6lSW4joEr/nHNYa9n0aD0KQT+SJUIuMYHA3eCS2gvrPVee8uHFFKK9wermjlki6kmKQ+nTS4ceKOeC+foAAA="
       }
      ]
     },
@@ -505,7 +567,9 @@
      "src": "/content/projects/sip-pause/cover.webp",
      "w": 1920,
      "h": 1440,
-     "zoom": "/content/projects/sip-pause/cover@2x.webp"
+     "set": "/o/content/projects/sip-pause/cover.aaccbd66.480.avif 480w, /o/content/projects/sip-pause/cover.aaccbd66.960.avif 960w, /o/content/projects/sip-pause/cover.aaccbd66.1920.avif 1920w",
+     "zoom": "/o/content/projects/sip-pause/cover.aaccbd66.2400.avif",
+     "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoUAA8APwFqrU8rJiQiMAgBYCAJZV9qWeATj12EAAD+78ZrbUAp7x6vRhQgcmABl0HNCtHF6o9qUpDuPhc/5NMHaDedYAFNNAA="
     }
    ],
    "problem": "Young investors stop their SIPs at the first market fall, ==locking in the loss and missing the recovery== that usually follows. Of SIPs opened in 2023, 48% closed within a year, up from 35% for those opened in 2020.",
@@ -525,7 +589,9 @@
        "src": "/content/projects/sip-pause/11-fear.webp",
        "w": 1920,
        "h": 1394,
-       "zoom": "/content/projects/sip-pause/11-fear@2x.webp"
+       "set": "/o/content/projects/sip-pause/11-fear.19588554.480.avif 480w, /o/content/projects/sip-pause/11-fear.19588554.960.avif 960w, /o/content/projects/sip-pause/11-fear.19588554.1920.avif 1920w",
+       "zoom": "/o/content/projects/sip-pause/11-fear.19588554.2480.avif",
+       "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAgCdASoUAA8APwFqrU8rJiQiMAgBYCAJZwAAex/wQAD+7+FxZ+0fnyhxI0L3CniKbcoxIerkuAb9hOAAAA=="
       }
      ]
     },
@@ -544,7 +610,9 @@
       {
        "src": "/content/projects/sip-pause/06-loop-crop.webp",
        "w": 1797,
-       "h": 1358
+       "h": 1358,
+       "set": "/o/content/projects/sip-pause/06-loop-crop.7da0405c.480.avif 480w, /o/content/projects/sip-pause/06-loop-crop.7da0405c.960.avif 960w, /o/content/projects/sip-pause/06-loop-crop.7da0405c.1797.avif 1797w",
+       "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoUAA8APwFqrE8rJiQiMAgBYCAJZQAAW5BHieMR8oM1QAD+7tbwewH1j6QtqfSi+qst6vYCuyX/N1D05oex3kcBvD8idIvTy2xGQeHP/Cq9OsY1DmkkAAAA"
       }
      ]
     },
@@ -565,7 +633,9 @@
        "src": "/content/projects/sip-pause/03-moments-rows.webp",
        "w": 1920,
        "h": 1628,
-       "zoom": "/content/projects/sip-pause/03-moments-rows@2x.webp"
+       "set": "/o/content/projects/sip-pause/03-moments-rows.65dfea48.480.avif 480w, /o/content/projects/sip-pause/03-moments-rows.65dfea48.960.avif 960w, /o/content/projects/sip-pause/03-moments-rows.65dfea48.1920.avif 1920w",
+       "zoom": "/o/content/projects/sip-pause/03-moments-rows.65dfea48.2256.avif",
+       "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAwCdASoUABEAPwF2s1OrJySiqAgBYCAJaQDNhBbG3gAA/u8xJMCLIZcuP0FYr1fvMaPRZd09vJ8AAAA="
       }
      ]
     },
@@ -586,7 +656,9 @@
        "src": "/content/projects/sip-pause/10-calm.webp",
        "w": 1920,
        "h": 1394,
-       "zoom": "/content/projects/sip-pause/10-calm@2x.webp"
+       "set": "/o/content/projects/sip-pause/10-calm.5983ef1b.480.avif 480w, /o/content/projects/sip-pause/10-calm.5983ef1b.960.avif 960w, /o/content/projects/sip-pause/10-calm.5983ef1b.1920.avif 1920w",
+       "zoom": "/o/content/projects/sip-pause/10-calm.5983ef1b.2480.avif",
+       "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJZVX7ADc1T4piAAD+7+cS+12OAHV44/iuNvZ3W0tCwpBgnu8cwDo8XUWXXCsAAAA="
       }
      ]
     },
@@ -606,7 +678,9 @@
       {
        "src": "/content/projects/sip-pause/11-fear-fallday.webp",
        "w": 585,
-       "h": 1297
+       "h": 1297,
+       "set": "/o/content/projects/sip-pause/11-fear-fallday.44567a1d.480.avif 480w, /o/content/projects/sip-pause/11-fear-fallday.44567a1d.585.avif 585w",
+       "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoUACwAPwFusFKrJaQiqrgKAWAgCWcA0nAO8X5Pia8zNTeQN4AA/u+CVBKrkPPe1R6rtweRmEFs+21u62yzeDSzdXaMnAM6I2gmLiUjmtiCBScL1ep07Nz7HB3bfCf3+FzuTH5MJwQ2BfOE3Qbwlu1pRGIXDYKLOF8JPAglKV9QtZ8iAAA="
       }
      ]
     },
@@ -626,7 +700,9 @@
       {
        "src": "/content/projects/sip-pause/11-fear-skip.webp",
        "w": 585,
-       "h": 1297
+       "h": 1297,
+       "set": "/o/content/projects/sip-pause/11-fear-skip.88c09f1e.480.avif 480w, /o/content/projects/sip-pause/11-fear-skip.88c09f1e.585.avif 585w",
+       "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoUACwAPvlmqk6qpaOiNVgIAVAfCWVh4F20oZRzyBDiHMUkEt+Ly4aZIouAAAD+8r5tA9vKCUD47vKRwAntzi8nMQ+W4dgqWPrEhj9Wpe+iiiK0OxqROB7f1TdzvMW0FId4xnQzjBMh7a/rXpfy/XhqC2HjFQhIa5JumNZzN1K1aQt2pf93hLLS4AA="
       }
      ]
     },
@@ -647,7 +723,9 @@
        "src": "/content/projects/sip-pause/12-reason.webp",
        "w": 1920,
        "h": 725,
-       "zoom": "/content/projects/sip-pause/12-reason@2x.webp"
+       "set": "/o/content/projects/sip-pause/12-reason.1ea2f53f.480.avif 480w, /o/content/projects/sip-pause/12-reason.1ea2f53f.960.avif 960w, /o/content/projects/sip-pause/12-reason.1ea2f53f.1920.avif 1920w",
+       "zoom": "/o/content/projects/sip-pause/12-reason.1ea2f53f.3840.avif",
+       "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAwCdASoUAAgAPwFsrU8rJiQiMAgBYCAJYwAAetG4x8gA/vAGvFwy9lCAwhtINNtzzRHrdI5JuAAA"
       }
      ]
     },
@@ -667,7 +745,9 @@
       {
        "src": "/content/projects/sip-pause/14-changes-three.webp",
        "w": 1720,
-       "h": 1258
+       "h": 1258,
+       "set": "/o/content/projects/sip-pause/14-changes-three.9a5f40d0.480.avif 480w, /o/content/projects/sip-pause/14-changes-three.9a5f40d0.960.avif 960w, /o/content/projects/sip-pause/14-changes-three.9a5f40d0.1720.avif 1720w",
+       "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASoUAA8APwForE6rJiQiMAgBYCAJaQAAe/QAAP7wBMwyoDoUAAA="
       }
      ]
     }
@@ -686,7 +766,9 @@
      "src": "/content/projects/mool-pachaan/02-personal.webp",
      "w": 1920,
      "h": 1413,
-     "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
+     "set": "/o/content/projects/mool-pachaan/02-personal.e2cef23f.480.avif 480w, /o/content/projects/mool-pachaan/02-personal.e2cef23f.960.avif 960w, /o/content/projects/mool-pachaan/02-personal.e2cef23f.1920.avif 1920w",
+     "zoom": "/o/content/projects/mool-pachaan/02-personal.e2cef23f.2234.avif",
+     "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAA8APwFqrE8rJiQiMAgBYCAJZQAARPJjuJjqx1sBRkkAAP6o4DXYlBcvBkij0AlmVwiW/NPGjuDcvf7HIB6CGylJD6AdyTE6f462jkp3WiKyKTlbt9uRiMQNILjXyIHAWordKvzERsnER2p/gMlm2outJrxPsghKAinjbEAAAA=="
     }
    ],
    "deck": {
@@ -705,12 +787,16 @@
       {
        "src": "/content/projects/mool-pachaan/23-face-final.webp",
        "w": 696,
-       "h": 696
+       "h": 696,
+       "set": "/o/content/projects/mool-pachaan/23-face-final.795e1b9d.480.avif 480w, /o/content/projects/mool-pachaan/23-face-final.795e1b9d.696.avif 696w",
+       "blur": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACQBQCdASoUABQAPwFyrFGrJqOiqA1RYCAJbADI1ywTnwZdvX9nIzKCXVd78Ui8rer3YIXjQAD+6GdPN2udVso7hUOpHpT1HefLeWDavMbOX5jo697WsVU6CCO/1Fl49xplaNH08BcT+EjUnZ2Ud+PnVRHutOp7L1z2nlh78u8HAOUPXlipw5SVvkc9mbIn0WcQMit0mVckSlwf/5DqWQNKokHgfF1lNiLKXIkqqP4yMjDnFynl4fcyRt6AhjPma+zqv53ZW8WqNQbBxHT06nTSAR/bVxJEEGVB1hA3aoqrHHvAAAA="
       },
       {
        "src": "/content/projects/mool-pachaan/24-mountain-final.webp",
        "w": 694,
-       "h": 689
+       "h": 689,
+       "set": "/o/content/projects/mool-pachaan/24-mountain-final.39f0a743.480.avif 480w, /o/content/projects/mool-pachaan/24-mountain-final.39f0a743.694.avif 694w",
+       "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBQCdASoUABQAPwFor1GrJSQisBgIAWAgCWoAnTLHb0EzMFvTC1qzISX9jDjRPJy2lVfYIAAA/u/XJpNJNRdeX9rxG7R4uK01iouY8DsE4IXPdildGNkN7UHzB2xzGvdnlNRMyGL0cziH8fDTYfuPkvWRvGm7jUz1v12nUp7jPnALemuGDmDddhTJ2+Y+dlNcdiBB0c3gJLqj40x/SdlPPRdJY6VOBj0/MKmQhEjBh3QA"
       }
      ]
     },
@@ -731,7 +817,9 @@
        "src": "/content/projects/mool-pachaan/02-personal.webp",
        "w": 1920,
        "h": 1413,
-       "zoom": "/content/projects/mool-pachaan/02-personal@2x.webp"
+       "set": "/o/content/projects/mool-pachaan/02-personal.e2cef23f.480.avif 480w, /o/content/projects/mool-pachaan/02-personal.e2cef23f.960.avif 960w, /o/content/projects/mool-pachaan/02-personal.e2cef23f.1920.avif 1920w",
+       "zoom": "/o/content/projects/mool-pachaan/02-personal.e2cef23f.2234.avif",
+       "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAA8APwFqrE8rJiQiMAgBYCAJZQAARPJjuJjqx1sBRkkAAP6o4DXYlBcvBkij0AlmVwiW/NPGjuDcvf7HIB6CGylJD6AdyTE6f462jkp3WiKyKTlbt9uRiMQNILjXyIHAWordKvzERsnER2p/gMlm2outJrxPsghKAinjbEAAAA=="
       }
      ]
     },
@@ -751,7 +839,9 @@
       {
        "src": "/content/projects/mool-pachaan/03-stats-two.webp",
        "w": 1579,
-       "h": 414
+       "h": 414,
+       "set": "/o/content/projects/mool-pachaan/03-stats-two.050157c0.480.avif 480w, /o/content/projects/mool-pachaan/03-stats-two.050157c0.960.avif 960w, /o/content/projects/mool-pachaan/03-stats-two.050157c0.1579.avif 1579w",
+       "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAgCdASoUAAUAPwFqrE6rJiQiMAgBYCAJZwC7ADKtAAD+77Q+W65WO0iEqxDrS7Ko629x+MuYAAAA"
       }
      ]
     },
@@ -771,7 +861,9 @@
       {
        "src": "/content/projects/mool-pachaan/04-village.webp",
        "w": 1006,
-       "h": 1634
+       "h": 1634,
+       "set": "/o/content/projects/mool-pachaan/04-village.6b0835ab.480.avif 480w, /o/content/projects/mool-pachaan/04-village.6b0835ab.960.avif 960w, /o/content/projects/mool-pachaan/04-village.6b0835ab.1006.avif 1006w",
+       "blur": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAACQBgCdASoUACEAPwFwr1IrJiQiqqgBYCAJaQDSsvAR8VvbK8K5wSElvvc5utg3tj8NI5lU9LSxmnnjzM9kAP7es1nkI9amomtnnajaHj7+A/qq2/GH62WLmOHTe+Igas++oUsVa/br/ogZgLzHcts6xctXueC40H64WyawaDINjAyqif1KW66ysZYLqZbV8SAJcQiWGikwZQuNcjCnkL8UC5bPlsWhJFfbOMSn5njrpSfzi0+bqRc7UoUM9uDvTLSKPLuV7PWNHeP/xczq/qc5p/jQ6KTT5RuocxRP+tg36FZHsq9cpEYrLrgY86osAAA="
       }
      ],
      "narrow": true
@@ -813,12 +905,16 @@
       {
        "src": "/content/projects/mool-pachaan/07-uttarakhand-site.webp",
        "w": 1344,
-       "h": 723
+       "h": 723,
+       "set": "/o/content/projects/mool-pachaan/07-uttarakhand-site.f47bc738.480.avif 480w, /o/content/projects/mool-pachaan/07-uttarakhand-site.f47bc738.960.avif 960w, /o/content/projects/mool-pachaan/07-uttarakhand-site.f47bc738.1344.avif 1344w",
+       "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoUAAsAPwForE6rJaQiMAgBYCAJQBadBEF6bYKowyNEVnYAAP5Aci6uXh3Wl7hwcTfZhQ5zdm+fcjxGmMB+F083ZoQ32wLCGGIJL2jELOwxl/y2XjvKhGNhAkCrYlQYVYgrGqxKl9whkqOQLdmg3JUxmX1IEAAA"
       },
       {
        "src": "/content/projects/mool-pachaan/08-states-logos.webp",
        "w": 1283,
-       "h": 470
+       "h": 470,
+       "set": "/o/content/projects/mool-pachaan/08-states-logos.f4af4111.480.avif 480w, /o/content/projects/mool-pachaan/08-states-logos.f4af4111.960.avif 960w, /o/content/projects/mool-pachaan/08-states-logos.f4af4111.1283.avif 1283w",
+       "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoUAAcAPwFysFArJySisAgBYCAJZQDKAB6Nhaf/51ZAAP7v14xwOs63eaVgKDLmJI9QBSiKLLzxH7nAV4AAAA=="
       }
      ]
     },
@@ -838,18 +934,24 @@
       {
        "src": "/content/projects/mool-pachaan/23-face.webp",
        "w": 1740,
-       "h": 820
+       "h": 820,
+       "set": "/o/content/projects/mool-pachaan/23-face.73585a40.480.avif 480w, /o/content/projects/mool-pachaan/23-face.73585a40.960.avif 960w, /o/content/projects/mool-pachaan/23-face.73585a40.1740.avif 1740w",
+       "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoUAAkAPwFqrE6rJiQiMAgBYCAJYgCdAYtA4Iz4TZY7qkSM4AD+15TF3DacEzNIgsHFKUbN4/3prwN6dHwJq3m7GWNz4IDMoPkT6L2LpZdUxs/Hd5VBmCnqi4EYMgXo94L+a/AujTfdOHZKQr8QkPuIojfIHy3cqfM9NifCLqYvU0pQ98gPjHvCgAA="
       },
       {
        "src": "/content/projects/mool-pachaan/24-mountain-mark.webp",
        "w": 1920,
        "h": 469,
-       "zoom": "/content/projects/mool-pachaan/24-mountain-mark@2x.webp"
+       "set": "/o/content/projects/mool-pachaan/24-mountain-mark.46290784.480.avif 480w, /o/content/projects/mool-pachaan/24-mountain-mark.46290784.960.avif 960w, /o/content/projects/mool-pachaan/24-mountain-mark.46290784.1920.avif 1920w",
+       "zoom": "/o/content/projects/mool-pachaan/24-mountain-mark.46290784.3360.avif",
+       "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoUAAUAPwFurU6rJqQiMAgBYCAJZQAATBIbrVUZ92UAAP7tUnl6HHtZOzEpwXu6Q0VdzvRlNgr36Ydtd4aQzBI2gTSlH4YiV6qU3oAA"
       },
       {
        "src": "/content/projects/mool-pachaan/25-emblem.webp",
        "w": 1880,
-       "h": 820
+       "h": 820,
+       "set": "/o/content/projects/mool-pachaan/25-emblem.8698c673.480.avif 480w, /o/content/projects/mool-pachaan/25-emblem.8698c673.960.avif 960w, /o/content/projects/mool-pachaan/25-emblem.8698c673.1880.avif 1880w",
+       "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoUAAkAPwForE6rJaQiMAgBYCAJbAC7ACHrUg18mDV08HlxoAD+7Vq4EEvR29va/GOTejQJXqBzO4VblzpWNsUHwrowCn/VbSbYgmdJYE3ua0pd3zifwnPHEs6nhalv+doBxEd9sJM/OYEzGYAAAA=="
       }
      ],
      "stack": true
@@ -871,7 +973,9 @@
        "src": "/content/projects/mool-pachaan/08-yes-no.webp",
        "w": 1920,
        "h": 928,
-       "zoom": "/content/projects/mool-pachaan/08-yes-no@2x.webp"
+       "set": "/o/content/projects/mool-pachaan/08-yes-no.d907ca2c.480.avif 480w, /o/content/projects/mool-pachaan/08-yes-no.d907ca2c.960.avif 960w, /o/content/projects/mool-pachaan/08-yes-no.d907ca2c.1920.avif 1920w",
+       "zoom": "/o/content/projects/mool-pachaan/08-yes-no.d907ca2c.2400.avif",
+       "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAAoAPwFqrU8rJiQiMAgBYCAJQBOgBEM2AftZBo0VewcAAP7WF7UFFl3Bhy+LA/+zgVEZ0zLDVA0BzIVty29lA9UwPK59rL9VREaCgm63eSCMAAA="
       }
      ]
     },
@@ -892,7 +996,9 @@
        "src": "/content/projects/mool-pachaan/21-process.webp",
        "w": 1920,
        "h": 1080,
-       "zoom": "/content/projects/mool-pachaan/21-process@2x.webp"
+       "set": "/o/content/projects/mool-pachaan/21-process.30da58b2.480.avif 480w, /o/content/projects/mool-pachaan/21-process.30da58b2.960.avif 960w, /o/content/projects/mool-pachaan/21-process.30da58b2.1920.avif 1920w",
+       "zoom": "/o/content/projects/mool-pachaan/21-process.30da58b2.3840.avif",
+       "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoUAAsAPwFqrU8rJiQiMAgBYCAJZQC3uCKV+sUFPtFqSlTrIAD+5+lx4e+P3IlenJXiWhSb/0dmGZBY0+j5wY4Cgu3k4d0S68MuKrh+FLpePjaDjlrtqk/cpwHgaTTbuG0wtGx6ZUfZUg0unSC7LK2igAA="
       }
      ]
     }
@@ -912,7 +1018,9 @@
     {
      "src": "/content/half-baked/brew/cover.webp",
      "w": 1800,
-     "h": 1560
+     "h": 1560,
+     "set": "/o/content/half-baked/brew/cover.02b202fc.480.avif 480w, /o/content/half-baked/brew/cover.02b202fc.960.avif 960w, /o/content/half-baked/brew/cover.02b202fc.1800.avif 1800w",
+     "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBQCdASoUABEAPwF2s1QrJySjKAgBYCAJQArgTP4Bab7dXP+eBot9K0B8SOBf8ewgAM4y27Nc6raGa2rFyKkWZWNbpWR7FOU0WHjxNIqDxVeR8g4ObhY8WkFV4Ks/A3OR59B8QT/1o+Vq3oP/kSvrctUBNr0Tsctd2/wFJxs4zS1FTzRDD6ohPO9/q2K++6LEdUgVQguKk90dEk0sAAAA"
     }
    ],
    "problem": "People trust BRU's green and its bold wordmark, but ==the pack around them reads as cluttered and dated==, and the everyday and premium ranges don't look like one family.",
@@ -928,7 +1036,9 @@
        "src": "/content/half-baked/brew/10-packaging.webp",
        "w": 1920,
        "h": 800,
-       "zoom": "/content/half-baked/brew/10-packaging@2x.webp"
+       "set": "/o/content/half-baked/brew/10-packaging.1adaa555.480.avif 480w, /o/content/half-baked/brew/10-packaging.1adaa555.960.avif 960w, /o/content/half-baked/brew/10-packaging.1adaa555.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/10-packaging.1adaa555.3840.avif",
+       "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoUAAgAPwFqrE8rJiQiMAgBYCAJQBdgA+2TBPZRePoXAAD9o96Naas6U+LgiZKCb1fTf4iw3rU/3Ga7h54231roqJArzTKOX2lzhRhkQNm7bBvpwUxNPUSDqiHdT4KFcIpdEps5R5c2AAAA"
       }
      ]
     },
@@ -949,7 +1059,9 @@
        "src": "/content/half-baked/brew/13-compare-current.webp",
        "w": 1920,
        "h": 1583,
-       "zoom": "/content/half-baked/brew/13-compare-current@2x.webp"
+       "set": "/o/content/half-baked/brew/13-compare-current.a03f570a.480.avif 480w, /o/content/half-baked/brew/13-compare-current.a03f570a.960.avif 960w, /o/content/half-baked/brew/13-compare-current.a03f570a.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/13-compare-current.a03f570a.1941.avif",
+       "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoUABEAPwF2slOrJySiqAgBYCAJaACsAywA2gQ1qrS4+D+odp0wnpvz2aAA/uCc55uit7ewsQBcP084STnXk4XCqKZ73Lnp7Xjui8VTsW9x0MH7FGC9pw7uxTdnbwuBsp80sfZW9C+WdGs8/tqqOgPKX1vBNGn5uDhZubmLNhw6xR5vRJnHMq8JrRFPSuRvre2wEBwA"
       }
      ],
      "narrow": true
@@ -971,13 +1083,17 @@
        "src": "/content/half-baked/brew/05-sketches.webp",
        "w": 1920,
        "h": 768,
-       "zoom": "/content/half-baked/brew/05-sketches@2x.webp"
+       "set": "/o/content/half-baked/brew/05-sketches.c3855503.480.avif 480w, /o/content/half-baked/brew/05-sketches.c3855503.960.avif 960w, /o/content/half-baked/brew/05-sketches.c3855503.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/05-sketches.c3855503.3600.avif",
+       "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAwCdASoUAAgAPwFqrU8rJiQiMAgBYCAJZwDE2CHc89hjstHCDmgAAP7qcNCYXc1hIcANqjKFcCq2Lh1hAAAA"
       },
       {
        "src": "/content/half-baked/brew/06-logo.webp",
        "w": 1920,
        "h": 650,
-       "zoom": "/content/half-baked/brew/06-logo@2x.webp"
+       "set": "/o/content/half-baked/brew/06-logo.c6b124ce.480.avif 480w, /o/content/half-baked/brew/06-logo.c6b124ce.960.avif 960w, /o/content/half-baked/brew/06-logo.c6b124ce.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/06-logo.c6b124ce.3840.avif",
+       "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAwCdASoUAAcAPwFqrE8rJiQiMAgBYCAJQBOgBF2EyuyprzMAAP4zsdQYBhv/CUIXceiJXEaSxEyRvEICENTS3QGUW50OmGn/u1l45ErSPei1u40VFu+N8LwOKTN9eEawyS6z7EVJAAAA"
       }
      ],
      "stack": true
@@ -999,13 +1115,17 @@
        "src": "/content/half-baked/brew/07-type.webp",
        "w": 1920,
        "h": 1079,
-       "zoom": "/content/half-baked/brew/07-type@2x.webp"
+       "set": "/o/content/half-baked/brew/07-type.172bd6a3.480.avif 480w, /o/content/half-baked/brew/07-type.172bd6a3.960.avif 960w, /o/content/half-baked/brew/07-type.172bd6a3.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/07-type.172bd6a3.3840.avif",
+       "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUAAsAPwFqrU6rJiQiMAgBYCAJQBOgBDPY+qWQH3KJQAD+kWZZ1lwcU9DAXopVYcW0OECPhJdUdSlABou5hLkZ4+fu8XHLqsXjtqiSPMhUqV+z42l6O8XXAAA="
       },
       {
        "src": "/content/half-baked/brew/08-colours.webp",
        "w": 1920,
        "h": 760,
-       "zoom": "/content/half-baked/brew/08-colours@2x.webp"
+       "set": "/o/content/half-baked/brew/08-colours.bb419c34.480.avif 480w, /o/content/half-baked/brew/08-colours.bb419c34.960.avif 960w, /o/content/half-baked/brew/08-colours.bb419c34.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/08-colours.bb419c34.3840.avif",
+       "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoUAAgAPwFqrU8rJiQiMAgBYCAJZgCdMoR3ACmkaAUeBtbeAAD+xf2OlkAcDlI+nLhF4gOpn1ERX3+pTdma2gSuhbMuGrpJEhkI8157xecKpPgA"
       }
      ],
      "stack": true
@@ -1027,7 +1147,9 @@
        "src": "/content/half-baked/brew/09-pattern.webp",
        "w": 1920,
        "h": 1055,
-       "zoom": "/content/half-baked/brew/09-pattern@2x.webp"
+       "set": "/o/content/half-baked/brew/09-pattern.6470a2bd.480.avif 480w, /o/content/half-baked/brew/09-pattern.6470a2bd.960.avif 960w, /o/content/half-baked/brew/09-pattern.6470a2bd.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/09-pattern.6470a2bd.3840.avif",
+       "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAAsAPwFqrE6rJiQiMAgBYCAJZACsACLHspog5Fhls7QAAAD+W/0G/uEtVO67tczLs48OfByMRPfzxuyhpkObvTJVXFAb5DiZCRTuMV0s8pozmgv95UAoMAA="
       }
      ]
     },
@@ -1048,13 +1170,17 @@
        "src": "/content/half-baked/brew/11-web.webp",
        "w": 1920,
        "h": 992,
-       "zoom": "/content/half-baked/brew/11-web@2x.webp"
+       "set": "/o/content/half-baked/brew/11-web.c788fd78.480.avif 480w, /o/content/half-baked/brew/11-web.c788fd78.960.avif 960w, /o/content/half-baked/brew/11-web.c788fd78.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/11-web.c788fd78.3600.avif",
+       "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoUAAoAPwFqrE6rJiQiMAgBYCAJYwCo9CHt6JdA8VE93PIAAP7f7WlP0zfDEYPrks8YIaXdgP0qhF7UIkMcxMSmKJo5HVygWhRGh3DXqyLXTiFHv5NL9fjQnSv3+JrAAAA="
       },
       {
        "src": "/content/half-baked/brew/12-cafe.webp",
        "w": 1920,
        "h": 980,
-       "zoom": "/content/half-baked/brew/12-cafe@2x.webp"
+       "set": "/o/content/half-baked/brew/12-cafe.bff1cb59.480.avif 480w, /o/content/half-baked/brew/12-cafe.bff1cb59.960.avif 960w, /o/content/half-baked/brew/12-cafe.bff1cb59.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/12-cafe.bff1cb59.2880.avif",
+       "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQBACdASoUAAoAPwForE6rJiQiMAgBYCAJQBOmUABWn8+hf5k7j98P2swAAM4mCz8LdMw/o+QihADilo735kwR+UmKBl3bA1epzYETYfdOP/vuJ8ZbHsX8xiLJmXjF41SvmNywD2AAAA=="
       }
      ],
      "stack": true
@@ -1076,7 +1202,9 @@
        "src": "/content/half-baked/brew/13-compare.webp",
        "w": 1920,
        "h": 800,
-       "zoom": "/content/half-baked/brew/13-compare@2x.webp"
+       "set": "/o/content/half-baked/brew/13-compare.5e051a37.480.avif 480w, /o/content/half-baked/brew/13-compare.5e051a37.960.avif 960w, /o/content/half-baked/brew/13-compare.5e051a37.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/brew/13-compare.5e051a37.3840.avif",
+       "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoUAAgAPwFqrU8rJaQiMAgBYCAJaAC1FwABye4uq7a4wITQAP6bBAngaFTuS0WskRICDnEccSw4WD937nZPM9F8f/k1i55wnEL7vS+g/L2x0b2IoQAPuTco/T0ZTXKSoFP9vjfm/ymGgAAA"
       }
      ]
     }
@@ -1095,7 +1223,9 @@
      "src": "/content/half-baked/pickle-picker/cover.webp",
      "w": 1920,
      "h": 1966,
-     "zoom": "/content/half-baked/pickle-picker/cover@2x.webp"
+     "set": "/o/content/half-baked/pickle-picker/cover.9f87f923.480.avif 480w, /o/content/half-baked/pickle-picker/cover.9f87f923.960.avif 960w, /o/content/half-baked/pickle-picker/cover.9f87f923.1920.avif 1920w",
+     "zoom": "/o/content/half-baked/pickle-picker/cover.9f87f923.2080.avif",
+     "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoUABQAPwFsr1ArJaQiqA1RYCAJZQAAIV6JYUCWw2kRZYZPAgKxJCAA/q7fzELWu5jJueYwoQ6qWVqbET48iwRQBwUXeGRKJhG6egnNFqN8D7k/NLzse5gR5lbmq2Wg0X+X9GLHXGOywo+hTjMcVBFbuUTzyAwYBUft5wLXto11OknI2wcSvGW2Eu/FEfOiGpgAAA=="
     }
    ],
    "problem": "Indian pickles sit in oil. ==Taking out only the pieces, or only the oil, is messy==: oil drips off the pieces, and pieces slide out with the oil.",
@@ -1111,7 +1241,9 @@
        "src": "/content/half-baked/pickle-picker/cover.webp",
        "w": 1920,
        "h": 1966,
-       "zoom": "/content/half-baked/pickle-picker/cover@2x.webp"
+       "set": "/o/content/half-baked/pickle-picker/cover.9f87f923.480.avif 480w, /o/content/half-baked/pickle-picker/cover.9f87f923.960.avif 960w, /o/content/half-baked/pickle-picker/cover.9f87f923.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/pickle-picker/cover.9f87f923.2080.avif",
+       "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoUABQAPwFsr1ArJaQiqA1RYCAJZQAAIV6JYUCWw2kRZYZPAgKxJCAA/q7fzELWu5jJueYwoQ6qWVqbET48iwRQBwUXeGRKJhG6egnNFqN8D7k/NLzse5gR5lbmq2Wg0X+X9GLHXGOywo+hTjMcVBFbuUTzyAwYBUft5wLXto11OknI2wcSvGW2Eu/FEfOiGpgAAA=="
       }
      ],
      "narrow": true
@@ -1133,7 +1265,9 @@
        "src": "/content/half-baked/pickle-picker/03-existing.webp",
        "w": 1920,
        "h": 2116,
-       "zoom": "/content/half-baked/pickle-picker/03-existing@2x.webp"
+       "set": "/o/content/half-baked/pickle-picker/03-existing.796fbe79.480.avif 480w, /o/content/half-baked/pickle-picker/03-existing.796fbe79.960.avif 960w, /o/content/half-baked/pickle-picker/03-existing.796fbe79.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/pickle-picker/03-existing.796fbe79.1960.avif",
+       "blur": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACwBQCdASoUABYAPwFysFIrJqSiqAqpYCAJYgCdMoAlvQt0cs/n3nc7rN8ZYExo2G6ADnpNcAAA/gEgQgkX80dC38zfq97y/VrGvU2GtN1lLAobl7XlB5Y+rOxRoj1CB/gR7cXL5aX/xgksb4ulxbuqvKoKe5MrB80obojC52yq/rvuJL+okvR0y3LKLF28COXTSkOAMD8obZjCoT4+xnDZtY3g1LDxaM9CLM4E7yBDCeW1Sjm8678ualRjOxiGa5uh6r5WWO3pFDzjnUMpUxrEVbWRwyaVWcbwAA=="
       }
      ],
      "narrow": true
@@ -1155,7 +1289,9 @@
        "src": "/content/half-baked/pickle-picker/06-sketches.webp",
        "w": 1920,
        "h": 860,
-       "zoom": "/content/half-baked/pickle-picker/06-sketches@2x.webp"
+       "set": "/o/content/half-baked/pickle-picker/06-sketches.2ddfbf2c.480.avif 480w, /o/content/half-baked/pickle-picker/06-sketches.2ddfbf2c.960.avif 960w, /o/content/half-baked/pickle-picker/06-sketches.2ddfbf2c.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/pickle-picker/06-sketches.2ddfbf2c.3840.avif",
+       "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoUAAkAPwFqrU8rJiQiMAgBYCAJQBOmUAAy+MNXLLqqgAD+lDUJziASNKX1Dao9BhIqLx2e+q3LTEhVAtMMR4V7/15TzyHJdphCCGfI+EZcG0tYIBlAAA=="
       }
      ]
     },
@@ -1176,265 +1312,13 @@
        "src": "/content/half-baked/pickle-picker/07-hand.webp",
        "w": 1920,
        "h": 1080,
-       "zoom": "/content/half-baked/pickle-picker/07-hand@2x.webp"
+       "set": "/o/content/half-baked/pickle-picker/07-hand.e32f1b45.480.avif 480w, /o/content/half-baked/pickle-picker/07-hand.e32f1b45.960.avif 960w, /o/content/half-baked/pickle-picker/07-hand.e32f1b45.1920.avif 1920w",
+       "zoom": "/o/content/half-baked/pickle-picker/07-hand.e32f1b45.3840.avif",
+       "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoUAAsAPwFqrE6rJiQiMAgBYCAJQBOmUABtal6ltWv8S+I58PAAAP6TvWz9887XrIcS0Wtvyk22p4kn2LAQYFEqd2sZ+sqJ6571OhcH7uKlJ8FpHpdYdZRs1jCOVcYvELcSBAy1MrTm57+SJudCkxK9Lhky9sgAAAA="
       }
      ]
     }
    ]
   }
- ],
- "board": {
-  "stages": [
-   {
-    "id": "baby"
-   },
-   {
-    "id": "convent"
-   },
-   {
-    "id": "dps"
-   },
-   {
-    "id": "gbpiet"
-   },
-   {
-    "id": "dtu"
-   },
-   {
-    "id": "outdoors"
-   },
-   {
-    "id": "making"
-   }
-  ],
-  "pieces": [
-   {
-    "id": "b1",
-    "kind": "polaroid",
-    "stage": "baby",
-    "pin": true,
-    "photo": "/content/board/baby.webp",
-    "text": "yep, that's me."
-   },
-   {
-    "id": "c3",
-    "kind": "polaroid",
-    "stage": "convent",
-    "pin": true,
-    "photo": "/content/board/convent-blue-tunic.webp",
-    "text": "convent school days"
-   },
-   {
-    "id": "d3",
-    "kind": "polaroid",
-    "stage": "dps",
-    "pin": true,
-    "photo": "/content/board/dps-green-hat.webp",
-    "text": "passing out of rkp"
-   },
-   {
-    "id": "d4",
-    "kind": "polaroid",
-    "stage": "dps",
-    "pin": false,
-    "photo": "/content/board/dps-flowers-50-40.webp",
-    "text": "u doubt i touch grass"
-   },
-   {
-    "id": "g1",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": true,
-    "photo": "/content/board/gbpiet-wall.webp",
-    "text": "rookie engineer"
-   },
-   {
-    "id": "g2",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": false,
-    "video": "/content/board/gbpiet-wall-painting.mp4",
-    "photo": "/content/board/gbpiet-wall-painting.webp",
-    "text": "painted workshop"
-   },
-   {
-    "id": "g4",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": false,
-    "photo": "/content/board/gbpiet-department.webp",
-    "text": "Mech"
-   },
-   {
-    "id": "g6",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": false,
-    "photo": "/content/board/gbpiet-jcb.webp",
-    "text": "college intern"
-   },
-   {
-    "id": "g7",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": false,
-    "photo": "/content/board/gbpiet-road-roller.webp",
-    "text": ""
-   },
-   {
-    "id": "g8",
-    "kind": "polaroid",
-    "stage": "gbpiet",
-    "pin": false,
-    "photo": "/content/board/gbpiet-workshop-hand.webp",
-    "text": ""
-   },
-   {
-    "id": "u2",
-    "kind": "polaroid",
-    "stage": "dtu",
-    "pin": true,
-    "photo": "/content/board/dtu-presenting-75-50-50.webp",
-    "text": "M.Des at DTU"
-   },
-   {
-    "id": "u1",
-    "kind": "polaroid",
-    "stage": "dtu",
-    "pin": false,
-    "photo": "/content/board/dtu-iitd-modules.webp",
-    "text": "interned at an IIT Delhi lab"
-   },
-   {
-    "id": "u3",
-    "kind": "polaroid",
-    "stage": "dtu",
-    "pin": false,
-    "photo": "/content/board/dtu-class-of-2027-58-50.webp",
-    "text": ""
-   },
-   {
-    "id": "u4",
-    "kind": "polaroid",
-    "stage": "dtu",
-    "pin": false,
-    "photo": "/content/board/dtu-balloon-dog.webp",
-    "text": ""
-   },
-   {
-    "id": "o1",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": true,
-    "photo": "/content/board/out-river-helmet-50-62.webp",
-    "text": "safe to say i like nature"
-   },
-   {
-    "id": "o2",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "photo": "/content/board/out-trek.webp",
-    "text": "first big hike"
-   },
-   {
-    "id": "o3",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "video": "/content/board/out-skateboarding.mp4",
-    "photo": "/content/board/out-skateboarding.webp",
-    "text": "skateboarding"
-   },
-   {
-    "id": "o6",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "photo": "/content/board/out-hills-52-55-60.webp",
-    "text": ""
-   },
-   {
-    "id": "o7",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "photo": "/content/board/out-pines-50-60.webp",
-    "text": ""
-   },
-   {
-    "id": "o8",
-    "kind": "polaroid",
-    "stage": "outdoors",
-    "pin": false,
-    "photo": "/content/board/out-skateboard.webp",
-    "text": ""
-   },
-   {
-    "id": "m1",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": true,
-    "photo": "/content/board/make-sandwich-tower-50-66.webp",
-    "text": ""
-   },
-   {
-    "id": "m2",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-furniture-50-70.webp",
-    "text": "renovating furniture"
-   },
-   {
-    "id": "m3",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-egg-41-55-92.webp",
-    "text": "doodles"
-   },
-   {
-    "id": "m4",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "video": "/content/board/make-painted-jeans.mp4",
-    "photo": "/content/board/make-painted-jeans.webp",
-    "text": "painted my jeans"
-   },
-   {
-    "id": "m5",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-cheesecake.webp",
-    "text": ""
-   },
-   {
-    "id": "m6",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-peppers.webp",
-    "text": ""
-   },
-   {
-    "id": "m10",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-painting.webp",
-    "text": ""
-   },
-   {
-    "id": "m12",
-    "kind": "polaroid",
-    "stage": "making",
-    "pin": false,
-    "photo": "/content/board/make-doodle-night.webp",
-    "text": ""
-   }
-  ]
- }
+ ]
 }

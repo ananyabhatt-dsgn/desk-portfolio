@@ -1,0 +1,282 @@
+{
+ "stages": [
+  {
+   "id": "baby"
+  },
+  {
+   "id": "convent"
+  },
+  {
+   "id": "dps"
+  },
+  {
+   "id": "gbpiet"
+  },
+  {
+   "id": "dtu"
+  },
+  {
+   "id": "outdoors"
+  },
+  {
+   "id": "making"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "b1",
+   "kind": "polaroid",
+   "stage": "baby",
+   "pin": true,
+   "photo": "/content/board/baby.webp",
+   "photoSet": "/o/content/board/baby.49f93af9.400.avif 400w, /o/content/board/baby.49f93af9.900.avif 900w",
+   "text": "yep, that's me."
+  },
+  {
+   "id": "c3",
+   "kind": "polaroid",
+   "stage": "convent",
+   "pin": true,
+   "photo": "/content/board/convent-blue-tunic.webp",
+   "photoSet": "/o/content/board/convent-blue-tunic.ee1d78bf.400.avif 400w, /o/content/board/convent-blue-tunic.ee1d78bf.900.avif 900w",
+   "text": "convent school days"
+  },
+  {
+   "id": "d3",
+   "kind": "polaroid",
+   "stage": "dps",
+   "pin": true,
+   "photo": "/content/board/dps-green-hat.webp",
+   "photoSet": "/o/content/board/dps-green-hat.1f529a89.400.avif 400w, /o/content/board/dps-green-hat.1f529a89.750.avif 750w",
+   "text": "passing out of rkp"
+  },
+  {
+   "id": "d4",
+   "kind": "polaroid",
+   "stage": "dps",
+   "pin": false,
+   "photo": "/content/board/dps-flowers-50-40.webp",
+   "photoSet": "/o/content/board/dps-flowers-50-40.30c093e2.400.avif 400w, /o/content/board/dps-flowers-50-40.30c093e2.900.avif 900w",
+   "text": "u doubt i touch grass"
+  },
+  {
+   "id": "g1",
+   "kind": "polaroid",
+   "stage": "gbpiet",
+   "pin": true,
+   "photo": "/content/board/gbpiet-wall.webp",
+   "photoSet": "/o/content/board/gbpiet-wall.86c538fd.400.avif 400w, /o/content/board/gbpiet-wall.86c538fd.900.avif 900w",
+   "text": "rookie engineer"
+  },
+  {
+   "id": "g2",
+   "kind": "polaroid",
+   "stage": "gbpiet",
+   "pin": false,
+   "video": "/content/board/gbpiet-wall-painting.mp4",
+   "photo": "/content/board/gbpiet-wall-painting.webp",
+   "photoSet": "/o/content/board/gbpiet-wall-painting.223bc0a0.400.avif 400w, /o/content/board/gbpiet-wall-painting.223bc0a0.720.avif 720w",
+   "text": "painted workshop"
+  },
+  {
+   "id": "g4",
+   "kind": "polaroid",
+   "stage": "gbpiet",
+   "pin": false,
+   "photo": "/content/board/gbpiet-department.webp",
+   "photoSet": "/o/content/board/gbpiet-department.db8a557e.400.avif 400w, /o/content/board/gbpiet-department.db8a557e.900.avif 900w",
+   "text": "Mech"
+  },
+  {
+   "id": "g6",
+   "kind": "polaroid",
+   "stage": "gbpiet",
+   "pin": false,
+   "photo": "/content/board/gbpiet-jcb.webp",
+   "photoSet": "/o/content/board/gbpiet-jcb.50082d18.400.avif 400w, /o/content/board/gbpiet-jcb.50082d18.900.avif 900w",
+   "text": "college intern"
+  },
+  {
+   "id": "g7",
+   "kind": "polaroid",
+   "stage": "gbpiet",
+   "pin": false,
+   "photo": "/content/board/gbpiet-road-roller.webp",
+   "photoSet": "/o/content/board/gbpiet-road-roller.5042746a.400.avif 400w, /o/content/board/gbpiet-road-roller.5042746a.900.avif 900w",
+   "text": ""
+  },
+  {
+   "id": "g8",
+   "kind": "polaroid",
+   "stage": "gbpiet",
+   "pin": false,
+   "photo": "/content/board/gbpiet-workshop-hand.webp",
+   "photoSet": "/o/content/board/gbpiet-workshop-hand.f08eb436.400.avif 400w, /o/content/board/gbpiet-workshop-hand.f08eb436.783.avif 783w",
+   "text": ""
+  },
+  {
+   "id": "u2",
+   "kind": "polaroid",
+   "stage": "dtu",
+   "pin": true,
+   "photo": "/content/board/dtu-presenting-75-50-50.webp",
+   "photoSet": "/o/content/board/dtu-presenting-75-50-50.900da219.400.avif 400w, /o/content/board/dtu-presenting-75-50-50.900da219.600.avif 600w",
+   "text": "M.Des at DTU"
+  },
+  {
+   "id": "u1",
+   "kind": "polaroid",
+   "stage": "dtu",
+   "pin": false,
+   "photo": "/content/board/dtu-iitd-modules.webp",
+   "photoSet": "/o/content/board/dtu-iitd-modules.adfa49d8.400.avif 400w, /o/content/board/dtu-iitd-modules.adfa49d8.900.avif 900w",
+   "text": "interned at an IIT Delhi lab"
+  },
+  {
+   "id": "u3",
+   "kind": "polaroid",
+   "stage": "dtu",
+   "pin": false,
+   "photo": "/content/board/dtu-class-of-2027-58-50.webp",
+   "photoSet": "/o/content/board/dtu-class-of-2027-58-50.ce3fac48.400.avif 400w, /o/content/board/dtu-class-of-2027-58-50.ce3fac48.900.avif 900w",
+   "text": ""
+  },
+  {
+   "id": "u4",
+   "kind": "polaroid",
+   "stage": "dtu",
+   "pin": false,
+   "photo": "/content/board/dtu-balloon-dog.webp",
+   "photoSet": "/o/content/board/dtu-balloon-dog.b77f7cad.400.avif 400w, /o/content/board/dtu-balloon-dog.b77f7cad.900.avif 900w",
+   "text": ""
+  },
+  {
+   "id": "o1",
+   "kind": "polaroid",
+   "stage": "outdoors",
+   "pin": true,
+   "photo": "/content/board/out-river-helmet-50-62.webp",
+   "photoSet": "/o/content/board/out-river-helmet-50-62.1649ac28.400.avif 400w, /o/content/board/out-river-helmet-50-62.1649ac28.900.avif 900w",
+   "text": "safe to say i like nature"
+  },
+  {
+   "id": "o2",
+   "kind": "polaroid",
+   "stage": "outdoors",
+   "pin": false,
+   "photo": "/content/board/out-trek.webp",
+   "photoSet": "/o/content/board/out-trek.27629d05.400.avif 400w, /o/content/board/out-trek.27629d05.900.avif 900w",
+   "text": "first big hike"
+  },
+  {
+   "id": "o3",
+   "kind": "polaroid",
+   "stage": "outdoors",
+   "pin": false,
+   "video": "/content/board/out-skateboarding.mp4",
+   "photo": "/content/board/out-skateboarding.webp",
+   "photoSet": "/o/content/board/out-skateboarding.56a731c7.400.avif 400w, /o/content/board/out-skateboarding.56a731c7.720.avif 720w",
+   "text": "skateboarding"
+  },
+  {
+   "id": "o6",
+   "kind": "polaroid",
+   "stage": "outdoors",
+   "pin": false,
+   "photo": "/content/board/out-hills-52-55-60.webp",
+   "photoSet": "/o/content/board/out-hills-52-55-60.6d378f61.400.avif 400w, /o/content/board/out-hills-52-55-60.6d378f61.720.avif 720w",
+   "text": ""
+  },
+  {
+   "id": "o7",
+   "kind": "polaroid",
+   "stage": "outdoors",
+   "pin": false,
+   "photo": "/content/board/out-pines-50-60.webp",
+   "photoSet": "/o/content/board/out-pines-50-60.7688b447.400.avif 400w, /o/content/board/out-pines-50-60.7688b447.768.avif 768w",
+   "text": ""
+  },
+  {
+   "id": "o8",
+   "kind": "polaroid",
+   "stage": "outdoors",
+   "pin": false,
+   "photo": "/content/board/out-skateboard.webp",
+   "photoSet": "/o/content/board/out-skateboard.93243c08.400.avif 400w, /o/content/board/out-skateboard.93243c08.783.avif 783w",
+   "text": ""
+  },
+  {
+   "id": "m1",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": true,
+   "photo": "/content/board/make-sandwich-tower-50-66.webp",
+   "photoSet": "/o/content/board/make-sandwich-tower-50-66.09c5526e.400.avif 400w, /o/content/board/make-sandwich-tower-50-66.09c5526e.900.avif 900w",
+   "text": ""
+  },
+  {
+   "id": "m2",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": false,
+   "photo": "/content/board/make-furniture-50-70.webp",
+   "photoSet": "/o/content/board/make-furniture-50-70.bea34046.400.avif 400w, /o/content/board/make-furniture-50-70.bea34046.900.avif 900w",
+   "text": "renovating furniture"
+  },
+  {
+   "id": "m3",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": false,
+   "photo": "/content/board/make-egg-41-55-92.webp",
+   "photoSet": "/o/content/board/make-egg-41-55-92.974395a6.400.avif 400w, /o/content/board/make-egg-41-55-92.974395a6.828.avif 828w",
+   "text": "doodles"
+  },
+  {
+   "id": "m4",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": false,
+   "video": "/content/board/make-painted-jeans.mp4",
+   "photo": "/content/board/make-painted-jeans.webp",
+   "photoSet": "/o/content/board/make-painted-jeans.8b72d58c.400.avif 400w, /o/content/board/make-painted-jeans.8b72d58c.720.avif 720w",
+   "text": "painted my jeans"
+  },
+  {
+   "id": "m5",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": false,
+   "photo": "/content/board/make-cheesecake.webp",
+   "photoSet": "/o/content/board/make-cheesecake.3d901888.400.avif 400w, /o/content/board/make-cheesecake.3d901888.900.avif 900w",
+   "text": ""
+  },
+  {
+   "id": "m6",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": false,
+   "photo": "/content/board/make-peppers.webp",
+   "photoSet": "/o/content/board/make-peppers.423614ab.400.avif 400w, /o/content/board/make-peppers.423614ab.720.avif 720w",
+   "text": ""
+  },
+  {
+   "id": "m10",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": false,
+   "photo": "/content/board/make-painting.webp",
+   "photoSet": "/o/content/board/make-painting.50b69ef0.400.avif 400w, /o/content/board/make-painting.50b69ef0.900.avif 900w",
+   "text": ""
+  },
+  {
+   "id": "m12",
+   "kind": "polaroid",
+   "stage": "making",
+   "pin": false,
+   "photo": "/content/board/make-doodle-night.webp",
+   "photoSet": "/o/content/board/make-doodle-night.9a5cd57e.400.avif 400w, /o/content/board/make-doodle-night.9a5cd57e.900.avif 900w",
+   "text": ""
+  }
+ ]
+}

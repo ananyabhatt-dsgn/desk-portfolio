@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import type { CaseStudy, CaseStudyBlock, ContentImage } from "./folderContent";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { loadPage, type CaseStudyBlock, type CaseStudySummary, type ContentImage } from "./folderContent";
 import Lightbox from "./Lightbox";
 import styles from "./CaseStudyBody.module.css";
 
@@ -10,7 +10,7 @@ import styles from "./CaseStudyBody.module.css";
 // type scale stays theirs; this adds only what both share: quotes, images, screens.
 // The project's own accent (from its deck) as a CSS variable, for the label, quotes,
 // turning point and highlights, so the page and its slide pictures read as one piece
-export const accentVars = (page: CaseStudy) =>
+export const accentVars = (page: CaseStudySummary) =>
   (page.accent ? { ["--cs" as string]: page.accent } : {}) as React.CSSProperties;
 
 // ==words== in the text become a highlight in the accent colour
@@ -51,8 +51,59 @@ function sections(blocks: CaseStudyBlock[]) {
 
 type Zoom = { images: ContentImage[]; caption: string; phones: boolean; from: HTMLElement };
 
-export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyClasses }) {
+// Everything a page picture needs: copies for every screen, how wide it is drawn, and a tiny
+// blurred stand-in that holds its place until it arrives (30 Dec), so a fast scroll never
+// meets an empty box. big: how much of a big screen's width it takes; share: of a phone's.
+export const picture = (im: ContentImage, big: number, share = 1) => ({
+  src: im.src,
+  srcSet: im.set,
+  sizes: `(max-width: 767px) ${Math.round(100 * share)}vw, ${Math.ceil(big)}vw`,
+  "data-f": im.src,
+  width: im.w,
+  height: im.h,
+  style: im.blur ? { background: `url(${im.blur}) center / cover` } : undefined,
+});
+
+// A page's blocks, fetched when it is opened (app/data/pages)
+function useBlocks(slug: string) {
+  const [got, setGot] = useState<{ slug: string; blocks?: CaseStudyBlock[]; failed?: boolean }>({ slug });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let live = true;
+    setGot({ slug });
+    loadPage(slug).then(
+      (blocks) => live && setGot({ slug, blocks }),
+      () => live && setGot({ slug, failed: true }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [slug, attempt]);
+  return { blocks: got.slug === slug ? got.blocks : undefined, failed: got.failed, retry: () => setAttempt((n) => n + 1) };
+}
+
+export default function CaseStudyBody({ page, c }: { page: CaseStudySummary; c: BodyClasses }) {
   const [zoom, setZoom] = useState<Zoom | null>(null);
+  const { blocks, failed, retry } = useBlocks(page.slug);
+  // Pictures start loading three screens before they are reached, not as they come into view
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!blocks || !body.current) return;
+    let root = body.current.parentElement;
+    while (root && !/auto|scroll/.test(getComputedStyle(root).overflowY)) root = root.parentElement;
+    const near = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          (e.target as HTMLImageElement).loading = "eager";
+          near.unobserve(e.target);
+        }
+      },
+      { root, rootMargin: "300% 0px" },
+    );
+    body.current.querySelectorAll("img").forEach((i) => near.observe(i));
+    return () => near.disconnect();
+  }, [blocks]);
   const zoomRef = useRef(zoom);
   zoomRef.current = zoom;
   const close = useCallback(() => {
@@ -61,11 +112,22 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
     from?.focus({ preventScroll: true });
   }, []);
   return (
-    <div className={styles.body} style={accentVars(page)}>
+    <div ref={body} className={styles.body} style={accentVars(page)}>
       {page.hero && page.hero !== page.title && <h2 className={`${c.heading} ${styles.hero}`}>{page.hero}</h2>}
       {page.lede && <p className={`${c.body} ${styles.lede}`}>{page.lede}</p>}
       {page.meta && <p className={`${c.small} ${styles.meta}`}>{metaLines(page.meta)}</p>}
-      {sections(page.blocks).map((group, g) => (
+      {!blocks && (
+        <div className={`${c.body} ${styles.waiting}`} role="status">
+          {failed ? (
+            <button type="button" className={styles.deckPill} onClick={retry}>
+              try again
+            </button>
+          ) : (
+            "Opening the page"
+          )}
+        </div>
+      )}
+      {sections(blocks ?? []).map((group, g) => (
         <section key={g} className={page.hero ? styles.moment : styles.plain}>
       {group.map(({ b, n }) => {
         if (b.kind === "heading")
@@ -171,7 +233,15 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
             >
               {b.images.map((im) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={im.src} src={im.src} width={im.w} height={im.h} alt={b.alt ?? (b.kind === "image" ? b.caption : "")} loading="lazy" decoding="async" />
+                <img
+                  key={im.src}
+                  {...(b.kind === "phones"
+                    ? picture(im, b.images.length > 1 ? 20 : 25, 1 / b.images.length)
+                    : picture(im, (b.narrow ? 33 : 62.5) / (b.stack ? 1 : b.images.length), b.stack ? 1 : 1 / b.images.length))}
+                  alt={b.alt ?? (b.kind === "image" ? b.caption : "")}
+                  loading="lazy"
+                  decoding="async"
+                />
               ))}
             </button>
             {b.caption && <figcaption className={`${c.small} ${styles.caption}`}>{b.caption}</figcaption>}
@@ -196,13 +266,13 @@ export default function CaseStudyBody({ page, c }: { page: CaseStudy; c: BodyCla
 }
 
 // The cover on the folder's preview page: the first screens, side by side
-export function CoverRow({ page, className }: { page: CaseStudy; className?: string }) {
+export function CoverRow({ page, className }: { page: CaseStudySummary; className?: string }) {
   if (!page.cover?.length) return null;
   return (
     <div className={`${styles.row} ${styles.cover} ${className ?? ""}`} style={{ ["--n" as string]: page.cover.length }}>
       {page.cover.map((im) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={im.src} src={im.src} width={im.w} height={im.h} alt="" decoding="async" />
+        <img key={im.src} {...picture(im, 36 / page.cover!.length, 1 / page.cover!.length)} alt="" decoding="async" />
       ))}
     </div>
   );

@@ -19,6 +19,8 @@ Old visual tests live as branches only: test/direction-1-colours, test/rendered,
 - app/, components/, lib/: the website code
 - content/: case studies, half baked, board text
 - public/: what the website serves (rendered desk pictures in public/render)
+- public/o/: small copies of every picture, made by themselves from public/ and content/ (scripts/optimise-images.mjs, build-content.mjs). Never edit these; change the original
+- app/data/: serves folder and case study words only when someone opens them
 - data/: everything the site doesn't need to run (30 Dec). On this Mac only, git ignores it.
 - data/assets-source/render/room/: the Blender scenes (desk, objects, board; day, night and phone versions)
 - data/assets-source/models/: 3D models used in the scenes

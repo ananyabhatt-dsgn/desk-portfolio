@@ -10,7 +10,7 @@
 // Each pile is one cluster: its pieces overlap on the board, lift as one, and spread over the
 // screen when clicked (ClusterZoom), in the order the piles come in board.md.
 
-import CONTENT from "./content.generated.json";
+import CONTENT from "./board.generated.json";
 import LAYOUT from "./layout.json";
 
 export type BoardItem = {
@@ -22,9 +22,9 @@ export type BoardItem = {
   pin?: boolean;
   cluster?: string; // items with the same name form one group (since 15 Dec: the stage)
 } & (
-  | { kind: "polaroid"; caption: string; photo?: string; video?: string } // photo: a file in public/, e.g. "/content/board/me.webp"; video: a clip that plays in the spread view (photo is its still)
+  | { kind: "polaroid"; caption: string; photo?: string; photoSet?: string; video?: string } // photo: a file in public/, e.g. "/content/board/me.webp"; video: a clip that plays in the spread view (photo is its still)
   | { kind: "sticky"; text: string }
-  | { kind: "sheet"; size: "index" | "a6"; text?: string; image?: string }
+  | { kind: "sheet"; size: "index" | "a6"; text?: string; image?: string; imageSet?: string }
 );
 
 // Sizes in scene px (Notice board scene components, at 1.25× like small desk objects)
@@ -41,11 +41,8 @@ export const sizeOf = (item: BoardItem) =>
 export type PiecePlace = { x: number; y: number; rotation: number; layer: number };
 export type BoardPlaces = { pieces: Record<string, PiecePlace> };
 
-type Piece = { id: string; kind: "polaroid" | "index" | "sticky" | "a6"; stage: string; text: string; pin?: boolean; photo?: string; video?: string };
-const BOARD_CONTENT = (CONTENT as unknown as { board?: { stages: { id: string }[]; pieces: Piece[] } }).board ?? {
-  stages: [],
-  pieces: [],
-};
+type Piece = { id: string; kind: "polaroid" | "index" | "sticky" | "a6"; stage: string; text: string; pin?: boolean; photo?: string; photoSet?: string; video?: string };
+const BOARD_CONTENT = CONTENT as unknown as { stages: { id: string }[]; pieces: Piece[] };
 export const BOARD_PLACES: BoardPlaces = {
   pieces: LAYOUT.board?.pieces ?? {},
 };
@@ -57,9 +54,9 @@ export function boardItems(places: BoardPlaces = BOARD_PLACES): BoardItem[] {
     const at = places.pieces[p.id];
     if (!at) return [];
     const base = { id: p.id, ...at, cluster: p.stage, pin: p.pin ?? p.kind !== "sticky" };
-    if (p.kind === "polaroid") return [{ ...base, kind: "polaroid", caption: p.text, photo: p.photo, video: p.video }];
+    if (p.kind === "polaroid") return [{ ...base, kind: "polaroid", caption: p.text, photo: p.photo, photoSet: p.photoSet, video: p.video }];
     if (p.kind === "sticky") return [{ ...base, kind: "sticky", text: p.text }];
-    return [{ ...base, kind: "sheet", size: p.kind, text: p.text || undefined, image: p.photo }];
+    return [{ ...base, kind: "sheet", size: p.kind, text: p.text || undefined, image: p.photo, imageSet: p.photoSet }];
   });
 }
 export const BOARD_ITEMS = boardItems();

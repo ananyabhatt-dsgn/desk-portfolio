@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./images.generated.css";
 @import "./tokens.css";
 
 html,
@@ -11,20 +12,38 @@ body {
   font-family: var(--font-body);
 }
 
-/* Rendered-images test (29 Nov): Blender renders show by day, the drawn versions at night.
-   --desk-shade-opacity is 1 by day and 0 at night, and cross-fades with the theme. */
-/* A true cross-fade (30 Nov): the night picture sits on top and does all its fading in the
-   lamp-on half of the switch, while the day picture underneath stays solid, and the other
-   way round when the lamp goes off. Never both half see-through at once, which looked hazy. */
-.render-day {
-  opacity: min(1, calc(var(--desk-shade-opacity) * 2));
+/* Every rendered picture has a day and a night version. Only the one for the light you are in
+   exists on the page (30 Dec, optimisation): the other takes no memory and isn't fetched. */
+:root[data-theme="dark"] .render-day,
+:root[data-theme="light"] .render-night {
+  display: none !important;
 }
-.render-night {
-  opacity: min(1, calc((1 - var(--desk-shade-opacity)) * 2));
-}
-/* With day and night renders, the drawn versions are kept only as a fallback underneath */
+/* The drawn versions under the renders never show */
 .drawn-day {
-  opacity: 0;
+  visibility: hidden;
+}
+
+/* The lamp's 0.9s cross-fade: from a picture of the old light to the new (lib/useTheme.ts) */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-theme);
+  animation-timing-function: ease-in-out;
+}
+/* the light burst grows over both, at its own full strength */
+::view-transition-group(lamp-burst) {
+  animation: none;
+}
+::view-transition-new(lamp-burst) {
+  animation: none;
+}
+::view-transition {
+  pointer-events: none;
+}
+
+/* Something clicked is still arriving (lib/onDemand.ts) */
+html[data-busy] * {
+  cursor: progress !important;
 }
 
 /* Live (not rendered) parts that lie on the desk, such as the ID card's printed face: at
@@ -62,8 +81,8 @@ body {
 .is-swept .pic-away {
   opacity: 1;
 }
-.is-swept .pic-rest {
-  opacity: 0;
+.is-swept:has(.pic-away) .pic-rest {
+  opacity: 0; /* only once its moved-aside picture is there */
 }
 .is-swept .pic-rest,
 .is-swept .pic-away {

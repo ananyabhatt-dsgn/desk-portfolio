@@ -21,6 +21,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import sharp from "sharp";
+import { blur, variants } from "./variants.mjs";
 
 const root = new URL("../", import.meta.url).pathname;
 const SECTIONS = { projects: "projects", "half-baked": "halfBaked" };
@@ -38,16 +39,15 @@ async function image(dir, file, pub) {
     await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: 86 }).toFile(dest);
   }
   const out = { src: `${pub}/${name}`, w: width, h: Math.round((meta.height * width) / meta.width) };
-  // Sharp zoom (9 Dec): sources come from Figma at 2x (slides) or 3x (screens). A source wider
-  // than the page picture also gets a second, larger file, loaded only when the picture is zoomed.
-  if (meta.width > width) {
-    const zname = name.replace(/\.webp$/, "@2x.webp");
-    const zdest = `${root}public${pub}/${zname}`;
-    if (!fresh(zdest)) {
-      await sharp(src).resize({ width: Math.min(meta.width, width * 2), withoutEnlargement: true }).webp({ quality: 88 }).toFile(zdest);
-    }
-    out.zoom = `${pub}/${zname}`;
-  }
+  // Small copies for every screen, a sharp one for the zoom (9 Dec: loaded only when zoomed), and
+  // a tiny blurred stand-in shown until the picture arrives (30 Dec, optimisation)
+  const key = `${pub.slice(1)}/${file.replace(/\.\w+$/, "")}`;
+  const zoomed = meta.width > width;
+  const v = await variants(src, key, [480, 960, width, ...(zoomed ? [Math.min(meta.width, width * 2)] : [])]);
+  const url = (w) => `/o/${key}.${v.hash}.${w}.avif`;
+  out.set = v.sizes.filter((w) => w <= width).map((w) => `${url(w)} ${w}w`).join(", ");
+  if (zoomed) out.zoom = url(v.sizes.at(-1));
+  if (!meta.hasAlpha || (await sharp(src).stats()).isOpaque) out.blur = await blur(src);
   return out;
 }
 
@@ -209,6 +209,11 @@ if (existsSync(boardFile)) {
       const [file, words = ""] = rest.includes("|") ? rest.split("|").map((t) => t.trim()) : [/\.\w{3,4}$/.test(rest) ? rest : "", /\.\w{3,4}$/.test(rest) ? "" : rest];
       if (file && kind === "video") Object.assign(piece, await boardVideo(file));
       else if (file) piece.photo = await boardPhoto(file);
+      if (piece.photo) {
+        const key = piece.photo.slice(1).replace(/\.\w+$/, "");
+        const v = await variants(`${root}public${piece.photo}`, key, [400, 900], { quality: 58 });
+        piece.photoSet = v.sizes.map((w) => `/o/${key}.${v.hash}.${w}.avif ${w}w`).join(", ");
+      }
       piece.text = words;
     } else piece.text = rest.trim();
     board.pieces.push(piece);
@@ -265,5 +270,12 @@ if (existsSync(boardFile)) {
   console.log(`board: ${board.stages.length} piles, ${board.pieces.length} pieces${added ? `, ${added} given a starting place` : ""}${gone.length ? ` (places kept for removed pieces: ${gone.join(", ")})` : ""}`);
 }
 
-writeFileSync(`${root}lib/content.generated.json`, JSON.stringify(out, null, 1) + "\n");
+// Three files (30 Dec, optimisation): the pages stay on the server (app/data serves them on
+// demand), the board travels with the board's own code, and the desk itself only needs the
+// short names for direct links.
+const { board: boardOut, ...pages } = out;
+const save = (file, data) => writeFileSync(`${root}lib/${file}`, JSON.stringify(data, null, 1) + "\n");
+save("content.generated.json", pages);
+save("board.generated.json", boardOut ?? { stages: [], pieces: [] });
+save("slugs.generated.json", { Projects: out.projects.map((p) => p.slug), Explorations: out.halfBaked.map((p) => p.slug) });
 console.log(`content: ${out.projects.length} projects, ${out.halfBaked.length} half baked`);

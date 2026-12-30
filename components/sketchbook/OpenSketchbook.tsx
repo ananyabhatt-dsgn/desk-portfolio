@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import PillButton from "@/components/desk/PillButton";
 import { Settings } from "@/components/desk/ViewControls";
-import { useNightRenders } from "@/lib/useNightRenders";
+import { DayNightSvg } from "@/components/Pics";
+import { fetchOnce } from "@/lib/onDemand";
 import { usePhone } from "@/lib/viewport";
 import { artworkAlt, type Artwork } from "./artworks";
 import Coil from "./Coil";
@@ -52,15 +53,13 @@ export default function OpenSketchbook({
   const [artworks, setArtworks] = useState<Artwork[]>(given ?? []);
   useEffect(() => {
     if (given) return;
-    fetch("/sketchbook/artworks.json")
-      .then((r) => r.json())
-      .then((list: Artwork[]) => setArtworks(list))
+    fetchOnce<Artwork[]>("/sketchbook/artworks.json")
+      .then(setArtworks)
       .catch(() => {});
   }, [given]);
   const n = artworks.length;
 
   const phone = usePhone();
-  const night = useNightRenders();
   const uid = useId().replace(/:/g, "");
   const [phase, setPhase] = useState<Phase>("start");
   const [turned, setTurned] = useState(0);
@@ -432,10 +431,7 @@ export default function OpenSketchbook({
                   </clipPath>
                 </defs>
                 <g clipPath={`url(#${uid}-light)`}>
-                  <image className="render-day" href="/render/spread-light.webp" x={HINGE - 524} y={-20} width={1096.6} height={680} preserveAspectRatio="none" />
-                  {night && (
-                    <image className="render-night" href="/render/spread-light-night.webp" x={HINGE - 524} y={-20} width={1096.6} height={680} preserveAspectRatio="none" />
-                  )}
+                  <DayNightSvg path="/render/spread-light.webp" x={HINGE - 524} y={-20} width={1096.6} height={680} preserveAspectRatio="none" />
                 </g>
               </svg>
 

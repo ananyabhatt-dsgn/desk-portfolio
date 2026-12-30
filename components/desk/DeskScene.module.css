@@ -29,15 +29,9 @@
 .wood {
   position: absolute;
   inset: 0;
-  background-image: url("/textures/wood-day.webp");
+  background-image: var(--wood-tex);
   background-size: var(--wood-tile-w) var(--wood-tile-h);
   background-repeat: repeat;
-}
-
-/* Walnut at night, faded in with the theme cross-fade */
-.woodNight {
-  background-image: url("/textures/wood-night.webp");
-  opacity: var(--wood-night-opacity);
 }
 
 /* layout-data.md, desktop desk scene: mat at x -70, y 96, layer 1; 60 x 45 cm at 19.4 px/cm */
@@ -466,7 +460,6 @@
   width: calc(2080 * var(--u));
   height: calc(1400 * var(--u));
   max-width: none;
-  opacity: min(1, calc(var(--desk-shade-opacity) * 2)); /* see .render-day in globals.css */
   pointer-events: none;
 }
 /* The phone desk's renders (3 Dec) cover phone x -120 to 510, y 0 to 900 */
@@ -494,9 +487,6 @@
     transition: none;
   }
 }
-.renderNight {
-  opacity: min(1, calc((1 - var(--desk-shade-opacity)) * 2)); /* the lamp-lit render, on top */
-}
 .renderLight {
   z-index: 9; /* over every object, under the open folder and the ID card */
   mix-blend-mode: multiply;
@@ -505,7 +495,7 @@
 /* The drawn lamp and highlighters are a fallback under the day and night renders (the
    phone desk has its own renders since 3 Dec) */
 .dayHidden {
-  opacity: 0;
+  visibility: hidden;
 }
 
 /* Objects shown as renders carry their own shadow, by day and at night: no drawn shadow
@@ -547,6 +537,10 @@
 }
 .restOff {
   opacity: 0;
+  visibility: hidden; /* once faded it is off the page's hands (30 Dec) */
+  transition:
+    opacity 0.15s linear,
+    visibility 0s linear 0.15s;
 }
 .restPiece {
   position: absolute;
@@ -574,10 +568,14 @@
    (--dur-open-a + --dur-open-b) and they have landed, gone at once as it closes */
 .restOpen {
   opacity: 0;
-  transition: opacity 0.1s linear;
+  visibility: hidden;
+  transition:
+    opacity 0.1s linear,
+    visibility 0s linear 0.1s;
 }
 .restOpenOn {
   opacity: 1;
+  visibility: visible;
   transition: opacity 0.25s ease-out calc(var(--dur-open-a) + var(--dur-open-b));
 }
 @media (prefers-reduced-motion: reduce) {

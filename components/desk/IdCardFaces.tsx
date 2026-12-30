@@ -1,5 +1,6 @@
 "use client";
 
+import { href } from "@/lib/img";
 import { useId, type CSSProperties, type SVGProps } from "react";
 import { EMAIL, useCopy } from "./email";
 import styles from "./IdCardFaces.module.css";
@@ -67,7 +68,8 @@ export function IdCardFront(box: Box) {
       <rect {...photo} rx={10} strokeWidth={1.2} vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: INK }} />
       <g clipPath={`url(#${clip})`}>
         <image
-          href="/assets/headshot.jpg"
+          href={href("/assets/headshot.jpg")}
+          data-f="/assets/headshot.jpg"
           x={photo.x}
           y={photo.y}
           width={photo.width}

@@ -4,11 +4,12 @@
 //
 // highlight: the index highlighter stroke for that folder (Open decisions item 14).
 
-import CONTENT from "@/lib/content.generated.json";
+import { fetchOnce } from "@/lib/onDemand";
 
 // The pages themselves live in content/ (one folder each, 8 Dec), made into
-// lib/content.generated.json by scripts/build-content.mjs.
-export type ContentImage = { src: string; w: number; h: number; zoom?: string };
+// lib/content.generated.json by scripts/build-content.mjs, and come over the network when a
+// folder is opened (30 Dec: app/data/folders for the previews, app/data/pages for one page).
+export type ContentImage = { src: string; w: number; h: number; zoom?: string; set?: string; blur?: string };
 export type CaseStudyBlock =
   | { kind: "heading" | "p" | "quote" | "turn" | "part"; text: string }
   | { kind: "image" | "phones"; caption: string; alt?: string; images: ContentImage[]; stack?: boolean; narrow?: boolean }
@@ -33,13 +34,13 @@ export type CaseStudy = {
   tag?: string; // a short phrase under the title in the index: what kind of project it is (15 Dec)
   blocks: CaseStudyBlock[];
 };
+export type CaseStudySummary = Omit<CaseStudy, "blocks"> & { turn?: string };
 
 export type FolderContent =
-  | { kind: "index"; highlight: string; items: string[]; tags: string[]; pages: CaseStudy[]; pageLabel: string; note?: string }
+  | { kind: "index"; highlight: string; items: string[]; tags: string[]; pages: CaseStudySummary[]; pageLabel: string; note?: string }
   | { kind: "resume"; highlight: string }; // also holds the contact details (1 Dec)
 
-const PAGES = CONTENT as { projects: CaseStudy[]; halfBaked: CaseStudy[] };
-const index = (pages: CaseStudy[], highlight: string, pageLabel: string, note?: string): FolderContent => ({
+const index = (pages: CaseStudySummary[], highlight: string, pageLabel: string, note?: string): FolderContent => ({
   kind: "index",
   highlight,
   pages,
@@ -49,12 +50,13 @@ const index = (pages: CaseStudy[], highlight: string, pageLabel: string, note?: 
   note,
 });
 
-export const FOLDER_CONTENT: Record<string, FolderContent> = {
-  Projects: index(PAGES.projects, "var(--index-highlight-pink)", "Case study"),
-  Resume: { kind: "resume", highlight: "var(--index-highlight-yellow)" },
+export async function loadFolder(name: string): Promise<FolderContent> {
+  if (name === "Resume") return { kind: "resume", highlight: "var(--index-highlight-yellow)" };
+  if (name === "Projects") return index(await fetchOnce("/data/folders/projects"), "var(--index-highlight-pink)", "Case study");
   // Renamed from Half baked (9 Dec, Ananya): side ideas outside her main field, made for fun
-  Explorations: index(PAGES.halfBaked, "var(--index-highlight-yellow)", "Exploration", "Ideas outside my main field, made for fun."),
-};
+  return index(await fetchOnce("/data/folders/explorations"), "var(--index-highlight-yellow)", "Exploration", "Ideas outside my main field, made for fun.");
+}
+export const loadPage = (slug: string) => fetchOnce<CaseStudyBlock[]>(`/data/pages/${slug}`);
 
 // Ananya's resume (her PDF, 8 Nov), typed out for the Resume folder's page. Her phone
 // number is left out: no phone number on a public site (master doc decision log).

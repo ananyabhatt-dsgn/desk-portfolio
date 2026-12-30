@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { warmHref } from "./img";
 import { isPhone } from "./viewport";
 
 // The loading settle (master doc Open decisions item 6). On the first load of the session
@@ -23,20 +24,15 @@ const ABOUT_CUE_GAP = 150; // ms after the Projects peek ends that "about me" op
 const ABOUT_CUE_HOLD = 1400; // ms it stays open, long enough to read
 const SESSION_KEY = "desk-settled";
 
-// What each group waits for before it can arrive
-const ASSETS: Record<SettleGroup, string[]> = {
-  idcard: ["/assets/headshot.jpg"],
-  ipod: ["/assets/ipod-sticker.webp", "/assets/earphones.webp"], // earphones: desktop only (see below)
-  specs: [],
-  about: [],
-  lamp: ["/assets/lamp-desk-sticker.webp"],
-  folders: ["/textures/paper-fibre.webp"],
-};
-const loaded = (src: string) => {
-  const img = new Image();
-  img.src = src;
-  return img.decode().catch(() => undefined); // a broken picture still lets its object in
-};
+// What each group waits for before it can arrive: its own render in the light you are in
+// (30 Dec; it was waiting for the old photo cut-outs, which are no longer shown)
+function assets(group: SettleGroup): Promise<void>[] {
+  const phone = isPhone();
+  const t = `${phone ? "-phone" : ""}${document.documentElement.dataset.theme === "dark" ? "-night" : ""}.webp`;
+  if (group === "idcard") return ["badge-case", "badge-strap", "badge-sleeve"].map((n) => warmHref(`/render/${n}${t}`)).concat(warmHref("/assets/headshot.jpg"));
+  if (group === "folders") return [0, 1, 2].flatMap((i) => [warmHref(`/render/folder-${i}-back${t}`), warmHref(`/render/folder-${i}-cover${t}`)]);
+  return [];
+}
 
 type State = { phase: Partial<Record<SettleGroup, "pending" | "landing">>; ipodCue: boolean; peek: boolean; aboutCue: boolean };
 
@@ -68,8 +64,7 @@ export function useSettle() {
     let cancelled = false;
 
     groups.forEach((group, k) => {
-      const srcs = ASSETS[group].filter((src) => !(isPhone() && src.includes("earphones")));
-      const ready = Promise.all([...srcs.map(loaded), group === "folders" || group === "about" ? fonts : null]);
+      const ready = Promise.all([...assets(group), group === "folders" || group === "about" ? fonts : null]);
       const slot = new Promise((r) => later(k * STAGGER, () => r(null)));
       Promise.all([ready, slot]).then(() => {
         if (cancelled) return;

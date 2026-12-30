@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { DayNightSvg } from "@/components/Pics";
+import { usePhone } from "@/lib/viewport";
 import { IdCardFront } from "./IdCardFaces";
 import styles from "./IdBadgeDesk.module.css";
 
@@ -21,32 +23,24 @@ const COIL =
 
 // One rendered part, by day and at night; on the phone its own render (16 Dec, change 34: every
 // picture from the one room, where the phone desk has it)
-function Part({ name, x, y, width, height, night }: { name: string; x: number; y: number; width: number; height: number; night: boolean }) {
-  const box = { x, y, width, height };
-  return (
-    <>
-      <image className={`render-day ${styles.big}`} href={`/render/${name}.webp`} {...box} />
-      <image className={`render-day ${styles.small}`} href={`/render/${name}-phone.webp`} {...box} />
-      {night && <image className={`render-night ${styles.big}`} href={`/render/${name}-night.webp`} {...box} />}
-      {night && <image className={`render-night ${styles.small}`} href={`/render/${name}-phone-night.webp`} {...box} />}
-    </>
-  );
+function Part({ name, ...box }: { name: string; x: number; y: number; width: number; height: number }) {
+  const phone = usePhone();
+  return <DayNightSvg path={`/render/${name}${phone ? "-phone" : ""}.webp`} {...box} />;
 }
 
 // away: also carry the pictures rendered where the card lands when a folder opens (desktop,
 // choice A, 4 Dec); they fade in under .is-swept (globals.css)
-export default function IdBadgeDesk({ back, night = false, away = false }: { back: ReactNode; night?: boolean; away?: boolean }) {
+export default function IdBadgeDesk({ back, away = false }: { back: ReactNode; away?: boolean }) {
   return (
     <div className={styles.badge}>
       <svg className={styles.art} viewBox={`0 0 ${BADGE.w} ${BADGE.h}`} aria-hidden="true">
         {/* Rendered-images test (29 Nov): the strap rendered in Blender, by day */}
         <g className="pic-rest">
-          <Part name="badge-strap" x={-10} y={-250} width={470} height={280} night={night} />
+          <Part name="badge-strap" x={-10} y={-250} width={470} height={280} />
         </g>
         {away && (
           <g className="pic-away">
-            <image className="render-day" href="/render/badge-strap-away.webp" x={-10} y={-250} width={470} height={280} />
-            {night && <image className="render-night" href="/render/badge-strap-away-night.webp" x={-10} y={-250} width={470} height={280} />}
+            <DayNightSvg path="/render/badge-strap-away.webp" x={-10} y={-250} width={470} height={280} />
           </g>
         )}
         {/* Strap: an ink edge, the woven fabric, and a stitched seam down each side */}
@@ -68,12 +62,11 @@ export default function IdBadgeDesk({ back, night = false, away = false }: { bac
         </defs>
         {/* Rendered-images test (29 Nov): case rim, tab and clip rendered in Blender, by day */}
         <g className="pic-rest">
-          <Part name="badge-case" x={-20} y={-50} width={190} height={300} night={night} />
+          <Part name="badge-case" x={-20} y={-50} width={190} height={300} />
         </g>
         {away && (
           <g className="pic-away">
-            <image className="render-day" href="/render/badge-case-away.webp" x={-20} y={-50} width={190} height={300} />
-            {night && <image className="render-night" href="/render/badge-case-away-night.webp" x={-20} y={-50} width={190} height={300} />}
+            <DayNightSvg path="/render/badge-case-away.webp" x={-20} y={-50} width={190} height={300} />
           </g>
         )}
         {/* The tab the clip bites, then the metal rim */}
@@ -91,12 +84,11 @@ export default function IdBadgeDesk({ back, night = false, away = false }: { bac
         {/* Over the card (3 Dec): the sleeve's glossy clear front, and the metal crimp, swivel
             and lobster clasp through the tab's slot, rendered by day and at night */}
         <g className="pic-rest">
-          <Part name="badge-sleeve" x={-20} y={-60} width={190} height={310} night={night} />
+          <Part name="badge-sleeve" x={-20} y={-60} width={190} height={310} />
         </g>
         {away && (
           <g className="pic-away">
-            <image className="render-day" href="/render/badge-sleeve-away.webp" x={-20} y={-60} width={190} height={310} />
-            {night && <image className="render-night" href="/render/badge-sleeve-away-night.webp" x={-20} y={-60} width={190} height={310} />}
+            <DayNightSvg path="/render/badge-sleeve-away.webp" x={-20} y={-60} width={190} height={310} />
           </g>
         )}
       </svg>

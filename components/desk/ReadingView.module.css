@@ -64,6 +64,11 @@
   transition-delay: 0s;
 }
 
+.reading[data-settled] .sheet {
+  clip-path: none;
+  transition: none;
+}
+
 .content {
   opacity: 0;
   transition: opacity 0.08s linear;

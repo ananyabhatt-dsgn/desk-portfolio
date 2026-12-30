@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import BoardScene from "./board/BoardScene";
 import DeskScene from "./desk/DeskScene";
 import { isPhone, sceneOffsetX, sceneOffsetY, sceneUnit } from "@/lib/viewport";
+import { busy, piece, within } from "@/lib/onDemand";
 import styles from "./Scenes.module.css";
 import PhoneNote from "./PhoneNote";
 
@@ -17,6 +17,11 @@ import PhoneNote from "./PhoneNote";
 // each other. It starts exactly on the desk and ends exactly on the board, which are stills
 // of the same room: the film fades in over the live desk, plays, and fades out over the live
 // board. Until a film has loaded (and with reduced motion) the scenes turn as before.
+
+// The board, with its photos and the film up to it, is fetched when someone reaches for "about
+// me" or scrolls up (30 Dec, optimisation), not with the desk
+const BOARD = piece(() => import("./board/BoardScene").then((m) => m.default));
+const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 type View = "desk" | "board";
 type Dir = "up" | "down";
@@ -75,40 +80,48 @@ export default function Scenes() {
   const holder = useRef<HTMLDivElement>(null);
   const ready = useRef<Record<string, HTMLVideoElement>>({}); // films loaded so far, by file
 
-  // Load the films for this window and theme quietly, once the desk has settled
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const load = () => {
-      for (const dir of ["up", "down"] as Dir[]) {
-        const src = filmSrc(dir);
-        if (ready.current[src]) continue;
-        const v = document.createElement("video");
-        v.className = styles.film;
-        v.setAttribute("aria-hidden", "true");
-        v.muted = true;
-        v.playsInline = true;
-        v.preload = "auto";
-        v.src = src;
-        v.addEventListener("canplaythrough", () => (ready.current[src] = v), { once: true });
-        v.load();
-      }
-    };
-    const t = window.setTimeout(load, 2500);
-    const theme = new MutationObserver(load);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    window.addEventListener("resize", load);
-    return () => {
-      window.clearTimeout(t);
-      theme.disconnect();
-      window.removeEventListener("resize", load);
-    };
+  // A film for this window and light, fetched once; resolves when it can play through
+  const films = useRef<Record<string, Promise<void>>>({});
+  const fetchFilm = useCallback((dir: Dir) => {
+    if (still()) return Promise.resolve();
+    const src = filmSrc(dir);
+    return (films.current[src] ??= new Promise<void>((done) => {
+      const v = document.createElement("video");
+      v.className = styles.film;
+      v.setAttribute("aria-hidden", "true");
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.src = src;
+      v.addEventListener("canplaythrough", () => ((ready.current[src] = v), done()), { once: true });
+      v.addEventListener("error", () => (delete films.current[src], done()), { once: true });
+      v.load();
+    }));
   }, []);
+
+  // Someone is heading up: put the board in place, out of sight, and wait for its pictures
+  const [boardIn, setBoardIn] = useState(false);
+  const heading = useRef<Promise<void>>(undefined);
+  const fetchBoard = useCallback(() => {
+    void fetchFilm("up");
+    return (heading.current ??= BOARD.load().then(
+      async () => {
+        setBoardIn(true);
+        await new Promise((r) => setTimeout(r, 50));
+        const now = document.documentElement.dataset.theme === "dark" ? "night" : "day";
+        await Promise.all([...document.querySelectorAll<HTMLImageElement>(`img[data-board-light].render-${now}`)].map((i) => i.decode().catch(() => {})));
+      },
+      () => {
+        heading.current = undefined; // no network: the next try starts again
+      },
+    ));
+  }, [fetchFilm]);
 
   const go = useCallback((to: View) => {
     if (current.current === to) return;
     current.current = to;
     const dir: Dir = to === "board" ? "up" : "down";
-    if (ready.current[filmSrc(dir)] && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (ready.current[filmSrc(dir)] && !still()) {
       setFilm(dir);
       setPhase("a");
     } else {
@@ -116,8 +129,26 @@ export default function Scenes() {
     }
     setView(to);
   }, []);
-  const toBoard = useCallback(() => go("board"), [go]);
+  const leaving = useRef(false);
+  const toBoard = useCallback(async () => {
+    if (leaving.current || current.current === "board") return;
+    leaving.current = true;
+    // usually here already, since the pointer got there first; never more than a short wait
+    await busy(within(4000, Promise.all([fetchBoard(), within(2500, fetchFilm("up"))])));
+    leaving.current = false;
+    if (BOARD.get()) go("board");
+  }, [go, fetchBoard, fetchFilm]);
   const toDesk = useCallback(() => go("desk"), [go]);
+
+  // Once up at the board, fetch the way back down; and again if the lamp changes the light
+  useEffect(() => {
+    if (view !== "board") return;
+    const load = () => void fetchFilm("down");
+    load();
+    const theme = new MutationObserver(load);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => theme.disconnect();
+  }, [view, fetchFilm]);
 
   // Play the film: fade in over the scene left behind, swap the scenes underneath while it
   // covers them, fade out over the scene reached
@@ -184,13 +215,14 @@ export default function Scenes() {
     target?.focus({ preventScroll: true });
   }, [view]);
 
+  const BoardScene = boardIn ? BOARD.get() : undefined;
   return (
     <div className={styles.world} data-view={view} data-film={film ?? undefined} data-phase={film ? phase : undefined}>
       <div className={`${styles.scene} ${styles.desk}`} inert={view !== "desk"}>
-        <DeskScene active={view === "desk"} onAboutMe={toBoard} />
+        <DeskScene active={view === "desk"} onAboutMe={toBoard} onAboutIntent={fetchBoard} />
       </div>
       <div className={`${styles.scene} ${styles.board}`} inert={view !== "board"}>
-        <BoardScene active={view === "board"} onBack={toDesk} />
+        {BoardScene && <BoardScene active={view === "board"} onBack={toDesk} />}
       </div>
       <div ref={holder} className={styles.filmHolder} />
       <PhoneNote />

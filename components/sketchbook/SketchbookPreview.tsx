@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { sceneOffsetX, sceneOffsetY, sceneUnit, uiUnit } from "@/lib/viewport";
 import type { Artwork } from "./artworks";
+import { DayNight } from "@/components/Pics";
 import ClosedSketchbook from "./ClosedSketchbook";
 import OpenSketchbook, { type SketchbookControls, type SketchbookPose } from "./OpenSketchbook";
 import styles from "./SketchbookPreview.module.css";
@@ -49,14 +50,8 @@ export default function SketchbookPreview({ artworks }: { artworks: Artwork[] })
 
   return (
     <main className={styles.room}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={`${styles.bg} render-day`} src="/render/bg.webp" alt="" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={`${styles.bg} render-night`} src="/render/bg-night.webp" alt="" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={`${styles.phone} render-day`} src="/render/bg-phone.webp" alt="" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={`${styles.phone} render-night`} src="/render/bg-phone-night.webp" alt="" />
+      <DayNight path="/render/bg.webp" px={2080} view="desk" className={styles.bg} />
+      <DayNight path="/render/bg-phone.webp" px={630} view="deskPhone" className={styles.phone} />
       <ClosedSketchbook
         className={styles.standin}
         rot={SPOT.rot}

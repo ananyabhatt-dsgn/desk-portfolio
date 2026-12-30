@@ -4,6 +4,7 @@
   border-radius: 50%;
   background: radial-gradient(circle closest-side, var(--lamp-burst), transparent);
   pointer-events: none;
+  view-transition-name: lamp-burst;
 }
 
 /* On: grows out of the shade and fades as the night colours settle */

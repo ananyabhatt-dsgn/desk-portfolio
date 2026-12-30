@@ -44,7 +44,6 @@
 /* Mid-turn the far corner looks smaller than the screen, so the desk's wood and the wall
    run on past the sides. Behind each scene, out of sight at rest. */
 .desk::before,
-.desk::after,
 .board::before {
   content: "";
   position: absolute;
@@ -52,16 +51,11 @@
   inset: 0 -60vw;
   pointer-events: none;
 }
-.desk::before,
-.desk::after {
+.desk::before {
   --wu: min(100vw / 1280, 100dvh / 800);
-  background-image: url("/textures/wood-day.webp");
+  background-image: var(--wood-tex);
   background-size: calc(1280 * var(--wu)) calc(1024 * var(--wu));
   background-position: 60vw 0;
-}
-.desk::after {
-  background-image: url("/textures/wood-night.webp");
-  opacity: var(--wood-night-opacity);
 }
 .board::before {
   background: var(--wall);
@@ -123,7 +117,6 @@
     transition: opacity 150ms linear;
   }
   .desk::before,
-  .desk::after,
   .board::before {
     display: none;
   }

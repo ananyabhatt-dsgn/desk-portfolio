@@ -7,6 +7,6 @@ import PillButton from "./PillButton";
 // once on its own, then closes back to the arrow, so the arrow's meaning is learnt without
 // a label at rest. (Labelled at rest was tried on 15 Nov and reverted: the hover reveal is
 // part of the fun, and the board is about her as a person, not essential viewing.)
-export default function AboutMeButton({ onClick, cue = false }: { onClick: () => void; cue?: boolean }) {
-  return <PillButton label="about me" name="About me" arrow="up" anchorPhone="start" cue={cue} onClick={onClick} />;
+export default function AboutMeButton({ onClick, onIntent, cue = false }: { onClick: () => void; onIntent?: () => void; cue?: boolean }) {
+  return <PillButton label="about me" name="About me" arrow="up" anchorPhone="start" cue={cue} onIntent={onIntent} onClick={onClick} />;
 }

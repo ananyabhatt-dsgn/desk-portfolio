@@ -2,13 +2,13 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FOLDERS } from "./FolderStack";
-import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type FolderContent } from "./folderContent";
+import { CONTACT_NOTE, RESUME_PDF, type FolderContent } from "./folderContent";
 import CaseStudyBody, { accentVars } from "./CaseStudyBody";
 import cs from "./CaseStudyBody.module.css";
 import { ContactLinks, ResumePage } from "./FolderPages";
 import PillButton from "./PillButton";
 import { Settings } from "./ViewControls";
-import { syncAddress } from "./OpenFolder";
+import { syncAddress } from "@/lib/address";
 import styles from "./MobileFolder.module.css";
 
 // A folder on the phone (master doc Build notes, Mobile 3): a tap on a tab opens the folder
@@ -21,19 +21,20 @@ const two = (k: number) => String(k + 1).padStart(2, "0");
 
 export default function MobileFolder({
   index,
+  content,
   from,
   closing,
   onClose,
   startPage = 0,
 }: {
   index: number;
+  content: FolderContent; // fetched before the folder opens (DeskScene)
   from: () => DOMRect | null; // the folder in the stack, to grow from and shrink back to
   closing: boolean;
   onClose: () => void;
   startPage?: number; // a direct link opens the folder at this page (29 Dec)
 }) {
   const folder = FOLDERS[index];
-  const content = FOLDER_CONTENT[folder.name];
   const [state, setState] = useState<"start" | "open" | "closing">("start");
   const [active, setActive] = useState(startPage);
   const panel = useRef<HTMLDivElement>(null);

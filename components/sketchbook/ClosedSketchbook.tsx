@@ -16,6 +16,7 @@ import styles from "./ClosedSketchbook.module.css";
 export default function ClosedSketchbook({
   rot = 0,
   onOpen,
+  onIntent,
   hidden,
   face,
   under,
@@ -25,6 +26,7 @@ export default function ClosedSketchbook({
 }: {
   rot?: number;
   onOpen: () => void;
+  onIntent?: () => void; // the pointer, a finger or the keyboard is on it: fetch what it opens
   hidden?: boolean;
   face?: ReactNode;
   under?: ReactNode; // the render's spiral and shadow, past the cover's edge (9 Dec): not clipped, under the page
@@ -46,7 +48,7 @@ export default function ClosedSketchbook({
           <div className={styles.flapWrap} aria-hidden="true">
             <div className={styles.flap} />
           </div>
-          <button type="button" className={styles.hit} data-hit aria-label="Sketchbook" onClick={onOpen} />
+          <button type="button" className={styles.hit} data-hit aria-label="Sketchbook" onClick={onOpen} onPointerEnter={onIntent} onFocus={onIntent} />
         </div>
       </div>
     </div>

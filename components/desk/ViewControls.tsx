@@ -1,7 +1,7 @@
 "use client";
 
 import { toggleMusic, useMusicPlaying } from "@/lib/music";
-import { switchTheme, useTheme } from "@/lib/useTheme";
+import { prepareTheme, switchTheme, useTheme } from "@/lib/useTheme";
 import styles from "./ViewControls.module.css";
 
 // Controls shared by every full-screen and zoom view (master doc Global rules):

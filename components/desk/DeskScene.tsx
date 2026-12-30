@@ -4,57 +4,81 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DESK, DESK_MOBILE, type Placement } from "@/lib/desk-layout";
 import LAYOUT from "@/lib/layout.json";
 import REST from "@/lib/rest.json";
+import SLUGS from "@/lib/slugs.generated.json";
+import { DayNight } from "@/components/Pics";
+import { warm, warmHref, img } from "@/lib/img";
+import { busy, fetchOnce, piece, within } from "@/lib/onDemand";
 import { useSettle } from "@/lib/useSettle";
-import { PHONE, isPhone } from "@/lib/viewport";
+import { isPhone } from "@/lib/viewport";
 import AboutMeButton from "./AboutMeButton";
 import CuttingMat from "./CuttingMat";
 import DeskObject from "./DeskObject";
 import FolderStack, { FOLDERS, folderPose } from "./FolderStack";
-import { FOLDER_CONTENT } from "./folderContent";
+import type { FolderContent } from "./folderContent";
 import { EarphonesDrawn, IpodDrawn, LampTop } from "./Drawn";
-import { useNightRenders } from "@/lib/useNightRenders";
 import IdBadgeDesk from "./IdBadgeDesk";
 import { ContactRows, IdCardBack } from "./IdCardFaces";
-import IdCardSpread from "./IdCardSpread";
 import { IpodButton, IpodScreen } from "./IpodScreen";
 import LampButton from "./LampButton";
-import LayoutEditor from "./LayoutEditor";
-import MobileFolder from "./MobileFolder";
-import OpenFolder, { type Pose } from "./OpenFolder";
+import type { Pose } from "./OpenFolder";
 import ClosedSketchbook from "@/components/sketchbook/ClosedSketchbook";
-import OpenSketchbook, { type SketchbookPose } from "@/components/sketchbook/OpenSketchbook";
+import type { SketchbookPose } from "@/components/sketchbook/OpenSketchbook";
 import { sceneOffsetX, sceneOffsetY, sceneUnit, uiUnit } from "@/lib/viewport";
+// Shared styles that the views below override: they must come first, so they load with the desk
+import "./CaseStudyBody.module.css";
+import "./ViewControls.module.css";
 import styles from "./DeskScene.module.css";
+
+// What opens from the desk comes only when someone goes for it (30 Dec, optimisation): its code,
+// its words (app/data) and its pictures start on the first hover, touch or keyboard focus, and
+// a click waits for whatever is still on its way (lib/onDemand.ts).
+const OPEN_FOLDER = piece(() => import("./OpenFolder").then((m) => m.default));
+const MOBILE_FOLDER = piece(() => import("./MobileFolder").then((m) => m.default));
+const FOLDER_WORDS = FOLDERS.map(({ name }) => piece(() => import("./folderContent").then((m) => m.loadFolder(name))));
+const ID_CARD = piece(() => import("./IdCardSpread").then((m) => m.default));
+const SKETCHBOOK = piece(() => import("@/components/sketchbook/OpenSketchbook").then((m) => m.default));
+const EDITOR = piece(() => import("./LayoutEditor").then((m) => m.default));
+
+const lit = () => (document.documentElement.dataset.theme === "dark" ? "-night" : "");
+const AWAY = ["badge-strap-away", "badge-case-away", "badge-sleeve-away"];
+
+function fetchFolder(i: number) {
+  const t = lit();
+  if (isPhone()) return Promise.all([MOBILE_FOLDER.load(), FOLDER_WORDS[i].load()]);
+  void warmHref(`/render/spread-light${t}.webp`);
+  return Promise.all([OPEN_FOLDER.load(), FOLDER_WORDS[i].load(), within(1200, warmHref(`/render/spread-folder-${i}${t}.webp`))]);
+}
+const fetchCard = () => {
+  const t = lit();
+  void warm(img(`/render/badge-hang-clip${t}.webp`, 160, "open"));
+  return Promise.all([ID_CARD.load(), within(1200, warm(img(`/render/badge-hang-case${t}.webp`, 400, "open")))]);
+};
+const fetchSketchbook = () => Promise.all([SKETCHBOOK.load(), fetchOnce("/sketchbook/artworks.json")]);
+const quietly = (p: Promise<unknown>) => void p.catch(() => {}); // a failed early fetch is tried again on the click
 
 // The specs render covers -45..315 x -30..200 of their 270 x 112 box (scripts/render-objects-test.py)
 // The MP3 player render covers -95..132 x -12..192 of its 119 x 179 box (its plug sticks out
 // on the left); the earphones render is exactly their box
 // PLAYER_REGION in scripts/render-objects-test.py: x -90 to 134.9, y -110 to 213.8 (4 Dec: taller at the top for the shadow)
 const PLAYER_IMG: React.CSSProperties = { position: "absolute", left: `${(-90 / 94.9) * 100}%`, top: `${(-110 / 143.8) * 100}%`, width: `${(224.9 / 94.9) * 100}%`, height: `${(323.8 / 143.8) * 100}%`, maxWidth: "none" };
+const IPOD_PX = DESK.ipod.w * (224.9 / 94.9); // the render is wider than the player, for its shadow
 // Choice A (4 Dec): an object moved aside for an open folder has its own picture rendered
 // where it lands ("<name>-away"), so its shadow falls the way the sun does there. The resting
 // picture fades into it as the object settles, and back as it returns (.pic-rest, .pic-away in
 // globals.css, keyed to .is-swept on the object). Desktop only: the phone never sweeps.
 const PIC_WRAP: React.CSSProperties = { position: "absolute", inset: 0 };
-function Pics({ name, night, style, lazy = false, phone = false }: { name: string; night: boolean; style: React.CSSProperties; lazy?: boolean; phone?: boolean }) {
-  const load = lazy ? "lazy" : undefined;
-  // phone: the phone desk has its own render of it (16 Dec, change 34)
-  const pic = (t: string) => (
-    <picture>
-      {phone && <source media={PHONE} srcSet={`/render/${name}-phone${t}.webp`} />}
-      <img className={t ? "render-night" : "render-day"} src={`/render/${name}${t}.webp`} alt="" loading={load} style={style} />
-    </picture>
-  );
+function Pics({ name, px, style, phonePx, away }: { name: string; px: number; style: React.CSSProperties; phonePx?: number; away: boolean }) {
   return (
     <>
       <span className="pic-rest" style={PIC_WRAP}>
-        {pic("")}
-        {night && pic("-night")}
+        {/* phonePx: the phone desk has its own render of it (16 Dec, change 34) */}
+        <DayNight path={`/render/${name}.webp`} px={px} phone={phonePx ? { path: `/render/${name}-phone.webp`, px: phonePx } : undefined} style={style} />
       </span>
-      <span className={`pic-away ${styles.desktopOnly}`} style={PIC_WRAP}>
-        <img className="render-day" src={`/render/${name}-away.webp`} alt="" loading="lazy" style={style} />
-        {night && <img className="render-night" src={`/render/${name}-away-night.webp`} alt="" loading="lazy" style={style} />}
-      </span>
+      {away && (
+        <span className={`pic-away ${styles.desktopOnly}`} style={PIC_WRAP}>
+          <DayNight path={`/render/${name}-away.webp`} px={px} style={style} />
+        </span>
+      )}
     </>
   );
 }
@@ -120,14 +144,7 @@ const SB_IMG: React.CSSProperties = {
   height: `${((SB.h + 60) / SB.h) * 100}%`,
   maxWidth: "none",
 };
-function sbRender(night: boolean) {
-  return (
-    <>
-      <img className="render-day" src="/render/sketchbook.webp" alt="" style={SB_IMG} />
-      {night && <img className="render-night" src="/render/sketchbook-night.webp" alt="" style={SB_IMG} />}
-    </>
-  );
-}
+const sbRender = () => <DayNight path="/render/sketchbook.webp" px={SB.w + 60} style={SB_IMG} />;
 
 // The desk at rest is the film's own landing frame (16 Dec, Ananya: landing from the board,
 // nothing but the viewing angle may change). scripts/rest-pictures.mjs cuts it from the film's
@@ -142,20 +159,18 @@ const boxStyle = ([x, y, w, h]: Box): React.CSSProperties => ({
   width: `calc(${w} * var(--u))`,
   height: `calc(${h} * var(--u))`,
 });
-function RestFrame({ phone, night, off, hide }: { phone: boolean; night: boolean; off: boolean; hide: string[] }) {
+function RestFrame({ phone, off, hide }: { phone: boolean; off: boolean; hide: string[] }) {
   const { frame, ...patches } = (phone ? REST.phone : REST.desk) as Record<string, Box>;
   const t = phone ? "-phone" : "";
-  const load = phone ? "lazy" : undefined;
+  const view = phone ? "deskPhone" : "desk";
   return (
     <div className={`${styles.rest} ${off ? styles.restOff : ""} ${phone ? styles.mobileOnly : styles.desktopOnly}`} aria-hidden="true">
       <span className={styles.restPiece} style={boxStyle(frame)}>
-        <img className="render-day" src={`/render/rest${t}.webp`} alt="" loading={load} />
-        {night && <img className="render-night" src={`/render/rest${t}-night.webp`} alt="" loading={load} />}
+        <DayNight path={`/render/rest${t}.webp`} px={frame[2]} view={view} first />
       </span>
       {Object.entries(patches).map(([name, box]) => (
         <span key={name} className={styles.restPiece} data-rest={name} data-hide={hide.includes(name) || undefined} style={boxStyle(box)}>
-          <img className="render-day" src={`/render/rest-${name}${t}.webp`} alt="" loading={load} />
-          {night && <img className="render-night" src={`/render/rest-${name}${t}-night.webp`} alt="" loading={load} />}
+          <DayNight path={`/render/rest-${name}${t}.webp`} px={box[2]} view={view} first />
         </span>
       ))}
     </div>
@@ -165,13 +180,12 @@ function RestFrame({ phone, night, off, hide }: { phone: boolean; night: boolean
 // A folder open on the big screen (16 Dec, change 34): the whole desk from the room with the
 // iPod, earphones and ID card slid aside and the lamp in its corner, faded in once the folder
 // has opened and everything has landed; gone the moment it starts to close
-function RestOpen({ night, on }: { night: boolean; on: boolean }) {
+function RestOpen({ on }: { on: boolean }) {
   const frame = REST.desk.frame as Box;
   return (
     <div className={`${styles.rest} ${styles.restOpen} ${on ? styles.restOpenOn : ""} ${styles.desktopOnly}`} aria-hidden="true">
       <span className={styles.restPiece} style={boxStyle(frame)}>
-        <img className="render-day" src="/render/rest-open.webp" alt="" loading="lazy" />
-        {night && <img className="render-night" src="/render/rest-open-night.webp" alt="" loading="lazy" />}
+        <DayNight path="/render/rest-open.webp" px={frame[2]} />
       </span>
     </div>
   );
@@ -181,16 +195,29 @@ function RestOpen({ night, on }: { night: boolean; on: boolean }) {
 function findLinkedPage(slug: string | null) {
   if (!slug) return null;
   for (let i = 0; i < FOLDERS.length; i++) {
-    const content = FOLDER_CONTENT[FOLDERS[i].name];
-    if (content?.kind !== "index") continue;
-    const page = content.pages.findIndex((p) => p.slug === slug);
+    const page = (SLUGS as Record<string, string[]>)[FOLDERS[i].name]?.indexOf(slug) ?? -1;
     if (page >= 0) return { i, page };
   }
   return null;
 }
 
-export default function DeskScene({ active, onAboutMe }: { active: boolean; onAboutMe: () => void }) {
-  const [open, setOpen] = useState<{ i: number; pose: Pose; phone: boolean } | null>(null);
+export default function DeskScene({ active, onAboutMe, onAboutIntent }: { active: boolean; onAboutMe: () => void; onAboutIntent: () => void }) {
+  // One thing opens at a time: waits for a clicked thing to arrive, and says no if another
+  // click is already waiting or the network failed (a second click tries again)
+  const waiting = useRef(false);
+  const arrived = useCallback(async (fetchIt: () => Promise<unknown>) => {
+    if (waiting.current) return false;
+    waiting.current = true;
+    try {
+      await busy(fetchIt());
+      return true;
+    } catch {
+      return false;
+    } finally {
+      waiting.current = false;
+    }
+  }, []);
+  const [open, setOpen] = useState<{ i: number; pose: Pose; phone: boolean; content: FolderContent } | null>(null);
   const [closing, setClosing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const refocus = useRef<number | null>(null);
@@ -198,7 +225,8 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   // The sketchbook (9 Dec, from the sketchbook chat): flies up from where it lies and opens
   const [sb, setSb] = useState<SketchbookPose | null>(null);
   const [sbClosing, setSbClosing] = useState(false);
-  const openSketchbook = useCallback(() => {
+  const openSketchbook = useCallback(async () => {
+    if (!(await arrived(fetchSketchbook))) return;
     const u = sceneUnit();
     const fit = Math.min(1, window.innerHeight / ((640 + 12.9 + 150) * uiUnit()));
     setSbClosing(false);
@@ -224,6 +252,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
     [],
   );
 
+  const openCard = async () => {
+    if (await arrived(fetchCard)) setCard("open");
+  };
   const closeCard = useCallback(() => {
     clearTimeout(cardTimer.current);
     setCard("closing");
@@ -242,11 +273,13 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
   // A direct link to a case study (29 Dec): /work/ims comes here as /?work=ims, and the desk
   // opens that folder straight to the page once the objects have landed
   const [start, setStart] = useState<{ page: number; read: boolean } | null>(null);
-  const openFolder = (i: number, at?: { page: number; read: boolean }) => {
-    if (open) return;
+  const openFolder = async (i: number, at?: { page: number; read: boolean }) => {
+    if (open || !(await arrived(() => fetchFolder(i)))) return;
+    const content = FOLDER_WORDS[i].get();
+    if (!content) return;
     setClosing(false);
     setStart(at ?? null);
-    setOpen({ i, pose: folderPose(i), phone: isPhone() });
+    setOpen({ i, pose: folderPose(i), phone: isPhone(), content });
   };
 
   const closeFolder = useCallback(() => {
@@ -278,6 +311,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
     let reset: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (e: WheelEvent) => {
       total += e.deltaY;
+      if (e.deltaY < 0) onAboutIntent();
       clearTimeout(reset);
       reset = setTimeout(() => (total = 0), 250);
       if (total < -60) onAboutMe();
@@ -287,20 +321,32 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       clearTimeout(reset);
       window.removeEventListener("wheel", onWheel);
     };
-  }, [active, isOpen, cardOpen, onAboutMe]);
+  }, [active, isOpen, cardOpen, onAboutMe, onAboutIntent]);
   const swept = isOpen && !closing && !open.phone;
   // Each group is pushed a moment after the last (ID card, then the iPod)
   const sweep = (group: keyof typeof SWEEPS, p: Placement) => (swept ? sweptAside(p, SWEEPS[group]) : p);
   const sweepClass = (order: 1 | 2 | 3) => `${styles.sweepable} ${styles[`push${order}`]} ${swept ? `${styles.swept} is-swept` : ""}`;
-  const night = useNightRenders();
-  // the ID card's moved-aside pictures load once a folder has been opened on the big screen
+  // The moved-aside pictures (and the desk as it lies then) are fetched as someone goes for a
+  // folder on the big screen, and shown once they are all in
   const [awayPics, setAwayPics] = useState(false);
+  const goingFor = (i: number) => {
+    quietly(fetchFolder(i));
+    if (isPhone() || awayPics) return;
+    const t = lit();
+    void Promise.all([
+      ...AWAY.map((n) => warmHref(`/render/${n}${t}.webp`)),
+      warm(img(`/render/ipod-away${t}.webp`, IPOD_PX, "desk")),
+      warm(img(`/render/earphones-away${t}.webp`, DESK.earphones.w, "desk")),
+    ]).then(() => setAwayPics(true));
+  };
   useEffect(() => {
     if (swept) setAwayPics(true);
   }, [swept]);
   // The layout editor, for Ananya to place things by hand: open the desk with ?edit=1
   const [editing, setEditing] = useState(false);
-  useEffect(() => setEditing(new URLSearchParams(window.location.search).has("edit")), []);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("edit")) EDITOR.load().then(() => setEditing(true));
+  }, []);
   const settling = Object.values(settle.phase).some(Boolean) || settle.ipodCue || settle.peek;
   // (on the phone the specs never arrive, so their "pending" is not waited for)
   const landing =
@@ -326,6 +372,12 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
     ...(sb !== null ? ["sketchbook"] : []),
     ...(isOpen && open.phone ? ["folders"] : []),
   ];
+  // The views that have arrived so far
+  const OpenFolder = OPEN_FOLDER.get();
+  const MobileFolder = MOBILE_FOLDER.get();
+  const IdCardSpread = ID_CARD.get();
+  const OpenSketchbook = SKETCHBOOK.get();
+  const LayoutEditor = EDITOR.get();
   return (
     <main className={styles.desk} style={{ "--stack-k": DESK.folders.w / 592 } as React.CSSProperties}>
       {/* For screen readers: who this is, the same words as the stamp on the Projects
@@ -333,7 +385,6 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       <h1 className="sr-only">Ananya Bhatt</h1>
       <p className="sr-only">Interaction &amp; Digital Product Designer, Dehradun</p>
       <div className={styles.wood} aria-hidden="true" />
-      <div className={`${styles.wood} ${styles.woodNight}`} aria-hidden="true" />
 
       <div className={`${styles.mat} ${styles.desktopOnly}`}>
         <CuttingMat widthCm={60} heightCm={45} pxPerCm={19.4} labelEvery={1} />
@@ -344,12 +395,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       {/* Rendered-images test (29 Nov): by day, the wood and mat come from
           one Blender render lit by one sun; the lamp is its own render with its shadow;
           the leaf light lies over the whole desk. At night the drawn desk shows again. */}
-      <img className={`${styles.render} ${styles.desktopOnly}`} src="/render/bg.webp" alt="" aria-hidden="true" />
-      {night && <img className={`${styles.render} ${styles.renderNight} ${styles.desktopOnly}`} src="/render/bg-night.webp" alt="" aria-hidden="true" />}
-      {/* The phone desk's own renders (3 Dec), laid out as on the phone; lazy, so a big
-          screen never fetches them */}
-      <img className={`${styles.render} ${styles.renderPhone} ${styles.mobileOnly}`} src="/render/bg-phone.webp" alt="" aria-hidden="true" loading="lazy" />
-      {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/bg-phone-night.webp" alt="" aria-hidden="true" loading="lazy" />}
+      <DayNight path="/render/bg.webp" px={2080} first className={`${styles.render} ${styles.desktopOnly}`} />
+      {/* The phone desk's own renders (3 Dec), laid out as on the phone */}
+      <DayNight path="/render/bg-phone.webp" px={630} view="deskPhone" first className={`${styles.render} ${styles.renderPhone} ${styles.mobileOnly}`} />
       <div className={styles.shade} aria-hidden="true" />
       <div className={`${styles.glow} ${styles.desktopOnly}`} aria-hidden="true" />
       <div className={`${styles.glowMobile} ${styles.mobileOnly}`} aria-hidden="true" />
@@ -364,13 +412,12 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
       >
         {/* lazy: never fetched on the phone, where it is hidden */}
-        <Pics name="earphones" night={night} style={FILL_IMG} lazy />
+        <Pics name="earphones" px={DESK.earphones.w} style={FILL_IMG} away={awayPics} />
         <EarphonesDrawn className="drawn-day" />
       </DeskObject>
       {/* Ananya's specs (3 Dec): decorative, rendered by day and night, off the phone desk */}
       <DeskObject at={DESK.specs} edit="specs" elevation="soft" className={`${styles.desktopOnly} ${styles.rendered}`} settle={settle.phase.specs}>
-        <img className="render-day" src="/render/specs.webp" alt="" loading="lazy" style={SPECS_IMG} />
-        {night && <img className="render-night" src="/render/specs-night.webp" alt="" loading="lazy" style={SPECS_IMG} />}
+        <DayNight path="/render/specs.webp" px={DESK.specs.w * (360 / 270)} style={SPECS_IMG} />
       </DeskObject>
 
 
@@ -381,9 +428,10 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
           className={styles.sketchbook}
           rot={SB.rotation}
           edit="sketchbook"
-          face={sbRender(night)}
-          under={sbRender(night)}
+          face={sbRender()}
+          under={sbRender()}
           onOpen={openSketchbook}
+          onIntent={() => quietly(fetchSketchbook())}
           hidden={sb !== null}
           style={{ "--x": SB.x + SB.w / 2, "--y": SB.y + SB.h / 2, zIndex: SB.layer } as React.CSSProperties}
         />
@@ -398,7 +446,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.folders}
       >
         <div className={styles.stackUnits}>
-          <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} cuePeek={settle.peek} night={night} />
+          <FolderStack openIndex={open?.i ?? null} onOpen={openFolder} onIntent={goingFor} cuePeek={settle.peek} />
         </div>
       </DeskObject>
       <DeskObject
@@ -416,15 +464,16 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
             aria-label="Open ID card"
             data-tooltip="Open ID card"
             data-hit
-            onClick={() => setCard("open")}
+            onPointerEnter={() => quietly(fetchCard())}
+            onFocus={() => quietly(fetchCard())}
+            onClick={openCard}
           />
         }
       >
         <IdBadgeDesk
-          night={night}
           away={awayPics}
           back={
-            <div className={`${styles.cardBack} night-dim`} data-hit onClick={() => setCard("open")}>
+            <div className={`${styles.cardBack} night-dim`} data-hit onClick={openCard}>
               <IdCardBack />
               <ContactRows still />
             </div>
@@ -441,7 +490,7 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.ipod}
         control={<IpodButton />}
       >
-        <Pics name="ipod" night={night} style={PLAYER_IMG} phone />
+        <Pics name="ipod" px={IPOD_PX} style={PLAYER_IMG} phonePx={DESK_MOBILE.ipod.w * (224.9 / 94.9)} away={awayPics} />
         <IpodDrawn className="drawn-day" />
         <IpodScreen />
       </DeskObject>
@@ -457,9 +506,9 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
       >
         <LampTop className={styles.dayHidden} />
       </DeskObject>
-      <RestFrame phone={false} night={night} off={restOff} hide={restHide} />
-      <RestFrame phone night={night} off={restOff} hide={restHide} />
-      <RestOpen night={night} on={swept && !editing} />
+      <RestFrame phone={false} off={restOff} hide={restHide} />
+      <RestFrame phone off={restOff} hide={restHide} />
+      {awayPics && <RestOpen on={swept && !editing} />}
       {/* The pill carries its own shadow and lift (PillButton.module.css) */}
       {/* About me steps away while a folder or the sketchbook is open: a click on the desk already goes back */}
       <DeskObject
@@ -470,22 +519,20 @@ export default function DeskScene({ active, onAboutMe }: { active: boolean; onAb
         settle={settle.phase.about}
         className={swept || sb !== null ? styles.away : styles.here} /* and while the sketchbook is open (9 Dec) */
       >
-        <AboutMeButton onClick={onAboutMe} cue={settle.aboutCue} />
+        <AboutMeButton onIntent={onAboutIntent} onClick={onAboutMe} cue={settle.aboutCue} />
       </DeskObject>
 
-      <img className={`${styles.render} ${styles.renderLamp} ${swept ? styles.lampAway : ""} ${styles.desktopOnly}`} src="/render/lamp.webp" alt="" aria-hidden="true" data-edit="lamp" />
-      {night && <img className={`${styles.render} ${styles.renderLamp} ${styles.renderNight} ${swept ? styles.lampAway : ""} ${styles.desktopOnly}`} src="/render/lamp-night.webp" alt="" aria-hidden="true" data-edit="lamp" />}
-      <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.mobileOnly}`} src="/render/lamp-phone.webp" alt="" aria-hidden="true" data-edit="lamp" loading="lazy" />
-      {night && <img className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.renderNight} ${styles.mobileOnly}`} src="/render/lamp-phone-night.webp" alt="" aria-hidden="true" data-edit="lamp" loading="lazy" />}
-      {open &&
-        (open.phone ? (
-          <MobileFolder index={open.i} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} startPage={start?.page} />
-        ) : (
-          <OpenFolder index={open.i} pose={open.pose} closing={closing} onClose={closeFolder} startPage={start?.page} startReading={start?.read} />
-        ))}
-      {sb && <OpenSketchbook from={sb} closing={sbClosing} onClose={() => setSbClosing(true)} onClosed={sbClosed} />}
-      {card !== "closed" && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
-      {editing && active && <LayoutEditor onBoard={onAboutMe} />}
+      <DayNight path="/render/lamp.webp" px={2080} edit="lamp" className={`${styles.render} ${styles.renderLamp} ${swept ? styles.lampAway : ""} ${styles.desktopOnly}`} />
+      <DayNight path="/render/lamp-phone.webp" px={630} view="deskPhone" edit="lamp" className={`${styles.render} ${styles.renderPhone} ${styles.renderLamp} ${styles.mobileOnly}`} />
+      {open && open.phone && MobileFolder && (
+        <MobileFolder index={open.i} content={open.content} from={() => folderRect(open.i)} closing={closing} onClose={closeFolder} startPage={start?.page} />
+      )}
+      {open && !open.phone && OpenFolder && (
+        <OpenFolder index={open.i} content={open.content} pose={open.pose} closing={closing} onClose={closeFolder} startPage={start?.page} startReading={start?.read} />
+      )}
+      {sb && OpenSketchbook && <OpenSketchbook from={sb} closing={sbClosing} onClose={() => setSbClosing(true)} onClosed={sbClosed} />}
+      {card !== "closed" && IdCardSpread && <IdCardSpread closing={card === "closing"} onClose={closeCard} />}
+      {editing && active && LayoutEditor && <LayoutEditor onBoard={onAboutMe} />}
     </main>
   );
 }

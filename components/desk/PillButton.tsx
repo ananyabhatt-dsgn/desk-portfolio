@@ -24,6 +24,7 @@ export default function PillButton({
   cue,
   href,
   onClick,
+  onIntent,
 }: {
   label: string;
   name: string; // accessible name, e.g. "About me"
@@ -33,6 +34,7 @@ export default function PillButton({
   cue?: boolean; // open on its own for a moment (the first-visit cue), as on hover but without the lift
   href?: string; // a link instead of a button (the page-not-found page's way home)
   onClick?: () => void;
+  onIntent?: () => void; // the pointer, a finger or the keyboard is on it: fetch what it leads to
 }) {
   const button = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
   const text = useRef<HTMLSpanElement>(null);
@@ -62,6 +64,8 @@ export default function PillButton({
       data-cue={cue || undefined}
       data-hit
       onClick={onClick}
+      onPointerEnter={onIntent}
+      onFocus={onIntent}
     >
       <svg viewBox="0 0 24 24" className={styles.arrow} aria-hidden="true">
         <path d={ARROWS[arrow]} />

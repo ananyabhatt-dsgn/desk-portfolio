@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
+import { PHONE } from "./viewport-query";
 
 // Phone or desktop layout. The phone layout also serves tall tablets and narrow portrait
 // windows (up to 1199px wide), where the landscape desk would leave the lower half of the
 // screen empty (design audit, 15 Nov). Matches the CSS media queries that use it.
-export const PHONE = "(max-width: 767px), (orientation: portrait) and (max-width: 1199px)";
+export { PHONE };
 // A tall tablet: the phone desk scaled to fit the screen height and centred
 const TABLET = "(min-width: 768px) and (max-width: 1199px) and (orientation: portrait)";
 

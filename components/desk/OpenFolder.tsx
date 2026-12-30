@@ -4,7 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { BACK, FOLDERS, H, W, backPath, tabLabelAt } from "./FolderStack";
 import FolderStamp from "./FolderStamp";
 import { uiUnit } from "@/lib/viewport";
-import { CONTACT_NOTE, FOLDER_CONTENT, RESUME_PDF, type CaseStudy, type FolderContent } from "./folderContent";
+import { DayNightSvg } from "@/components/Pics";
+import { syncAddress } from "@/lib/address";
+import { CONTACT_NOTE, RESUME_PDF, loadPage, type CaseStudySummary, type FolderContent } from "./folderContent";
 import { CoverRow, accentVars, metaLines, rich } from "./CaseStudyBody";
 import cs from "./CaseStudyBody.module.css";
 import { ContactLinks, EducationList, ResumePage } from "./FolderPages";
@@ -53,18 +55,9 @@ const previewRect = () => document.querySelector("[data-preview-page]")?.getBoun
 
 export type Pose = { cx: number; cy: number; rot: number };
 
-// /?work=<slug> while a case study is open full screen, the plain address otherwise (29 Dec).
-// /work/<slug> is the short form to share; next.config.ts sends it here.
-export function syncAddress(slug: string | undefined) {
-  const url = new URL(window.location.href);
-  if ((url.searchParams.get("work") ?? undefined) === slug) return;
-  if (slug) url.searchParams.set("work", slug);
-  else url.searchParams.delete("work");
-  window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
-}
-
 export default function OpenFolder({
   index,
+  content,
   pose,
   closing,
   onClose,
@@ -72,6 +65,7 @@ export default function OpenFolder({
   startReading = false,
 }: {
   index: number;
+  content: FolderContent; // fetched before the folder flies open (DeskScene)
   pose: Pose;
   closing: boolean;
   onClose: () => void;
@@ -79,7 +73,6 @@ export default function OpenFolder({
   startReading?: boolean; // and straight into the full-screen reading view
 }) {
   const folder = FOLDERS[index];
-  const content = FOLDER_CONTENT[folder.name];
   const [state, setState] = useState<"start" | "open" | "closing">("start");
   const [fit, setFit] = useState(1);
   const [active, setActive] = useState(startPage); // the chosen index item
@@ -134,6 +127,11 @@ export default function OpenFolder({
   useEffect(() => () => syncAddress(undefined), []);
 
   const items = content.kind === "index" ? content.items : [];
+  // Fetch the page on top, so it is there when it is clicked
+  const topSlug = content.kind === "index" ? content.pages[active]?.slug : undefined;
+  useEffect(() => {
+    if (topSlug) loadPage(topSlug).catch(() => {});
+  }, [topSlug]);
   const closeReading = useCallback(() => {
     setReading("closing");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -273,8 +271,7 @@ export default function OpenFolder({
                   </clipPath>
                 </defs>
                 <g clipPath="url(#spread-light-clip)">
-                  <image className="render-day" href="/render/spread-light.webp" x={-H} y={0} width={H + VB_W} height={W} preserveAspectRatio="none" />
-                  <image className="render-night" href="/render/spread-light-night.webp" x={-H} y={0} width={H + VB_W} height={W} preserveAspectRatio="none" />
+                  <DayNightSvg path="/render/spread-light.webp" x={-H} y={0} width={H + VB_W} height={W} preserveAspectRatio="none" />
                 </g>
               </svg>
 
@@ -308,8 +305,7 @@ function OpenPaper({ index, x, clip }: { index: number; x: number; clip?: string
   return (
     <g clipPath={clip ? `url(#${clip})` : undefined}>
       <rect x={x} y={0} width={H + VB_W} height={W} style={{ fill: "var(--folder)" }} /> {/* until it loads */}
-      <image className="render-day" href={`/render/spread-folder-${index}.webp`} {...at} />
-      <image className="render-night" href={`/render/spread-folder-${index}-night.webp`} {...at} />
+      <DayNightSvg path={`/render/spread-folder-${index}.webp`} {...at} />
     </g>
   );
 }
@@ -439,9 +435,8 @@ function RightPanel({ content, active, onRead }: { content: FolderContent; activ
 
 // The case study intro at reduced size; scrolls inside the page. A click (or Enter)
 // opens it full screen.
-function PreviewPage({ label, title, page, onRead }: { label: string; title: string; page: CaseStudy; onRead: () => void }) {
-  const turnBlock = page.blocks.find((b) => b.kind === "turn");
-  const turn = turnBlock && "text" in turnBlock ? turnBlock.text : undefined;
+function PreviewPage({ label, title, page, onRead }: { label: string; title: string; page: CaseStudySummary; onRead: () => void }) {
+  const { turn } = page;
   const [scrolling, setScrolling] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
