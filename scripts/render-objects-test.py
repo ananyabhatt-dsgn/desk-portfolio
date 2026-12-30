@@ -7,7 +7,7 @@ was and keep every movement (peek, open, sweep). The site turns some objects (th
 -3deg, the iPod 10deg...); each is rendered with the sun turned the other way by the same
 amount, so once the site turns it, its shadow falls bottom left like everything else.
 
-Outlines come from assets-source/render/geometry.json (exported from the page).
+Outlines come from data/assets-source/render/geometry.json (exported from the page).
 Run: /Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/render-objects-test.py
 """
 import json
@@ -19,7 +19,7 @@ import bpy
 from mathutils import Euler, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "assets-source" / "render"
+SRC = ROOT / "data" / "assets-source" / "render"
 OUT = SRC / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 # PHONE=1 (3 Dec): the folder stack as laid out on the phone (turned 90 degrees, its own tab
@@ -424,13 +424,13 @@ for f in GEO["folders"]:
 
 # ---------- the music player and earphones (3 Dec, Ananya: "the colors are also quirky and
 # fun"): "MP3 Player" by Guy in a Poncho (Sketchfab, CC BY), an orange clip player with a
-# white click wheel, and white earphones with orange tips. assets-source/models/mp3-player.glb.
+# white click wheel, and white earphones with orange tips. data/assets-source/models/mp3-player.glb.
 # True size since 3 Dec (Ananya: "use realistic proportions for everything"): 19.4 px a cm,
 # so the player is 4.9 x 7.4 cm (95 x 144 px). The earphones lie just as the model has them,
 # mirrored so the buds come up by the ID card and the long loops run off the left edge.
 import bmesh  # noqa: E402
 
-GLB = ROOT / "assets-source" / "models" / "mp3-player.glb"
+GLB = ROOT / "data" / "assets-source" / "models" / "mp3-player.glb"
 PXCM = 19.4  # drawing px a cm
 UPM = PXCM  # Blender units a metre (100 px a unit, 100 cm a metre)
 _before = set(bpy.data.objects)

@@ -1,4 +1,4 @@
-// Rendered-images test (29 Nov): turns Blender's renders (assets-source/render/out) into
+// Rendered-images test (29 Nov): turns Blender's renders (data/assets-source/render/out) into
 // the site's images (public/render). The leaf light is shaped into one patch, as if a
 // tree outside a window at the top right breaks up the sun, strongest there and fading
 // toward the middle of the desk, then tinted so leaf shadows are a warm grey.
@@ -6,7 +6,7 @@
 import sharp from "sharp";
 
 const root = new URL("../", import.meta.url).pathname;
-const src = root + "assets-source/render/out/";
+const src = root + "data/assets-source/render/out/";
 const out = root + "public/render/";
 
 import { grade } from "./render-grade.mjs";

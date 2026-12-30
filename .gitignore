@@ -12,7 +12,11 @@ references/style-references/
 # design audit screenshots (taste skill)
 .taste-skill/
 
-# Blender scenes, models and decals ARE backed up (28 Dec). Blender autosaves are not.
+# Blender scenes, models, source images, original photos and class files (30 Dec): kept on this
+# Mac only, not on GitHub from here on.
+/data/
+
+# Blender autosaves
 *.blend1
 scripts/__pycache__/
 .vercel

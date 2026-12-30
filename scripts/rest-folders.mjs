@@ -15,7 +15,7 @@ const root = new URL("../", import.meta.url).pathname;
 // TAG: "", "-night", "-phone" or "-phone-night" (render-room.py MODE=pieces with NIGHT / PHONE)
 const TAG = process.env.TAG ?? "";
 const NIGHT = TAG.includes("night"), PHN = TAG.includes("phone") ? "-phone" : "";
-const src = `${root}assets-source/render/out/room/pieces${TAG}/`;
+const src = `${root}data/assets-source/render/out/room/pieces${TAG}/`;
 const out = process.argv[2] ?? `${root}public/render/`;
 const info = JSON.parse(readFileSync(src + "pieces.json", "utf8"));
 const LUT = process.env.MATCH === "1" && existsSync(src + "match.json") ? JSON.parse(readFileSync(src + "match.json", "utf8")) : null;

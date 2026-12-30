@@ -1,16 +1,16 @@
 // Rendered-images test (30 Nov): makes a rendered folder show its true colour.
-// Reads the calibration renders (assets-source/render/out/folder-*-cal.png, rendered at the
+// Reads the calibration renders (data/assets-source/render/out/folder-*-cal.png, rendered at the
 // folders' own colours), puts them through the same grade the site's images get
 // (render-finish.mjs), compares the paper in the middle of each flap with the folder's
 // colour token, and saves the per-channel gain the next render applies to every folder
-// (assets-source/render/calibration.json). Run it twice if the first match is not close.
+// (data/assets-source/render/calibration.json). Run it twice if the first match is not close.
 // Usage: node scripts/render-calibrate.mjs
 import sharp from "sharp";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
-const out = root + "assets-source/render/out/";
-const calFile = root + "assets-source/render/calibration.json";
+const out = root + "data/assets-source/render/out/";
+const calFile = root + "data/assets-source/render/calibration.json";
 const tokens = readFileSync(root + "app/tokens.css", "utf8");
 const token = (n) => tokens.match(new RegExp(`--${n}:\\s*(#[0-9a-fA-F]{6})`))[1];
 const FOLDERS = ["folder-projects", "folder-resume", "folder-half-baked"]; // three folders since 1 Dec

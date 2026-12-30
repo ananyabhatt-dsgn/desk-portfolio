@@ -70,10 +70,10 @@ export const BOARD = {
   board: { x: 30, y: 20, w: 1150, h: 747, frame: 48 }, // wooden frame
   deskStrip: { y: 774, h: 26 }, // the desk's far edge along the bottom (runs on down in taller windows)
   // Board lamp: since 3 Dec the desk's own black lamp, seen from the front where it stands
-  // in the one room (scripts/render-room.py MODE=board, assets-source/render/room/board-view.json)
+  // in the one room (scripts/render-room.py MODE=board, data/assets-source/render/room/board-view.json)
   lamp: { x: 1027, y: 178, w: 325, h: 656, rotation: 0, layer: 40 }, // 12 cm right since 3 Dec (item 19)
   // On the phone, the phone desk's lamp seen from where the phone's film ends (filled in from
-  // assets-source/render/room/board-view-phone.json)
+  // data/assets-source/render/room/board-view-phone.json)
   lampPhone: { x: 360, y: 290, w: 251, h: 541, rotation: 0, layer: 40 },
   back: { x: 616, y: 748, w: 48, h: 48, rotation: 0, layer: 41 },
   // Phone: pinned bottom left of the screen (16, 782 in the 390 × 844 frame), in board

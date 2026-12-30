@@ -13,7 +13,7 @@ import { readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
 const check = root + "screenshots/check/";
-const room = root + "assets-source/render/out/room/";
+const room = root + "data/assets-source/render/out/room/";
 
 async function curves(t, end = "desk") {
   const load = (f) => sharp(check + f).removeAlpha().resize(400, 225).blur(1.5).raw().toBuffer();

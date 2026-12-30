@@ -26,7 +26,7 @@ import bpy
 from mathutils import Euler, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets-source" / "render" / "out"
+OUT = ROOT / "data" / "assets-source" / "render" / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 NIGHT = os.environ.get("NIGHT") == "1"
 SAMPLES = 64
@@ -263,7 +263,7 @@ for it in items:
 # for scripts/render-room.py, which stands them behind the desk. Its own desk and lamp stay out:
 # the room has the real ones.
 if os.environ.get("EXPORT") == "1":
-    _out = ROOT / "assets-source" / "render" / "room" / "board.blend"
+    _out = ROOT / "data" / "assets-source" / "render" / "room" / "board.blend"
     _out.parent.mkdir(exist_ok=True)
     bpy.data.libraries.write(str(_out), {wall, *board_parts, *cards, *pins}, fake_user=True)
     print("EXPORTED board to", _out)
@@ -371,7 +371,7 @@ if not NIGHT:
     lt = lm.node_tree
     lt.nodes.remove(lt.nodes["Principled BSDF"])
     tx = lt.nodes.new("ShaderNodeTexImage")
-    tx.image = bpy.data.images.load(str(ROOT / "assets-source" / "render" / "leaves-window.png"))
+    tx.image = bpy.data.images.load(str(ROOT / "data" / "assets-source" / "render" / "leaves-window.png"))
     tr = lt.nodes.new("ShaderNodeBsdfTransparent")
     dk = lt.nodes.new("ShaderNodeBsdfDiffuse")
     dk.inputs["Color"].default_value = (0.05, 0.07, 0.04, 1)

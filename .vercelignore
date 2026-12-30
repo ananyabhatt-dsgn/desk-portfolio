@@ -1,8 +1,6 @@
-# Only what the website needs goes up to Vercel (29 Dec). These are kept in git as backups.
-assets-source/
-class-work/
+# Only what the website needs goes up to Vercel (29 Dec). The rest stays off Vercel.
+/data/
 backups/
-source-photos/
 references/
 docs/
 screenshots/

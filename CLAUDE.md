@@ -52,4 +52,4 @@ Settled 15 Nov: the Contact note, the resume PDF (phone number included; final a
 
 Settled 8 Nov: the ID card is Ananya's own design: a portrait membership card for the No Idea Creative Club in a clear badge case on a lanyard (coiled beside it on the desk), blue ink #234A8C with capital labels, hover peek, click opens the big view where it hangs and turns over. See the master doc, Components: Intro card.
 
-Settled 16 Nov: folder texture is baked from her speckled card photo (option A of three, source-photos/kiwihug-qv05FvdE26k-unsplash.jpg) by `npm run bake:paper`: grain only, see-through, one tile over every folder colour in both themes.
+Settled 16 Nov: folder texture is baked from her speckled card photo (option A of three, data/source-photos/kiwihug-qv05FvdE26k-unsplash.jpg) by `npm run bake:paper`: grain only, see-through, one tile over every folder colour in both themes.

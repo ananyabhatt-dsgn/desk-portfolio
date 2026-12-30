@@ -1,5 +1,5 @@
 // Every desk picture from the one room (16 Dec, change 34). Turns render-room.py MODE=set's
-// shots (assets-source/render/out/room/set<TAG>/) into the site's own pictures, same names and
+// shots (data/assets-source/render/out/room/set<TAG>/) into the site's own pictures, same names and
 // sizes as before, graded as the film's frames:
 //   bg        the desk under everything
 //   lamp      the lamp alone
@@ -18,7 +18,7 @@ const root = new URL("../", import.meta.url).pathname;
 const TAG = process.env.TAG ?? "";
 const NIGHT = TAG.includes("night"), PHONE = TAG.includes("phone");
 const SUN = !NIGHT;
-const src = `${root}assets-source/render/out/room/set${TAG}/`;
+const src = `${root}data/assets-source/render/out/room/set${TAG}/`;
 const out = process.argv[2] ?? `${root}public/render/`;
 const info = JSON.parse(readFileSync(src + "set.json", "utf8"));
 const NT = NIGHT ? "-night" : "";

@@ -1,5 +1,5 @@
 // Cuts the three desk highlighters (yellow, orange, pink) out of Ananya's pastel
-// highlighter photo (source-photos/highlighters-pastel.jpg, 29 Nov) and lays each one
+// highlighter photo (data/source-photos/highlighters-pastel.jpg, 29 Nov) and lays each one
 // flat with its cap to the right, as the desk expects. Nothing on the pens is retouched:
 // the printed word and mark stay (her choice, 29 Nov).
 // Each pen is laid flat along its long axis and cut on a clean rounded outline fitted to
@@ -10,8 +10,8 @@ import sharp from "sharp";
 import { mkdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
-const SRC = root + "source-photos/highlighters-pastel.jpg";
-const OUT = root + "assets-source/cutouts/";
+const SRC = root + "data/source-photos/highlighters-pastel.jpg";
+const OUT = root + "data/assets-source/cutouts/";
 mkdirSync(OUT, { recursive: true });
 
 const { data, info } = await sharp(SRC).raw().toBuffer({ resolveWithObject: true });

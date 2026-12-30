@@ -84,7 +84,7 @@ def build_window(scene):
     nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     tex = nt.nodes.new("ShaderNodeTexImage")
-    tex.image = bpy.data.images.load(str(ROOT / "assets-source" / "render" / "leaves-window.png"))  # a sparse plant
+    tex.image = bpy.data.images.load(str(ROOT / "data" / "assets-source" / "render" / "leaves-window.png"))  # a sparse plant
     transparent = nt.nodes.new("ShaderNodeBsdfTransparent")
     dark = nt.nodes.new("ShaderNodeBsdfDiffuse")
     dark.inputs["Color"].default_value = (0.05, 0.07, 0.04, 1)

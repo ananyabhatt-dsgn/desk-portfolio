@@ -7,8 +7,8 @@ import { existsSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
 const shape = async (file) => {
-if (!existsSync(root + `assets-source/render/out/${file}.png`)) return "M0 0H1V1H0Z"; // not rendered yet: the whole box
-const { data, info } = await sharp(root + `assets-source/render/out/${file}.png`).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+if (!existsSync(root + `data/assets-source/render/out/${file}.png`)) return "M0 0H1V1H0Z"; // not rendered yet: the whole box
+const { data, info } = await sharp(root + `data/assets-source/render/out/${file}.png`).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
 const W = info.width, H = info.height, C = 6; // cells of 6 image px
 const cols = Math.ceil(W / C), rows = Math.ceil(H / C);
 const on = Array.from({ length: rows }, () => new Array(cols).fill(false));

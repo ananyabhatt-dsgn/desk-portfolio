@@ -32,7 +32,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "assets-source" / "render"
+SRC = ROOT / "data" / "assets-source" / "render"
 ROOM = SRC / "room"
 OUT = SRC / "out"
 sys.path.insert(0, str(ROOT / "scripts"))

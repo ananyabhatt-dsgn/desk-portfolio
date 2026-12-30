@@ -14,13 +14,13 @@ import sharp from "sharp";
 import { writeFileSync, existsSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
-const room = root + "assets-source/render/out/room/";
+const room = root + "data/assets-source/render/out/room/";
 // the film's desk frame, in the scene's own px (render-room.py DESK_R; the phone's in phone px)
 const FRAME = { desk: [-464, -189, 2208, 1178], phone: [-130, 0, 650, 990] };
 // Each hole is cut to the shape that really changes when its object is touched (16 Dec, Ananya:
 // hovering the iPod must not change the folders), measured by scripts/rest-footprints.mjs from
 // the running site, with the gaps inside filled so an object swaps as a whole
-const FOOT = root + "assets-source/render/rest-footprints/";
+const FOOT = root + "data/assets-source/render/rest-footprints/";
 const MOVERS = { desk: ["folders", "idcard", "ipod", "sketchbook"], phone: ["folders", "idcard", "ipod"] };
 const FEATHER = { desk: 12, phone: 8 }; // scene px of soft edge
 

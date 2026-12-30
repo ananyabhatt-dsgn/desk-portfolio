@@ -11,7 +11,7 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets-source" / "render" / "out"
+OUT = ROOT / "data" / "assets-source" / "render" / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 NIGHT = os.environ.get("NIGHT") == "1"
 TAG = "-night" if NIGHT else ""

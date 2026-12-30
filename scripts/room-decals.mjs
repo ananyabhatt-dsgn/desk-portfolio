@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const root = new URL("../", import.meta.url).pathname;
 const PHONE = process.env.PHONE === "1";
 const dir = PHONE ? "decals-phone" : "decals";
-const out = root + `assets-source/render/room/${dir}/`;
+const out = root + `data/assets-source/render/room/${dir}/`;
 mkdirSync(out, { recursive: true });
 // 1472 x 920 is one screen px a desk px, the desk shifted by (96, 60); twice as sharp.
 // The phone: 390 x 750 is one screen px a phone px, unshifted; phone px are PK desk px.

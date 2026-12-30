@@ -26,7 +26,7 @@ Use from the room:  import sketchbook_model; root = sketchbook_model.build(colle
 then place and scale the root (the room is 19.4 units a metre, as minimal_lamp.UNITS), and
 pose(root, 0) (closed; the hover corner lift may use the cover's turn).
 
-Run on its own (builds it, saves assets-source/models/sketchbook/sketchbook.blend):
+Run on its own (builds it, saves data/assets-source/models/sketchbook/sketchbook.blend):
   Blender -b --disable-autoexec -P scripts/sketchbook_model.py
   PREVIEW=1     first-look stills of it closed, alone   (.../sketchbook/preview/)
   PREVIEW=open  reference stills of it open, the site's artworks on the pages
@@ -42,9 +42,9 @@ import bpy
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-STICKERS = ROOT / "assets-source" / "stickers" / "sketchbook"
+STICKERS = ROOT / "data" / "assets-source" / "stickers" / "sketchbook"
 ARTWORKS = ROOT / "public" / "sketchbook" / "artworks"   # the site's artworks (one folder each)
-OUT = ROOT / "assets-source" / "models" / "sketchbook"
+OUT = ROOT / "data" / "assets-source" / "models" / "sketchbook"
 
 MM = 0.001
 W, H = 148 * MM, 210 * MM          # A5

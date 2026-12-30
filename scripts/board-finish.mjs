@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { grade } from "./render-grade.mjs";
 import { existsSync as has } from "node:fs";
 const root = new URL("../", import.meta.url).pathname;
-const src = root + "assets-source/render/out/", out = root + "public/render/";
+const src = root + "data/assets-source/render/out/", out = root + "public/render/";
 for (const t of ["", "-night", "-phone", "-phone-night"]) {
   for (const f of ["board-wall", "board-board", "board-desk", "board-lamp"]) {
     const p = src + f + t + ".png";

@@ -4,7 +4,7 @@
 //   frame-wood-h.webp: the board frame's wood (colours from the chalkboard reference photo,
 //   frame-wood-v.webp  2 Nov), grain running along the top and bottom (h) or the sides (v)
 // They tile seamlessly. The board's surface is Ananya's green cloth photo
-// (public/assets/board-cloth.webp, from source-photos/board-green-cloth.jpg turned 90° clockwise, 16 Nov).
+// (public/assets/board-cloth.webp, from data/source-photos/board-green-cloth.jpg turned 90° clockwise, 16 Nov).
 // Usage: npm run bake:board
 import { chromium } from "playwright";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";

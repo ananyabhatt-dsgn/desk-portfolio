@@ -11,7 +11,7 @@ complete.
    pulled back, the arm's cut-off end throws a shadow you can now see.
    Fix: replace the home-made lamp with Ananya's chosen model, "Sleek Modern Wooden Desk
    Lamp" (CGTrader, royalty free, no credit needed; the site shows only renders, never
-   the file). File: assets-source/models/modern-desk-lamp.blend (79 MB, its textures
+   the file). File: data/assets-source/models/modern-desk-lamp.blend (79 MB, its textures
    packed inside; keep it out of git or use Git LFS). Light oak round base and two oak
    arms with steel bolts, black dome shade lined in warm gold.
    - Size: keep it at its real size, a 23 cm lamp with a 10 cm base (194 px on the
@@ -150,7 +150,7 @@ complete.
    fun"). Replace the silver iPod nano cut-out and the white earphone cut-out with the
    Sketchfab model "MP3 Player" by Guy in a Poncho: an orange clip player with a white
    click wheel, and white earphones with orange tips. File:
-   assets-source/models/mp3-player.glb (12 MB, 2k textures inside; keep it out of git).
+   data/assets-source/models/mp3-player.glb (12 MB, 2k textures inside; keep it out of git).
    - Licence CC Attribution: free, commercial use allowed, the maker must be named. Add
      a small credits line: "MP3 Player by Guy in a Poncho, CC BY". Where it sits is to
      agree (there is no credits spot on the site yet).
@@ -266,7 +266,7 @@ complete.
     Done 3 Dec: thin flat ribbon about 7 mm wide (can go wider), one loose loop running off the top edge, faint stitching, one soft twist; big view strap flattened.
 
 15. **Try the second lamp** (Ananya, 3 Dec: "lets try this", Lamp.blend). "Modern minimal
-    desk lamp" (CGTrader, free, no credit needed), kept in assets-source/models/minimal-lamp
+    desk lamp" (CGTrader, free, no credit needed), kept in data/assets-source/models/minimal-lamp
     (out of git). A bent black wire frame, 12 × 17 cm on the desk, a cone shade on a ball
     joint, 35 cm tall: modelled at real size, used 1:1 (scripts/minimal_lamp.py). Its own
     orange texture isn't in the file, so it is black as agreed.

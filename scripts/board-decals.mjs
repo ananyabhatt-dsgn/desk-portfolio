@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
-const out = root + "assets-source/render/room/decals/";
+const out = root + "data/assets-source/render/room/decals/";
 mkdirSync(out, { recursive: true });
 const DPR = 2;
 const b = await chromium.launch({ channel: "chrome" });

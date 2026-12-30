@@ -1,5 +1,5 @@
 """The second lamp to try (3 Dec): "Modern minimal desk lamp" (CGTrader, free, no credit
-needed), assets-source/models/minimal-lamp/Lamp.blend. A bent wire frame (12 x 17 cm on the
+needed), data/assets-source/models/minimal-lamp/Lamp.blend. A bent wire frame (12 x 17 cm on the
 desk), a cone shade on a ball joint, 35 cm tall: modelled at real size, so it is used 1:1.
 It comes bright orange (its texture isn't in the file); here it is black, as agreed.
 
@@ -14,7 +14,7 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-MODEL = Path(__file__).resolve().parent.parent / "assets-source" / "models" / "minimal-lamp" / "Lamp.blend"
+MODEL = Path(__file__).resolve().parent.parent / "data" / "assets-source" / "models" / "minimal-lamp" / "Lamp.blend"
 UNITS = 19.4  # Blender units a metre (19.4 px a cm, 100 px a unit)
 JOINT = Vector((0.001, 0.006, 0.279))  # the ball joint under the shade, model metres
 SHADE_DOWN = 20.0  # the shade as modelled points this far below level (deg), roughly

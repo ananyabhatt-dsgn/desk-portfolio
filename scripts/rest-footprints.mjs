@@ -4,7 +4,7 @@
 // on the big screen and the phone, with the film frame (RestFrame) hidden, and keeps the pixels
 // that change, grown a little. scripts/rest-pictures.mjs cuts the frame's holes to exactly these
 // shapes, so a hover swaps only what moves.
-// Writes assets-source/render/rest-footprints/<desk|phone>-<object>.png: one grey mask in scene
+// Writes data/assets-source/render/rest-footprints/<desk|phone>-<object>.png: one grey mask in scene
 // px over the film's desk frame (white = changes).
 // Usage (site running on :3000): node scripts/rest-footprints.mjs
 import { chromium } from "playwright";
@@ -12,7 +12,7 @@ import sharp from "sharp";
 import { mkdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
-const out = root + "assets-source/render/rest-footprints/";
+const out = root + "data/assets-source/render/rest-footprints/";
 mkdirSync(out, { recursive: true });
 const FRAME = { desk: [-464, -189, 2208, 1178], phone: [-130, 0, 650, 990] };
 const HIDE = "[class*=DeskScene-module__][class*=__rest]{display:none!important} [class*=Tooltips]{display:none!important}";

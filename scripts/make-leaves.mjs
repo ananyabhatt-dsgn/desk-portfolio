@@ -1,7 +1,7 @@
 // Draws the leaf screen the sun shines through in the desk render (30 Nov): twigs with
 // pointed, slightly curved leaves on both sides, in black on a see-through ground, so the
 // light on the desk shows real leaf shapes instead of soft blobs.
-// Output: assets-source/render/leaves.png (2048 x 2048), used by render-desk-test.py.
+// Output: data/assets-source/render/leaves.png (2048 x 2048), used by render-desk-test.py.
 // Usage: node scripts/make-leaves.mjs
 import sharp from "sharp";
 
@@ -47,5 +47,5 @@ for (let t = 0; t < TWIGS; t++) { // dense enough to dapple, open enough for sun
 }
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><g fill="#000">${parts.join("")}</g></svg>`;
-await sharp(Buffer.from(svg)).png().toFile(root + "assets-source/render/" + OUT_NAME);
-console.log("assets-source/render/" + OUT_NAME, parts.length, "shapes");
+await sharp(Buffer.from(svg)).png().toFile(root + "data/assets-source/render/" + OUT_NAME);
+console.log("data/assets-source/render/" + OUT_NAME, parts.length, "shapes");

@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const src = "source-photos/kiwihug-qv05FvdE26k-unsplash.jpg";
+const src = "data/source-photos/kiwihug-qv05FvdE26k-unsplash.jpg";
 const out = "public/textures/paper-fibre.webp";
 const [crop, dark, light, blurR] = [1100, 0.09, 0.06, 6]; // source px per tile, ink and paper strength, blur radius
 const b = await chromium.launch();

@@ -18,7 +18,7 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "assets-source" / "render"
+SRC = ROOT / "data" / "assets-source" / "render"
 OUT = SRC / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 

@@ -41,7 +41,7 @@ sample people; the simulations are her own and are never called tests. Three pro
 ## Per project
 
 - **ims:** solo, 1 week, November 2026. Accent #1D3BC9. Has a clickable Figma prototype.
-- **SIP pause:** team of 4, 2026, from the team deck (class-work/SIP Pause Solution.pdf).
+- **SIP pause:** team of 4, 2026, from the team deck (data/class-work/SIP Pause Solution.pdf).
   Accent #006B52, a deeper shade of the deck's Groww green, for contrast. Her part: UX
   research and the UX/UI decisions it shaped, not the visual UI. A classmate on the same team
   has published this project, so her part is what makes this page hers.

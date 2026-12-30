@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 // click (the iPod or the settings speaker), and carries across every view. One player
 // for the whole site, one track on a loop (16 Nov): "Chillhop Beat \"Thousand Miles\"" by Music Unlimited (its Pixabay title; 15 Dec),
 // from Pixabay (Pixabay Content License: free, credit optional, not offered as a download).
-// Original mp3 in source-photos; this is a 128 kbps AAC copy made with afconvert.
+// Original mp3 in data/source-photos; this is a 128 kbps AAC copy made with afconvert.
 
 export const TRACK = { src: "/audio/thousand-miles.m4a", title: "Chillhop Beat \"Thousand Miles\"", artist: "Music Unlimited" };
 

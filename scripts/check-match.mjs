@@ -10,7 +10,7 @@ import sharp from "sharp";
 import { mkdirSync, existsSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
-const frames = root + "assets-source/render/out/room/";
+const frames = root + "data/assets-source/render/out/room/";
 const out = root + "screenshots/check/";
 mkdirSync(out, { recursive: true });
 const VW = 1600, VH = 900; // a common laptop shape, inside the films' 21:9 frame

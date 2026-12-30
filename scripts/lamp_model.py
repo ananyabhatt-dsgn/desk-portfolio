@@ -1,5 +1,5 @@
 """Ananya's desk lamp (3 Dec): "Sleek Modern Wooden Desk Lamp" (CGTrader, royalty free),
-loaded from assets-source/models/modern-desk-lamp.blend and posed at its own joints.
+loaded from data/assets-source/models/modern-desk-lamp.blend and posed at its own joints.
 
 Size: the model comes at 23 cm tall with a 10 cm base, small for a real desk lamp. Since 3 Dec
 (Ananya: the lamp looked too small beside everything else) it is drawn 1.45 times that, a
@@ -17,7 +17,7 @@ from pathlib import Path
 import bpy
 from mathutils import Matrix, Vector
 
-MODEL = Path(__file__).resolve().parent.parent / "assets-source" / "models" / "modern-desk-lamp.blend"
+MODEL = Path(__file__).resolve().parent.parent / "data" / "assets-source" / "models" / "modern-desk-lamp.blend"
 CM = 19.4 / 100  # Blender units per cm (19.4 px a cm, 100 px a unit)
 
 # The joints, in the model's own metres: each turns about the x axis (the bolts' axis).
