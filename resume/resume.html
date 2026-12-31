@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ananya Bhatt Resume</title>
+<style>
+  @font-face { font-family: "OS"; src: url("fonts/OpenSans.ttf"); font-weight: 300 800; font-style: normal; }
+  @font-face { font-family: "OS"; src: url("fonts/OpenSans-Italic.ttf"); font-weight: 300 800; font-style: italic; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: "OS", sans-serif; color: #222; font-size: 8.6pt; line-height: 1.38; padding: 11mm 12mm 9mm 12mm; }
+  a { color: inherit; text-decoration: none; }
+  .accent { color: #980000; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 3.2mm; border-bottom: 1.4pt solid #771E18; }
+  h1 { font-size: 21pt; font-weight: 700; line-height: 1.1; color: #111; }
+  .role { font-size: 10.5pt; color: #555; font-weight: 400; margin-top: 1.2mm; }
+  .contact { font-size: 8.6pt; color: #333; margin-top: 1.6mm; }
+  .contact .sep { color: #999; margin: 0 1mm; }
+  .contact { white-space: nowrap; }
+  .contact a.port { color: #980000; font-weight: 700; letter-spacing: 0.02em; }
+  .logos img { height: 21mm; display: block; }
+
+  .top { display: grid; grid-template-columns: 1fr 63mm; column-gap: 9mm; margin-top: 4mm; }
+  h2 { font-size: 9.6pt; font-weight: 700; color: #111; letter-spacing: 0.03em; margin: 0 0 1.6mm; }
+  section + section { margin-top: 3.6mm; }
+  .summary { color: #444; }
+
+  .entry-title { font-size: 9.8pt; font-weight: 600; color: #980000; line-height: 1.3; }
+  .entry-meta { font-size: 8.3pt; color: #444; margin-top: 0.4mm; }
+  ul { margin: 1.2mm 0 0 4.2mm; }
+  li { margin-bottom: 0.8mm; padding-left: 0.6mm; }
+  li::marker { color: #555; font-size: 7pt; }
+
+  .edu-item + .edu-item { margin-top: 2.2mm; }
+  .edu-name { font-size: 9pt; font-weight: 500; color: #111; }
+  .edu-row { display: flex; justify-content: space-between; color: #555; font-size: 8.2pt; }
+
+  .skill-group + .skill-group { margin-top: 1.8mm; }
+  .skill-head { font-weight: 600; color: #111; font-size: 8.4pt; }
+  .skill-list { color: #555; font-size: 8.2pt; }
+
+  .projects { margin-top: 4mm; }
+  .proj + .proj { margin-top: 3mm; }
+  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .proj-head .link { font-size: 7.8pt; color: #980000; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Ananya Bhatt</h1>
+    <div class="role">Interaction Designer | M.Des Interaction Design, DTU 2027</div>
+    <div class="contact">
+      <a href="mailto:ananyabhatt2000@gmail.com">ananyabhatt2000@gmail.com</a><span class="sep">|</span>9971689346<span class="sep">|</span><a class="port" href="https://ananyabhatt.vercel.app/">ananyabhatt.vercel.app</a><span class="sep">|</span><a class="port" href="https://www.linkedin.com/in/ananya-bhatt-dsgn/">LinkedIn</a><span class="sep">|</span>Delhi, India
+    </div>
+  </div>
+  <div class="logos"><img src="logos.png" alt="Delhi Technological University, Department of Design"></div>
+</header>
+
+<div class="top">
+  <div>
+    <section>
+      <h2>ABOUT</h2>
+      <p class="summary">I studied mechanical engineering, then moved into interaction design. I like finding the exact moment people get stuck and designing for it: reading a health policy, holding an investment through a market fall, or waiting in a clinic queue.</p>
+    </section>
+    <section>
+      <h2>EXPERIENCE</h2>
+      <div class="entry-title">Divine Lab, Department of Design, IIT Delhi</div>
+      <div class="entry-meta">UX Research &amp; Design Intern | Dec 2025 - Feb 2026</div>
+      <ul>
+        <li>Drafted faculty interview guides on mid-career learners, covering drop-off signals, support needs and assessment, for IIT Delhi's AI-led UX and CX executive programme</li>
+        <li>Structured content for 12 modules and produced instructional videos showing AI-generated design artefacts for working professionals</li>
+        <li>Audited IIT Delhi's brand and tested 3 visual directions for course materials through moodboards and Figma Make prototypes</li>
+      </ul>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>EDUCATION</h2>
+      <div class="edu-item"><div class="edu-name">Delhi Technological University</div><div class="edu-row"><span>M.Des | Interaction Design</span><span>2027</span></div></div>
+      <div class="edu-item"><div class="edu-name">GBPIET</div><div class="edu-row"><span>B.Tech | Mechanical Engineering</span><span>2022</span></div></div>
+      <div class="edu-item"><div class="edu-name">Delhi Public School, RK Puram</div><div class="edu-row"><span>Science</span><span>2018</span></div></div>
+    </section>
+    <section>
+      <h2>SKILLS</h2>
+      <div class="skill-group"><div class="skill-head">Research</div><div class="skill-list">Surveys, interviews, usability testing, heuristic evaluation, accessibility audits</div></div>
+      <div class="skill-group"><div class="skill-head">Design</div><div class="skill-list">Interaction design, information architecture, user flows, wireframing, prototyping, design systems</div></div>
+      <div class="skill-group"><div class="skill-head">AI and build</div><div class="skill-list">AI-assisted UI exploration, Claude Code, Figma Make, Claude Design</div></div>
+      <div class="skill-group"><div class="skill-head">Tools</div><div class="skill-list">Figma, FigJam, Framer, Blender, Unity, Canva</div></div>
+    </section>
+  </div>
+</div>
+
+<section class="projects">
+  <h2>PROJECTS</h2>
+
+  <div class="proj">
+    <div class="proj-head"><div class="entry-title">A queue everyone can see</div><a class="link" href="https://ananyabhatt.vercel.app/work/clinic-queue">View case study</a></div>
+    <div class="entry-meta">Product design assignment | Solo, 3 days, 2026</div>
+    <ul>
+      <li>Changed the brief from predicting wait times to showing the live queue, after research showed visits run 3 to 45 minutes and complaints start when the order changes</li>
+      <li>Designed one queue shown in three places (the receptionist's phone, the patient's phone and a waiting-room screen), all updated by a single "Send in" tap</li>
+      <li>Tested 6 tricky situations in simulations; dropped "warn everyone" after 45% false alarms, and kept a missed turn's place for 30 minutes</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head"><div class="entry-title">ims: Health insurance explained when it matters</div><a class="link" href="https://ananyabhatt.vercel.app/work/ims">View case study</a></div>
+    <div class="entry-meta">Semester project | Solo, 1 week, 2026</div>
+    <ul>
+      <li>Mapped 4 moments when a family can still act on their health policy, after finding people misread their cover despite India's mandated policy summaries</li>
+      <li>Designed a form check that flags an undeclared condition while it can still be fixed, and an emergency mode that leads with the 24-hour deadline to tell the insurer</li>
+      <li>Explored 12 Home screen directions with AI; in my own checks, a coverage question took 3 taps instead of 7 steps</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head"><div class="entry-title">SIP pause: Helping young investors stay calm when markets fall</div><a class="link" href="https://ananyabhatt.vercel.app/work/sip-pause">View case study</a></div>
+    <div class="entry-meta">Groww concept | Team of 4, 2026</div>
+    <ul>
+      <li>Led UX research that shaped each screen; we picked the first market fall to design for, out of 3 points where investors stop SIPs</li>
+      <li>Proposed showing the investor's own goal note only from the third skip, after the first version felt invasive</li>
+      <li>Ran 2 of 6 moderated usability sessions; findings led to 7 changes, such as replacing a growth projection with a plain total</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head"><div class="entry-title">Devbhoomi: Mool Pachaan, a cultural design system for Uttarakhand</div><a class="link" href="https://ananyabhatt.vercel.app/work/mool-pachaan">View case study</a></div>
+    <div class="entry-meta">Self-initiated | Solo, 2 months, 2026</div>
+    <ul>
+      <li>Surveyed 93 people and interviewed 6; 97% said young people are losing touch with Pahadi culture</li>
+      <li>Dropped a planned app after research showed communities already connect online and the gap was in public spaces</li>
+      <li>Built a design system template with type, colour, iconography, 3 example marks, and labels for ceremonial, shared and open motifs</li>
+    </ul>
+  </div>
+</section>
+</body>
+</html>
